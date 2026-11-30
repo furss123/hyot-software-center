@@ -19,6 +19,31 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.4
+    date: 2026-11-30
+    channel: stable
+    tag: chaebi-v2.1.4
+    notes:
+      - 1~9월과 10~12월로 달을 넘길 때 이전·다음 달 단추와 오늘 단추가 움직이던 문제 수정
+    notes_en:
+      - The previous/next month and Today buttons no longer shift between one- and two-digit months
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.4_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.4/Chaebi_2.1.4_x64-setup.exe
+        size: 5121680
+        sha256: cd114cc765410b09d69dcedeb95fee33d68d64a5c92113d112fd8c6641a44b8d
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.4_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.4/Chaebi_2.1.4_x64-offline-setup.exe
+        size: 301562157
+        sha256: e35efa4763b5014582b553998f55b57fb876ce5f75f2d288943cfe3af93db4f2
+        arch: x64
   - version: 2.1.3
     date: 2026-11-30
     channel: stable
