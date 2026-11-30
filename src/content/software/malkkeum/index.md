@@ -18,6 +18,23 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.0.2
+    date: 2026-11-30
+    channel: stable
+    tag: malkkeum-v1.0.2
+    notes:
+      - 설치 위치가 AppData 폴더 자체로 적힌 프로그램을 지울 때 AppData 전체가 삭제될 수 있던 문제를 막았습니다.
+      - 임시 폴더(TEMP) 설정이 사용자 폴더나 드라이브 맨 위로 잘못 잡힌 PC에서는 임시 파일을 비우지 않습니다.
+    notes_en:
+      - A program whose install location is recorded as the AppData folder itself can no longer cause all of AppData to be deleted.
+      - Temp files are not cleared on PCs whose TEMP setting points to the user folder or a drive root.
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.0.2-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.0.2/Malkkeum-1.0.2-win-x64.zip
+        size: 43966583
+        sha256: 31346d58b498dbe3793df259dc0f4a3393a1c172c2f6e0558d9b0e6ff92c9cde
+        arch: x64
   - version: 1.0.1
     date: 2026-11-30
     channel: stable

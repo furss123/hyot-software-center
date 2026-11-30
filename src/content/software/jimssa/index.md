@@ -18,6 +18,29 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.3
+    date: 2026-11-30
+    channel: stable
+    tag: jimssa-v1.0.3
+    notes:
+      - Office 추가 기능이 쓰는 Visual Studio Tools for Office Runtime과 Java를 개인 프로그램으로 잘못 골라 제거 대상으로 표시하던 문제를 고쳤습니다.
+      - 자동 제거 옵션을 무시하고 창을 띄우는 제거 프로그램이 보이지 않는 창에서 멈추던 문제를 고쳤습니다.
+      - 설치 위치가 AppData 폴더 자체로 적힌 프로그램을 지울 때 AppData 전체가 삭제될 수 있던 문제를 막았습니다.
+      - 임시 폴더(TEMP) 설정이 사용자 폴더나 드라이브 맨 위로 잘못 잡힌 PC에서는 임시 파일을 비우지 않습니다.
+      - Firefox 즐겨찾기도 백업합니다.
+    notes_en:
+      - Fixed Visual Studio Tools for Office Runtime and Java being treated as personal programs and offered for removal.
+      - Uninstallers that ignore the silent option and show a window no longer hang in a hidden window.
+      - A program whose install location is recorded as the AppData folder itself can no longer cause all of AppData to be deleted.
+      - Temp files are not cleared on PCs whose TEMP setting points to the user folder or a drive root.
+      - Firefox bookmarks are now backed up too.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.3-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.3/Jimssa-1.0.3-win-x64.zip
+        size: 43877533
+        sha256: 49f93a3108b2c31aa717165b0f0f972c9e8295eea5a630503be12a6366d60431
+        arch: x64
   - version: 1.0.2
     date: 2026-11-30
     channel: stable

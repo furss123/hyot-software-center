@@ -21,6 +21,21 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.1.3
+    date: 2026-11-30
+    channel: stable
+    tag: chaja-v1.1.3
+    notes:
+      - 새 버전을 다른 폴더에 풀어 실행하면 시작할 때 자동 실행이 그 파일을 가리키도록 바뀝니다. 로그인할 때 예전 버전이 먼저 실행되던 문제를 고쳤습니다.
+    notes_en:
+      - When a newer version is unzipped to another folder and started, the startup task now points to it, so the old version no longer starts at sign-in.
+    downloads:
+      - type: portable
+        filename: Chaja-1.1.3-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.3/Chaja-1.1.3-win-x64.zip
+        size: 260094
+        sha256: c83b02a68e98b21a5d5f4dc92ca92371be820ea3a9ad9253f1a5707b29225569
+        arch: x64
   - version: 1.1.2
     date: 2026-11-30
     channel: stable

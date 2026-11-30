@@ -21,6 +21,27 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.5
+    date: 2026-11-30
+    channel: stable
+    tag: primetune-v1.0.5
+    notes:
+      - 임시 폴더(TEMP) 설정이 사용자 폴더나 드라이브 맨 위로 잘못 잡힌 PC에서 사용자 임시 파일 청소가 내 파일까지 지울 수 있던 문제를 막았습니다.
+      - 이름에 작은따옴표가 들어간 시작 프로그램 바로 가기를 깨진 항목으로 잘못 표시하던 문제를 고쳤습니다.
+      - 기록 파일과 자동 최적화 리포트는 최근 것만 남겨 계속 쌓이지 않습니다.
+      - 중복 파일 찾기 도중 파일이 지워지면 검색이 멈추던 문제를 고쳤습니다.
+    notes_en:
+      - On PCs whose TEMP setting points to the user folder or a drive root, cleaning user temp files can no longer delete your own files.
+      - Startup shortcuts with an apostrophe in the name are no longer shown as broken.
+      - The log file and automatic maintenance reports keep only recent entries instead of growing forever.
+      - Fixed the duplicate finder stopping when a file is deleted during the scan.
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.5_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.5/PrimeTune_1.0.5_x64.zip
+        size: 41659518
+        sha256: 33ea85a31226c9ed855b1bba0fa555300c67a560cc7ef16c3b500983b32e0649
+        arch: x64
   - version: 1.0.4
     date: 2026-11-30
     channel: stable
