@@ -8,7 +8,7 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and a note can be detached into its own window that stays on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light or dark theme and three text sizes. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light or dark theme and three text sizes, and drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,33 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.5
+    date: 2026-11-30
+    channel: stable
+    tag: chaebi-v2.1.5
+    notes:
+      - 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이 조절
+      - 빈틈을 두 번 클릭하면 원래 크기로 돌아가고, 정한 크기는 다음에 켤 때도 유지
+    notes_en:
+      - Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels
+      - Double-click a gap to restore the default size; your sizes are kept the next time you open the app
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.5_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.5/Chaebi_2.1.5_x64-setup.exe
+        size: 5122907
+        sha256: 052c6fdac1f1754964f33e3cb7cd281020d16d00978a245b65babd308a543ac0
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.5_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.5/Chaebi_2.1.5_x64-offline-setup.exe
+        size: 301558445
+        sha256: 4bc1fa0f66a8c5310592a2c6962d078983cba8076ae5360e3777e22f9b1def3a
+        arch: x64
   - version: 2.1.4
     date: 2026-11-30
     channel: stable
@@ -169,6 +196,11 @@ releases:
 
 - 탭을 여러 개 만들 수 있고, 화면 캡처를 붙여 넣을 수 있습니다.
 - 메모를 별도 창으로 떼어 내 화면 어디에나 두고, 항상 맨 위에 고정할 수 있습니다. 다시 실행하면 같은 자리에 열립니다.
+
+### 화면
+
+- 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
+- 라이트·다크 테마와 글자 크기 3단계를 고를 수 있습니다.
 
 ### 데이터
 
