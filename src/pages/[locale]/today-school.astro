@@ -14,7 +14,7 @@ const title = korean ? '오늘 학교' : 'School Today'
 const description = korean
   ? '학교와 학년·반을 등록하고, 날짜별 시간표와 급식 메뉴를 한 화면에서 확인하세요.'
   : 'Choose your school and class to view the daily timetable and meal menus together.'
-const revision = '2.1.1'
+const revision = '2.1.2'
 const assets = '/today-school-assets'
 const ogImage = await ogImageFor(cover)
 const jsonLd = webApplication({ name: title, description, path: Astro.url.pathname, category: 'classroom', image: ogImage })

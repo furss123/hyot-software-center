@@ -22,6 +22,34 @@ requirements: [Windows 10 이상 64비트, Android 6.0 이상]
 requirements_en: [Windows 10 or later (64-bit), Android 6.0 or later]
 order: 2
 releases:
+  - version: 2.1.2
+    date: 2026-11-30
+    channel: stable
+    tag: today-school-v2.1.2
+    notes:
+      - 학교 PC에서 시간표가 가끔 불러와지지 않던 오류 수정
+      - 일시적인 연결 오류는 자동으로 다시 시도하고 잠시 뒤 스스로 다시 불러옴
+      - 급식이 없는 날 표시되는 그림이 깨져 보이던 문제 수정
+    notes_en:
+      - Fixed timetables occasionally failing to load on school PCs
+      - Brief connection errors are retried automatically, then reloaded in the background
+      - Fixed the broken illustration shown on days without meals
+    downloads:
+      - type: installer
+        label: Windows 위젯
+        label_en: Windows widget
+        filename: 오늘학교-위젯-2.1.2.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.2/today-school-widget-setup-2.1.2-x64.exe
+        size: 88003444
+        sha256: 8b202a697f728ab71c3d05bd2c8d7588b731fa136b9f35e075cc601f8eb35027
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: 오늘학교-2.1.2.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.2/today-school-2.1.2.apk
+        size: 4821626
+        sha256: 8698a8c6a7154de4928b66f9b0eb85d05d9b5097bff7e184c680acd3ce80185d
   - version: 2.1.1
     date: 2026-11-24
     channel: stable

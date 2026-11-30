@@ -29,9 +29,11 @@ const asset = (path) => {
   return url.href;
 };
 const panels = {
-  timetable: { status: "idle", data: null },
-  meals: { status: "idle", data: null },
+  timetable: { status: "idle", data: null, retries: 0, reload: () => loadTimetable() },
+  meals: { status: "idle", data: null, retries: 0, reload: () => loadMeals() },
 };
+// A failed panel keeps retrying quietly, e.g. while the network comes up after Windows sign-in.
+const AUTO_RETRY_DELAYS = [10_000, 30_000, 60_000, 180_000, 300_000];
 
 let school = readSchool();
 let classInfo = readClass(school);
@@ -422,6 +424,9 @@ function selectDate(next) {
 
 async function loadPanel(panel, paint, load, cached = null, save) {
   panel.controller?.abort();
+  clearTimeout(panel.retryTimer);
+  if (!panel.autoRetry) panel.retries = 0;
+  panel.autoRetry = false;
   const controller = new AbortController();
   panel.controller = controller;
   panel.data = cached;
@@ -439,9 +444,22 @@ async function loadPanel(panel, paint, load, cached = null, save) {
     if (controller.signal.aborted) return;
     panel.status = "error";
     panel.error = error.message;
+    const delay = AUTO_RETRY_DELAYS[Math.min(panel.retries, AUTO_RETRY_DELAYS.length - 1)];
+    panel.retries += 1;
+    panel.retryTimer = setTimeout(() => retryPanel(panel), delay);
   }
   paint();
   paintControls();
+}
+
+function retryPanel(panel) {
+  if (panel.status !== "error") return;
+  panel.autoRetry = true;
+  panel.reload();
+}
+
+function retryFailedPanels() {
+  for (const panel of Object.values(panels)) retryPanel(panel);
 }
 
 function loadTimetable() {
@@ -494,7 +512,10 @@ if (app && (location.protocol !== "file:" || widget)) {
   build();
   loadDay();
   window.addEventListener("online", () => { if (!updateToday()) loadDay(); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateToday(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !updateToday()) retryFailedPanels();
+  });
+  window.addEventListener("focus", retryFailedPanels);
   setInterval(updateToday, 60_000);
   const isNative = window.Capacitor?.isNativePlatform?.();
   if (!host && !widget && !isNative && "serviceWorker" in navigator) {
