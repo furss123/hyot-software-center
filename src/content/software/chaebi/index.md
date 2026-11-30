@@ -19,6 +19,45 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.3
+    date: 2026-11-30
+    channel: stable
+    tag: chaebi-v2.1.3
+    notes:
+      - 2026년부터 공휴일이 된 노동절(5월 1일)·제헌절(7월 17일)을 빨간 날로 표시하고 대체공휴일도 계산
+      - 다크 모드의 지우기 확인 단추와 흐린 글자를 더 잘 보이게 조정
+      - 가장 작은 창 크기에서 왼쪽 메모 칸 아래가 잘리던 문제 수정
+      - 새 일정 창의 날짜 표시 오류와 시간 정하기 줄바꿈 수정
+      - 설정 위 확인 창에서 Esc를 누르면 두 창이 함께 닫히던 문제 수정
+      - 다른 해의 D-Day에 연도 표시, 새 메모 이름이 겹치던 문제 수정
+      - 업데이트·종료할 때 떼어낸 메모가 메인 창으로 돌아가던 경우 방지
+      - 위쪽 연월 글자를 시계 숫자와 같은 크기로 조정
+    notes_en:
+      - Labor Day (May 1) and Constitution Day (July 17), public holidays from 2026, are shown as holidays with substitute holidays
+      - Clearer delete confirmation button and secondary text in dark mode
+      - Fixed the notes panel being cut off at the smallest window size
+      - Fixed a date display error and a wrapped time label in the new event dialog
+      - Esc now closes only the topmost dialog
+      - D-Days in other years show the year, and new notes no longer get duplicate names
+      - Detached notes stay detached when the app is updated or closed
+      - The month title now matches the clock size
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.3_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.3/Chaebi_2.1.3_x64-setup.exe
+        size: 5121735
+        sha256: c50087bcec74efea035890a16aec34d6c41bbbc50daa92e706ca73602910cc03
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.3_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.3/Chaebi_2.1.3_x64-offline-setup.exe
+        size: 301561406
+        sha256: 83d3d89f49e6e7bfd9d94ce057c5413d9c54b9cd41bcb2c7990af232eaa4ebbc
+        arch: x64
   - version: 2.1.2
     date: 2026-11-30
     channel: stable
