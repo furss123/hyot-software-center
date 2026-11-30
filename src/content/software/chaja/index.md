@@ -1,9 +1,10 @@
 ---
 name: Chaja
+name_ko: 찾아
 tagline: 파일 이름을 입력하는 즉시 찾아 주는 한글 파일 검색 도구
 tagline_en: Find files by name as you type, built for Korean
 description_en: |-
-  Chaja finds files and folders by name as you type. On NTFS drives it reads the drive's file table directly, so indexing takes only a few seconds and changes appear in real time.
+  Chaja (찾아, "find it") finds files and folders by name as you type. On NTFS drives it reads the drive's file table directly, so indexing takes only a few seconds and changes appear in real time.
 
   It is built for Korean. Search by initial consonants (ㅎㄱ finds 한글), get results while a syllable is still being composed, match decomposed (NFD) file names from a Mac or ZIP files, and recover from typing with the wrong keyboard layout (gksrmf finds 한글).
 
@@ -20,6 +21,21 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.1.2
+    date: 2026-11-30
+    channel: stable
+    tag: chaja-v1.1.2
+    notes:
+      - 프로그램 이름을 찾아로 바꿨습니다. 실행 파일 이름(Chaja.exe)과 설정은 그대로입니다.
+    notes_en:
+      - The app's Korean name is now 찾아. The executable (Chaja.exe) and your settings stay the same.
+    downloads:
+      - type: portable
+        filename: Chaja-1.1.2-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.2/Chaja-1.1.2-win-x64.zip
+        size: 259711
+        sha256: d66bdd504b82adb8c1bf0324fe408fde4d28c633154fac19aa941f98433bcd06
+        arch: x64
   - version: 1.1.1
     date: 2026-11-30
     channel: stable
@@ -56,7 +72,7 @@ releases:
         arch: x64
 ---
 
-Chaja(찾자)는 파일·폴더 이름을 입력하는 순간 결과를 보여 주는 Windows 파일 검색 프로그램입니다. 실행 파일 하나(약 440KB)로 동작하고, 한글 파일 이름을 제대로 찾는 데 집중했습니다.
+찾아는 파일·폴더 이름을 입력하는 순간 결과를 보여 주는 Windows 파일 검색 프로그램입니다. 실행 파일 하나(약 440KB)로 동작하고, 한글 파일 이름을 제대로 찾는 데 집중했습니다.
 
 ### 입력하는 순간 찾기
 
