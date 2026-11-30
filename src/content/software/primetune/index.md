@@ -1,5 +1,6 @@
 ---
 name: PrimeTune
+name_ko: 프라임튠
 tagline: 업무용·게임용 PC를 원클릭으로 최적화하는 도구
 tagline_en: Optimize your work or gaming PC in one click
 description_en: |-
@@ -20,6 +21,21 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.4
+    date: 2026-11-30
+    channel: stable
+    tag: primetune-v1.0.4
+    notes:
+      - 프로그램 이름을 한글로 프라임튠이라고 표시합니다. 실행 파일 이름(PrimeTune.exe)과 백업·설정은 그대로입니다.
+    notes_en:
+      - The app now shows its name in Korean (프라임튠). The executable (PrimeTune.exe), backups and settings stay the same.
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.4_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.4/PrimeTune_1.0.4_x64.zip
+        size: 41657996
+        sha256: c9b14720b4425b228120d32692e7b62241ba59ae26e120b4807c0014e43323ba
+        arch: x64
   - version: 1.0.3
     date: 2026-11-30
     channel: stable
@@ -72,7 +88,7 @@ releases:
       - Separate one-click Work and Game optimization.
 ---
 
-PrimeTune은 Windows 설정, 불필요한 파일, 시작 프로그램을 정리해 PC를 가볍게 만드는 Windows 최적화 프로그램입니다. 업무용 PC와 게임용 PC에 맞는 최적화를 버튼 하나로 적용할 수 있습니다.
+프라임튠은 Windows 설정, 불필요한 파일, 시작 프로그램을 정리해 PC를 가볍게 만드는 Windows 최적화 프로그램입니다. 업무용 PC와 게임용 PC에 맞는 최적화를 버튼 하나로 적용할 수 있습니다.
 
 ### 원클릭 업무 최적화·게임 최적화
 
