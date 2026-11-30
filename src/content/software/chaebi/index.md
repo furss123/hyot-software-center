@@ -19,6 +19,37 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.2
+    date: 2026-11-30
+    channel: stable
+    tag: chaebi-v2.1.2
+    notes:
+      - 프로그램 이름을 모두 '채비'로 통일 (시작 메뉴, 프로그램 목록, 설치 폴더, 자동 실행)
+      - 예전 이름(HyoT Calendar)으로 설치된 버전은 설치할 때 자동으로 정리하고 일정·메모·자동 실행 설정은 그대로 유지
+      - WebView2 런타임이 없는 PC에서는 설치 프로그램이 WebView2부터 설치
+      - 인터넷 없이 설치할 수 있는 오프라인 설치 파일(WebView2 포함) 추가
+    notes_en:
+      - The app is now named Chaebi everywhere (Start menu, installed apps, install folder, startup)
+      - Older installs named HyoT Calendar are removed during setup; events, notes and the startup setting are kept
+      - On PCs without the WebView2 Runtime, the installer installs it first
+      - New offline installer that includes WebView2 and needs no internet connection
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.2/Chaebi_2.1.2_x64-setup.exe
+        size: 5120509
+        sha256: 138df0ef23c9c63541497da3f251954c2c95cfa719e5e0e4b3895dc8843fb908
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.2_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.2/Chaebi_2.1.2_x64-offline-setup.exe
+        size: 301564186
+        sha256: e7394e061fb11dea344f39f428f652f0517e18b255faef8c8c809d98937d5f8f
+        arch: x64
   - version: 2.1.1
     date: 2026-11-30
     channel: stable
@@ -83,8 +114,8 @@ releases:
 
 ### 설치와 실행
 
-1. 설치 파일을 실행해 설치합니다. 시작 메뉴에는 **HyoT Calendar**로 추가됩니다.
+1. 설치 파일을 실행해 설치합니다. 시작 메뉴에는 **채비**로 추가됩니다. WebView2 런타임이 없는 PC에서는 설치 프로그램이 WebView2부터 설치합니다 (인터넷 연결 없이도 설치됩니다).
 2. Windows 시작할 때 자동으로 실행하려면 설정에서 **자동 실행**을 켭니다.
-3. 이전 버전(1.x)을 쓰고 있었다면 그대로 덮어 설치합니다. 기존 일정과 메모를 자동으로 옮겨 옵니다.
+3. 이전 버전(1.x, 또는 'HyoT Calendar'라는 이름의 2.1.1 이하)을 쓰고 있었다면 그대로 설치합니다. 예전 설치본은 자동으로 정리하고, 기존 일정과 메모, 자동 실행 설정을 그대로 이어서 씁니다.
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
