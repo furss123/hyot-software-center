@@ -19,6 +19,21 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.1
+    date: 2026-11-30
+    channel: stable
+    tag: chaebi-v2.1.1
+    notes:
+      - 설정 창 아래 hyot.dev 링크를 다른 HyoT 프로그램과 같은 모양으로 변경
+    notes_en:
+      - The hyot.dev link at the bottom of Settings now matches other HyoT apps
+    downloads:
+      - type: installer
+        filename: Chaebi_2.1.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.1/Chaebi_2.1.1_x64-setup.exe
+        size: 3384888
+        sha256: 36895bc62e7098b5c37ff769928abb04ba2170ca1f4f3333a71aff4f1904f71a
+        arch: x64
   - version: 2.1.0
     date: 2026-11-26
     channel: stable

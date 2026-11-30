@@ -22,6 +22,30 @@ requirements: [Windows 10 이상 64비트, Android 6.0 이상]
 requirements_en: [Windows 10 or later (64-bit), Android 6.0 or later]
 order: 2
 releases:
+  - version: 2.1.3
+    date: 2026-11-30
+    channel: stable
+    tag: today-school-v2.1.3
+    notes:
+      - 화면 왼쪽 아래에 hyot.dev 홈페이지 바로가기 추가
+    notes_en:
+      - Added a hyot.dev homepage link in the bottom-left corner
+    downloads:
+      - type: installer
+        label: Windows 위젯
+        label_en: Windows widget
+        filename: 오늘학교-위젯-2.1.3.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.3/today-school-widget-setup-2.1.3-x64.exe
+        size: 88003703
+        sha256: c8c3bae1c0466118fb8808bdc874e6b8790ef36175241022710d394651cf70e1
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: 오늘학교-2.1.3.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.3/today-school-2.1.3.apk
+        size: 4821852
+        sha256: f68d9ed6ab23cab2b5b88e48fac41ef80f650c86f1c104bd4117fa18ebe2b8eb
   - version: 2.1.2
     date: 2026-11-30
     channel: stable

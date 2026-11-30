@@ -18,6 +18,21 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.2
+    date: 2026-11-30
+    channel: stable
+    tag: jimssa-v1.0.2
+    notes:
+      - 왼쪽 아래 hyot.dev를 누르면 홈페이지가 열립니다.
+    notes_en:
+      - Click hyot.dev in the bottom-left corner to open the homepage.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.2-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.2/Jimssa-1.0.2-win-x64.zip
+        size: 43867109
+        sha256: 39e8cd5dcf7464a8e1e5cbb31f6a1c748da492605b5de0d9466862d52de1e66b
+        arch: x64
   - version: 1.0.1
     date: 2026-11-27
     channel: stable

@@ -20,6 +20,21 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.1.1
+    date: 2026-11-30
+    channel: stable
+    tag: chaja-v1.1.1
+    notes:
+      - 설정 창 아래 hyot.dev를 누르면 홈페이지가 열립니다.
+    notes_en:
+      - Click hyot.dev at the bottom of the Settings window to open the homepage.
+    downloads:
+      - type: portable
+        filename: Chaja-1.1.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.1/Chaja-1.1.1-win-x64.zip
+        size: 259682
+        sha256: f85e214a034dfeb726899c15e431e07f12ff18f2bee25d8577aac399b1125392
+        arch: x64
   - version: 1.1.0
     date: 2026-11-25
     channel: stable

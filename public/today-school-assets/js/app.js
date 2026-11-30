@@ -131,9 +131,19 @@ function build() {
     } : null,
   }, ["나이스 교육정보 개방 포털", icon("external")]);
 
+  // 홈페이지 바로가기 (hyot.dev 안에서 열린 웹 버전에는 넣지 않음)
+  const home = host ? null : h("a", {
+    class: "home-link", href: "https://hyot.dev/", target: "_blank", rel: "noopener noreferrer",
+    "aria-label": "hyot.dev 홈페이지 열기",
+    onclick: widget ? (event) => {
+      event.preventDefault();
+      widget.openExternal(event.currentTarget.href);
+    } : null,
+  }, ["hyot.dev"]);
+
   const dashboard = h(host ? "div" : "main", { class: "dashboard" }, [
     dates, ui.register, ui.panelShortcuts, panelsGrid,
-    h("footer", { class: "data-source" }, [h("span", { text: "자료 제공" }), source]),
+    h("footer", { class: "data-source" }, [home, h("span", { text: "자료 제공" }), source]),
   ]);
   addSwipe(panelsGrid);
   app.replaceChildren(...(topbar ? [topbar, dashboard] : [dashboard]));

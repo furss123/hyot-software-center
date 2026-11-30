@@ -20,6 +20,21 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.3
+    date: 2026-11-30
+    channel: stable
+    tag: primetune-v1.0.3
+    notes:
+      - 왼쪽 메뉴 아래 hyot.dev를 누르면 홈페이지가 열립니다.
+    notes_en:
+      - Click hyot.dev at the bottom of the sidebar to open the homepage.
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.3_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.3/PrimeTune_1.0.3_x64.zip
+        size: 41658007
+        sha256: fb431e167e89c08678bf639cf4cf17ad8f5812dbee85f3068eb026cc13e16636
+        arch: x64
   - version: 1.0.2
     date: 2026-11-25
     channel: stable

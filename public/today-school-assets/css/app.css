@@ -349,6 +349,8 @@ button:disabled { cursor: default; }
 .data-source { justify-content: end; gap: 7px; margin-top: 15px; color: var(--muted); font-size: 12px; }
 .data-source a { gap: 3px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .data-source .ico { width: 14px; height: 14px; }
+.data-source .home-link { margin-right: auto; text-decoration: none; }
+.data-source .home-link:hover { color: var(--ink); text-decoration: underline; }
 
 .dialog {
   position: fixed;

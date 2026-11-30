@@ -18,6 +18,21 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.0.1
+    date: 2026-11-30
+    channel: stable
+    tag: saero-v1.0.1
+    notes:
+      - 왼쪽 아래 hyot.dev를 누르면 홈페이지가 열립니다.
+    notes_en:
+      - Click hyot.dev in the bottom-left corner to open the homepage.
+    downloads:
+      - type: portable
+        filename: Saero-1.0.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.0.1/Saero-1.0.1-win-x64.zip
+        size: 43928795
+        sha256: 75ef524eae594ed71a18b9b709b6dc13b7c9a45c3942e8fa5520a13a408f4305
+        arch: x64
   - version: 1.0.0
     date: 2026-11-30
     channel: stable

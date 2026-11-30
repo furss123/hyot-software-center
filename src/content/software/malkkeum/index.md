@@ -18,6 +18,21 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.0.1
+    date: 2026-11-30
+    channel: stable
+    tag: malkkeum-v1.0.1
+    notes:
+      - 왼쪽 아래 hyot.dev를 누르면 홈페이지가 열립니다.
+    notes_en:
+      - Click hyot.dev in the bottom-left corner to open the homepage.
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.0.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.0.1/Malkkeum-1.0.1-win-x64.zip
+        size: 43966122
+        sha256: 31bc786d109bbbeee3147e1bb0e70ce8a7864fdb4b4f9d1644d3e2b367129bd4
+        arch: x64
   - version: 1.0.0
     date: 2026-11-27
     channel: stable
