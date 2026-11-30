@@ -19,6 +19,33 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.6
+    date: 2026-12-01
+    channel: stable
+    tag: chaebi-v2.1.6
+    notes:
+      - Windows를 시작할 때 마지막으로 둔 위치와 크기(최대화 포함)로 창이 뜨도록 수정
+      - 창을 옮기거나 크기를 바꾸면 바로 저장해, 앱을 닫지 않고 컴퓨터를 꺼도 위치와 크기 유지 (떼어 낸 메모 창 포함)
+    notes_en:
+      - The window now opens at its last position and size (including maximized) when Windows starts
+      - Position and size are saved as soon as you move or resize a window, so they are kept even if the PC is turned off with the app still open (detached notes too)
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.6_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.6/Chaebi_2.1.6_x64-setup.exe
+        size: 5124910
+        sha256: c9398803888f30e199570263c7f0a70cab4addf647a562be294f7f810f7e44c7
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.6_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.6/Chaebi_2.1.6_x64-offline-setup.exe
+        size: 301561639
+        sha256: 50b403568d3358aab97a5b5b90fb0aff906e0a4b64157992ca23dd3dabda64ef
+        arch: x64
   - version: 2.1.5
     date: 2026-11-30
     channel: stable
@@ -200,6 +227,7 @@ releases:
 ### 화면
 
 - 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
+- 창 위치와 크기를 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크 테마와 글자 크기 3단계를 고를 수 있습니다.
 
 ### 데이터
