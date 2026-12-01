@@ -1,0 +1,1086 @@
+---
+import Base from '../../layouts/Base.astro'
+import ToolHeading from '../../components/ToolHeading.astro'
+import { localeStaticPaths, t, type Locale } from '../../lib/i18n'
+import { seatsCopy } from '../../lib/seats-copy'
+import { webApplication } from '../../lib/seo'
+
+export const getStaticPaths = localeStaticPaths
+
+const locale = Astro.params.locale as Locale
+const copy = seatsCopy[locale]
+const title = t(locale, 'nav.seats')
+const description = t(locale, 'seats.description')
+const jsonLd = webApplication({ name: title, description, path: Astro.url.pathname, category: 'classroom' })
+const modes = ['file', 'text', 'count'] as const
+const pairRules = ['any', 'mixed', 'same'] as const
+const views = ['student', 'teacher'] as const
+---
+
+<Base
+  locale={locale}
+  title={`${title} – ${t(locale, 'seo.seats')}`}
+  description={description}
+  jsonLd={jsonLd}
+  ads={false}
+>
+  <section class="wrap seats-page" aria-labelledby="seats-title" data-seats>
+    <ToolHeading
+      id="seats-title"
+      title={title}
+      description={description}
+      action={{ href: copy.templateHref, label: copy.template, download: copy.templateFile }}
+    />
+
+    <noscript><p>{copy.requiresJs}</p></noscript>
+    <div class="workspace" data-app hidden>
+      <div class="setup">
+        <div class="panel">
+          <section class="step" aria-labelledby="roster-title">
+            <h2 id="roster-title"><span class="step-no num" aria-hidden="true">1</span>{copy.rosterTitle}</h2>
+            <div class="segmented" role="group" aria-label={copy.modeLabel}>
+              {modes.map((mode) => (
+                <button type="button" data-mode={mode} aria-pressed={mode === 'file' ? 'true' : 'false'}>
+                  {copy.modes[mode]}
+                </button>
+              ))}
+            </div>
+
+            <div class="dropzone" data-mode-panel="file" data-dropzone>
+              <svg class="drop-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+                <rect x="7" y="4" width="26" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M7 13h26M7 20.5h26M7 28h26M16 4v32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55" />
+              </svg>
+              <p>{copy.drop}</p>
+              <button class="btn btn-sm" type="button" data-choose>{copy.choose}</button>
+              <input
+                type="file"
+                accept=".xlsx,.xls,.xlsm,.csv,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+                data-file
+                hidden
+              />
+              <p class="formats">{copy.formats}</p>
+            </div>
+
+            <div class="mode" data-mode-panel="text" hidden>
+              <label class="label" for="roster-text">{copy.textLabel}</label>
+              <textarea
+                id="roster-text"
+                class="field"
+                rows="6"
+                placeholder={copy.textPlaceholder}
+                spellcheck="false"
+                autocomplete="off"
+                data-text></textarea>
+              <p class="help">{copy.textHelp}</p>
+              <button class="btn btn-sm wide" type="button" data-text-load>{copy.textLoad}</button>
+            </div>
+
+            <div class="mode" data-mode-panel="count" hidden>
+              <label class="label" for="roster-count">{copy.countLabel}</label>
+              <div class="inline">
+                <input id="roster-count" class="field num" type="number" min="1" max="120" value="28"
+                  inputmode="numeric" data-count />
+                <button class="btn btn-sm" type="button" data-count-load>{copy.countLoad}</button>
+              </div>
+            </div>
+
+            <p class="report" role="status" data-roster-report></p>
+
+            <div class="roster" data-roster hidden>
+              <div class="roster-head">
+                <p><strong class="num" data-roster-count></strong> <span class="muted" data-roster-meta></span></p>
+                <button class="plain" type="button" data-roster-clear>{copy.clearRoster}</button>
+              </div>
+              <details class="roster-details">
+                <summary>{copy.showList}</summary>
+                <ol class="roster-list" role="list" data-roster-list></ol>
+              </details>
+            </div>
+          </section>
+
+          <section class="step" aria-labelledby="room-title">
+            <h2 id="room-title"><span class="step-no num" aria-hidden="true">2</span>{copy.roomTitle}</h2>
+            <label class="label" for="class-name">{copy.className}</label>
+            <input id="class-name" class="field" maxlength="40" placeholder={copy.classPlaceholder}
+              autocomplete="off" data-class-name />
+            <div class="counters">
+              {(['cols', 'rows'] as const).map((key) => (
+                <div>
+                  <span class="label" id={`${key}-label`}>{copy[key]}</span>
+                  <div class="stepper" role="group" aria-labelledby={`${key}-label`}>
+                    <button type="button" aria-label={copy.less(copy[key])} data-step={key} data-delta="-1">−</button>
+                    <output class="num" data-value={key}></output>
+                    <button type="button" aria-label={copy.more(copy[key])} data-step={key} data-delta="1">+</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <span class="label" id="group-label">{copy.group}</span>
+            <div class="segmented" role="group" aria-labelledby="group-label">
+              {copy.groups.map((label, index) => (
+                <button type="button" data-group={index + 1} aria-pressed={index === 1 ? 'true' : 'false'}>{label}</button>
+              ))}
+            </div>
+            <p class="help">{copy.roomHelp}</p>
+          </section>
+
+          <section class="step" aria-labelledby="rules-title">
+            <h2 id="rules-title"><span class="step-no num" aria-hidden="true">3</span>{copy.rulesTitle}</h2>
+            <div class="rule" data-pair-box>
+              <span class="label" id="pair-label">{copy.pairRule}</span>
+              <div class="segmented" role="group" aria-labelledby="pair-label">
+                {pairRules.map((rule) => (
+                  <button type="button" data-pair={rule} aria-pressed={rule === 'any' ? 'true' : 'false'}>
+                    {copy.pairRules[rule]}
+                  </button>
+                ))}
+              </div>
+              <p class="help" data-pair-help hidden>{copy.pairNeedsGender}</p>
+            </div>
+            <div class="rule rule-row" data-front-box hidden>
+              <span class="label" id="front-label">{copy.frontRows}</span>
+              <div class="stepper" role="group" aria-labelledby="front-label">
+                <button type="button" aria-label={copy.less(copy.frontRows)} data-step="front" data-delta="-1">−</button>
+                <output class="num wide-output" data-value="front"></output>
+                <button type="button" aria-label={copy.more(copy.frontRows)} data-step="front" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="rule">
+              <span class="label" id="separate-label">{copy.separate}</span>
+              <p class="help">{copy.separateHelp}</p>
+              <div class="separate-form" role="group" aria-labelledby="separate-label">
+                <select class="field" aria-label={copy.separateA} data-separate-a disabled></select>
+                <select class="field" aria-label={copy.separateB} data-separate-b disabled></select>
+                <button class="btn btn-sm" type="button" data-separate-add disabled>{copy.add}</button>
+              </div>
+              <ul class="pairs" role="list" data-pairs></ul>
+            </div>
+            <label class="check" data-avoid-box hidden>
+              <input type="checkbox" data-avoid />
+              <span>{copy.avoidPrevious}<small class="muted" data-previous-date></small></span>
+            </label>
+          </section>
+        </div>
+
+        <div class="keep">
+          <label class="switch">
+            <input type="checkbox" role="switch" data-remember />
+            <span class="track" aria-hidden="true"></span>
+            <span>{copy.remember}</span>
+          </label>
+          <p class="help">{copy.rememberHelp}</p>
+          <p class="help privacy">
+            {copy.privacy} <a href="/seats-licenses.txt">{copy.licenses}</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-col">
+        <div class="chart" data-chart>
+          <div class="chart-bar">
+            <div class="segmented view" role="group" aria-label={copy.viewLabel}>
+              {views.map((view) => (
+                <button type="button" data-view={view} aria-pressed={view === 'student' ? 'true' : 'false'}>
+                  {copy.views[view]}
+                </button>
+              ))}
+            </div>
+            <div class="chart-actions">
+              <button class="tool" type="button" data-fullscreen aria-label={copy.fullscreen} hidden>
+                <span class="icon" data-icon-enter>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                  </svg>
+                </span>
+                <span class="icon" data-icon-exit hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+                  </svg>
+                </span>
+                <span class="tool-label" data-fullscreen-label>{copy.fullscreen}</span>
+              </button>
+              <button class="tool" type="button" data-image aria-label={copy.image}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
+                  <circle cx="9" cy="10" r="1.6" />
+                  <path d="m4.5 17.5 5-4.5 3.5 3 2.5-2 4 3.5" />
+                </svg>
+                <span class="tool-label">{copy.image}</span>
+              </button>
+              <button class="tool" type="button" data-print aria-label={copy.print}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M7 9V3.5h10V9M7 17H4.5V9.5h15V17H17" />
+                  <rect x="7" y="14" width="10" height="6.5" rx="1" />
+                </svg>
+                <span class="tool-label">{copy.print}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage" data-stage data-view="student">
+            <p class="print-title" data-print-title></p>
+            <div class="front" data-front>{copy.board}</div>
+            <div class="room" data-room></div>
+          </div>
+
+          <div class="chart-foot">
+            <div class="foot-text">
+              <p class="summary" data-summary></p>
+              <div class="selection" data-selection hidden>
+                <p>
+                  <strong data-selection-name></strong>
+                  <span class="muted" data-selection-hint>{copy.swapHint}</span>
+                </p>
+                <div class="selection-actions">
+                  <button class="btn btn-sm" type="button" data-lock>{copy.lock}</button>
+                  <button class="btn btn-sm" type="button" data-toggle-off>{copy.disable}</button>
+                  <button class="plain" type="button" data-deselect>{copy.cancel}</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary draw" type="button" data-draw disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+              </svg>
+              <span data-draw-label>{copy.draw}</span>
+            </button>
+          </div>
+        </div>
+        <p class="report chart-report" role="status" data-chart-report></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../lib/seats-page'
+</script>
+
+<style>
+  .seats-page {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.75rem, 7vw, 5rem);
+  }
+  .seats-page [hidden] {
+    display: none !important;
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(18.5rem, 21.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .step {
+    display: grid;
+    gap: 0.55rem;
+    padding: clamp(1rem, 2.6vw, 1.35rem);
+  }
+  .step + .step {
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.03em;
+  }
+  .step-no {
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--on-action);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0;
+  }
+  .label {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--ink);
+    font-size: var(--t-sm);
+    font-weight: 680;
+  }
+  .help, .formats {
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+    line-height: 1.5;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-sm);
+  }
+  .field:focus-visible {
+    outline-offset: 1px;
+  }
+  .field::placeholder {
+    color: color-mix(in srgb, var(--ink-soft) 75%, transparent);
+  }
+  textarea.field {
+    min-height: 8.5rem;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  select.field {
+    padding-inline-end: 0.4rem;
+  }
+  .inline {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .inline .field {
+    width: 6.5rem;
+    flex: none;
+  }
+  .inline .btn {
+    flex: 1;
+  }
+  .btn {
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .wide {
+    width: 100%;
+  }
+
+  /* 여러 개 가운데 하나를 고르는 단추 묶음 */
+  .segmented {
+    display: flex;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface-toned);
+  }
+  .segmented button {
+    flex: 1;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 690;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .segmented button[aria-pressed='true'] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--line);
+  }
+  .segmented button[aria-pressed='false']:hover {
+    color: var(--ink);
+  }
+
+  .dropzone {
+    display: grid;
+    justify-items: center;
+    gap: 0.45rem;
+    padding: 1.2rem 1rem 1rem;
+    border: 1px dashed color-mix(in srgb, var(--line) 50%, var(--link));
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--surface-toned) 60%, var(--surface));
+    text-align: center;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .dropzone[data-dragging] {
+    border-color: var(--link);
+    background: color-mix(in srgb, var(--surface) 86%, var(--link));
+  }
+  .drop-icon {
+    color: var(--link);
+  }
+  .dropzone p:first-of-type {
+    font-size: var(--t-sm);
+    font-weight: 650;
+  }
+  .mode {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .mode .label {
+    margin-top: 0;
+    font-weight: 560;
+    color: var(--ink-soft);
+  }
+
+  .report {
+    min-height: 1.4em;
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+  }
+  .report:empty {
+    min-height: 0;
+  }
+  .report[data-error] {
+    color: #9c3726;
+    font-weight: 650;
+  }
+  :global([data-theme='dark']) .report[data-error] {
+    color: #ffb4a6;
+  }
+
+  .roster {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .roster-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-toned);
+    font-size: var(--t-sm);
+  }
+  .roster-head strong {
+    font-size: 1rem;
+    font-weight: 780;
+  }
+  .plain {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.55rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .plain:hover {
+    background: var(--surface-toned);
+    color: var(--ink);
+  }
+  .roster-head .plain:hover {
+    background: var(--surface);
+  }
+  .roster-details summary {
+    width: fit-content;
+    padding: 0.35rem 0.2rem;
+    color: var(--link);
+    font-size: var(--t-sm);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .roster-list {
+    display: grid;
+    max-height: 18rem;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    list-style: none;
+  }
+  .roster-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+    font-size: var(--t-sm);
+  }
+  .roster-list li + li {
+    border-top: 1px solid var(--line);
+  }
+  .r-no {
+    width: 1.8rem;
+    flex: none;
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+  }
+  .r-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 620;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chip {
+    min-width: 2.25rem;
+    min-height: 2rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+    font-weight: 680;
+    cursor: pointer;
+  }
+  .chip:hover {
+    border-color: var(--link);
+    color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .chip.ghost {
+    border-color: transparent;
+    background: transparent;
+    font-size: 1rem;
+  }
+
+  .counters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .stepper {
+    display: flex;
+    align-items: center;
+    margin-top: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+  .stepper button {
+    width: 2.75rem;
+    min-height: 2.6rem;
+    flex: none;
+    border: 0;
+    border-radius: calc(var(--radius-sm) - 1px);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .stepper button:hover:not(:disabled) {
+    background: var(--surface-toned);
+  }
+  .stepper button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .stepper output {
+    flex: 1;
+    font-weight: 730;
+    text-align: center;
+  }
+  .rule {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .rule + .rule, .rule + .check {
+    margin-top: 0.4rem;
+  }
+  .rule .label {
+    margin-top: 0;
+  }
+  .rule-row {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .rule-row .stepper {
+    margin-top: 0;
+    min-width: 9.5rem;
+  }
+  .separate-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.4rem;
+  }
+  .pairs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pairs:empty {
+    display: none;
+  }
+  .pairs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem 0.2rem 0.15rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-toned);
+    font-size: var(--t-xs);
+    font-weight: 640;
+  }
+  .pairs button {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .pairs button:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: var(--t-sm);
+    font-weight: 620;
+    cursor: pointer;
+  }
+  .check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--action);
+  }
+  .check small {
+    display: block;
+    font-size: var(--t-xs);
+    font-weight: 500;
+  }
+
+  .keep {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1rem 0.25rem 0;
+  }
+  .switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    font-size: var(--t-sm);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 2.6rem;
+    height: 1.5rem;
+    margin: 0;
+  }
+  .track {
+    position: relative;
+    width: 2.6rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--line) 80%, var(--ink-soft));
+    transition: background-color 160ms ease;
+  }
+  .track::after {
+    content: '';
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    transition: transform 160ms ease;
+  }
+  .switch input:checked + .track {
+    background: var(--action);
+  }
+  .switch input:checked + .track::after {
+    transform: translateX(1.1rem);
+  }
+  .switch input:focus-visible + .track {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .privacy {
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* 오른쪽: 자리 배치도 */
+  .chart-col {
+    position: sticky;
+    top: 1rem;
+    min-width: 0;
+  }
+  .chart {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .chart-bar, .chart-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding: 0.7rem clamp(0.75rem, 2vw, 1rem);
+  }
+  .chart-bar {
+    border-bottom: 1px solid var(--line);
+  }
+  .chart-foot {
+    border-top: 1px solid var(--line);
+  }
+  .view {
+    min-width: min(100%, 14rem);
+  }
+  .chart-actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 680;
+    cursor: pointer;
+  }
+  .tool:hover:not(:disabled) {
+    background: var(--surface-toned);
+    color: var(--ink);
+  }
+  .tool:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .tool svg, .draw svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .stage {
+    --seat-font: clamp(0.74rem, calc(100cqi / var(--cols, 6) * 0.155), 1.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.85rem, 2.4vw, 1.4rem);
+    container-type: inline-size;
+    padding: clamp(1rem, 3vw, 1.75rem) clamp(0.75rem, 2.6vw, 1.75rem);
+    background:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+      color-mix(in srgb, var(--surface-toned) 55%, var(--surface));
+  }
+  .print-title {
+    display: none;
+  }
+  .front {
+    align-self: center;
+    width: min(46%, 20rem);
+    padding: 0.32rem 1rem;
+    border-radius: 999px;
+    background: var(--action);
+    color: var(--on-action);
+    font-size: var(--t-xs);
+    font-weight: 720;
+    letter-spacing: 0.32em;
+    text-align: center;
+    text-indent: 0.32em;
+  }
+  .stage[data-view='teacher'] .front {
+    order: 2;
+  }
+  .room {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1.6cqi, 0.85rem);
+  }
+  .stage[data-view='teacher'] .room {
+    flex-direction: column-reverse;
+  }
+  .room :global(.desk-row) {
+    display: flex;
+    gap: clamp(0.5rem, 2.4cqi, 1.6rem);
+  }
+  .stage[data-view='teacher'] .room :global(.desk-row),
+  .stage[data-view='teacher'] .room :global(.desk) {
+    flex-direction: row-reverse;
+  }
+  .room :global(.desk) {
+    display: flex;
+    flex: var(--size) 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--line) 85%, var(--ink-soft));
+    border-radius: clamp(0.45rem, 1.2cqi, 0.8rem);
+    background: var(--surface);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .room :global(.seat) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: calc(var(--seat-font) * 3.1);
+    padding: 0.55em 0.3em 0.35em;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: var(--seat-font);
+    line-height: 1.15;
+    cursor: pointer;
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+  }
+  .room :global(.seat + .seat) {
+    border-inline-start: 1px solid var(--line);
+  }
+  .stage[data-view='teacher'] .room :global(.seat + .seat) {
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+  .room :global(.seat:hover) {
+    background: var(--surface-toned);
+  }
+  .room :global(.seat:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--focus);
+  }
+  .room :global(.seat[data-selected]) {
+    background: color-mix(in srgb, var(--link) 12%, var(--surface));
+    box-shadow: inset 0 0 0 2px var(--focus);
+  }
+  .room :global(.seat[data-locked]) {
+    background: color-mix(in srgb, var(--link) 15%, var(--surface));
+  }
+  .room :global(.seat[data-off]) {
+    background:
+      repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--line) 70%, transparent) 7px 8px),
+      var(--surface-toned);
+  }
+  .room :global(.seat-name) {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-weight: 730;
+    letter-spacing: -0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .room :global(.seat-name.big) {
+    font-size: 1.2em;
+    font-variant-numeric: tabular-nums;
+  }
+  .room :global(.seat-no) {
+    position: absolute;
+    top: 0.3em;
+    left: 0.45em;
+    color: var(--ink-soft);
+    font-size: 0.6em;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .room :global(.seat-lock) {
+    position: absolute;
+    top: 0.32em;
+    right: 0.4em;
+    width: 0.72em;
+    height: 0.72em;
+    color: var(--link);
+  }
+  .room :global(.seat[data-rolling] .seat-name) {
+    color: var(--ink-soft);
+  }
+  .room :global(.seat[data-settled] .seat-name) {
+    animation: settle 340ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  }
+  @keyframes settle {
+    from {
+      opacity: 0.2;
+      transform: translateY(0.25em) scale(0.92);
+    }
+  }
+
+  .foot-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .summary {
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+  }
+  .selection {
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--t-sm);
+  }
+  .selection strong {
+    margin-inline-end: 0.35rem;
+  }
+  .selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .selection-actions .btn {
+    min-height: 2.4rem;
+    padding-block: 0.4rem;
+  }
+  .draw {
+    min-width: 10rem;
+    min-height: 3.1rem;
+    font-size: 1.02rem;
+  }
+  .chart-report {
+    margin-top: 0.6rem;
+    padding-inline: 0.25rem;
+    font-size: var(--t-sm);
+  }
+
+  /* 전자칠판에 띄우는 전체 화면 */
+  .chart:fullscreen {
+    border: 0;
+    border-radius: 0;
+    background: var(--paper);
+  }
+  .chart:fullscreen .stage {
+    --seat-font: clamp(0.9rem, calc(100cqi / var(--cols, 6) * 0.17), 3.2rem);
+    flex: 1;
+    min-height: 0;
+  }
+  .chart:fullscreen .front {
+    font-size: var(--t-sm);
+  }
+  .chart:fullscreen .room {
+    flex: 1;
+    min-height: 0;
+  }
+  .chart:fullscreen .room :global(.desk-row) {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .chart:fullscreen .chart-bar, .chart:fullscreen .chart-foot {
+    background: var(--surface);
+  }
+
+  @media (max-width: 960px) {
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chart-col {
+      position: static;
+    }
+  }
+  .icon {
+    display: inline-flex;
+  }
+  @media (max-width: 560px) {
+    .tool-label {
+      display: none;
+    }
+    .view {
+      flex: 1;
+    }
+    .draw {
+      width: 100%;
+    }
+    .separate-form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .separate-form .btn {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 12mm;
+    }
+    :global(.site-header), :global(.site-footer), :global(.skip), :global(.tool-heading),
+    .setup, .chart-bar, .chart-foot, .chart-report {
+      display: none !important;
+    }
+    .seats-page {
+      width: 100%;
+      padding: 0;
+    }
+    .workspace {
+      display: block;
+    }
+    .chart-col {
+      position: static;
+    }
+    .chart {
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .stage {
+      --surface: #fff;
+      --surface-toned: #f2f2f2;
+      --ink: #111;
+      --ink-soft: #555;
+      --line: #8a8a8a;
+      --link: #333;
+      --action: #222;
+      --on-action: #fff;
+      --seat-font: clamp(0.7rem, calc(100cqi / var(--cols, 6) * 0.15), 1.35rem);
+      padding: 0;
+      background: none;
+      color: var(--ink);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .print-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.3rem;
+      font-weight: 780;
+    }
+    .print-title :global(small) {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .room :global(.seat[data-selected]), .room :global(.seat[data-locked]) {
+      background: transparent;
+      box-shadow: none;
+    }
+    .room :global(.seat-lock) {
+      display: none;
+    }
+  }
+</style>

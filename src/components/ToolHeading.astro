@@ -1,11 +1,12 @@
 ---
-// 웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계)가 함께 쓰는 페이지 머리.
-// 제목 크기, 설명 문구, 오른쪽 다운로드 버튼 모양을 세 페이지에서 똑같이 맞춘다.
+// 웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계, 자리 뽑기)가 함께 쓰는 페이지 머리.
+// 제목 크기, 설명 문구, 오른쪽 다운로드 버튼 모양을 모든 웹 도구에서 똑같이 맞춘다.
 interface Props {
   id: string
   title: string
   description?: string
-  action?: { href: string; label: string }
+  /** download가 있으면 그 이름으로 파일을 내려받는다. */
+  action?: { href: string; label: string; download?: string }
 }
 
 const { id, title, description, action } = Astro.props
@@ -18,7 +19,7 @@ const { id, title, description, action } = Astro.props
   </div>
   {
     action && (
-      <a class="btn btn-sm" href={action.href}>
+      <a class="btn btn-sm" href={action.href} download={action.download}>
         {action.label} <span aria-hidden="true">↓</span>
       </a>
     )

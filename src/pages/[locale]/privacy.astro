@@ -40,7 +40,8 @@ const links = {
         <h2>1. 적용 범위</h2>
         <p>
           hyot.dev 웹사이트와 웹 도구(<a href={path(locale, 'moagyeol-pdf')}>모아결 PDF</a>, <a
-          href={path(locale, 'today-school')}>오늘 학교</a>, <a href={path(locale, 'clock')}>시험용 시계</a>)에
+          href={path(locale, 'today-school')}>오늘 학교</a>, <a href={path(locale, 'clock')}>시험용 시계</a>, <a
+          href={path(locale, 'seats')}>자리 뽑기</a>)에
           적용됩니다. 내려받아 설치하는 프로그램은 이 방침에 포함되지 않으며, 필요한 내용은 이 페이지에 추가하겠습니다.
         </p>
 
@@ -66,7 +67,7 @@ const links = {
             맞춤 광고를 원하지 않으면 <a href={links.adsSettings}>Google 광고 설정</a>에서 끌 수 있습니다.
             제3자 공급업체의 맞춤 광고 쿠키는 <a href={links.aboutAds}>aboutads.info</a>에서 거부할 수 있습니다.
           </li>
-          <li>웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계)와 이 페이지에는 광고를 넣지 않습니다.</li>
+          <li>웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계, 자리 뽑기)와 이 페이지에는 광고를 넣지 않습니다.</li>
         </ul>
 
         <h2>4. 웹 도구가 처리하는 정보</h2>
@@ -91,12 +92,21 @@ const links = {
           정확한 시각을 맞추기 위해 일본 정보통신연구기구(NICT)의 공개 시간 서버에 현재 시각을 요청합니다.
           이 요청에는 쿠키나 이전 페이지 주소가 담기지 않으며, 시간 서버는 통신 과정에서 IP 주소를 알 수 있습니다.
         </p>
+        <h3>자리 뽑기</h3>
+        <p>
+          올린 명렬표 파일과 입력한 학생 명단은 이용자의 브라우저 안에서만 읽고 자리를 배치하며, 운영자나 다른 서버로
+          보내지 않습니다. 엑셀 파일을 읽는 기능만 hyot.dev에서 내려받습니다.
+        </p>
 
         <h2>5. 기기에 저장하는 정보</h2>
         <p>아래 설정은 이용자 기기의 브라우저 저장소(localStorage)에만 저장되며 서버로 보내지 않습니다.</p>
         <ul>
           <li>모든 페이지: 밝은 화면·어두운 화면 설정</li>
           <li>시험용 시계: 시계 크기</li>
+          <li>
+            자리 뽑기: 교실 모양, 조건, 학급 이름, 보는 방향. ‘이 기기에 기억하기’를 켠 경우에만 학생 명단(번호·이름·성별·앞자리
+            표시), 떨어뜨릴 학생, 지금과 지난 자리 배치도 저장하며, 끄면 바로 지웁니다.
+          </li>
           <li>오늘 학교: 선택한 학교와 학년·반, 최근에 조회한 시간표·급식, 화면 설정, 알레르기 표시 설정</li>
         </ul>
         <p>브라우저 설정에서 hyot.dev의 사이트 데이터를 삭제하면 모두 지워집니다.</p>
@@ -139,8 +149,9 @@ const links = {
         <p>
           This policy covers the hyot.dev website and its web tools
           (<a href={path(locale, 'moagyeol-pdf')}>Moagyeol PDF</a>, <a
-          href={path(locale, 'today-school')}>School Today</a> and <a
-          href={path(locale, 'clock')}>Exam clock</a>). Programs you download and install are not covered yet;
+          href={path(locale, 'today-school')}>School Today</a>, <a
+          href={path(locale, 'clock')}>Exam clock</a> and <a href={path(locale, 'seats')}>Seat picker</a>). Programs you
+          download and install are not covered yet;
           we will add them to this page.
         </p>
 
@@ -167,7 +178,7 @@ const links = {
             You can opt out of personalized advertising in <a href={links.adsSettings}>Google Ads Settings</a>,
             or opt out of third-party vendors’ cookies at <a href={links.aboutAds}>aboutads.info</a>.
           </li>
-          <li>The web tool pages (Moagyeol PDF, School Today, Exam clock) and this page show no ads.</li>
+          <li>The web tool pages (Moagyeol PDF, School Today, Exam clock, Seat picker) and this page show no ads.</li>
         </ul>
 
         <h2>4. Information handled by the web tools</h2>
@@ -195,12 +206,22 @@ const links = {
           National Institute of Information and Communications Technology (NICT). These requests carry no cookies
           or referring page address. The time servers can see your IP address as part of the connection.
         </p>
+        <h3>Seat picker</h3>
+        <p>
+          The class list file you upload and the names you enter are read and seated inside your browser only. They are
+          never sent to us or to any other server. Only the Excel reader is downloaded from hyot.dev.
+        </p>
 
         <h2>5. Information stored on your device</h2>
         <p>These settings are kept only in your browser’s local storage and are never sent to a server.</p>
         <ul>
           <li>All pages: light or dark theme</li>
           <li>Exam clock: clock size</li>
+          <li>
+            Seat picker: classroom shape, rules, class name and view. Only when “Remember list and chart on this device” is
+            on, it also keeps the student list (number, name, gender, front-row mark), students to keep apart, and the
+            current and previous seating charts. Turning it off deletes them right away.
+          </li>
           <li>
             School Today: your school, grade and class, recently viewed timetables and meals, display settings
             and allergy display settings
