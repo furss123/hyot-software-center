@@ -21,7 +21,7 @@ import {
 import { Show } from './seats-show'
 import { Sound } from './seats-sound'
 
-type StartView = 'choose' | 'text' | 'count'
+type StartView = 'choose' | 'text'
 type View = 'student' | 'teacher'
 type Reveal = 'all' | 'one'
 type Saved = { arrangement: [string, string][]; locked: string[]; date: string }
@@ -102,6 +102,8 @@ const state = {
   startView: 'choose' as StartView,
   /** '자리를 누르면 바꾸기' 안내를 본 적 있는지 */
   hintSeen: false,
+  /** 번호로 뽑을 때 학생 수 (마지막 값을 기억) */
+  count: 28,
   roster: [] as Student[],
   layout: { cols: 6, rows: 5, group: 2, off: [] } as Layout,
   pairRule: 'any' as PairRule,
@@ -176,6 +178,7 @@ function load() {
   if (typeof settings.sound === 'boolean') state.sound = settings.sound
   if (typeof settings.title === 'string') state.title = settings.title.slice(0, 40)
   if (typeof settings.hintSeen === 'boolean') state.hintSeen = settings.hintSeen
+  if (isInt(settings.count, 1, MAX_STUDENTS)) state.count = settings.count
   state.remember = settings.remember === true
   if (!state.remember) return
 
@@ -208,8 +211,8 @@ function load() {
 
 function save() {
   try {
-    const { layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen } = state
-    localStorage.setItem(settingsKey, JSON.stringify({ layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen }))
+    const { layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen, count } = state
+    localStorage.setItem(settingsKey, JSON.stringify({ layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen, count }))
     if (!remember) {
       localStorage.removeItem(dataKey)
       return
@@ -993,6 +996,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 load()
 sound.setEnabled(state.sound)
 classInput.value = state.title
+countInput.value = String(state.count)
 renderRosterList()
 update()
 app.hidden = false
@@ -1007,7 +1011,7 @@ function openStart(view: StartView = 'choose') {
   report(rosterReport, '')
   update()
   if (view === 'text') textInput.focus()
-  if (view === 'count') countInput.select()
+  else countInput.select()
   if (matchMedia('(max-width: 960px)').matches) stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
 }
 
@@ -1065,6 +1069,7 @@ $('[data-count-load]').addEventListener('click', () => {
     report(rosterReport, copy.tooMany(MAX_STUDENTS), true)
     return
   }
+  state.count = count
   setRoster(numberedRoster(count), '')
 })
 countInput.addEventListener('keydown', (event) => {

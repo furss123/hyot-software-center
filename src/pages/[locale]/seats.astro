@@ -164,19 +164,26 @@ const reveals = ['all', 'one'] as const
 
             <div class="start" data-start hidden>
               <div class="start-card" data-dropzone>
+                <!-- 기본: 번호로 뽑기 → 이름 붙여넣기 → 엑셀 명렬표 -->
                 <div class="start-view" data-start-view="choose">
                   <Fragment set:html={rosterArt} />
-                  <h2 class="start-title">{copy.start.title}</h2>
-                  <button class="btn btn-primary start-main" type="button" data-choose><Fragment set:html={icons.open} />{copy.start.open}</button>
-                  <p class="start-drop">{copy.start.drop}</p>
+                  <h2 class="start-title">{copy.start.count}</h2>
+                  <p class="start-sub">{copy.start.countHelp}</p>
+                  <div class="big-stepper" role="group" aria-label={copy.start.countAria}>
+                    <button type="button" aria-label="−" data-count-step="-1">−</button>
+                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.countAria} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
+                    <button type="button" aria-label="+" data-count-step="1">+</button>
+                  </div>
+                  <button class="btn btn-primary start-main" type="button" data-count-load><Fragment set:html={icons.hash} />{copy.start.countStart}</button>
+                  <p class="start-or">{copy.start.or}</p>
                   <div class="start-choices">
                     <button class="choice" type="button" data-start-go="text">
                       <span class="choice-icon"><Fragment set:html={icons.paste} /></span>
                       <span><b>{copy.start.paste}</b><small>{copy.start.pasteSub}</small></span>
                     </button>
-                    <button class="choice" type="button" data-start-go="count">
-                      <span class="choice-icon"><Fragment set:html={icons.hash} /></span>
-                      <span><b>{copy.start.count}</b><small>{copy.start.countSub}</small></span>
+                    <button class="choice" type="button" data-choose>
+                      <span class="choice-icon"><Fragment set:html={icons.open} /></span>
+                      <span><b>{copy.start.excel}</b><small>{copy.start.excelSub}</small></span>
                     </button>
                   </div>
                   <a class="link" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.start.template}</a>
@@ -190,20 +197,6 @@ const reveals = ['all', 'one'] as const
                   <div class="start-actions">
                     <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
                     <button class="btn btn-primary" type="button" data-text-load>{copy.start.make}</button>
-                  </div>
-                </div>
-
-                <div class="start-view" data-start-view="count" hidden>
-                  <h2 class="start-title">{copy.start.count}</h2>
-                  <p class="start-sub">{copy.start.countHelp}</p>
-                  <div class="big-stepper" role="group" aria-label={copy.start.count}>
-                    <button type="button" aria-label="−" data-count-step="-1">−</button>
-                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.count} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
-                    <button type="button" aria-label="+" data-count-step="1">+</button>
-                  </div>
-                  <div class="start-actions">
-                    <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
-                    <button class="btn btn-primary" type="button" data-count-load>{copy.start.make}</button>
                   </div>
                 </div>
 
@@ -666,10 +659,21 @@ const reveals = ['all', 'one'] as const
     height: 1.2rem;
   }
 
-  .start-drop {
-    margin-top: -0.35rem;
+  .start-or {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.2rem;
     color: var(--ink-faint);
     font-size: var(--t-xs);
+    font-weight: 650;
+  }
+  .start-or::before,
+  .start-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
   }
 
   .start-choices {
@@ -823,7 +827,7 @@ const reveals = ['all', 'one'] as const
   }
 
   .stage[data-starting] {
-    min-height: 34rem;
+    min-height: 39rem;
   }
   .report {
     color: var(--ink-faint);

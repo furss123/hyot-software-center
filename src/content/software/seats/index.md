@@ -20,6 +20,31 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.0.1
+    date: 2026-12-01
+    channel: stable
+    tag: seats-v1.0.1
+    notes:
+      - 처음 화면 순서를 번호로 뽑기, 이름 붙여넣기, 엑셀 명렬표 넣기로 변경
+      - 번호로 뽑기의 학생 수를 처음 화면에서 바로 정하고, 마지막 값 기억
+    notes_en:
+      - The start screen now offers numbers first, then pasted names, then an Excel class list
+      - Set the class size right on the start screen; the last number is remembered
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SeatPicker_1.0.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.1/SeatPicker_1.0.1_x64-setup.exe
+        size: 5618091
+        sha256: 2a42bf6430bac516e0a01b712e6e3851eb4adac44587f2a8be179501ee7ad632
+        arch: x64
+      - type: portable
+        filename: SeatPicker_1.0.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.1/SeatPicker_1.0.1_x64.zip
+        size: 4056348
+        sha256: e1216943c45fb88899258a4c1f6c3e60303d5a1df102cea0256d053ea04ee88d
+        arch: x64
   - version: 1.0.0
     date: 2026-12-01
     channel: stable
@@ -51,7 +76,7 @@ releases:
         arch: x64
 ---
 
-명렬표를 넣으면 조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 가운데에서 명단 넣는 방법을 고르고, 왼쪽 단계를 따라 교실 모양과 조건을 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
+조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 학생 수만 정해 번호로 바로 뽑을 수 있고, 이름을 붙여넣거나 엑셀 명렬표를 넣어도 됩니다. 교실 모양과 조건은 왼쪽 단계를 따라 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
 
 ### 한 명씩 공개
 
