@@ -1,5 +1,7 @@
-// 자리 뽑기 화면. 계산은 seats-core.ts, 문구는 seats-copy.ts.
-// 명단은 이 브라우저 안에서만 다루며, '이 기기에 기억하기'를 켰을 때만 localStorage에 저장한다.
+// 자리 뽑기 화면. 계산은 seats-core.ts, 한 명씩 공개는 seats-show.ts, 문구는 seats-copy.ts.
+// 명단은 이 브라우저 안에서만 다루며, '명단 기억'을 켰을 때만 localStorage에 저장한다.
+// 데스크톱 앱(SeatPicker/src/main.ts)과 같은 흐름이다.
+import { chairMask, icons } from './seats-art'
 import { seatsCopy } from './seats-copy'
 import {
   drawSeats,
@@ -16,9 +18,12 @@ import {
   type RosterResult,
   type Student,
 } from './seats-core'
+import { Show } from './seats-show'
+import { Sound } from './seats-sound'
 
-type Mode = 'file' | 'text' | 'count'
+type StartView = 'choose' | 'text' | 'count'
 type View = 'student' | 'teacher'
+type Reveal = 'all' | 'one'
 type Saved = { arrangement: [string, string][]; locked: string[]; date: string }
 
 const MAX_STUDENTS = 120
@@ -30,15 +35,24 @@ const $ = <T extends Element = HTMLElement>(selector: string) => root.querySelec
 const $$ = <T extends Element = HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)]
 const locale = document.documentElement.lang === 'en' ? 'en' : 'ko'
 const copy = seatsCopy[locale]
+document.documentElement.style.setProperty('--chair', chairMask)
 
 const app = $('[data-app]')
-const modeButtons = $$<HTMLButtonElement>('[data-mode]')
-const modePanels = $$('[data-mode-panel]')
+const setup = $('[data-setup]')
+const startPanel = $('[data-start]')
+const startViews = $$('[data-start-view]')
+const startCancel = $<HTMLButtonElement>('[data-start-cancel]')
 const dropzone = $('[data-dropzone]')
 const fileInput = $<HTMLInputElement>('[data-file]')
 const textInput = $<HTMLTextAreaElement>('[data-text]')
 const countInput = $<HTMLInputElement>('[data-count]')
 const rosterReport = $('[data-roster-report]')
+const rosterStep = $('[data-step="roster"]')
+const rosterEmpty = $('[data-roster-empty]')
+const startLabel = $('[data-start-label]')
+const roomSize = $('[data-room-size]')
+const hint = $('[data-hint]')
+const selectionTip = $('[data-selection-tip]')
 const rosterBox = $('[data-roster]')
 const rosterCount = $('[data-roster-count]')
 const rosterMeta = $('[data-roster-meta]')
@@ -46,7 +60,6 @@ const rosterList = $<HTMLOListElement>('[data-roster-list]')
 const classInput = $<HTMLInputElement>('[data-class-name]')
 const groupButtons = $$<HTMLButtonElement>('[data-group]')
 const pairButtons = $$<HTMLButtonElement>('[data-pair]')
-const pairHelp = $('[data-pair-help]')
 const frontBox = $('[data-front-box]')
 const separateA = $<HTMLSelectElement>('[data-separate-a]')
 const separateB = $<HTMLSelectElement>('[data-separate-b]')
@@ -57,24 +70,38 @@ const avoidInput = $<HTMLInputElement>('[data-avoid]')
 const previousDate = $('[data-previous-date]')
 const rememberInput = $<HTMLInputElement>('[data-remember]')
 const chart = $('[data-chart]')
+const viewSwitch = $('[data-view-switch]')
 const viewButtons = $$<HTMLButtonElement>('[data-view]')
+const soundButton = $<HTMLButtonElement>('[data-sound]')
 const fullscreenButton = $<HTMLButtonElement>('[data-fullscreen]')
+const imageButton = $<HTMLButtonElement>('[data-image]')
+const printButton = $<HTMLButtonElement>('[data-print]')
 const stage = $('[data-stage]')
 const front = $('[data-front]')
 const room = $('[data-room]')
+const classTitle = $('[data-class-title]')
 const printTitle = $('[data-print-title]')
 const summary = $('[data-summary]')
 const selection = $('[data-selection]')
 const selectionName = $('[data-selection-name]')
-const selectionHint = $('[data-selection-hint]')
 const lockButton = $<HTMLButtonElement>('[data-lock]')
 const offButton = $<HTMLButtonElement>('[data-toggle-off]')
+const showBar = $('[data-show-bar]')
+const autoButton = $<HTMLButtonElement>('[data-auto]')
+const revealAllButton = $<HTMLButtonElement>('[data-reveal-all]')
+const revealSwitch = $('[data-reveal-mode]')
+const revealButtons = $$<HTMLButtonElement>('[data-reveal]')
 const drawButton = $<HTMLButtonElement>('[data-draw]')
+const drawIcon = $('[data-draw-icon]')
 const drawLabel = $('[data-draw-label]')
 const chartReport = $('[data-chart-report]')
 
 const state = {
-  mode: 'file' as Mode,
+  /** 가운데 '명단 넣기' 화면을 보이는지 (명단이 있어도 다시 넣을 때) */
+  starting: false,
+  startView: 'choose' as StartView,
+  /** '자리를 누르면 바꾸기' 안내를 본 적 있는지 */
+  hintSeen: false,
   roster: [] as Student[],
   layout: { cols: 6, rows: 5, group: 2, off: [] } as Layout,
   pairRule: 'any' as PairRule,
@@ -82,6 +109,8 @@ const state = {
   avoid: true,
   separate: [] as [string, string][],
   view: 'student' as View,
+  reveal: 'all' as Reveal,
+  sound: true,
   title: '',
   remember: false,
   /** 자리 → 학생 id */
@@ -94,7 +123,11 @@ const state = {
   currentDate: '',
   selected: null as string | null,
   message: '',
+  messageError: false,
 }
+
+const sound = new Sound(true)
+let show: Show | null = null
 
 /* ───────────── 저장 ───────────── */
 
@@ -139,8 +172,10 @@ function load() {
   if (isInt(settings.frontRows, 1, limits.rows[1])) state.frontRows = settings.frontRows
   if (typeof settings.avoid === 'boolean') state.avoid = settings.avoid
   if (settings.view === 'student' || settings.view === 'teacher') state.view = settings.view
+  if (settings.reveal === 'all' || settings.reveal === 'one') state.reveal = settings.reveal
+  if (typeof settings.sound === 'boolean') state.sound = settings.sound
   if (typeof settings.title === 'string') state.title = settings.title.slice(0, 40)
-  if (settings.mode === 'file' || settings.mode === 'text' || settings.mode === 'count') state.mode = settings.mode
+  if (typeof settings.hintSeen === 'boolean') state.hintSeen = settings.hintSeen
   state.remember = settings.remember === true
   if (!state.remember) return
 
@@ -173,8 +208,8 @@ function load() {
 
 function save() {
   try {
-    const { layout, pairRule, frontRows, avoid, view, title, remember, mode } = state
-    localStorage.setItem(settingsKey, JSON.stringify({ layout, pairRule, frontRows, avoid, view, title, remember, mode }))
+    const { layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen } = state
+    localStorage.setItem(settingsKey, JSON.stringify({ layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen }))
     if (!remember) {
       localStorage.removeItem(dataKey)
       return
@@ -195,7 +230,7 @@ function save() {
 
 const byId = () => new Map(state.roster.map((s) => [s.id, s]))
 const numbersOnly = (s: Student) => s.no !== null && s.name === String(s.no)
-const nameOf = (s: Student) => (numbersOnly(s) ? (locale === 'ko' ? `${s.no}번` : `No. ${s.no}`) : s.name)
+const nameOf = (s: Student) => (numbersOnly(s) ? copy.numberName(s.no!) : s.name)
 const listLabel = (s: Student) => (s.no !== null && !numbersOnly(s) ? `${s.no}. ${s.name}` : nameOf(s))
 
 /** 교실 크기가 바뀐 뒤 범위 밖의 자리 정보를 지운다. */
@@ -224,11 +259,10 @@ function fitRoom(count: number) {
   pruneToLayout()
 }
 
-function setRoster(students: Student[], message: string) {
-  let note = message
+function setRoster(students: Student[], note: string) {
   if (students.length > MAX_STUDENTS) {
     students = students.slice(0, MAX_STUDENTS)
-    note += ` ${copy.tooMany(MAX_STUDENTS)}`
+    note = copy.tooMany(MAX_STUDENTS)
   }
   const ids = new Set(students.map((s) => s.id))
   state.roster = students
@@ -236,10 +270,13 @@ function setRoster(students: Student[], message: string) {
   state.locked.clear()
   state.selected = null
   state.currentDate = ''
-  state.message = ''
+  state.starting = false
+  state.startView = 'choose'
+  state.message = note
+  state.messageError = false
   state.separate = state.separate.filter(([a, b]) => ids.has(a) && ids.has(b))
   fitRoom(students.length)
-  report(rosterReport, note)
+  report(rosterReport, '')
   renderRosterList()
   update()
 }
@@ -268,7 +305,6 @@ function clearRoster() {
   state.selected = null
   state.currentDate = ''
   state.message = ''
-  report(rosterReport, '')
   renderRosterList()
   update()
 }
@@ -319,25 +355,10 @@ function setPressed(buttons: HTMLButtonElement[], attribute: string, value: stri
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.getAttribute(attribute) === value))
 }
 
-function renderRosterList() {
-  const items = state.roster.map((student) => {
-    const li = document.createElement('li')
-    li.dataset.id = student.id
-    const no = document.createElement('span')
-    no.className = 'r-no num'
-    no.textContent = student.no === null ? '' : String(student.no)
-    const name = document.createElement('span')
-    name.className = 'r-name'
-    name.textContent = numbersOnly(student) ? nameOf(student) : student.name
-    const gender = chip('gender', copy.gender[student.gender], copy.genderButton(nameOf(student)))
-    const front = chip('front', copy.frontShort, copy.frontButton(nameOf(student)))
-    front.setAttribute('aria-pressed', String(student.front))
-    const remove = chip('remove', '×', copy.removeButton(nameOf(student)))
-    remove.classList.add('ghost')
-    li.append(no, name, gender, front, remove)
-    return li
-  })
-  rosterList.replaceChildren(...items)
+function span(text: string) {
+  const element = document.createElement('span')
+  element.textContent = text
+  return element
 }
 
 function chip(action: string, text: string, label: string) {
@@ -351,34 +372,63 @@ function chip(action: string, text: string, label: string) {
   return button
 }
 
-function renderSetup() {
-  setPressed(modeButtons, 'data-mode', state.mode)
-  for (const panel of modePanels) panel.hidden = panel.dataset.modePanel !== state.mode
+function renderRosterList() {
+  const items = state.roster.map((student) => {
+    const li = document.createElement('li')
+    li.dataset.id = student.id
+    const no = span(student.no === null ? '' : String(student.no))
+    no.className = 'r-no num'
+    const name = span(numbersOnly(student) ? nameOf(student) : student.name)
+    name.className = 'r-name'
+    const gender = chip('gender', copy.gender[student.gender], copy.genderButton(nameOf(student)))
+    const front = chip('front', copy.frontShort, copy.frontButton(nameOf(student)))
+    front.setAttribute('aria-pressed', String(student.front))
+    const remove = chip('remove', '×', copy.removeButton(nameOf(student)))
+    remove.classList.add('ghost')
+    li.append(no, name, gender, front, remove)
+    return li
+  })
+  rosterList.replaceChildren(...items)
+}
 
+function renderSetup() {
   const roster = state.roster
+  // 1단계: 명단이 있으면 완료 표시, 없으면 지금 할 일
+  rosterStep.toggleAttribute('data-done', roster.length > 0)
+  rosterStep.toggleAttribute('data-current', roster.length === 0)
+  rosterEmpty.hidden = roster.length > 0
   rosterBox.hidden = roster.length === 0
+  rosterCount.textContent = roster.length ? copy.people(roster.length) : ''
+  startLabel.textContent = roster.length ? copy.replaceRoster : copy.addRoster
+  roomSize.textContent = `${state.layout.cols} × ${state.layout.rows}`
+
+  // 가운데 시작 화면
+  const starting = roster.length === 0 || state.starting
+  startPanel.hidden = !starting
+  stage.toggleAttribute('data-starting', starting)
+  for (const view of startViews) view.hidden = view.dataset.startView !== state.startView
+  startCancel.hidden = roster.length === 0
+
   if (roster.length) {
     const males = roster.filter((s) => s.gender === 'M').length
     const females = roster.filter((s) => s.gender === 'F').length
     const fronts = roster.filter((s) => s.front).length
-    rosterCount.textContent = copy.people(roster.length)
-    rosterMeta.textContent = [
-      males || females ? copy.genderCount(males, females) : '',
-      fronts ? copy.frontCount(fronts) : '',
-    ]
-      .filter(Boolean)
-      .join(' · ')
+    rosterMeta.replaceChildren(
+      ...[males || females ? copy.male(males) : '', males || females ? copy.female(females) : '', fronts ? copy.front(fronts) : '']
+        .filter(Boolean)
+        .map(span),
+    )
   }
 
   const { cols, rows, group } = state.layout
   const values: Record<string, [number, number, number, string]> = {
     cols: [cols, limits.cols[0], limits.cols[1], String(cols)],
     rows: [rows, limits.rows[0], limits.rows[1], String(rows)],
-    front: [state.frontRows, 1, rows, copy.frontRowsUnit(state.frontRows)],
+    front: [state.frontRows, 1, rows, copy.rowsUnit(state.frontRows)],
   }
   for (const [key, [value, min, max, text]] of Object.entries(values)) {
     $(`[data-value="${key}"]`).textContent = text
-    for (const button of $$<HTMLButtonElement>(`[data-step="${key}"]`)) {
+    for (const button of $$<HTMLButtonElement>(`[data-step-btn="${key}"]`)) {
       const delta = Number(button.dataset.delta)
       button.disabled = delta < 0 ? value <= min : value >= max
     }
@@ -386,10 +436,9 @@ function renderSetup() {
   setPressed(groupButtons, 'data-group', String(group))
   setPressed(pairButtons, 'data-pair', state.pairRule)
   $('[data-pair-box]').hidden = group === 1
-  pairHelp.hidden = !(state.pairRule !== 'any' && roster.length > 0 && !roster.some((s) => s.gender))
   frontBox.hidden = !roster.some((s) => s.front)
 
-  // 떨어뜨릴 학생
+  // 떨어뜨리기
   const selectedA = separateA.value
   const selectedB = separateB.value
   const options = roster.map((s) => new Option(listLabel(s), s.id))
@@ -398,22 +447,19 @@ function renderSetup() {
   if (roster.some((s) => s.id === selectedA)) separateA.value = selectedA
   if (roster.some((s) => s.id === selectedB)) separateB.value = selectedB
   else if (roster.length > 1) separateB.selectedIndex = 1
-  const canSeparate = roster.length > 1
-  separateA.disabled = separateB.disabled = separateAdd.disabled = !canSeparate
+  separateA.disabled = separateB.disabled = separateAdd.disabled = roster.length < 2
   const students = byId()
   pairsList.replaceChildren(
     ...state.separate.map(([a, b]) => {
       const li = document.createElement('li')
       const nameA = nameOf(students.get(a)!)
       const nameB = nameOf(students.get(b)!)
-      const text = document.createElement('span')
-      text.textContent = `${nameA} ↔ ${nameB}`
       const remove = document.createElement('button')
       remove.type = 'button'
-      remove.textContent = '×'
+      remove.innerHTML = icons.close
       remove.dataset.removePair = `${a}\n${b}`
       remove.setAttribute('aria-label', copy.removePair(nameA, nameB))
-      li.append(text, remove)
+      li.append(span(`${nameA} ↔ ${nameB}`), remove)
       return li
     }),
   )
@@ -423,7 +469,7 @@ function renderSetup() {
   avoidInput.checked = state.avoid
   if (previous) {
     const [y, m, d] = previous.date.split('-').map(Number)
-    previousDate.textContent = copy.previousFrom(copy.date(new Date(y, m - 1, d)))
+    previousDate.textContent = copy.shortDate(new Date(y, m - 1, d))
   }
   rememberInput.checked = state.remember
 }
@@ -435,14 +481,12 @@ function seatContent(seat: HTMLButtonElement, student: Student | undefined) {
   seat.replaceChildren()
   if (!student) return
   if (student.no !== null && !numbersOnly(student)) {
-    const no = document.createElement('span')
+    const no = span(String(student.no))
     no.className = 'seat-no'
-    no.textContent = String(student.no)
     seat.append(no)
   }
-  const name = document.createElement('span')
+  const name = span(numbersOnly(student) ? String(student.no) : student.name)
   name.className = numbersOnly(student) ? 'seat-name big' : 'seat-name'
-  name.textContent = numbersOnly(student) ? String(student.no) : student.name
   seat.append(name)
 }
 
@@ -452,10 +496,13 @@ function renderStage() {
   const { rows, cols, group } = state.layout
   const off = new Set(state.layout.off)
   const students = byId()
+  const covered = show && !show.ended ? show.covered : null
   stage.dataset.view = state.view
   setPressed(viewButtons, 'data-view', state.view)
   front.textContent = state.view === 'teacher' ? copy.desk : copy.board
   room.style.setProperty('--cols', String(cols))
+  stage.style.setProperty('--cols', String(cols))
+  classTitle.textContent = state.title
 
   const rowsElements: HTMLElement[] = []
   for (let row = 0; row < rows; row++) {
@@ -474,13 +521,15 @@ function renderStage() {
         seat.dataset.key = key
         const student = students.get(state.assignment.get(key) ?? '')
         const locked = !!student && state.locked.has(key)
+        const hidden = covered?.has(key) ?? false
         seatContent(seat, student)
         if (locked) seat.insertAdjacentHTML('beforeend', lockIcon)
+        seat.toggleAttribute('data-covered', hidden)
         seat.toggleAttribute('data-off', off.has(key))
         seat.toggleAttribute('data-locked', locked)
         seat.toggleAttribute('data-selected', state.selected === key)
         seat.setAttribute('aria-pressed', String(state.selected === key))
-        const what = off.has(key) ? copy.offState : student ? nameOf(student) : copy.emptyState
+        const what = hidden ? copy.coveredState : off.has(key) ? copy.offState : student ? nameOf(student) : copy.emptyState
         seat.setAttribute('aria-label', [copy.seatName(row + 1, col + 1), what, locked ? copy.lockedState : ''].filter(Boolean).join(', '))
         desk.append(seat)
       }
@@ -492,11 +541,9 @@ function renderStage() {
   if (focused) room.querySelector<HTMLElement>(`[data-key="${focused}"]`)?.focus({ preventScroll: true })
 
   // 인쇄할 때만 보이는 제목
-  const heading = document.createElement('span')
-  heading.textContent = [state.title, copy.printTitle].filter(Boolean).join(' ')
   const date = document.createElement('small')
   date.textContent = copy.date(new Date())
-  printTitle.replaceChildren(heading, date)
+  printTitle.replaceChildren(span([state.title, copy.printTitle].filter(Boolean).join(' ')), date)
 }
 
 function renderFoot() {
@@ -506,30 +553,69 @@ function renderFoot() {
   const missing = state.roster.length - seatCount
   const seated = new Set(state.assignment.values())
   const unseated = state.assignment.size ? state.roster.filter((s) => !seated.has(s.id)).length : 0
+  const showing = show !== null && !show.ended
 
-  summary.hidden = !!key
+  // 한 명씩 공개 중에는 설정을 잠근다.
+  setup.inert = showing
+  viewSwitch.inert = showing
+  imageButton.disabled = printButton.disabled = showing
+  showBar.hidden = !showing
+  revealSwitch.hidden = showing
+  setPressed(revealButtons, 'data-reveal', state.reveal)
+  soundButton.innerHTML = state.sound ? icons.soundOn : icons.soundOff
+  soundButton.title = state.sound ? copy.soundOn : copy.soundOff
+  soundButton.setAttribute('aria-label', soundButton.title)
+
+  if (showing) {
+    summary.hidden = selection.hidden = hint.hidden = true
+    drawButton.removeAttribute('data-ready')
+    $('[data-progress-done]').textContent = String(show!.index)
+    $('[data-progress-total]').textContent = String(show!.total)
+    autoButton.setAttribute('aria-pressed', String(show!.auto))
+    drawButton.disabled = show!.busy || show!.auto
+    drawIcon.innerHTML = icons.next
+    drawLabel.textContent = copy.next
+    report(chartReport, '')
+    return
+  }
+
+  // 처음 뽑은 뒤 한 번: 자리를 누르면 바꿀 수 있다는 안내
+  const showHint = !state.hintSeen && state.assignment.size > 0 && !key && !animation
+  hint.hidden = !showHint
+  summary.hidden = !!key || showHint
   selection.hidden = !key
   if (key) {
     const student = students.get(state.assignment.get(key) ?? '')
     const off = state.layout.off.includes(key)
-    selectionName.textContent = student ? copy.selected(nameOf(student)) : off ? copy.selectedOff : copy.selectedEmpty
-    selectionHint.hidden = !student
+    selectionName.textContent = student ? nameOf(student) : off ? copy.offState : copy.emptyState
+    selectionTip.hidden = !student
     lockButton.hidden = !student
-    lockButton.textContent = state.locked.has(key) ? copy.unlock : copy.lock
+    $('[data-lock-label]').textContent = state.locked.has(key) ? copy.unlock : copy.lock
     offButton.textContent = off ? copy.enable : copy.disable
   }
-  summary.textContent = state.roster.length
-    ? [copy.summary(state.roster.length, seatCount), state.locked.size ? copy.keepLocked(state.locked.size) : '']
-        .filter(Boolean)
-        .join(' · ')
-    : `${copy.seatsOnly(seatCount)} · ${copy.needRoster}`
+  const figure = (label: string, value: number) => {
+    const element = span(label)
+    const number = document.createElement('b')
+    number.className = 'num'
+    number.textContent = String(value)
+    element.append(number)
+    return element
+  }
+  summary.replaceChildren(
+    figure(copy.students, state.roster.length),
+    figure(copy.seats, seatCount),
+    ...(state.locked.size ? [span(copy.lockedCount(state.locked.size))] : []),
+  )
 
   drawButton.disabled = !state.roster.length || missing > 0 || !!animation
+  // 명단은 넣었는데 아직 안 뽑았으면 뽑기 단추가 다음 할 일
+  drawButton.toggleAttribute('data-ready', !drawButton.disabled && !state.assignment.size && !state.starting)
+  drawIcon.innerHTML = icons.shuffle
   drawLabel.textContent = state.assignment.size ? copy.redraw : copy.draw
 
   if (state.roster.length && missing > 0) report(chartReport, copy.shortage(missing), true)
   else if (unseated) report(chartReport, copy.unseated(unseated))
-  else report(chartReport, state.message)
+  else report(chartReport, key ? '' : state.message, state.messageError)
 }
 
 function update() {
@@ -539,7 +625,7 @@ function update() {
   save()
 }
 
-/* ───────────── 뽑기 애니메이션 ───────────── */
+/* ───────────── 한 번에 공개 ───────────── */
 
 let animation: { finish: () => void } | null = null
 
@@ -555,24 +641,31 @@ function reveal(skip: Set<string>): Promise<void> {
   const step = Math.min(60, 1500 / seats.length)
   const items = seats.map((seat, index) => {
     const final = [...seat.childNodes]
-    const rolling = document.createElement('span')
+    const rolling = span('')
     rolling.className = 'seat-name'
     seat.replaceChildren(rolling)
     seat.setAttribute('data-rolling', '')
     return { seat, final, rolling, stop: start + 450 + index * step, done: false }
   })
+  sound.roll(true)
 
   return new Promise((resolve) => {
     let last = 0
+    let settled = 0
     const settle = (item: (typeof items)[number]) => {
       item.done = true
       item.seat.replaceChildren(...item.final)
       item.seat.removeAttribute('data-rolling')
-      if (item.final.length) item.seat.setAttribute('data-settled', '')
+      if (item.final.length) {
+        item.seat.setAttribute('data-settled', '')
+        if (settled++ % 2 === 0) sound.tick(settled / items.length)
+      }
     }
     const finish = () => {
       animation = null
       for (const item of items) if (!item.done) settle(item)
+      sound.roll(false)
+      sound.pair()
       renderFoot()
       resolve()
     }
@@ -599,8 +692,73 @@ function reveal(skip: Set<string>): Promise<void> {
   })
 }
 
+/* ───────────── 한 명씩 공개 ───────────── */
+
+function shuffled<T>(list: T[]) {
+  const copied = [...list]
+  for (let i = copied.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copied[i], copied[j]] = [copied[j], copied[i]]
+  }
+  return copied
+}
+
+/** 책상 단위로 섞어서, 한 자리를 공개한 뒤 바로 그 짝을 공개하게 한다. */
+function revealOrder() {
+  const desks = new Map<string, string[]>()
+  for (const key of state.assignment.keys()) {
+    if (state.locked.has(key)) continue
+    const { row, col } = parseKey(key)
+    const desk = `${row}-${Math.floor(col / state.layout.group)}`
+    desks.set(desk, [...(desks.get(desk) ?? []), key])
+  }
+  return shuffled([...desks.values()]).flatMap((keys) => shuffled(keys))
+}
+
+function startShow() {
+  const students = byId()
+  const nameAt = (key: string) => {
+    const student = students.get(state.assignment.get(key) ?? '')
+    return student ? (numbersOnly(student) ? String(student.no) : student.name) : ''
+  }
+  show = new Show({
+    stage,
+    room,
+    order: revealOrder(),
+    nameAt,
+    partnerOf: (key, covered) => {
+      if (state.layout.group < 2) return null
+      const { row, col } = parseKey(key)
+      for (const other of [seatKey(row, col - 1), seatKey(row, col + 1)]) {
+        const p = parseKey(other)
+        if (p.col < 0 || Math.floor(p.col / state.layout.group) !== Math.floor(col / state.layout.group)) continue
+        const partner = students.get(state.assignment.get(other) ?? '')
+        if (!covered.has(other) && partner) return nameOf(partner)
+      }
+      return null
+    },
+    caption: copy.partner,
+    sound,
+    onChange: renderFoot,
+    onEnd: () => {
+      show = null
+      state.message = ''
+      update()
+    },
+  })
+  renderStage()
+  renderFoot()
+  void show.next()
+}
+
 async function draw() {
+  if (show && !show.ended) {
+    sound.unlock()
+    void show.next()
+    return
+  }
   if (!state.roster.length || animation) return
+  sound.unlock()
   const locked = new Map<string, string>()
   for (const key of state.locked) {
     const id = state.assignment.get(key)
@@ -621,11 +779,16 @@ async function draw() {
   state.locked = new Set(locked.keys())
   state.selected = null
   state.currentDate = today()
-  const notes = (Object.keys(result.issues) as (keyof typeof result.issues)[])
+  state.message = (Object.keys(result.issues) as (keyof typeof result.issues)[])
     .filter((key) => result.issues[key] > 0)
     .map((key) => copy.issues[key](result.issues[key]))
-  state.message = [copy.done, ...notes].join(' ')
-  report(chartReport, '')
+    .join('  ')
+  if (state.reveal === 'one') {
+    renderSetup()
+    save()
+    startShow()
+    return
+  }
   update()
   await reveal(new Set(locked.keys()))
   renderFoot()
@@ -640,6 +803,15 @@ function decodeText(buffer: ArrayBuffer) {
     // 한국어 Windows 엑셀이 저장한 csv는 EUC-KR(CP949)인 경우가 많다.
     return new TextDecoder('euc-kr').decode(buffer)
   }
+}
+
+/** 명단을 못 읽었을 때: 시작 화면이 보이면 그 안에, 아니면 아래 칸에 알린다. */
+function loadError(text: string) {
+  if (startPanel.hidden) {
+    state.message = text
+    state.messageError = true
+    renderFoot()
+  } else report(rosterReport, text, true)
 }
 
 async function readFile(file: File) {
@@ -663,14 +835,14 @@ async function readFile(file: File) {
       }
     }
   } catch {
-    report(rosterReport, copy.readError, true)
+    loadError(copy.readError)
     return
   }
   if (!result) {
-    report(rosterReport, copy.noStudents, true)
+    loadError(copy.noStudents)
     return
   }
-  setRoster(result.students, copy.loadedFrom(file.name, result.students.length) + (result.skipped ? copy.skipped(result.skipped) : ''))
+  setRoster(result.students, result.skipped ? copy.skipped(result.skipped) : '')
 }
 
 /* ───────────── 이미지 저장 ───────────── */
@@ -685,11 +857,11 @@ async function saveImage() {
   const seatW = 150
   const seatH = 86
   const deskGap = cols > 8 ? 16 : 24
-  const rowGap = 16
+  const rowGap = 18
   const pad = 44
   const titleH = 58
   const boardH = 34
-  const boardGap = 26
+  const boardGap = 30
   const desks = Math.ceil(cols / group)
   const roomW = cols * seatW + (desks - 1) * deskGap
   const roomH = rows * seatH + (rows - 1) * rowGap
@@ -701,13 +873,16 @@ async function saveImage() {
   canvas.height = height * scale
   const ctx = canvas.getContext('2d')!
   ctx.scale(scale, scale)
-  const color = { paper: '#f6f5ef', desk: '#fdfdf9', line: '#cdd4c6', ink: '#172b23', soft: '#5d6c63', action: '#19382a', onAction: '#f3f8ed', off: '#e9ebe2' }
+  const color = {
+    paper: '#f4f3ef', desk: '#fffefb', edge: '#e2dccf', line: '#ece7dd', ink: '#1b2130', soft: '#8a91a1',
+    board: '#2b3442', boardInk: '#eef1f6', tray: '#b89363', off: '#eeece6',
+  }
   ctx.fillStyle = color.paper
   ctx.fillRect(0, 0, width, height)
 
   ctx.textBaseline = 'alphabetic'
   ctx.fillStyle = color.ink
-  ctx.font = `780 26px ${family}`
+  ctx.font = `800 26px ${family}`
   ctx.fillText([state.title, copy.printTitle].filter(Boolean).join(' '), pad, pad + 26)
   ctx.fillStyle = color.soft
   ctx.font = `600 15px ${family}`
@@ -716,21 +891,24 @@ async function saveImage() {
 
   const roomTop = pad + titleH + (teacher ? 0 : boardH + boardGap)
   const boardTop = teacher ? roomTop + roomH + boardGap : pad + titleH
-  const boardW = Math.min(roomW * 0.46, 340)
-  ctx.fillStyle = color.action
-  roundRect(ctx, (width - boardW) / 2, boardTop, boardW, boardH, boardH / 2)
+  const boardW = Math.min(roomW * 0.48, 360)
+  ctx.fillStyle = color.tray
+  roundRect(ctx, (width - boardW) / 2, boardTop + 3, boardW, boardH, 6)
   ctx.fill()
-  ctx.fillStyle = color.onAction
+  ctx.fillStyle = color.board
+  roundRect(ctx, (width - boardW) / 2, boardTop, boardW, boardH, 6)
+  ctx.fill()
+  ctx.fillStyle = color.boardInk
   ctx.font = `700 14px ${family}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText((teacher ? copy.desk : copy.board).split('').join(' '), width / 2, boardTop + boardH / 2 + 1)
+  ctx.fillText((teacher ? copy.desk : copy.board).split('').join('  '), width / 2, boardTop + boardH / 2 + 1)
 
   const students = byId()
   const off = new Set(state.layout.off)
-  const x = (col: number, span = 1) => {
+  const x = (col: number) => {
     const left = col * seatW + Math.floor(col / group) * deskGap
-    return pad + (teacher ? roomW - left - span * seatW : left)
+    return pad + (teacher ? roomW - left - seatW : left)
   }
   const y = (row: number) => {
     const top = row * (seatH + rowGap)
@@ -742,8 +920,11 @@ async function saveImage() {
       const dx = teacher ? x(start + size - 1) : x(start)
       const dy = y(row)
       const deskW = size * seatW
+      ctx.fillStyle = color.edge
+      roundRect(ctx, dx, dy + 3, deskW, seatH, 11)
+      ctx.fill()
       ctx.save()
-      roundRect(ctx, dx, dy, deskW, seatH, 12)
+      roundRect(ctx, dx, dy, deskW, seatH, 11)
       ctx.fillStyle = color.desk
       ctx.fill()
       ctx.clip()
@@ -760,10 +941,10 @@ async function saveImage() {
         const big = numbersOnly(student)
         const label = big ? String(student.no) : student.name
         let size = big ? 32 : 26
-        ctx.font = `720 ${size}px ${family}`
+        ctx.font = `750 ${size}px ${family}`
         while (size > 12 && ctx.measureText(label).width > seatW - 22) {
           size -= 1
-          ctx.font = `720 ${size}px ${family}`
+          ctx.font = `750 ${size}px ${family}`
         }
         ctx.fillStyle = color.ink
         ctx.textAlign = 'center'
@@ -780,8 +961,6 @@ async function saveImage() {
       ctx.restore()
       ctx.strokeStyle = color.line
       ctx.lineWidth = 1.2
-      roundRect(ctx, dx, dy, deskW, seatH, 12)
-      ctx.stroke()
       ctx.beginPath()
       for (let i = 1; i < size; i++) {
         ctx.moveTo(dx + i * seatW, dy)
@@ -809,18 +988,42 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   else ctx.rect(x, y, w, h)
 }
 
-/* ───────────── 이벤트 ───────────── */
+/* ───────────── 시작 ───────────── */
 
 load()
+sound.setEnabled(state.sound)
 classInput.value = state.title
 renderRosterList()
 update()
 app.hidden = false
 
-for (const button of modeButtons) {
+/* ───────────── 이벤트 ───────────── */
+
+// 시작 화면: 파일 열기 / 이름 붙여넣기 / 번호로 뽑기
+function openStart(view: StartView = 'choose') {
+  state.starting = true
+  state.startView = view
+  state.selected = null
+  report(rosterReport, '')
+  update()
+  if (view === 'text') textInput.focus()
+  if (view === 'count') countInput.select()
+  if (matchMedia('(max-width: 960px)').matches) stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+
+for (const button of $$<HTMLButtonElement>('[data-start-go]')) {
+  button.addEventListener('click', () => openStart(button.dataset.startGo as StartView))
+}
+$('[data-open-start]').addEventListener('click', () => openStart())
+startCancel.addEventListener('click', () => {
+  state.starting = false
+  state.startView = 'choose'
+  report(rosterReport, '')
+  update()
+})
+for (const button of $$<HTMLButtonElement>('[data-count-step]')) {
   button.addEventListener('click', () => {
-    state.mode = button.dataset.mode as Mode
-    update()
+    countInput.value = String(clamp((Math.round(Number(countInput.value)) || 0) + Number(button.dataset.countStep), 1, MAX_STUDENTS))
   })
 }
 
@@ -846,16 +1049,14 @@ window.addEventListener('drop', (event) => {
   event.preventDefault()
   dropzone.removeAttribute('data-dragging')
   const file = event.dataTransfer?.files[0]
-  if (!file) return
-  state.mode = 'file'
-  update()
+  if (!file || (show && !show.ended)) return
   void readFile(file)
 })
 
 $('[data-text-load]').addEventListener('click', () => {
   const found = rosterFromRows(rowsFromText(textInput.value))
-  if (!found.students.length) report(rosterReport, copy.noStudents, true)
-  else setRoster(found.students, copy.loadedText(found.students.length) + (found.skipped ? copy.skipped(found.skipped) : ''))
+  if (!found.students.length) report(rosterReport, copy.noStudentsText, true)
+  else setRoster(found.students, found.skipped ? copy.skipped(found.skipped) : '')
 })
 
 $('[data-count-load]').addEventListener('click', () => {
@@ -864,13 +1065,12 @@ $('[data-count-load]').addEventListener('click', () => {
     report(rosterReport, copy.tooMany(MAX_STUDENTS), true)
     return
   }
-  setRoster(numberedRoster(count), copy.loadedText(count))
+  setRoster(numberedRoster(count), '')
 })
 countInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') $('[data-count-load]').click()
 })
 
-$('[data-roster-clear]').addEventListener('click', clearRoster)
 
 rosterList.addEventListener('click', (event) => {
   const button = (event.target as Element).closest<HTMLButtonElement>('[data-act]')
@@ -897,10 +1097,10 @@ classInput.addEventListener('input', () => {
   update()
 })
 
-for (const button of $$<HTMLButtonElement>('[data-step]')) {
+for (const button of $$<HTMLButtonElement>('[data-step-btn]')) {
   button.addEventListener('click', () => {
     const delta = Number(button.dataset.delta)
-    const key = button.dataset.step
+    const key = button.dataset.stepBtn
     if (key === 'front') state.frontRows = clamp(state.frontRows + delta, 1, state.layout.rows)
     else if (key === 'cols') state.layout.cols = clamp(state.layout.cols + delta, ...limits.cols)
     else if (key === 'rows') state.layout.rows = clamp(state.layout.rows + delta, ...limits.rows)
@@ -956,17 +1156,40 @@ for (const button of viewButtons) {
   })
 }
 
+for (const button of revealButtons) {
+  button.addEventListener('click', () => {
+    state.reveal = button.dataset.reveal as Reveal
+    renderFoot()
+    save()
+  })
+}
+
+soundButton.addEventListener('click', () => {
+  state.sound = !state.sound
+  sound.setEnabled(state.sound)
+  if (state.sound) sound.tick(1)
+  renderFoot()
+  save()
+})
+
+autoButton.addEventListener('click', () => {
+  sound.unlock()
+  show?.setAuto(!show.auto)
+})
+revealAllButton.addEventListener('click', () => void show?.revealAll())
+
 drawButton.addEventListener('click', () => void draw())
 
 room.addEventListener('click', (event) => {
   const seat = (event.target as Element).closest<HTMLButtonElement>('.seat')
-  if (!seat) return
+  if (!seat || (show && !show.ended)) return
   if (animation) {
     animation.finish()
     return
   }
   const key = seat.dataset.key!
   const selected = state.selected
+  state.hintSeen = true
   if (!selected || selected === key) {
     state.selected = selected === key ? null : key
   } else {
@@ -975,7 +1198,7 @@ room.addEventListener('click', (event) => {
     if (movable && (state.assignment.has(selected) || state.assignment.has(key))) {
       swap(selected, key)
       state.selected = null
-      state.message = copy.swapped
+      state.message = ''
     } else {
       state.selected = key
     }
@@ -1002,8 +1225,13 @@ $('[data-deselect]').addEventListener('click', () => {
   update()
 })
 
+// Space·Enter·→ 다음, Esc 선택 취소
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && state.selected && !document.fullscreenElement) {
+  const typing = (event.target as Element).closest('input, textarea, select')
+  if (show && !show.ended && !typing && (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight')) {
+    event.preventDefault()
+    if (!show.auto) void draw()
+  } else if (event.key === 'Escape' && state.selected && !document.fullscreenElement) {
     state.selected = null
     update()
   }
@@ -1016,14 +1244,14 @@ fullscreenButton.addEventListener('click', () => {
 })
 document.addEventListener('fullscreenchange', () => {
   const on = document.fullscreenElement === chart
-  $('[data-fullscreen-label]').textContent = on ? copy.exitFullscreen : copy.fullscreen
-  fullscreenButton.setAttribute('aria-label', on ? copy.exitFullscreen : copy.fullscreen)
-  $('[data-icon-enter]').toggleAttribute('hidden', on)
-  $('[data-icon-exit]').toggleAttribute('hidden', !on)
+  const label = on ? copy.exitFullscreen : copy.fullscreen
+  fullscreenButton.innerHTML = on ? icons.exitFullscreen : icons.fullscreen
+  fullscreenButton.title = label
+  fullscreenButton.setAttribute('aria-label', label)
 })
 
-$('[data-image]').addEventListener('click', () => void saveImage())
-$('[data-print]').addEventListener('click', () => {
+imageButton.addEventListener('click', () => void saveImage())
+printButton.addEventListener('click', () => {
   state.selected = null
   renderStage()
   renderFoot()

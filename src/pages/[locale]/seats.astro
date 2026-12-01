@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ToolHeading from '../../components/ToolHeading.astro'
-import { localeStaticPaths, t, type Locale } from '../../lib/i18n'
+import { localeStaticPaths, path, t, type Locale } from '../../lib/i18n'
+import { icons, rosterArt } from '../../lib/seats-art'
 import { seatsCopy } from '../../lib/seats-copy'
 import { webApplication } from '../../lib/seo'
 
@@ -15,6 +16,7 @@ const jsonLd = webApplication({ name: title, description, path: Astro.url.pathna
 const modes = ['file', 'text', 'count'] as const
 const pairRules = ['any', 'mixed', 'same'] as const
 const views = ['student', 'teacher'] as const
+const reveals = ['all', 'one'] as const
 ---
 
 <Base
@@ -25,196 +27,133 @@ const views = ['student', 'teacher'] as const
   ads={false}
 >
   <section class="wrap seats-page" aria-labelledby="seats-title" data-seats>
-    <ToolHeading
-      id="seats-title"
-      title={title}
-      description={description}
-      action={{ href: copy.templateHref, label: copy.template, download: copy.templateFile }}
-    />
+    <ToolHeading id="seats-title" title={title} action={{ href: path(locale, 'software/seats'), label: copy.desktop }} />
 
     <noscript><p>{copy.requiresJs}</p></noscript>
     <div class="workspace" data-app hidden>
-      <div class="setup">
+      <div class="setup" data-setup>
         <div class="panel">
-          <section class="step" aria-labelledby="roster-title">
-            <h2 id="roster-title"><span class="step-no num" aria-hidden="true">1</span>{copy.rosterTitle}</h2>
-            <div class="segmented" role="group" aria-label={copy.modeLabel}>
-              {modes.map((mode) => (
-                <button type="button" data-mode={mode} aria-pressed={mode === 'file' ? 'true' : 'false'}>
-                  {copy.modes[mode]}
-                </button>
-              ))}
+          <section class="step" data-step="roster" aria-labelledby="roster-title">
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true"><span class="step-num">1</span><span class="step-check"><Fragment set:html={icons.check} /></span></span>
+              <h2 id="roster-title">{copy.steps.roster}</h2>
+              <span class="step-value" data-roster-count></span>
             </div>
-
-            <div class="dropzone" data-mode-panel="file" data-dropzone>
-              <svg class="drop-icon" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-                <rect x="7" y="4" width="26" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <path d="M7 13h26M7 20.5h26M7 28h26M16 4v32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55" />
-              </svg>
-              <p>{copy.drop}</p>
-              <button class="btn btn-sm" type="button" data-choose>{copy.choose}</button>
-              <input
-                type="file"
-                accept=".xlsx,.xls,.xlsm,.csv,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
-                data-file
-                hidden
-              />
-              <p class="formats">{copy.formats}</p>
-            </div>
-
-            <div class="mode" data-mode-panel="text" hidden>
-              <label class="label" for="roster-text">{copy.textLabel}</label>
-              <textarea
-                id="roster-text"
-                class="field"
-                rows="6"
-                placeholder={copy.textPlaceholder}
-                spellcheck="false"
-                autocomplete="off"
-                data-text></textarea>
-              <p class="help">{copy.textHelp}</p>
-              <button class="btn btn-sm wide" type="button" data-text-load>{copy.textLoad}</button>
-            </div>
-
-            <div class="mode" data-mode-panel="count" hidden>
-              <label class="label" for="roster-count">{copy.countLabel}</label>
-              <div class="inline">
-                <input id="roster-count" class="field num" type="number" min="1" max="120" value="28"
-                  inputmode="numeric" data-count />
-                <button class="btn btn-sm" type="button" data-count-load>{copy.countLoad}</button>
+            <div class="step-body">
+              <p class="empty-note" data-roster-empty>{copy.emptyRoster}</p>
+              <div class="roster" data-roster hidden>
+                <p class="roster-meta" data-roster-meta></p>
+                <details class="roster-details">
+                  <summary><Fragment set:html={icons.edit} />{copy.viewList}</summary>
+                  <ol class="roster-list" role="list" data-roster-list></ol>
+                </details>
               </div>
-            </div>
-
-            <p class="report" role="status" data-roster-report></p>
-
-            <div class="roster" data-roster hidden>
-              <div class="roster-head">
-                <p><strong class="num" data-roster-count></strong> <span class="muted" data-roster-meta></span></p>
-                <button class="plain" type="button" data-roster-clear>{copy.clearRoster}</button>
-              </div>
-              <details class="roster-details">
-                <summary>{copy.showList}</summary>
-                <ol class="roster-list" role="list" data-roster-list></ol>
-              </details>
+              <button class="btn btn-sm wide" type="button" data-open-start><span data-start-label>{copy.addRoster}</span></button>
             </div>
           </section>
 
           <section class="step" aria-labelledby="room-title">
-            <h2 id="room-title"><span class="step-no num" aria-hidden="true">2</span>{copy.roomTitle}</h2>
-            <label class="label" for="class-name">{copy.className}</label>
-            <input id="class-name" class="field" maxlength="40" placeholder={copy.classPlaceholder}
-              autocomplete="off" data-class-name />
-            <div class="counters">
-              {(['cols', 'rows'] as const).map((key) => (
-                <div>
-                  <span class="label" id={`${key}-label`}>{copy[key]}</span>
-                  <div class="stepper" role="group" aria-labelledby={`${key}-label`}>
-                    <button type="button" aria-label={copy.less(copy[key])} data-step={key} data-delta="-1">−</button>
-                    <output class="num" data-value={key}></output>
-                    <button type="button" aria-label={copy.more(copy[key])} data-step={key} data-delta="1">+</button>
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true"><span class="step-num">2</span></span>
+              <h2 id="room-title">{copy.steps.room}</h2>
+              <span class="step-value num" data-room-size></span>
+            </div>
+            <div class="step-body">
+              <div class="counters">
+                {(['cols', 'rows'] as const).map((key) => (
+                  <div class="counter">
+                    <span class="label" id={`${key}-label`}>{copy[key]}</span>
+                    <div class="stepper" role="group" aria-labelledby={`${key}-label`}>
+                      <button type="button" aria-label={copy.less(copy[key])} data-step-btn={key} data-delta="-1">−</button>
+                      <output class="num" data-value={key}></output>
+                      <button type="button" aria-label={copy.more(copy[key])} data-step-btn={key} data-delta="1">+</button>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-            <span class="label" id="group-label">{copy.group}</span>
-            <div class="segmented" role="group" aria-labelledby="group-label">
-              {copy.groups.map((label, index) => (
-                <button type="button" data-group={index + 1} aria-pressed={index === 1 ? 'true' : 'false'}>{label}</button>
-              ))}
-            </div>
-            <p class="help">{copy.roomHelp}</p>
-          </section>
-
-          <section class="step" aria-labelledby="rules-title">
-            <h2 id="rules-title"><span class="step-no num" aria-hidden="true">3</span>{copy.rulesTitle}</h2>
-            <div class="rule" data-pair-box>
-              <span class="label" id="pair-label">{copy.pairRule}</span>
-              <div class="segmented" role="group" aria-labelledby="pair-label">
-                {pairRules.map((rule) => (
-                  <button type="button" data-pair={rule} aria-pressed={rule === 'any' ? 'true' : 'false'}>
-                    {copy.pairRules[rule]}
+                ))}
+              </div>
+              <span class="label" id="group-label">{copy.group}</span>
+              <div class="segmented desks" role="group" aria-labelledby="group-label">
+                {copy.groups.map((label, index) => (
+                  <button type="button" data-group={index + 1} aria-pressed={index === 1 ? 'true' : 'false'}>
+                    <svg class="desk-ico" viewBox={`0 0 ${(index + 1) * 10 + 2} 10`} width={(index + 1) * 10 + 2} height="10" aria-hidden="true">
+                      <rect x="1" y="1" width={(index + 1) * 10} height="8" rx="2" />
+                      {index > 0 && <path d={index === 1 ? 'M11 1v8' : 'M11 1v8M21 1v8'} />}
+                    </svg>
+                    {label}
                   </button>
                 ))}
               </div>
-              <p class="help" data-pair-help hidden>{copy.pairNeedsGender}</p>
+              <input class="field" maxlength="40" placeholder={copy.className} aria-label={copy.classAria} autocomplete="off" data-class-name />
             </div>
-            <div class="rule rule-row" data-front-box hidden>
-              <span class="label" id="front-label">{copy.frontRows}</span>
-              <div class="stepper" role="group" aria-labelledby="front-label">
-                <button type="button" aria-label={copy.less(copy.frontRows)} data-step="front" data-delta="-1">−</button>
-                <output class="num wide-output" data-value="front"></output>
-                <button type="button" aria-label={copy.more(copy.frontRows)} data-step="front" data-delta="1">+</button>
-              </div>
-            </div>
-            <div class="rule">
-              <span class="label" id="separate-label">{copy.separate}</span>
-              <p class="help">{copy.separateHelp}</p>
-              <div class="separate-form" role="group" aria-labelledby="separate-label">
-                <select class="field" aria-label={copy.separateA} data-separate-a disabled></select>
-                <select class="field" aria-label={copy.separateB} data-separate-b disabled></select>
-                <button class="btn btn-sm" type="button" data-separate-add disabled>{copy.add}</button>
-              </div>
-              <ul class="pairs" role="list" data-pairs></ul>
-            </div>
-            <label class="check" data-avoid-box hidden>
-              <input type="checkbox" data-avoid />
-              <span>{copy.avoidPrevious}<small class="muted" data-previous-date></small></span>
-            </label>
           </section>
-        </div>
 
-        <div class="keep">
-          <label class="switch">
-            <input type="checkbox" role="switch" data-remember />
-            <span class="track" aria-hidden="true"></span>
-            <span>{copy.remember}</span>
-          </label>
-          <p class="help">{copy.rememberHelp}</p>
-          <p class="help privacy">
-            {copy.privacy} <a href="/seats-licenses.txt">{copy.licenses}</a>
-          </p>
+          <section class="step" aria-labelledby="rules-title">
+            <div class="step-head">
+              <span class="step-no" aria-hidden="true"><span class="step-num">3</span></span>
+              <h2 id="rules-title">{copy.steps.rules}</h2>
+              <span class="step-tag">{copy.optional}</span>
+            </div>
+            <div class="step-body">
+              <div class="rule" data-pair-box>
+                <span class="label" id="pair-label">{copy.pairRule}</span>
+                <div class="segmented" role="group" aria-labelledby="pair-label">
+                  {pairRules.map((rule) => (
+                    <button type="button" data-pair={rule} aria-pressed={rule === 'any' ? 'true' : 'false'}>{copy.pairRules[rule]}</button>
+                  ))}
+                </div>
+              </div>
+              <div class="rule row" data-front-box hidden>
+                <span class="label" id="front-label">{copy.frontRows}</span>
+                <div class="stepper" role="group" aria-labelledby="front-label">
+                  <button type="button" aria-label={copy.less(copy.frontRows)} data-step-btn="front" data-delta="-1">−</button>
+                  <output class="num" data-value="front"></output>
+                  <button type="button" aria-label={copy.more(copy.frontRows)} data-step-btn="front" data-delta="1">+</button>
+                </div>
+              </div>
+              <div class="rule">
+                <span class="label" id="separate-label">{copy.separate}</span>
+                <div class="separate-form" role="group" aria-labelledby="separate-label">
+                  <select class="field" aria-label={copy.separateA} data-separate-a disabled></select>
+                  <select class="field" aria-label={copy.separateB} data-separate-b disabled></select>
+                  <button class="btn btn-sm" type="button" aria-label={copy.add} title={copy.add} data-separate-add disabled>+</button>
+                </div>
+                <ul class="pairs" role="list" data-pairs></ul>
+              </div>
+              <label class="check" data-avoid-box hidden>
+                <input type="checkbox" data-avoid />
+                <span>{copy.avoidPrevious}</span>
+                <small data-previous-date></small>
+              </label>
+            </div>
+          </section>
+
+          <div class="keep">
+            <label class="switch">
+              <input type="checkbox" role="switch" data-remember />
+              <span class="track" aria-hidden="true"></span>
+              <span>{copy.remember}</span>
+            </label>
+            <a class="licenses" href="/seats-licenses.txt">{copy.licenses}</a>
+          </div>
         </div>
       </div>
 
       <div class="chart-col">
         <div class="chart" data-chart>
           <div class="chart-bar">
-            <div class="segmented view" role="group" aria-label={copy.viewLabel}>
+            <div class="segmented view" role="group" aria-label={copy.viewLabel} data-view-switch>
               {views.map((view) => (
-                <button type="button" data-view={view} aria-pressed={view === 'student' ? 'true' : 'false'}>
-                  {copy.views[view]}
-                </button>
+                <button type="button" data-view={view} aria-pressed={view === 'student' ? 'true' : 'false'} title={copy.viewTitles[view]}>{copy.views[view]}</button>
               ))}
             </div>
+            <p class="class-title" data-class-title></p>
             <div class="chart-actions">
-              <button class="tool" type="button" data-fullscreen aria-label={copy.fullscreen} hidden>
-                <span class="icon" data-icon-enter>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-                  </svg>
-                </span>
-                <span class="icon" data-icon-exit hidden>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                    <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
-                  </svg>
-                </span>
-                <span class="tool-label" data-fullscreen-label>{copy.fullscreen}</span>
+              <button class="icon-btn" type="button" data-sound></button>
+              <button class="icon-btn" type="button" data-fullscreen title={copy.fullscreen} aria-label={copy.fullscreen} hidden>
+                <Fragment set:html={icons.fullscreen} />
               </button>
-              <button class="tool" type="button" data-image aria-label={copy.image}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
-                  <circle cx="9" cy="10" r="1.6" />
-                  <path d="m4.5 17.5 5-4.5 3.5 3 2.5-2 4 3.5" />
-                </svg>
-                <span class="tool-label">{copy.image}</span>
-              </button>
-              <button class="tool" type="button" data-print aria-label={copy.print}>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M7 9V3.5h10V9M7 17H4.5V9.5h15V17H17" />
-                  <rect x="7" y="14" width="10" height="6.5" rx="1" />
-                </svg>
-                <span class="tool-label">{copy.print}</span>
-              </button>
+              <button class="icon-btn" type="button" data-image title={copy.image} aria-label={copy.image}><Fragment set:html={icons.image} /></button>
+              <button class="icon-btn" type="button" data-print title={copy.print} aria-label={copy.print}><Fragment set:html={icons.print} /></button>
             </div>
           </div>
 
@@ -222,32 +161,90 @@ const views = ['student', 'teacher'] as const
             <p class="print-title" data-print-title></p>
             <div class="front" data-front>{copy.board}</div>
             <div class="room" data-room></div>
+
+            <div class="start" data-start hidden>
+              <div class="start-card" data-dropzone>
+                <div class="start-view" data-start-view="choose">
+                  <Fragment set:html={rosterArt} />
+                  <h2 class="start-title">{copy.start.title}</h2>
+                  <button class="btn btn-primary start-main" type="button" data-choose><Fragment set:html={icons.open} />{copy.start.open}</button>
+                  <p class="start-drop">{copy.start.drop}</p>
+                  <div class="start-choices">
+                    <button class="choice" type="button" data-start-go="text">
+                      <span class="choice-icon"><Fragment set:html={icons.paste} /></span>
+                      <span><b>{copy.start.paste}</b><small>{copy.start.pasteSub}</small></span>
+                    </button>
+                    <button class="choice" type="button" data-start-go="count">
+                      <span class="choice-icon"><Fragment set:html={icons.hash} /></span>
+                      <span><b>{copy.start.count}</b><small>{copy.start.countSub}</small></span>
+                    </button>
+                  </div>
+                  <a class="link" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.start.template}</a>
+                </div>
+
+                <div class="start-view" data-start-view="text" hidden>
+                  <h2 class="start-title">{copy.start.paste}</h2>
+                  <p class="start-sub">{copy.start.pasteHelp}</p>
+                  <textarea class="field" rows="9" aria-label={copy.start.paste} placeholder={copy.start.pastePlaceholder}
+                    spellcheck="false" autocomplete="off" data-text></textarea>
+                  <div class="start-actions">
+                    <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
+                    <button class="btn btn-primary" type="button" data-text-load>{copy.start.make}</button>
+                  </div>
+                </div>
+
+                <div class="start-view" data-start-view="count" hidden>
+                  <h2 class="start-title">{copy.start.count}</h2>
+                  <p class="start-sub">{copy.start.countHelp}</p>
+                  <div class="big-stepper" role="group" aria-label={copy.start.count}>
+                    <button type="button" aria-label="−" data-count-step="-1">−</button>
+                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.count} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
+                    <button type="button" aria-label="+" data-count-step="1">+</button>
+                  </div>
+                  <div class="start-actions">
+                    <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
+                    <button class="btn btn-primary" type="button" data-count-load>{copy.start.make}</button>
+                  </div>
+                </div>
+
+                <p class="report" role="status" data-roster-report></p>
+                <button class="link cancel" type="button" data-start-cancel hidden>{copy.start.cancel}</button>
+                <input type="file" accept=".xlsx,.xls,.xlsm,.csv,.ods" data-file hidden />
+              </div>
+            </div>
           </div>
 
           <div class="chart-foot">
-            <div class="foot-text">
+            <div class="foot-left">
               <p class="summary" data-summary></p>
+              <p class="hint" data-hint hidden>{copy.hint}</p>
               <div class="selection" data-selection hidden>
-                <p>
-                  <strong data-selection-name></strong>
-                  <span class="muted" data-selection-hint>{copy.swapHint}</span>
-                </p>
-                <div class="selection-actions">
-                  <button class="btn btn-sm" type="button" data-lock>{copy.lock}</button>
-                  <button class="btn btn-sm" type="button" data-toggle-off>{copy.disable}</button>
-                  <button class="plain" type="button" data-deselect>{copy.cancel}</button>
-                </div>
+                <strong data-selection-name></strong>
+                <span class="selection-tip" data-selection-tip>{copy.selectTip}</span>
+                <button class="btn btn-sm" type="button" data-lock><Fragment set:html={icons.lock} /><span data-lock-label>{copy.lock}</span></button>
+                <button class="btn btn-sm" type="button" data-toggle-off>{copy.disable}</button>
+                <button class="icon-btn small" type="button" data-deselect aria-label={copy.cancel} title={copy.cancel}><Fragment set:html={icons.close} /></button>
               </div>
+              <div class="show-bar" data-show-bar hidden>
+                <p class="progress num"><strong data-progress-done>0</strong><span data-progress-total></span></p>
+                <button class="btn btn-sm toggle" type="button" data-auto aria-pressed="false"><Fragment set:html={icons.auto} />{copy.auto}</button>
+                <button class="btn btn-sm quiet" type="button" data-reveal-all><Fragment set:html={icons.skip} />{copy.revealAll}</button>
+              </div>
+              <p class="report foot-report" role="status" data-chart-report></p>
             </div>
-            <button class="btn btn-primary draw" type="button" data-draw disabled>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-              </svg>
-              <span data-draw-label>{copy.draw}</span>
-            </button>
+            <div class="foot-right">
+              <div class="segmented reveal-mode" role="group" aria-label={copy.revealMode} data-reveal-mode>
+                {reveals.map((mode) => (
+                  <button type="button" data-reveal={mode} aria-pressed={mode === 'all' ? 'true' : 'false'} title={copy.revealTitles[mode]}>{copy.reveal[mode]}</button>
+                ))}
+              </div>
+              <button class="btn btn-primary draw" type="button" data-draw disabled>
+                <span class="draw-icon" data-draw-icon></span>
+                <span data-draw-label>{copy.draw}</span>
+              </button>
+            </div>
           </div>
         </div>
-        <p class="report chart-report" role="status" data-chart-report></p>
       </div>
     </div>
   </section>
@@ -258,67 +255,193 @@ const views = ['student', 'teacher'] as const
 </script>
 
 <style>
+  @property --spot-x {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --spot-y {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  @property --spot-r {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  /* 칠판·책상·나무 색. 바탕 색과 글꼴은 사이트(global.css)와 같다. */
   .seats-page {
+    --paper: #f4f3ef;
+    --surface: #fdfcfa;
+    --surface-toned: #eeece6;
+    --ink: #1b2130;
+    --ink-soft: #566074;
+    --ink-faint: #8a91a1;
+    --line: #e1ddd4;
+    --link: #2f4aa8;
+    --action: #263569;
+    --on-action: #f7f6f2;
+    --accent: #ef8b3a;
+    --accent-soft: #fde9d6;
+    --focus: #3f63e0;
+    --wood: #ef8b3a;
+    --wood-deep: #c25f1c;
+    --desk: #fffefb;
+    --desk-edge: #e2dccf;
+    --desk-line: #ece7dd;
+    --board: #2b3442;
+    --board-ink: #eef1f6;
+    --tray: #b89363;
+    --stage: #ebe9e3;
+    --dot: rgb(27 33 48 / 0.07);
+    --dim: rgb(10 12 20 / 0.68);
+    --back-a: #e8eaf1;
+    --back-b: #dee2ec;
+    --back-glyph: rgb(38 53 105 / 0.24);
+    color: var(--ink);
     padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.75rem, 7vw, 5rem);
+  }
+  :global([data-theme='dark']) .seats-page {
+    --paper: #10131a;
+    --surface: #171b24;
+    --surface-toned: #1f2430;
+    --ink: #eef0f5;
+    --ink-soft: #aab1c0;
+    --ink-faint: #7a8293;
+    --line: #2b3140;
+    --link: #a9bbff;
+    --action: #f29b4f;
+    --on-action: #1f1306;
+    --accent: #f29b4f;
+    --accent-soft: #3a2a1c;
+    --focus: #8ea6ff;
+    --desk: #222836;
+    --desk-edge: #0e1117;
+    --desk-line: #2e3545;
+    --board: #333d4e;
+    --board-ink: #eef1f6;
+    --tray: #7d6447;
+    --stage: #0e1117;
+    --dot: rgb(238 240 245 / 0.05);
+    --dim: rgb(3 4 8 / 0.74);
+    --back-a: #222939;
+    --back-b: #1c2230;
+    --back-glyph: rgb(169 187 255 / 0.22);
   }
   .seats-page [hidden] {
     display: none !important;
   }
+  .seats-page :global(.ico) {
+    display: block;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .workspace {
     display: grid;
-    grid-template-columns: minmax(18.5rem, 21.5rem) minmax(0, 1fr);
+    grid-template-columns: minmax(17.5rem, 19.5rem) minmax(0, 1fr);
     align-items: start;
-    gap: clamp(0.85rem, 2.5vw, 1.5rem);
+    gap: clamp(0.85rem, 2.2vw, 1.35rem);
   }
   .panel {
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
   }
+  .setup[inert] .panel {
+    opacity: 0.45;
+    transition: opacity 200ms ease;
+  }
   .step {
     display: grid;
-    gap: 0.55rem;
-    padding: clamp(1rem, 2.6vw, 1.35rem);
+    gap: 0.7rem;
+    padding: 1rem 1.1rem 1.15rem;
   }
   .step + .step {
     border-top: 1px solid var(--line);
   }
-  h2 {
+  .step-head {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-bottom: 0.3rem;
-    font-size: 1.12rem;
+  }
+  .step-head h2 {
+    flex: 1;
+    font-size: 0.98rem;
+    font-weight: 760;
     letter-spacing: -0.03em;
   }
   .step-no {
     display: grid;
     place-items: center;
-    width: 1.55rem;
-    height: 1.55rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    flex: none;
     border-radius: 50%;
+    background: var(--surface-toned);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .step-check {
+    display: none;
+  }
+  .step-check :global(.ico) {
+    width: 0.95rem;
+    height: 0.95rem;
+    stroke-width: 2.4;
+  }
+  .step[data-done] .step-no {
+    background: var(--accent);
+    color: #fff;
+  }
+  .step[data-done] .step-num {
+    display: none;
+  }
+  .step[data-done] .step-check {
+    display: inline-flex;
+  }
+  .step[data-current] .step-no {
     background: var(--action);
     color: var(--on-action);
-    font-size: 0.78rem;
-    font-weight: 750;
-    letter-spacing: 0;
+  }
+  .step-value {
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 700;
+  }
+  .step-tag {
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: var(--surface-toned);
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .step-body {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 2.05rem;
+  }
+  .empty-note {
+    color: var(--ink-faint);
+    font-size: var(--t-sm);
   }
   .label {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--ink);
-    font-size: var(--t-sm);
-    font-weight: 680;
-  }
-  .help, .formats {
     color: var(--ink-soft);
-    font-size: var(--t-xs);
-    line-height: 1.5;
+    font-size: var(--t-sm);
+    font-weight: 650;
   }
   .field {
     width: 100%;
-    min-height: 2.75rem;
-    padding: 0.55rem 0.75rem;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--paper);
@@ -327,290 +450,550 @@ const views = ['student', 'teacher'] as const
     font-size: var(--t-sm);
   }
   .field:focus-visible {
-    outline-offset: 1px;
+    outline-offset: 0;
+    border-color: var(--focus);
   }
   .field::placeholder {
-    color: color-mix(in srgb, var(--ink-soft) 75%, transparent);
+    color: var(--ink-faint);
   }
   textarea.field {
-    min-height: 8.5rem;
+    min-height: 9rem;
+    padding-block: 0.6rem;
     resize: vertical;
-    line-height: 1.55;
-  }
-  select.field {
-    padding-inline-end: 0.4rem;
+    line-height: 1.6;
   }
   .inline {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
-  .inline .field {
-    width: 6.5rem;
-    flex: none;
-  }
-  .inline .btn {
+  .unit-field {
+    position: relative;
     flex: 1;
   }
+  .unit-field .field {
+    padding-right: 2rem;
+  }
+  .unit-field span {
+    position: absolute;
+    top: 50%;
+    right: 0.8rem;
+    color: var(--ink-faint);
+    font-size: var(--t-sm);
+    transform: translateY(-50%);
+  }
   .btn {
+    gap: 0.4rem;
     cursor: pointer;
   }
+  .btn :global(.ico) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
   .btn:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: default;
+  }
+  .quiet {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-soft);
+  }
+  .quiet:hover {
+    border-color: transparent;
+    color: var(--ink);
+  }
+  .toggle[aria-pressed='true'] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
   }
   .wide {
     width: 100%;
   }
-
-  /* 여러 개 가운데 하나를 고르는 단추 묶음 */
-  .segmented {
-    display: flex;
-    gap: 0.2rem;
-    padding: 0.2rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--surface-toned);
-  }
-  .segmented button {
-    flex: 1;
-    min-height: 2.5rem;
-    padding: 0.35rem 0.6rem;
-    border: 0;
-    border-radius: 0.55rem;
-    background: transparent;
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-    font-weight: 690;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
-  }
-  .segmented button[aria-pressed='true'] {
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--line);
-  }
-  .segmented button[aria-pressed='false']:hover {
-    color: var(--ink);
-  }
-
-  .dropzone {
-    display: grid;
-    justify-items: center;
-    gap: 0.45rem;
-    padding: 1.2rem 1rem 1rem;
-    border: 1px dashed color-mix(in srgb, var(--line) 50%, var(--link));
-    border-radius: 0.9rem;
-    background: color-mix(in srgb, var(--surface-toned) 60%, var(--surface));
-    text-align: center;
-    transition: border-color 160ms ease, background-color 160ms ease;
-  }
-  .dropzone[data-dragging] {
-    border-color: var(--link);
-    background: color-mix(in srgb, var(--surface) 86%, var(--link));
-  }
-  .drop-icon {
-    color: var(--link);
-  }
-  .dropzone p:first-of-type {
-    font-size: var(--t-sm);
-    font-weight: 650;
-  }
-  .mode {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .mode .label {
-    margin-top: 0;
-    font-weight: 560;
-    color: var(--ink-soft);
-  }
-
-  .report {
-    min-height: 1.4em;
-    color: var(--ink-soft);
-    font-size: var(--t-xs);
-  }
-  .report:empty {
-    min-height: 0;
-  }
-  .report[data-error] {
-    color: #9c3726;
-    font-weight: 650;
-  }
-  :global([data-theme='dark']) .report[data-error] {
-    color: #ffb4a6;
-  }
-
-  .roster {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .roster-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: var(--radius-sm);
-    background: var(--surface-toned);
-    font-size: var(--t-sm);
-  }
-  .roster-head strong {
-    font-size: 1rem;
-    font-weight: 780;
-  }
   .plain {
-    min-height: 2.25rem;
-    padding: 0.3rem 0.55rem;
+    padding: 0.3rem 0.5rem;
     border: 0;
-    border-radius: 0.5rem;
+    border-radius: 0.45rem;
     background: transparent;
-    color: var(--ink-soft);
+    color: var(--ink-faint);
     font-size: var(--t-xs);
     font-weight: 650;
     cursor: pointer;
   }
   .plain:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .icon-btn:hover:not(:disabled) {
     background: var(--surface-toned);
     color: var(--ink);
   }
-  .roster-head .plain:hover {
-    background: var(--surface);
+  .icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
-  .roster-details summary {
-    width: fit-content;
-    padding: 0.35rem 0.2rem;
+  .icon-btn.small {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+  .segmented {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 0.7rem;
+    background: var(--surface-toned);
+  }
+  .segmented button {
+    flex: 1;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.6rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 680;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .segmented button[aria-pressed='true'] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .segmented button[aria-pressed='false']:hover {
+    color: var(--ink);
+  }
+
+  :global(.art) {
+    display: block;
+    margin: 0 auto -0.2rem;
+  }
+
+  :global(.art-shadow) {
+    fill: color-mix(in srgb, var(--line) 70%, transparent);
+  }
+
+  :global(.art-paper) {
+    fill: var(--desk);
+    stroke: color-mix(in srgb, var(--line) 70%, var(--ink-faint));
+    stroke-width: 1.2;
+  }
+
+  :global(.art-band) {
+    fill: var(--action);
+  }
+
+  :global(.art-rows) {
+    fill: color-mix(in srgb, var(--line) 75%, var(--ink-faint));
+  }
+
+  :global(.art-badge) {
+    fill: var(--wood);
+    stroke: var(--surface);
+    stroke-width: 3;
+  }
+
+  :global(.art-chair) {
+    fill: #fffaf0;
+  }
+
+  .start {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: color-mix(in srgb, var(--stage) 72%, transparent);
+    backdrop-filter: blur(3px);
+  }
+
+  .start-card {
+    display: grid;
+    width: min(30rem, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 1.8rem 1.8rem 1.4rem;
+    border-radius: 1.3rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line), 0 24px 60px -24px rgb(0 0 0 / 0.35);
+    text-align: center;
+    transition: box-shadow 160ms ease;
+  }
+
+  .start-card[data-dragging] {
+    box-shadow: 0 0 0 2px var(--focus), 0 24px 60px -24px rgb(0 0 0 / 0.35);
+  }
+
+  .start-view {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .start-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .start-sub {
+    margin-top: -0.4rem;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+  }
+
+  .start-main {
+    min-height: 3.2rem;
+    border-radius: 0.85rem;
+    font-size: 1.02rem;
+  }
+
+  .start-main :global(.ico) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .start-drop {
+    margin-top: -0.35rem;
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+  }
+
+  .start-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .choice:hover {
+    border-color: color-mix(in srgb, var(--line) 40%, var(--ink-soft));
+    background: var(--surface-toned);
+  }
+
+  .choice-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    flex: none;
+    border-radius: 0.6rem;
+    background: var(--accent-soft);
+    color: var(--wood-deep);
+  }
+
+  :global([data-theme='dark']) .choice-icon {
+    color: var(--accent);
+  }
+
+  .choice b {
+    display: block;
+    font-size: var(--t-sm);
+    font-weight: 760;
+  }
+
+  .choice small {
+    display: block;
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+  }
+
+  .link {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
     color: var(--link);
     font-size: var(--t-sm);
     font-weight: 650;
     cursor: pointer;
   }
+
+  .link:hover {
+    background: var(--surface-toned);
+  }
+
+  .link :global(.ico) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .start-view textarea.field {
+    min-height: 11rem;
+    text-align: left;
+  }
+
+  .start-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .start-actions .btn-primary {
+    flex: 1;
+  }
+
+  .big-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .big-stepper button {
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .big-stepper button:hover {
+    background: var(--surface-toned);
+  }
+
+  .big-stepper label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .big-stepper input {
+    width: 4.5rem;
+    border: 0;
+    border-bottom: 2px solid var(--line);
+    background: transparent;
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+
+  .big-stepper input::-webkit-inner-spin-button {
+    display: none;
+  }
+
+  .big-stepper input:focus-visible {
+    outline: none;
+    border-color: var(--focus);
+  }
+
+  .start .report {
+    margin-top: 0.7rem;
+  }
+
+  .cancel {
+    margin-top: 0.4rem;
+    color: var(--ink-faint);
+  }
+
+  .stage[data-starting] {
+    min-height: 34rem;
+  }
+  .report {
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+    font-weight: 600;
+  }
+  .report:empty {
+    display: none;
+  }
+  .report[data-error] {
+    color: #a33b26;
+  }
+  :global([data-theme='dark']) .report[data-error] {
+    color: #ffae9c;
+  }
+  .roster {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .roster-meta {
+    display: flex;
+    gap: 0.6rem;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .roster-details summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.3rem 0.2rem;
+    color: var(--ink-soft);
+    font-size: var(--t-xs);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .roster-details summary :global(.ico) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
   .roster-list {
     display: grid;
-    max-height: 18rem;
-    margin: 0.35rem 0 0;
+    max-height: 16rem;
+    margin: 0.25rem 0 0;
     padding: 0;
     overflow-y: auto;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     list-style: none;
   }
-  .roster-list li {
+  .roster-list :global(li) {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+    gap: 0.3rem;
+    padding: 0.15rem 0.3rem 0.15rem 0.6rem;
     font-size: var(--t-sm);
   }
-  .roster-list li + li {
+  .roster-list :global(li + li) {
     border-top: 1px solid var(--line);
   }
-  .r-no {
-    width: 1.8rem;
+  .roster-list :global(.r-no) {
+    width: 1.7rem;
     flex: none;
-    color: var(--ink-soft);
+    color: var(--ink-faint);
     font-size: var(--t-xs);
   }
-  .r-name {
+  .roster-list :global(.r-name) {
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    font-weight: 620;
+    font-weight: 640;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .chip {
-    min-width: 2.25rem;
-    min-height: 2rem;
-    padding: 0 0.45rem;
+  .roster-list :global(.chip) {
+    min-width: 2.1rem;
+    min-height: 1.9rem;
+    padding: 0 0.4rem;
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--surface);
+    border-radius: 0.45rem;
+    background: transparent;
     color: var(--ink-soft);
     font-size: var(--t-xs);
     font-weight: 680;
     cursor: pointer;
   }
-  .chip:hover {
-    border-color: var(--link);
-    color: var(--ink);
-  }
-  .chip[aria-pressed='true'] {
+  .roster-list :global(.chip[aria-pressed='true']) {
     border-color: var(--action);
     background: var(--action);
     color: var(--on-action);
   }
-  .chip.ghost {
+  .roster-list :global(.chip.ghost) {
     border-color: transparent;
-    background: transparent;
+    color: var(--ink-faint);
     font-size: 1rem;
   }
-
   .counters {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
+    gap: 0.6rem;
+  }
+  .counter {
+    display: grid;
+    gap: 0.3rem;
   }
   .stepper {
     display: flex;
     align-items: center;
-    margin-top: 0.4rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--paper);
   }
   .stepper button {
-    width: 2.75rem;
-    min-height: 2.6rem;
+    width: 2.6rem;
+    min-height: 2.5rem;
     flex: none;
     border: 0;
     border-radius: calc(var(--radius-sm) - 1px);
     background: transparent;
-    color: var(--ink);
-    font-size: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
     font-weight: 700;
     cursor: pointer;
   }
   .stepper button:hover:not(:disabled) {
     background: var(--surface-toned);
+    color: var(--ink);
   }
   .stepper button:disabled {
-    opacity: 0.35;
+    opacity: 0.3;
     cursor: default;
   }
   .stepper output {
     flex: 1;
-    font-weight: 730;
+    font-weight: 750;
     text-align: center;
+  }
+  .rule.row {
+    grid-template-columns: 1fr 9rem;
+    align-items: center;
+  }
+  .desks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .desk-ico {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
   }
   .rule {
     display: grid;
     gap: 0.4rem;
   }
-  .rule + .rule, .rule + .check {
-    margin-top: 0.4rem;
-  }
-  .rule .label {
-    margin-top: 0;
-  }
-  .rule-row {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-  .rule-row .stepper {
-    margin-top: 0;
-    min-width: 9.5rem;
-  }
   .separate-form {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 0.4rem;
+    grid-template-columns: 1fr 1fr 2.6rem;
+    gap: 0.35rem;
+  }
+  .separate-form .btn {
+    padding: 0;
+    font-size: 1.1rem;
   }
   .pairs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.3rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -618,18 +1001,17 @@ const views = ['student', 'teacher'] as const
   .pairs:empty {
     display: none;
   }
-  .pairs li {
+  .pairs :global(li) {
     display: inline-flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.15rem 0.2rem 0.15rem 0.65rem;
-    border: 1px solid var(--line);
+    gap: 0.15rem;
+    padding: 0.1rem 0.15rem 0.1rem 0.6rem;
     border-radius: 999px;
     background: var(--surface-toned);
     font-size: var(--t-xs);
-    font-weight: 640;
+    font-weight: 650;
   }
-  .pairs button {
+  .pairs :global(button) {
     display: grid;
     place-items: center;
     width: 1.75rem;
@@ -637,96 +1019,100 @@ const views = ['student', 'teacher'] as const
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--ink-soft);
-    font-size: 0.95rem;
+    color: var(--ink-faint);
     cursor: pointer;
   }
-  .pairs button:hover {
-    background: var(--surface);
-    color: var(--ink);
+  .pairs :global(.ico) {
+    width: 0.9rem;
+    height: 0.9rem;
   }
   .check {
     display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+    align-items: center;
+    gap: 0.55rem;
     font-size: var(--t-sm);
-    font-weight: 620;
+    font-weight: 640;
     cursor: pointer;
   }
   .check input {
-    width: 1.1rem;
-    height: 1.1rem;
-    margin: 0.15rem 0 0;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
     accent-color: var(--action);
   }
   .check small {
-    display: block;
+    margin-left: auto;
+    color: var(--ink-faint);
     font-size: var(--t-xs);
-    font-weight: 500;
   }
-
   .keep {
-    display: grid;
-    gap: 0.45rem;
-    padding: 1rem 0.25rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.8rem 1.1rem;
+    border-top: 1px solid var(--line);
   }
   .switch {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    min-height: 2.75rem;
+    gap: 0.6rem;
+    min-height: 2.4rem;
+    color: var(--ink-soft);
     font-size: var(--t-sm);
-    font-weight: 650;
+    font-weight: 640;
     cursor: pointer;
   }
   .switch input {
     position: absolute;
-    opacity: 0;
-    width: 2.6rem;
-    height: 1.5rem;
+    width: 2.3rem;
+    height: 1.35rem;
     margin: 0;
+    opacity: 0;
   }
   .track {
     position: relative;
-    width: 2.6rem;
-    height: 1.5rem;
+    width: 2.3rem;
+    height: 1.35rem;
     flex: none;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--line) 80%, var(--ink-soft));
+    background: color-mix(in srgb, var(--line) 70%, var(--ink-faint));
     transition: background-color 160ms ease;
   }
   .track::after {
     content: '';
     position: absolute;
-    top: 0.1875rem;
-    left: 0.1875rem;
-    width: 1.125rem;
-    height: 1.125rem;
+    top: 0.175rem;
+    left: 0.175rem;
+    width: 1rem;
+    height: 1rem;
     border-radius: 50%;
-    background: var(--surface);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
     transition: transform 160ms ease;
   }
   .switch input:checked + .track {
     background: var(--action);
   }
   .switch input:checked + .track::after {
-    transform: translateX(1.1rem);
+    transform: translateX(0.95rem);
   }
   .switch input:focus-visible + .track {
     outline: 2px solid var(--focus);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
-  .privacy {
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--line);
+  .licenses {
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+    text-decoration: none;
+  }
+  .licenses:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
 
-  /* 오른쪽: 자리 배치도 */
+  /* 배치도 */
   .chart-col {
     position: sticky;
     top: 1rem;
@@ -745,78 +1131,61 @@ const views = ['student', 'teacher'] as const
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem 1rem;
-    padding: 0.7rem clamp(0.75rem, 2vw, 1rem);
+    gap: 0.6rem 0.75rem;
+    padding: 0.55rem 0.7rem 0.55rem 0.8rem;
   }
   .chart-bar {
     border-bottom: 1px solid var(--line);
   }
   .chart-foot {
+    min-height: 4.4rem;
     border-top: 1px solid var(--line);
   }
   .view {
-    min-width: min(100%, 14rem);
+    width: 9rem;
+    flex: none;
+  }
+  .class-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 1.05rem;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .chart-actions {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.1rem;
   }
-  .tool {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 2.75rem;
-    padding: 0.4rem 0.7rem;
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-    font-weight: 680;
-    cursor: pointer;
-  }
-  .tool:hover:not(:disabled) {
-    background: var(--surface-toned);
-    color: var(--ink);
-  }
-  .tool:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-  .tool svg, .draw svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .stage {
-    --seat-font: clamp(0.74rem, calc(100cqi / var(--cols, 6) * 0.155), 1.4rem);
+    --seat-font: clamp(0.74rem, calc(100cqi / var(--cols, 6) * 0.155), 1.45rem);
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: clamp(0.85rem, 2.4vw, 1.4rem);
+    gap: clamp(0.9rem, 2.4vw, 1.5rem);
     container-type: inline-size;
-    padding: clamp(1rem, 3vw, 1.75rem) clamp(0.75rem, 2.6vw, 1.75rem);
-    background:
-      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
-      color-mix(in srgb, var(--surface-toned) 55%, var(--surface));
+    padding: clamp(1rem, 3vw, 1.8rem) clamp(0.75rem, 2.6vw, 2rem) clamp(1.2rem, 3vw, 2rem);
+    background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 16px 16px, var(--stage);
   }
   .print-title {
     display: none;
   }
   .front {
     align-self: center;
-    width: min(46%, 20rem);
-    padding: 0.32rem 1rem;
-    border-radius: 999px;
-    background: var(--action);
-    color: var(--on-action);
+    width: min(48%, 22rem);
+    padding: 0.35rem 1rem 0.3rem;
+    border-radius: 0.35rem 0.35rem 0.2rem 0.2rem;
+    background: var(--board);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 3px 0 var(--tray), 0 6px 12px -6px rgb(0 0 0 / 0.35);
+    color: var(--board-ink);
     font-size: var(--t-xs);
-    font-weight: 720;
-    letter-spacing: 0.32em;
+    font-weight: 700;
+    letter-spacing: 0.4em;
     text-align: center;
-    text-indent: 0.32em;
+    text-indent: 0.4em;
   }
   .stage[data-view='teacher'] .front {
     order: 2;
@@ -824,14 +1193,14 @@ const views = ['student', 'teacher'] as const
   .room {
     display: flex;
     flex-direction: column;
-    gap: clamp(0.4rem, 1.6cqi, 0.85rem);
+    gap: clamp(0.5rem, 1.8cqi, 1rem);
   }
   .stage[data-view='teacher'] .room {
     flex-direction: column-reverse;
   }
   .room :global(.desk-row) {
     display: flex;
-    gap: clamp(0.5rem, 2.4cqi, 1.6rem);
+    gap: clamp(0.5rem, 2.6cqi, 1.8rem);
   }
   .stage[data-view='teacher'] .room :global(.desk-row),
   .stage[data-view='teacher'] .room :global(.desk) {
@@ -841,11 +1210,29 @@ const views = ['student', 'teacher'] as const
     display: flex;
     flex: var(--size) 1 0;
     min-width: 0;
+    margin-bottom: 3px;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--line) 85%, var(--ink-soft));
-    border-radius: clamp(0.45rem, 1.2cqi, 0.8rem);
-    background: var(--surface);
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent);
+    border-radius: clamp(0.4rem, 1.1cqi, 0.75rem);
+    background: var(--desk);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--desk-edge) 80%, transparent),
+      0 3px 0 var(--desk-edge),
+      0 8px 16px -10px rgb(0 0 0 / 0.35);
+  }
+  .room :global(.desk[data-waiting]) {
+    box-shadow: 0 0 0 2px var(--wood), 0 3px 0 var(--desk-edge), 0 0 22px -2px color-mix(in srgb, var(--wood) 60%, transparent);
+  }
+  .room :global(.desk[data-pair]) {
+    animation: pair-glow 1.6s ease-out;
+  }
+  @keyframes pair-glow {
+    0% {
+      box-shadow: 0 0 0 3px var(--wood), 0 3px 0 var(--desk-edge), 0 0 36px 4px color-mix(in srgb, var(--wood) 70%, transparent);
+      transform: scale(1.03);
+    }
+    35% {
+      transform: scale(1);
+    }
   }
   .room :global(.seat) {
     position: relative;
@@ -853,7 +1240,7 @@ const views = ['student', 'teacher'] as const
     place-items: center;
     flex: 1 1 0;
     min-width: 0;
-    min-height: calc(var(--seat-font) * 3.1);
+    min-height: calc(var(--seat-font) * 3.2);
     padding: 0.55em 0.3em 0.35em;
     border: 0;
     background: transparent;
@@ -864,63 +1251,61 @@ const views = ['student', 'teacher'] as const
     transition: background-color 140ms ease, box-shadow 140ms ease;
   }
   .room :global(.seat + .seat) {
-    border-inline-start: 1px solid var(--line);
+    border-inline-start: 1px solid var(--desk-line);
   }
   .stage[data-view='teacher'] .room :global(.seat + .seat) {
     border-inline-start: 0;
-    border-inline-end: 1px solid var(--line);
+    border-inline-end: 1px solid var(--desk-line);
   }
   .room :global(.seat:hover) {
-    background: var(--surface-toned);
+    background: color-mix(in srgb, var(--desk) 90%, var(--ink-faint));
   }
   .room :global(.seat:focus-visible) {
     outline: none;
     box-shadow: inset 0 0 0 2px var(--focus);
   }
   .room :global(.seat[data-selected]) {
-    background: color-mix(in srgb, var(--link) 12%, var(--surface));
+    background: color-mix(in srgb, var(--focus) 12%, var(--desk));
     box-shadow: inset 0 0 0 2px var(--focus);
   }
   .room :global(.seat[data-locked]) {
-    background: color-mix(in srgb, var(--link) 15%, var(--surface));
+    background: color-mix(in srgb, var(--wood) 14%, var(--desk));
   }
   .room :global(.seat[data-off]) {
-    background:
-      repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--line) 70%, transparent) 7px 8px),
-      var(--surface-toned);
+    background: repeating-linear-gradient(135deg, transparent 0 7px, var(--desk-line) 7px 8px), var(--surface-toned);
   }
   .room :global(.seat-name) {
     display: block;
     max-width: 100%;
     overflow: hidden;
-    font-weight: 730;
-    letter-spacing: -0.02em;
+    font-weight: 750;
+    letter-spacing: -0.03em;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .room :global(.seat-name.big) {
-    font-size: 1.2em;
+    font-size: 1.25em;
     font-variant-numeric: tabular-nums;
   }
   .room :global(.seat-no) {
     position: absolute;
-    top: 0.3em;
-    left: 0.45em;
-    color: var(--ink-soft);
-    font-size: 0.6em;
+    top: 0.32em;
+    left: 0.5em;
+    color: var(--ink-faint);
+    font-size: 0.58em;
     font-weight: 650;
     font-variant-numeric: tabular-nums;
   }
   .room :global(.seat-lock) {
     position: absolute;
-    top: 0.32em;
-    right: 0.4em;
-    width: 0.72em;
-    height: 0.72em;
-    color: var(--link);
+    top: 0.34em;
+    right: 0.42em;
+    width: 0.7em;
+    height: 0.7em;
+    color: var(--wood-deep);
   }
   .room :global(.seat[data-rolling] .seat-name) {
-    color: var(--ink-soft);
+    color: var(--ink-faint);
   }
   .room :global(.seat[data-settled] .seat-name) {
     animation: settle 340ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
@@ -931,41 +1316,222 @@ const views = ['student', 'teacher'] as const
       transform: translateY(0.25em) scale(0.92);
     }
   }
+  .room :global(.seat[data-covered]) {
+    background: repeating-linear-gradient(-45deg, var(--back-a) 0 6px, var(--back-b) 6px 12px);
+    cursor: default;
+  }
+  .room :global(.seat[data-covered] > *) {
+    visibility: hidden;
+  }
+  .room :global(.seat[data-covered]::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.5em;
+    height: 1.5em;
+    background: var(--back-glyph);
+    -webkit-mask: var(--chair) center / contain no-repeat;
+    mask: var(--chair) center / contain no-repeat;
+  }
+  .room :global(.seat[data-spot]) {
+    z-index: 2;
+    box-shadow: inset 0 0 0 2px var(--wood), 0 0 0 2px var(--wood), 0 0 28px 6px color-mix(in srgb, var(--wood) 55%, transparent);
+  }
+  .room :global(.seat[data-flip] > *) {
+    animation: flip-in 520ms cubic-bezier(0.2, 0.8, 0.3, 1.2);
+  }
+  @keyframes flip-in {
+    0% {
+      opacity: 0;
+      transform: rotateX(80deg) scale(0.8);
+    }
+    60% {
+      opacity: 1;
+    }
+  }
+  .stage :global(.show-layer) {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .stage :global(.show-dim) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at var(--spot-x) var(--spot-y), transparent calc(var(--spot-r) * 0.72), var(--dim) var(--spot-r));
+    transition: opacity 260ms ease, --spot-x 150ms ease-out, --spot-y 150ms ease-out, --spot-r 150ms ease-out;
+  }
+  .stage :global(.show-layer[data-dim] .show-dim) {
+    opacity: 1;
+  }
+  .stage :global(.show-confetti) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .stage :global(.show-reel) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    min-width: min(26rem, 72%);
+    padding: clamp(1.1rem, 3.5cqi, 2.2rem) clamp(1.4rem, 5cqi, 3.5rem);
+    border-radius: 1.4rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 30px 80px -20px rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+    transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .stage :global(.show-reel[data-open]) {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  .stage :global(.show-caption) {
+    color: var(--wood-deep);
+    font-size: clamp(0.9rem, 2.4cqi, 1.3rem);
+    font-weight: 750;
+  }
+  :global([data-theme='dark']) .stage :global(.show-caption) {
+    color: var(--wood);
+  }
+  .stage :global(.show-caption:empty) {
+    display: none;
+  }
+  .stage :global(.show-name) {
+    font-size: clamp(2.2rem, 9cqi, 6.5rem);
+    font-weight: 850;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .stage :global(.show-reel[data-speed='fast'] .show-name) {
+    color: var(--ink-faint);
+    filter: blur(1.5px);
+  }
+  .stage :global(.show-reel[data-speed='mid'] .show-name) {
+    color: var(--ink-soft);
+    filter: blur(0.5px);
+  }
+  .stage :global(.show-reel[data-speed='stop'] .show-name) {
+    animation: jolt 260ms ease-out;
+  }
+  .stage :global(.show-reel[data-speed='landed']) {
+    box-shadow: 0 0 0 3px var(--wood), 0 30px 80px -20px rgb(0 0 0 / 0.55), 0 0 60px 0 color-mix(in srgb, var(--wood) 45%, transparent);
+  }
+  .stage :global(.show-reel[data-speed='landed'] .show-name) {
+    animation: land 520ms cubic-bezier(0.2, 0.9, 0.3, 1.5);
+  }
+  @keyframes jolt {
+    30% {
+      transform: translateY(0.06em);
+    }
+  }
+  @keyframes land {
+    0% {
+      transform: scale(0.82);
+    }
+    55% {
+      transform: scale(1.08);
+    }
+  }
 
-  .foot-text {
+  .foot-left {
+    display: grid;
+    gap: 0.2rem;
     flex: 1 1 14rem;
     min-width: 0;
   }
+  .foot-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
   .summary {
-    color: var(--ink-soft);
+    display: flex;
+    gap: 1.1rem;
+    color: var(--ink-faint);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+  .summary :global(b) {
+    margin-left: 0.3rem;
+    color: var(--ink);
+    font-weight: 780;
+  }
+  .hint {
+    color: var(--wood-deep);
+    font-size: var(--t-sm);
+    font-weight: 650;
+  }
+  :global([data-theme='dark']) .hint {
+    color: var(--accent);
+  }
+  .selection-tip {
+    margin-right: 0.3rem;
+    color: var(--ink-faint);
     font-size: var(--t-sm);
   }
   .selection {
-    display: grid;
-    gap: 0.4rem;
-    font-size: var(--t-sm);
-  }
-  .selection strong {
-    margin-inline-end: 0.35rem;
-  }
-  .selection-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    align-items: center;
+    gap: 0.4rem;
   }
-  .selection-actions .btn {
-    min-height: 2.4rem;
-    padding-block: 0.4rem;
+  .selection strong {
+    margin-right: 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 780;
+  }
+  .show-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .progress {
+    margin-right: 0.5rem;
+    color: var(--ink-faint);
+    font-weight: 650;
+  }
+  .progress strong {
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  .progress span::before {
+    content: ' / ';
+  }
+  .reveal-mode {
+    width: 10.5rem;
   }
   .draw {
-    min-width: 10rem;
-    min-height: 3.1rem;
-    font-size: 1.02rem;
+    min-width: 9.5rem;
+    min-height: 3rem;
+    padding-inline: 1.3rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
   }
-  .chart-report {
-    margin-top: 0.6rem;
-    padding-inline: 0.25rem;
-    font-size: var(--t-sm);
+  .draw-icon {
+    display: inline-flex;
+  }
+  .draw :global(.ico) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .draw[data-ready] {
+    animation: ready 1.8s ease-in-out infinite;
+  }
+  @keyframes ready {
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
   }
 
   /* 전자칠판에 띄우는 전체 화면 */
@@ -990,8 +1556,8 @@ const views = ['student', 'teacher'] as const
     flex: 1 1 0;
     min-height: 0;
   }
-  .chart:fullscreen .chart-bar, .chart:fullscreen .chart-foot {
-    background: var(--surface);
+  .chart:fullscreen .room :global(.seat) {
+    min-height: 0;
   }
 
   @media (max-width: 960px) {
@@ -1002,39 +1568,60 @@ const views = ['student', 'teacher'] as const
       position: static;
     }
   }
-  .icon {
-    display: inline-flex;
-  }
   @media (max-width: 560px) {
-    .tool-label {
-      display: none;
-    }
     .view {
       flex: 1;
     }
-    .draw {
+    .start {
+      padding: 0.75rem;
+    }
+    .start-card {
+      padding: 1.3rem 1.1rem 1rem;
+    }
+    .start-choices {
+      grid-template-columns: 1fr;
+    }
+    .foot-right, .reveal-mode, .draw {
       width: 100%;
     }
-    .separate-form {
-      grid-template-columns: 1fr 1fr;
+  }
+
+  /* 사이트 전체의 '움직임 줄이기' 규칙(global.css)을 배치도 연출에서만 되돌린다.
+     교사가 일부러 고르는 공개 방식이라 Windows 애니메이션 효과를 끈 PC에서도 보여 준다. */
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(.show-dim) {
+      transition-duration: 260ms, 150ms, 150ms, 150ms !important;
     }
-    .separate-form .btn {
-      grid-column: 1 / -1;
+    .stage :global(.show-reel) {
+      transition-duration: 200ms, 260ms !important;
+    }
+    .stage :global(.show-reel .show-name) {
+      animation-duration: 520ms !important;
+    }
+    .stage :global(.show-reel[data-speed='stop'] .show-name) {
+      animation-duration: 260ms !important;
+    }
+    .room :global(.desk[data-pair]) {
+      animation-duration: 1.6s !important;
+    }
+    .room :global(.seat[data-flip] > *) {
+      animation-duration: 520ms !important;
     }
   }
 
   @media print {
+    /* 여백을 0으로 두면 브라우저가 날짜·주소 머리글과 바닥글을 넣지 않는다. 여백은 안쪽 padding으로 준다. */
     @page {
       size: A4 landscape;
-      margin: 12mm;
+      margin: 0;
     }
     :global(.site-header), :global(.site-footer), :global(.skip), :global(.tool-heading),
-    .setup, .chart-bar, .chart-foot, .chart-report {
+    .setup, .chart-bar, .chart-foot, .stage :global(.show-layer) {
       display: none !important;
     }
     .seats-page {
       width: 100%;
-      padding: 0;
+      padding: 12mm 14mm;
     }
     .workspace {
       display: block;
@@ -1049,19 +1636,24 @@ const views = ['student', 'teacher'] as const
     }
     .stage {
       --surface: #fff;
-      --surface-toned: #f2f2f2;
+      --desk: #fff;
+      --desk-edge: #999;
+      --desk-line: #999;
       --ink: #111;
-      --ink-soft: #555;
-      --line: #8a8a8a;
-      --link: #333;
-      --action: #222;
-      --on-action: #fff;
+      --ink-soft: #444;
+      --ink-faint: #666;
+      --board: #222;
+      --board-ink: #fff;
+      --tray: #999;
       --seat-font: clamp(0.7rem, calc(100cqi / var(--cols, 6) * 0.15), 1.35rem);
       padding: 0;
       background: none;
       color: var(--ink);
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
+    }
+    .room :global(.desk) {
+      box-shadow: 0 0 0 1px #888;
     }
     .print-title {
       display: flex;

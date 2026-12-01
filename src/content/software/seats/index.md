@@ -1,0 +1,78 @@
+---
+name: Seat Picker
+name_ko: 자리 뽑기
+tagline: 명렬표로 교실 자리를 뽑고 한 명씩 공개하는 도구
+tagline_en: Seat a class from its list and reveal the seats one by one
+description_en: |-
+  Seat Picker (자리 뽑기) draws a classroom seating chart from an Excel or CSV class list, pasted names or just a number of students. Rules cover boy–girl partners, front-row students, students kept apart and last time's partners.
+
+  Reveal the chart all at once, or one seat at a time: a spotlight sweeps the room and stops on a seat, the names spin and slow down, and partners are announced on their own, with sound and confetti for the classroom display.
+
+  Swap or keep seats, switch between the students' and the teacher's view, go full screen, save an image or print on A4. The same tool runs in the browser without installing. The app interface is in Korean.
+category: classroom
+platforms: [windows, web]
+web: seats
+icon: ./icon.png
+screenshots: [./start.png, ./main.png, ./show.png, ./fullscreen.png]
+screenshot_titles: [처음 화면, 자리 배치, 한 명씩 공개, 전체 화면]
+screenshot_titles_en: [Start screen, Seating chart, One-by-one reveal, Full screen]
+requirements: [Windows 10·11 64비트]
+requirements_en: [Windows 10 or 11, 64-bit]
+order: 3
+releases:
+  - version: 1.0.0
+    date: 2026-12-01
+    channel: stable
+    tag: seats-v1.0.0
+    notes:
+      - 첫 버전
+      - 한 명씩 공개 (스포트라이트, 짝 공개, 효과음)
+      - 남녀 짝, 앞자리, 떨어뜨리기, 지난 짝 피하기
+      - 엑셀·csv 명렬표, 전체 화면, 이미지 저장, 인쇄
+    notes_en:
+      - First release
+      - One-by-one reveal with spotlight, partner reveal and sound
+      - Boy–girl partners, front row, keep apart, avoid last partners
+      - Excel and CSV class lists, full screen, image export, printing
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SeatPicker_1.0.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.0/SeatPicker_1.0.0_x64-setup.exe
+        size: 5618162
+        sha256: e2a01482304d6a3d50d7f63e996f08f07008c1f510dcd2e8341944ef778e863a
+        arch: x64
+      - type: portable
+        filename: SeatPicker_1.0.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.0/SeatPicker_1.0.0_x64.zip
+        size: 4056457
+        sha256: aca4a3d190b8838c11817e7f467c59780e767e147d736279026a954b02268bcc
+        arch: x64
+---
+
+명렬표를 넣으면 조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 가운데에서 명단 넣는 방법을 고르고, 왼쪽 단계를 따라 교실 모양과 조건을 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
+
+### 한 명씩 공개
+
+스포트라이트가 남은 자리를 훑다가 한 자리에 멈추고, 이름이 돌다가 느려지며 정해집니다. 짝은 따로 한 번 더 공개합니다. 다음 단추나 Space로 넘기고, 자동 진행과 모두 공개도 됩니다.
+
+### 조건
+
+- 남녀 짝, 앞자리, 떨어뜨리기, 지난 짝 피하기
+- 자리 고정, 비우기, 두 자리 바꾸기
+
+### 명단
+
+- xlsx, xls, csv 명렬표. 제목 줄, 좌우 두 벌 양식, 학번, 전출 표시를 알아서 읽습니다.
+- 이름을 붙여 넣거나 학생 수만 넣어도 됩니다.
+
+### 설치
+
+1. 설치 파일은 관리자 권한 없이 설치됩니다.
+2. 포터블은 압축을 풀고 `SeatPicker.exe`를 실행합니다.
+3. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
+
+명단과 배치는 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.seats\`
+
+Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
