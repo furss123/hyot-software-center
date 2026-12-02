@@ -35,21 +35,20 @@ const { locale, tools } = Astro.props
               {t(locale, 'home.openWeb')} <span aria-hidden="true">→</span>
             </a>
           )}
+          {/* 카드 아래 정보는 모든 카드에서 한 줄: 플랫폼 … 버전 · 다운로드 수(맨 오른쪽). 날짜는 버전에 마우스를 올리면 보인다. */}
           <div class="facts">
-            <span class="facts-start">
-              <span>{tool.platforms}</span>
-              {tool.downloads ? <DownloadCount count={tool.downloads} locale={locale} /> : null}
-            </span>
+            <span class="platforms">{tool.platforms}</span>
             {tool.release ? (
-              <span class="release num">
+              <span
+                class="version num"
+                title={`${t(locale, 'software.updated')} ${formatDate(tool.release.date, locale)}`}
+              >
                 v{tool.release.version}
-                <time datetime={tool.release.date.toISOString().slice(0, 10)}>
-                  {formatDate(tool.release.date, locale)}
-                </time>
               </span>
             ) : (
               <span>{t(locale, 'home.noInstall')}</span>
             )}
+            {tool.downloads ? <DownloadCount count={tool.downloads} locale={locale} /> : null}
           </div>
         </article>
       </li>
@@ -162,26 +161,32 @@ const { locale, tools } = Astro.props
     color: var(--ink-soft);
     line-height: 1.5;
   }
-  .facts,
-  .facts-start,
-  .release {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.7rem;
-  }
+  /* 줄바꿈 없이 한 줄로 두어 카드마다 높이가 같다. */
   .facts {
-    justify-content: space-between;
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: auto;
     padding-top: 0.7rem;
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
     font-size: var(--t-xs);
     font-weight: 650;
+    white-space: nowrap;
   }
-  /* 줄이 넘쳐 버전이 아랫줄로 내려가도 오른쪽에 둔다. */
-  .release {
-    margin-inline-start: auto;
+  /* 플랫폼이 왼쪽 남는 자리를 차지해 버전과 다운로드 수를 오른쪽으로 민다. 아주 좁으면 말줄임표로 줄인다. */
+  .platforms {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 플랫폼이 셋인 카드(Windows · Android · Web)가 한 줄에 안 들어가는 폭에서는 버전을 뺀다. 모든 카드가 같은 폭이라 함께 빠진다. */
+  @container (max-width: 290px) {
+    .version {
+      display: none;
+    }
   }
   /* 제안 카드는 테두리를 점선으로 두어 도구 카드와 구분한다. */
   .suggest {
