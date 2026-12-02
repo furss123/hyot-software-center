@@ -20,6 +20,29 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.1.1
+    date: 2026-12-02
+    channel: stable
+    tag: jeonggak-v1.1.1
+    notes:
+      - 새 아이콘
+    notes_en:
+      - New icon
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.1.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.1/Jeonggak_1.1.1_x64-setup.exe
+        size: 5362709
+        sha256: fd1e38a5cb95a974d65f04d65111e46466b027e0a0c1ed1ea85baf6f02f6e95d
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.1.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.1/Jeonggak_1.1.1_x64.zip
+        size: 3799444
+        sha256: b8840e1f4c1c30263f19755a6c13197b971ae130c5c967fa369f5fded324b63d
+        arch: x64
   - version: 1.1.0
     date: 2026-12-02
     channel: stable
