@@ -4,9 +4,9 @@ name_ko: 정각
 tagline: 한국 표준시를 초 단위로 크게 띄우는 시험장 시계
 tagline_en: A full-screen exam-room clock showing Korea Standard Time to the second
 description_en: |-
-  Jeonggak (정각) shows Korea Standard Time to the second in large digits for exam rooms and classrooms. It sets itself by NICT's standard time servers, shows how far the PC clock is off, and keeps the screen awake while it runs.
+  Jeonggak (정각) shows Korea Standard Time to the second in large digits for exam rooms and classrooms. Every minute it sets itself by the NTP servers of KRISS, the institute that keeps Korea's national time standard, to within a few milliseconds; where UDP is blocked it falls back to NICT over HTTPS. It shows how far the PC clock is off and keeps the screen awake while it runs.
 
-  Go full screen with F11 or a double-click; the toolbar and the mouse pointer stay hidden until you move the mouse. Size the clock from 10% up to filling the screen, show the date, use AM/PM or 24-hour time, hide the seconds, choose a light or dark look and keep the window on top.
+  Go full screen with F11 or a double-click; the toolbar and the mouse pointer stay hidden until you move the mouse. Size the clock from 10% up to filling the screen, show the date, use 24-hour or AM/PM time, hide the seconds, choose a light or dark look and keep the window on top.
 
   If the network drops, it keeps going on the PC clock and says so, then resets to standard time as soon as it is back. The same clock runs in the browser without installing. The app interface is in Korean.
 category: classroom
@@ -20,6 +20,37 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.1.0
+    date: 2026-12-02
+    channel: stable
+    tag: jeonggak-v1.1.0
+    notes:
+      - 기준 시각을 한국표준과학연구원(KRISS) 표준시로 바꾸고 1분마다 맞춤 (UDP가 막힌 곳은 NICT)
+      - 기본 시간 형식을 24시간으로
+      - 날짜 글자를 2배로
+      - 상태 글자를 더 잘 보이게, 설정의 '화면'을 '테마'로
+      - 화면 쪽에 문제가 생겨도 창이 늘 뜨고 닫히게
+    notes_en:
+      - Time now comes from KRISS, Korea's national time standard, every minute (NICT where UDP is blocked)
+      - 24-hour time by default
+      - The date is twice as large
+      - Easier-to-read status text
+      - The window always opens and closes, even if the page inside has a problem
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.1.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.0/Jeonggak_1.1.0_x64-setup.exe
+        size: 5396609
+        sha256: 9562975aac0150e5faa0e5206ac37f276f22a948d74e3da99b191b958e823ae5
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.0/Jeonggak_1.1.0_x64.zip
+        size: 3816043
+        sha256: 4e0523a8c9c09b013a5f85824a4096e4b5e456c9319c1051de7cf0e01981d9fb
+        arch: x64
   - version: 1.0.0
     date: 2026-12-02
     channel: stable
@@ -51,7 +82,7 @@ releases:
         arch: x64
 ---
 
-시험장과 교실 화면에 한국 표준시를 초 단위로 크게 띄웁니다. 켜면 NICT 표준시 서버에 시각을 맞추고, 이 PC 시계가 몇 초 빠르거나 느린지 설정에서 보여 줍니다. [웹 버전](/ko/clock/)과 같은 시계를 설치해서 씁니다.
+시험장과 교실 화면에 한국 표준시를 초 단위로 크게 띄웁니다. 대한민국 표준시를 만드는 한국표준과학연구원(KRISS)의 시간 서버에 1분마다 맞추고(오차 몇 ms), 이 PC 시계가 얼마나 빠르거나 느린지 설정에서 보여 줍니다. 학교·기관 망에서 KRISS 서버(UDP)가 막혀 있으면 NICT 표준시(HTTPS)로 맞춥니다. [웹 버전](/ko/clock/)은 NICT 표준시를 씁니다.
 
 ### 시험 중에
 
@@ -63,7 +94,7 @@ releases:
 ### 크기와 설정
 
 - 크기는 10%부터 화면에 꽉 차는 크기까지. 아래 − + 단추, Ctrl+휠, 설정의 막대로 바꿉니다.
-- 초 표시, 오전·오후 또는 24시간, 날짜 표시, 밝게·어둡게
+- 초 표시, 24시간 또는 오전·오후, 날짜 표시, 밝게·어둡게
 - 항상 위에 표시, 시작할 때 전체 화면
 
 | 키 | 동작 |
