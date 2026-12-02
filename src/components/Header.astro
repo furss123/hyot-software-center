@@ -59,6 +59,14 @@ const altLocale = otherLocale(locale)
   const button = document.querySelector<HTMLButtonElement>('.site-header .theme')
   const root = document.documentElement
   button?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+  // 휴대폰에서 메뉴가 옆으로 넘칠 때 지금 페이지의 메뉴가 보이도록 가운데로 옮긴다.
+  const nav = document.querySelector<HTMLElement>('.site-header nav')
+  const current = nav?.querySelector<HTMLElement>('.current')
+  if (nav && current && nav.scrollWidth > nav.clientWidth) {
+    const navBox = nav.getBoundingClientRect()
+    const itemBox = current.getBoundingClientRect()
+    nav.scrollLeft += itemBox.left + itemBox.width / 2 - (navBox.left + navBox.width / 2)
+  }
   button?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
     root.dataset.theme = next
@@ -136,21 +144,29 @@ const altLocale = otherLocale(locale)
   :global([data-theme='dark']) .theme-icon {
     transform: rotate(155deg);
   }
-  @media (max-width: 720px) {
+  /* 로고·메뉴·버튼이 한 줄에 들어가지 않는 폭(영어 메뉴 기준 약 900px)부터 메뉴를 둘째 줄로 내린다. */
+  @media (max-width: 960px) {
     .bar {
       grid-template-columns: 1fr auto;
       padding-top: 0.55rem;
       gap: 0.25rem;
     }
+    /* 메뉴가 두 줄로 넘어가지 않게 한 줄로 두고, 좁은 화면에서는 옆으로 밀어 본다. */
     nav {
       grid-area: 2 / 1 / 3 / -1;
-      flex-wrap: wrap;
-      gap: 0.15rem 0.3rem;
+      gap: 0.15rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 0.25rem var(--gutter);
       border-top: 1px solid var(--line);
-      padding-block: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar {
+      display: none;
     }
     nav a {
-      padding-inline: 0.45rem;
+      flex: none;
+      padding-inline: 0.5rem;
     }
     .tools {
       grid-area: 1 / 2;

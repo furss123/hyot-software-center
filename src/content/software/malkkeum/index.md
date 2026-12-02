@@ -1,5 +1,6 @@
 ---
-name: 말끔
+name: Malkkeum
+name_ko: 말끔
 tagline: 포맷하지 않고 Windows를 처음 설치한 상태처럼 정리하는 도구
 tagline_en: Reset Windows to a freshly installed state without reformatting
 description_en: |-

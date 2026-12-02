@@ -1,5 +1,6 @@
 ---
-name: 짐싸
+name: Jimssa
+name_ko: 짐싸
 tagline: 자리를 옮길 때 내 파일은 USB로 챙기고 PC의 개인 정보는 삭제하는 도구
 tagline_en: Pack your files onto a USB drive and wipe your traces before handing over a PC
 description_en: |-

@@ -1,5 +1,6 @@
 ---
 // 홈의 "모든 유틸리티" 목록. 도구 하나에 카드 하나, 마지막 칸은 도구 제안 카드.
+// 웹 버전이 있는 도구는 카드 안에 웹 도구를 바로 여는 링크를 함께 둔다.
 import AppIcon from './AppIcon.astro'
 import DownloadCount from './DownloadCount.astro'
 import { t, formatDate, type Locale } from '../lib/i18n'
@@ -18,16 +19,22 @@ const { locale, tools } = Astro.props
   {
     tools.map((tool) => (
       <li>
-        <a class="card" href={tool.href}>
+        {/* 카드 전체가 소개 페이지 링크(제목 링크를 카드 크기로 늘림). 웹 도구는 "바로 쓰기" 링크를 따로 둔다. */}
+        <article class="card">
           <div class="card-heading">
             <AppIcon software={tool.software} src={tool.icon} size={52} />
             <div>
               <p class="category">{tool.category}</p>
-              <h3>{tool.name}</h3>
+              <h3><a class="card-link" href={tool.href}>{tool.name}</a></h3>
             </div>
             <span class="arrow-badge" aria-hidden="true" />
           </div>
           <p class="tagline">{tool.tagline}</p>
+          {tool.web && (
+            <a class="open-web" href={tool.launch} aria-label={`${tool.name} ${t(locale, 'home.openWeb')}`}>
+              {t(locale, 'home.openWeb')} <span aria-hidden="true">→</span>
+            </a>
+          )}
           <div class="facts">
             <span class="facts-start">
               <span>{tool.platforms}</span>
@@ -44,7 +51,7 @@ const { locale, tools } = Astro.props
               <span>{t(locale, 'home.noInstall')}</span>
             )}
           </div>
-        </a>
+        </article>
       </li>
     ))
   }
@@ -80,14 +87,61 @@ const { locale, tools } = Astro.props
     border-radius: var(--radius);
   }
   .card {
+    position: relative;
     background: var(--surface);
     color: var(--ink);
-    text-decoration: none;
     transition: border-color 160ms ease;
   }
-  .card:hover,
-  .card:focus-visible {
+  /* 바로 쓰기 위에 있을 때는 카드(소개 페이지)가 아니라 그 링크만 강조한다. */
+  .card:hover:not(:has(.open-web:hover)),
+  .card:has(.card-link:focus-visible) {
     border-color: var(--link);
+  }
+  .card-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* 제목 링크의 누르는 영역을 카드 전체로 넓힌다. */
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  .card:has(.card-link:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .card:hover:not(:has(.open-web:hover)) .arrow-badge,
+  .card:has(.card-link:focus-visible) .arrow-badge {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+  }
+  /* 웹 도구 바로 쓰기: 카드 링크 위에 올려 따로 누를 수 있게 한다. */
+  .open-web {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    margin-block: -0.2rem -0.35rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--mark);
+    color: var(--mark-ink);
+    font-size: var(--t-sm);
+    font-weight: 720;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+  .open-web:hover {
+    background: color-mix(in srgb, var(--mark) 82%, var(--mark-ink));
   }
   .card-heading {
     display: grid;

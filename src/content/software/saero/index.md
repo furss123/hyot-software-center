@@ -1,5 +1,6 @@
 ---
-name: 새로
+name: Saero
+name_ko: 새로
 tagline: 오래된 드라이버를 찾아 한 번에 업데이트하는 프로그램
 tagline_en: Find outdated drivers and update them all in one click
 description_en: |-

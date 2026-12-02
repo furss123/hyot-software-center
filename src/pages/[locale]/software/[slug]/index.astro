@@ -476,6 +476,26 @@ const jsonLd = {
       aspect-ratio: auto;
     }
   }
+  /* 휴대폰에서는 스크린샷을 세로로 길게 쌓지 않고 옆으로 넘겨 본다. 다음 장이 살짝 보이게 둔다. */
+  @media (max-width: 640px) {
+    .gallery {
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 0 var(--gutter) 0.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .gallery::-webkit-scrollbar {
+      display: none;
+    }
+    .gallery > :global(*) {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
   /* 휴대폰에서는 다운로드 버튼을 같은 폭으로 쌓는다. */
   @media (max-width: 520px) {
     .actions .btn {
