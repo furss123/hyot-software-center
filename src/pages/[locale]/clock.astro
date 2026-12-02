@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ToolHeading from '../../components/ToolHeading.astro'
-import { localeStaticPaths, t, type Locale } from '../../lib/i18n'
+import { localeStaticPaths, path, t, type Locale } from '../../lib/i18n'
 import { webApplication } from '../../lib/seo'
 
 export const getStaticPaths = localeStaticPaths
@@ -24,7 +24,12 @@ const jsonLd = webApplication({
   ads={false}
 >
   <section class="wrap clock-page" aria-labelledby="clock-title" data-clock>
-    <ToolHeading id="clock-title" title={title} description={t(locale, 'clock.description')} />
+    <ToolHeading
+      id="clock-title"
+      title={title}
+      description={t(locale, 'clock.description')}
+      action={{ href: path(locale, 'software/jeonggak'), label: t(locale, 'clock.desktop') }}
+    />
     <div class="clock-panel" data-clock-panel>
       <div class="clock-toolbar" data-controls hidden>
         <div class="clock-meta">
@@ -103,12 +108,14 @@ const jsonLd = webApplication({
     let syncing = false
     let nextSync = 0
     let systemOffset = Date.now() - performance.now()
+    // 첫 연결은 DNS·TLS 때문에 오차 범위가 넓어, 처음 맞춘 뒤 5초 뒤에 한 번 더 맞춘다.
+    let goodSyncs = 0
 
     async function synchronize() {
       syncing = true
       const result = await getClockOffset()
       syncing = false
-      nextSync = performance.now() + (result === undefined ? 120_000 : 900_000)
+      nextSync = performance.now() + (result === undefined ? 120_000 : goodSyncs++ === 0 ? 5_000 : 900_000)
 
       if (result !== undefined) {
         offset = result
