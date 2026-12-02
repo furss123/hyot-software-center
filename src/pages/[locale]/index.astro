@@ -9,6 +9,9 @@ export const getStaticPaths = localeStaticPaths
 
 const locale = Astro.params.locale as Locale
 const tools = await getTools(locale)
+const webTools = tools.filter((tool) => tool.web)
+const desktopTools = tools.filter((tool) => !tool.web)
+const description = t(locale, 'seo.homeDescription')
 // 검색엔진용: 사이트 정보와 도구 목록
 const jsonLd = [
   {
@@ -17,7 +20,7 @@ const jsonLd = [
     name: 'hyot.dev',
     url: absolute(Astro.url.pathname),
     inLanguage: locale,
-    description: t(locale, 'site.description'),
+    description,
     publisher,
   },
   {
@@ -34,9 +37,8 @@ const jsonLd = [
 ]
 ---
 
-<Base locale={locale} title={t(locale, 'seo.home')} jsonLd={jsonLd}>
+<Base locale={locale} title={t(locale, 'seo.home')} description={description} jsonLd={jsonLd}>
   <div class="wrap landing">
-    {/* 첫 화면은 짧게 소개만 하고, 도구 목록이 바로 보이게 한다. */}
     <section class="intro" aria-labelledby="hero-title">
       <h1 id="hero-title">
         {t(locale, 'home.titleFirst')} <span>{t(locale, 'home.titleSecond')}</span>
@@ -44,27 +46,39 @@ const jsonLd = [
       <p>{t(locale, 'home.description')}</p>
     </section>
 
-    <section class="catalog" id="utilities" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">{t(locale, 'home.catalog')}</h2>
-      <ToolIndex locale={locale} tools={tools} />
-    </section>
+    <div class="catalog" id="utilities">
+      {webTools.length > 0 && (
+        <section aria-labelledby="web-title">
+          <h2 id="web-title">{t(locale, 'home.webTools')}</h2>
+          <ToolIndex locale={locale} tools={webTools} kind="web" />
+        </section>
+      )}
+      <section aria-labelledby="desktop-title">
+        <h2 id="desktop-title">{t(locale, 'home.desktopTools')}</h2>
+        <ToolIndex locale={locale} tools={desktopTools} kind="desktop" />
+      </section>
+    </div>
   </div>
 </Base>
 
 <style>
   .landing {
-    padding-top: clamp(1.6rem, 4.5vw, 3.4rem);
+    padding-top: clamp(1rem, 2.65vw, 2.15rem);
   }
   .intro {
-    max-width: 46rem;
+    padding: clamp(1.25rem, 4.2vw, 3rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(115deg, color-mix(in srgb, var(--link) 13%, var(--surface)), var(--surface) 70%);
   }
   h1 {
-    font-size: clamp(2.3rem, 4.9vw, 3.9rem);
-    line-height: 1.08;
-    letter-spacing: -0.07em;
+    font-size: clamp(1.95rem, 4.3vw, 3.45rem);
+    line-height: 1.12;
+    letter-spacing: -0.055em;
   }
   h1:lang(en) {
-    letter-spacing: -0.055em;
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
   }
   /* 두 줄로 넘어가도 뒷부분은 한 덩어리로 내려간다. */
   h1 span {
@@ -72,18 +86,19 @@ const jsonLd = [
     color: var(--link);
   }
   .intro p {
-    max-width: 38em;
-    margin-top: clamp(0.8rem, 1.6vw, 1.15rem);
+    max-width: 46em;
+    margin-top: 0.75rem;
     color: var(--ink-soft);
-    font-size: clamp(0.98rem, 1.4vw, 1.1rem);
-    line-height: 1.6;
+    line-height: 1.55;
   }
   .catalog {
-    margin-top: clamp(2rem, 4.2vw, 3.1rem);
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 3.4rem);
+    margin-top: clamp(1.5rem, 3.3vw, 2.45rem);
     scroll-margin-top: 1.5rem;
   }
   h2 {
-    margin-bottom: 1.12rem;
-    font-size: var(--t-lg);
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
   }
 </style>
