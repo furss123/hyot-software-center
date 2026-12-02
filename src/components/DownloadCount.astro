@@ -1,0 +1,43 @@
+---
+// 다운로드 아이콘 + "12회". 홈 카드와 프로그램 상세 페이지가 함께 쓴다.
+import { formatCount, countLabel } from '../lib/downloads'
+import type { Locale } from '../lib/i18n'
+
+interface Props {
+  count: number
+  locale: Locale
+}
+
+const { count, locale } = Astro.props
+const label = countLabel(count, locale)
+---
+
+<span class="downloads num" title={label}>
+  <svg
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M8 2.25v7.5M4.75 6.5 8 9.75l3.25-3.25M2.75 11v1.25a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5V11" />
+  </svg>
+  <span aria-hidden="true">{formatCount(count, locale)}</span>
+  <span class="sr-only">{label}</span>
+</span>
+
+<style>
+  .downloads {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    white-space: nowrap;
+  }
+  svg {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+</style>

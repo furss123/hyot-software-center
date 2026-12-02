@@ -2,6 +2,9 @@ name: Deploy to GitHub Pages
 
 on:
   workflow_dispatch:
+  # 다운로드 수는 빌드할 때 GitHub에서 받아 오므로 6시간마다 다시 빌드해 숫자를 새로 고친다.
+  schedule:
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
     paths-ignore:
@@ -31,6 +34,9 @@ jobs:
       # 타입·문법 오류가 있으면 배포하지 않는다.
       - run: npm run check
       - run: npm run build
+        env:
+          # 릴리스 다운로드 수를 읽을 때 요청 한도를 피하려고 쓴다. (contents: read 권한)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist

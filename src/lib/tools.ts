@@ -1,5 +1,6 @@
 import { path, categories, platformNames, type Locale } from './i18n'
 import { getSoftware, displayName, tagline, latestAny, pageSlug, type Release, type Software } from './software'
+import { downloadCount } from './downloads'
 
 // 홈 화면의 카드와 첫 화면 바로 가기가 함께 쓰는 도구 목록.
 // 웹 버전이 있는 도구(모아결 PDF, 오늘 학교, 자리 뽑기, 정각=시험용 시계)는 web 필드로 웹 도구와 이어진다.
@@ -19,10 +20,14 @@ export type Tool = {
   /** software가 없을 때 쓰는 아이콘 주소 */
   icon?: string
   release?: Release
+  /** GitHub Releases 누적 다운로드 수. 모르면 undefined */
+  downloads?: number
 }
 
 export async function getTools(locale: Locale): Promise<Tool[]> {
-  const programs = (await getSoftware()).map((software): Tool => {
+  const items = await getSoftware()
+  const counts = await Promise.all(items.map(downloadCount))
+  const programs = items.map((software, i): Tool => {
     const detail = path(locale, `software/${pageSlug(software)}`)
     return {
       key: software.id,
@@ -35,6 +40,7 @@ export async function getTools(locale: Locale): Promise<Tool[]> {
       web: Boolean(software.data.web),
       software,
       release: latestAny(software),
+      downloads: counts[i],
     }
   })
   // 설치 없이 바로 쓸 수 있는 도구를 앞에 둔다. 휴대폰으로 들어온 사람도 맨 위에서 바로 쓸 수 있게.

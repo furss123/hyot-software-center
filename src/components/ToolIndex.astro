@@ -1,6 +1,7 @@
 ---
 // 홈의 "모든 유틸리티" 목록. 도구 하나에 카드 하나, 마지막 칸은 도구 제안 카드.
 import AppIcon from './AppIcon.astro'
+import DownloadCount from './DownloadCount.astro'
 import { t, formatDate, type Locale } from '../lib/i18n'
 import { contact } from '../lib/site'
 import type { Tool } from '../lib/tools'
@@ -28,7 +29,10 @@ const { locale, tools } = Astro.props
           </div>
           <p class="tagline">{tool.tagline}</p>
           <div class="facts">
-            <span>{tool.platforms}</span>
+            <span class="facts-start">
+              <span>{tool.platforms}</span>
+              {tool.downloads ? <DownloadCount count={tool.downloads} locale={locale} /> : null}
+            </span>
             {tool.release ? (
               <span class="release num">
                 v{tool.release.version}
@@ -105,6 +109,7 @@ const { locale, tools } = Astro.props
     line-height: 1.5;
   }
   .facts,
+  .facts-start,
   .release {
     display: flex;
     flex-wrap: wrap;
@@ -119,6 +124,10 @@ const { locale, tools } = Astro.props
     color: var(--ink-soft);
     font-size: var(--t-xs);
     font-weight: 650;
+  }
+  /* 줄이 넘쳐 버전이 아랫줄로 내려가도 오른쪽에 둔다. */
+  .release {
+    margin-inline-start: auto;
   }
   /* 제안 카드는 테두리를 점선으로 두어 도구 카드와 구분한다. */
   .suggest {

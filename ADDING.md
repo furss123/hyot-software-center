@@ -32,6 +32,9 @@ gh release create <이름>-v1.2.3 파일.zip --title "<이름> 1.2.3" --notes-fi
 
 `--latest=false`는 "오늘 학교"가 Latest 릴리스로 남게 합니다. 오늘 학교 릴리스만 Latest로 둡니다.
 
+홈 카드와 상세 페이지의 다운로드 수는 `releases:`에 적은 태그(`tag`, 다운로드 주소)의 GitHub Releases 다운로드 수를 더한 값입니다.
+빌드할 때 받아 오며, 배포 워크플로가 6시간마다 다시 빌드해 숫자를 새로 고칩니다.
+
 ## 로컬에서 미리 보기
 
 ```bash

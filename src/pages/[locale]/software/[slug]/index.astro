@@ -4,6 +4,8 @@ import Base from '../../../../layouts/Base.astro'
 import AppIcon from '../../../../components/AppIcon.astro'
 import SoftwareCover from '../../../../components/SoftwareCover.astro'
 import SoftwareScreenshot from '../../../../components/SoftwareScreenshot.astro'
+import DownloadCount from '../../../../components/DownloadCount.astro'
+import { downloadCount, formatCount } from '../../../../lib/downloads'
 import {
   t,
   path,
@@ -64,6 +66,8 @@ const assetLabel = (asset: (typeof assets)[number]) =>
     ? (korean ? 'Android용 다운로드' : 'Download for Android')
     : (korean ? asset.label : asset.label_en) ?? assetNames[asset.type][locale]
 const downloadInfo = [current && `v${current.version}`, primary?.arch, formatSize(primary?.size)].filter(Boolean)
+// GitHub Releases 누적 다운로드 수(빌드 시점). 모르거나 0이면 표시하지 않는다.
+const downloads = await downloadCount(software)
 const shotTitles = (!korean && data.screenshot_titles_en) || data.screenshot_titles
 // 표지가 없으면 첫 스크린샷을 보여 주고, 스크린샷은 잘리지 않게 액자 모양으로 넣는다.
 const heroImage = data.cover ?? data.screenshots[0]
@@ -137,7 +141,14 @@ const jsonLd = {
             ))
           }
         </div>
-        {primary && downloadInfo.length > 0 && <p class="download-info num">{downloadInfo.join(' · ')}</p>}
+        {
+          primary && (downloadInfo.length > 0 || downloads) && (
+            <p class="download-info num">
+              {downloadInfo.length > 0 && <span>{downloadInfo.join(' · ')}</span>}
+              {downloads ? <DownloadCount count={downloads} locale={locale} /> : null}
+            </p>
+          )
+        }
         {
           beta && stable && beta.date > stable.date && beta.downloads[0] && (
             <a class="beta" href={beta.downloads[0].url}>{t(locale, 'software.beta')} v{beta.version}</a>
@@ -218,6 +229,14 @@ const jsonLd = {
                 </div>
               </>
             )
+          }
+          {
+            downloads ? (
+              <div>
+                <dt>{t(locale, 'software.downloads')}</dt>
+                <dd class="num">{formatCount(downloads, locale)}</dd>
+              </div>
+            ) : null
           }
           <div>
             <dt>{t(locale, 'software.platform')}</dt>
@@ -322,6 +341,10 @@ const jsonLd = {
     font-size: var(--t-sm);
   }
   .download-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
     color: var(--ink-soft);
   }
   .beta {
