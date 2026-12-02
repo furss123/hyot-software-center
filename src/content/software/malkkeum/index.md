@@ -19,6 +19,27 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.1.0
+    date: 2026-12-02
+    channel: stable
+    tag: malkkeum-v1.1.0
+    notes:
+      - 정리를 시작하면 제거 창이 뜨지 않습니다. 끝날 때까지 누를 것이 없습니다.
+      - 자동 제거를 지원하지 않거나, 실패하거나, 창을 띄우고 멈춘 프로그램은 강제로 지웁니다. 설치 폴더, 앱 목록 등록, 바로 가기, 서비스, 자동 실행까지 지웁니다.
+      - Chrome, Office, Visual Studio, MSI로 설치된 프로그램도 창 없이 지웁니다.
+      - 강제로 지울 때도 드라이버, 공용 폴더, 남길 프로그램이 함께 쓰는 폴더, 브라우저 사용자 데이터는 건드리지 않습니다.
+    notes_en:
+      - Cleanup no longer opens uninstall windows. Nothing to click until it finishes.
+      - Programs without a silent uninstaller, or whose uninstaller fails or stops at a window, are force-removed, including the install folder, the Apps list entry, shortcuts, services and startup entries.
+      - Chrome, Office, Visual Studio and MSI-installed programs are also removed without windows.
+      - Forced removal never touches drivers, shared folders, folders used by programs you keep, or browser user data.
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.1.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.1.0/Malkkeum-1.1.0-win-x64.zip
+        size: 43978809
+        sha256: 213784e7878bd94ee7bc9daf35be051ee9c166ac55ded0ad3414be321cb7202b
+        arch: x64
   - version: 1.0.2
     date: 2026-11-30
     channel: stable
@@ -100,6 +121,7 @@ releases:
 - 보안·네트워크 프로그램의 체크를 풀면 학교 인터넷이나 업무 사이트를 쓰지 못할 수 있다고 알려 줍니다.
 - 남길 프로그램이 설치된 폴더, 숨김 파일, 백신의 랜섬웨어 감시용 파일은 지우지 않습니다.
 - 같은 회사 프로그램 하나만 지울 때도 남길 프로그램이 함께 쓰는 데이터 폴더는 남깁니다.
+- 프로그램을 강제로 지울 때도 드라이버, 공용 폴더, 브라우저 사용자 데이터는 건드리지 않습니다.
 - 처리한 내용은 `%LOCALAPPDATA%\Malkkeum\기록` 폴더에 남습니다.
 
 ### 설치와 실행
@@ -107,7 +129,7 @@ releases:
 1. 다운로드한 ZIP의 압축을 풀고 **Malkkeum.exe**를 실행합니다. 따로 설치할 것은 없습니다.
 2. 관리자 권한을 묻는 창에서 **예**를 누릅니다.
 3. 삭제한 파일은 휴지통에 남지 않습니다. **필요한 파일은 먼저 USB에 옮긴 뒤** 시작하세요. 자리를 옮기며 파일을 챙길 때는 [짐싸](/ko/software/jimssa/)를 함께 쓰면 편합니다.
-4. 자동 제거를 지원하지 않는 프로그램은 제거 창이 뜹니다. 처음에 그 창만 눌러 주면 나머지는 자동으로 진행됩니다.
+4. 시작하면 끝날 때까지 누를 것이 없습니다. 제거 창은 뜨지 않고, 자동 제거를 지원하지 않는 프로그램은 강제로 지웁니다.
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다. 백신이 실행을 막으면 예외로 등록한 뒤 다시 실행합니다.
 
