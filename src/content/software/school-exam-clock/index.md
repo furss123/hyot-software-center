@@ -1,0 +1,84 @@
+---
+name: School Exam Clock
+name_ko: 학교 시험용 시계
+tagline: 표준시 시계 옆에 지금 교시·과목과 남은 시간을 크게 띄우는 시험용 시계
+tagline_en: An exam clock that shows the current period, subject and time left next to Korea Standard Time
+description_en: |-
+  School Exam Clock puts two large panels on the classroom screen: the date and Korea Standard Time on the left, and on the right the current period, subject and exam time with a countdown to the end. During breaks it counts down to the next period, the last minutes turn red, and after the last exam of the day it shows the next exam day's full timetable.
+
+  Enter the timetable by filling in the yellow cells of an Excel template (dates across the top, subjects below), by pasting a table copied from Excel, or by typing it in. The clock sets itself by the KRISS time servers every 30 seconds (NICT over HTTPS where UDP is blocked), keeps the screen awake and starts in full screen. The app interface is in Korean.
+category: classroom
+platforms: [windows]
+icon: ./icon.png
+screenshots: [./main.png, ./warn.png, ./tomorrow.png, ./timetable.png, ./settings.png]
+screenshot_titles: [시험 중, 끝나기 전 빨간색, 시험 끝 · 내일 시간표, 시간표 넣기, 설정]
+screenshot_titles_en: [During an exam, Last minutes in red, After the exams · tomorrow's timetable, Entering the timetable, Settings]
+requirements: [Windows 10·11 64비트]
+requirements_en: [Windows 10 or 11, 64-bit]
+order: 3.6
+releases:
+  - version: 1.0.0
+    date: 2026-12-03
+    channel: stable
+    tag: school-exam-clock-v1.0.0
+    notes:
+      - 첫 버전
+      - 표준시 시계 옆에 지금 교시·과목·시각과 종료까지 남은 시간
+      - 엑셀 양식 · 붙여 넣기로 시험 시간표 넣기
+      - 시험이 끝나면 다음 시험 날 시간표
+    notes_en:
+      - First release
+      - Current period, subject, exam time and the time left, next to Korea Standard Time
+      - Enter the timetable with an Excel template or by pasting a table
+      - After the day's exams, the next exam day's timetable
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SchoolExamClock_1.0.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.0/SchoolExamClock_1.0.0_x64-setup.exe
+        size: 5435866
+        sha256: 0cecb618942518b8f18da3b13f55383178d5018fb1c42dd102f39e2ca1c3ed3e
+        arch: x64
+      - type: portable
+        filename: SchoolExamClock_1.0.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.0/SchoolExamClock_1.0.0_x64.zip
+        size: 3896894
+        sha256: f28ec4133c8bffe1d946059811a4cfca6d5730161131e2ed1e15fcc9aa6fde97
+        arch: x64
+---
+
+시험 보는 교실 화면에 두 칸을 크게 띄웁니다. 왼쪽은 날짜와 한국 표준시, 오른쪽은 지금 교시·과목·시험 시각과 종료까지 남은 시간입니다. 시계는 한국표준과학연구원(KRISS) 시간 서버에 30초마다 맞춥니다. 학교·기관 망에서 KRISS 서버(UDP)가 막혀 있으면 NICT 표준시(HTTPS)로 맞춥니다.
+
+### 시험 중에
+
+- 시험 중에는 '종료까지', 쉬는 시간에는 다음 교시 '시작까지' 남은 시간이 나옵니다.
+- 끝나기 몇 분 전부터 남은 시간이 빨간색으로 바뀝니다(끔·3분·5분·10분).
+- 그날 시험이 끝나면 다음 시험 날의 1교시부터 마지막 교시까지 시간표를 보여 줍니다.
+- 시작할 때 전체 화면으로 열립니다. 아래 막대와 마우스 커서는 마우스를 움직일 때만 보입니다.
+- 켜 두는 동안 화면이 꺼지지 않게 막고, 인터넷이 끊기면 PC 시간으로 계속 갑니다.
+
+### 시간표 넣기
+
+1. 아래 막대의 **시간표** → **양식 받기**를 누르면 엑셀 양식이 열립니다.
+2. 노란 칸만 채웁니다. 맨 윗줄에 날짜(`12/7`), 그 아래에 과목. 시험이 없는 칸은 비워 둡니다.
+3. 저장(Ctrl+S)하고 프로그램으로 돌아와 **이 파일 불러오기**를 누릅니다.
+
+엑셀에서 시간표 표를 복사해 붙여 넣거나, 엑셀 파일을 창에 끌어 놓아도 됩니다. 학교에서 쓰는 고사 시간표처럼 '1교시(08:40~09:30)'로 적힌 표도 읽습니다. 시간표 창에서 바로 적거나 고칠 수도 있습니다.
+
+| 키 | 동작 |
+|---|---|
+| F11, 두 번 클릭 | 전체 화면 |
+| Esc | 전체 화면 닫기 |
+| Ctrl E | 시간표 |
+| Ctrl , | 설정 |
+
+### 설치
+
+1. 설치 파일은 관리자 권한 없이 설치됩니다.
+2. 포터블은 압축을 풀고 `SchoolExamClock.exe`를 실행합니다.
+3. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
+
+시간표와 설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.schoolexamclock\`
+
+Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
