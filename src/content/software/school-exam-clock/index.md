@@ -17,6 +17,29 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.6
 releases:
+  - version: 1.0.1
+    date: 2026-12-03
+    channel: stable
+    tag: school-exam-clock-v1.0.1
+    notes:
+      - 다음 시험 시간표에서 긴 과목 이름이 잘리지 않게
+    notes_en:
+      - Long subject names in the next exam day's timetable are no longer cut off
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SchoolExamClock_1.0.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.1/SchoolExamClock_1.0.1_x64-setup.exe
+        size: 5435686
+        sha256: 8a7a287d7daddf7e09425d438d57a29f9ad09e138cba19161ef3f3ba4df435bd
+        arch: x64
+      - type: portable
+        filename: SchoolExamClock_1.0.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.1/SchoolExamClock_1.0.1_x64.zip
+        size: 3897188
+        sha256: c93c54cf9495f6a21e190a1387b6cc0b57d787da8ad7e3082dfe670813bccfde
+        arch: x64
   - version: 1.0.0
     date: 2026-12-03
     channel: stable
