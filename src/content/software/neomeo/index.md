@@ -1,0 +1,91 @@
+---
+name: Neomeo
+name_ko: 너머
+tagline: 내 PC 두 대를 ID와 비밀번호로 이어서 원격으로 조종
+tagline_en: Remote-control your own PCs with an ID and a password
+description_en: |-
+  Neomeo (너머) lets you control one of your own PCs from another, for example your home PC from work and back. Install it on both, then connect with the other PC's 9-digit ID and password. The screen, sound, mouse, keyboard and copied text all go through.
+
+  Choose 60 or 30 fps, the bitrate and the resolution you receive. From the remote window you can switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
+
+  A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. The lock screen and UAC prompts cannot be controlled. The app interface is in Korean.
+category: system
+platforms: [windows]
+icon: ./icon.png
+screenshots: [./connect.png, ./remote.png, ./host.png, ./settings.png]
+screenshot_titles: [연결, 원격 화면, 이 PC 공유, 설정]
+screenshot_titles_en: [Connect, Remote window, Share this PC, Settings]
+requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
+requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
+order: 10
+releases:
+  - version: 1.2.0
+    date: 2026-12-07
+    channel: stable
+    tag: neomeo-v1.2.0
+    notes:
+      - 첫 공개 버전
+      - ID와 비밀번호로 연결, 화면·소리·마우스·키보드·클립보드
+      - 60/30fps, 화질, 받는 해상도는 보는 쪽에서 정함
+      - 원격 창에서 모니터 바꾸기, 상대 PC 해상도 바꾸기
+      - 끊기면 자동으로 다시 연결, 상대 PC가 잠기면 알림
+    notes_en:
+      - First public release
+      - Connect with an ID and a password; screen, sound, mouse, keyboard and clipboard
+      - 60/30 fps, quality and received resolution are chosen by the viewing PC
+      - Switch monitors and change the remote PC's resolution from the remote window
+      - Reconnects by itself; tells you when the remote PC is locked
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.2.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.2.0/Neomeo_1.2.0_x64-setup.exe
+        size: 94450771
+        sha256: f840c046c9e4005c9bd0b13b90b840905c702f4d8bf817c67809265e2df61a08
+        arch: x64
+---
+
+집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에 모두 설치하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자를 보냅니다.
+
+### 연결하기
+
+1. 조종받을 PC에서 **이 PC 공유**를 켜 두고 ID와 비밀번호를 확인합니다. Windows를 켜면 트레이에서 조용히 시작해서 늘 연결을 받을 수 있습니다.
+2. 다른 PC에서 **연결**에 ID와 비밀번호를 넣습니다. 비밀번호를 저장해 두면 다음부터는 최근 연결에서 한 번에 들어갑니다.
+3. 최근 연결에 상대 PC가 지금 켜져 있는지 표시됩니다.
+
+### 원격 창
+
+- 위쪽 막대(화면 맨 위로 마우스를 가져가면 내려옴): 전체 화면, 게임 마우스(마우스를 창에 가둠), 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계
+- **화면** 메뉴: 60/30fps, 보낼 모니터, 상대 PC 해상도. 바꾼 해상도는 연결을 끝내면 원래대로 돌아갑니다.
+- 연결되면 내 마우스 커서는 숨고 상대 PC 커서만 보입니다.
+- 연결이 끊기면 90초 동안 자동으로 다시 연결합니다.
+
+| 키 | 동작 |
+|---|---|
+| Ctrl+Alt+Shift+F | 전체 화면 |
+| Ctrl+Alt+Shift+M | 게임 마우스 (풀기: Esc) |
+| Ctrl+Alt+Shift+S | 통계 |
+| Ctrl+Alt+Shift+Q | 연결 끊기 |
+
+### 설정
+
+- 원격 화면: 초당 프레임(60/30), 화질(최대 비트레이트), 받는 해상도. 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
+- 이 PC 공유: 공유할 화면, 소리 보내기
+- 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
+
+### 알아 둘 점
+
+- 두 PC를 이어 주는 신호만 공개 PeerJS 서버를 거치고, 화면과 입력은 두 PC가 직접 주고받습니다(암호화).
+- 중계 서버가 없어서 회사·학교 방화벽처럼 직접 연결이 막힌 네트워크에서는 연결되지 않을 수 있습니다.
+- 잠금 화면, 로그인 화면, 관리자 권한 확인(UAC) 창은 조종할 수 없습니다.
+- 비밀번호가 5번 틀리면 1분 동안 연결을 막습니다.
+
+### 설치
+
+1. 설치 파일은 관리자 권한 없이 설치됩니다.
+2. 처음 실행하면 이 PC의 ID와 비밀번호가 만들어집니다. 비밀번호는 **이 PC 공유**에서 바꿀 수 있습니다.
+
+설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`
+
+Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
