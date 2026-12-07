@@ -8,7 +8,7 @@ description_en: |-
 
   Choose 60 or 30 fps, the bitrate and the resolution you receive. From the remote window you can switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
 
-  A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. The lock screen and UAC prompts cannot be controlled. The app interface is in Korean.
+  A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,25 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.3.0
+    date: 2026-12-08
+    channel: stable
+    tag: neomeo-v1.3.0
+    notes:
+      - 상대 PC에서 너머 창을 최소화하면 조종이 멈추던 문제 고침
+      - 잠금 화면 풀기 추가. 상대 PC가 잠겨 있으면 원격 창에서 Windows 비밀번호나 PIN을 넣어 풂
+    notes_en:
+      - Fixed control freezing after minimizing the Neomeo window on the remote PC
+      - Added lock screen unlock. When the remote PC is locked, type its Windows password or PIN in the remote window
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.3.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.3.0/Neomeo_1.3.0_x64-setup.exe
+        size: 94563225
+        sha256: 7f6b63349771b693fa4bdd40f329d565dfa3f07625b5fe6b468f2e38ed7dc4b0
+        arch: x64
   - version: 1.2.0
     date: 2026-12-07
     channel: stable
@@ -71,19 +90,31 @@ releases:
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 화질(최대 비트레이트), 받는 해상도. 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기
+- 이 PC 공유: 공유할 화면, 소리 보내기, 잠금 화면 풀기
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
+
+### 잠금 화면 풀기
+
+상대 PC가 잠겨 있어도 Windows 비밀번호나 PIN으로 풀 수 있습니다.
+
+1. 조종받을 PC에서 **설정 → 이 PC 공유 → 잠금 화면 풀기**를 켭니다. 이때 관리자 권한을 한 번 묻습니다.
+2. **시험**을 누르고 비밀번호나 PIN을 넣으면 이 PC를 잠갔다가 잠시 뒤 풀어 봅니다.
+3. 원격 창에서 상대 PC가 잠기면 비밀번호 칸이 나옵니다. 여기에 넣은 글자는 잠금 화면에만 들어갑니다.
+
+- 비밀번호가 5번 틀리면 5분 동안 풀기를 막습니다.
+- 로그인할 때 Ctrl+Alt+Del을 눌러야 하는 PC는 풀지 못할 수 있습니다.
+- 관리자 권한 확인(UAC) 창이 떠 있을 때는 입력하지 않습니다.
 
 ### 알아 둘 점
 
 - 두 PC를 이어 주는 신호만 공개 PeerJS 서버를 거치고, 화면과 입력은 두 PC가 직접 주고받습니다(암호화).
 - 중계 서버가 없어서 회사·학교 방화벽처럼 직접 연결이 막힌 네트워크에서는 연결되지 않을 수 있습니다.
-- 잠금 화면, 로그인 화면, 관리자 권한 확인(UAC) 창은 조종할 수 없습니다.
+- 잠금 화면, 로그인 화면, 관리자 권한 확인(UAC) 창은 보이지 않고 조종할 수 없습니다.
 - 비밀번호가 5번 틀리면 1분 동안 연결을 막습니다.
 
 ### 설치
 
-1. 설치 파일은 관리자 권한 없이 설치됩니다.
+1. 설치 파일은 관리자 권한 없이 설치됩니다. 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다.
 2. 처음 실행하면 이 PC의 ID와 비밀번호가 만들어집니다. 비밀번호는 **이 PC 공유**에서 바꿀 수 있습니다.
 
 설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`
