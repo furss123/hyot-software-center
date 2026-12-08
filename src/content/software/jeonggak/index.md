@@ -20,6 +20,33 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.1.2
+    date: 2026-12-08
+    channel: stable
+    tag: jeonggak-v1.1.2
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+      - 시험 화면에는 띄우지 않고 설정 창에서만 알림
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+      - Update notices appear only in Settings, never on the clock screen
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.1.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.2/Jeonggak_1.1.2_x64-setup.exe
+        size: 5383321
+        sha256: 27aaa8658aae686c4d5495f950574c135a12c73d5c2182f8adfd745dbf7781c0
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.1.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.2/Jeonggak_1.1.2_x64.zip
+        size: 3819513
+        sha256: ef249957a8c0f2a9998d9eb48dadd0d525118164ba299607b1aa838d8396748b
+        arch: x64
   - version: 1.1.1
     date: 2026-12-02
     channel: stable

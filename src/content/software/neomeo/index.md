@@ -21,6 +21,25 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.5.2
+    date: 2026-12-08
+    channel: stable
+    tag: neomeo-v1.5.2
+    notes:
+      - 새 버전 설치 파일을 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 설치하고 다시 열리며, [나중에]를 누르면 프로그램을 끌 때 설치됨
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+    notes_en:
+      - The new installer now downloads in the background. Click Restart to install and reopen right away, or Later to install when you quit the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.5.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.5.2/Neomeo_1.5.2_x64-setup.exe
+        size: 94650829
+        sha256: 131b23f3ec7f8b822175f258bab41f2b43014113a5905211e7340aed7752a674
+        arch: x64
   - version: 1.5.1
     date: 2026-12-08
     channel: stable

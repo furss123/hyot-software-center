@@ -19,6 +19,41 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.1.7
+    date: 2026-12-08
+    channel: stable
+    tag: chaebi-v2.1.7
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+      - 설치 없이 쓰는 포터블(zip) 파일 추가
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+      - Added a portable zip that runs without installing
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.1.7_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.7/Chaebi_2.1.7_x64-setup.exe
+        size: 5144997
+        sha256: a4eb7bbbc89e002cd1101556d4778c366449e43a0fb8b117bab9846964657d42
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.1.7_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.7/Chaebi_2.1.7_x64-offline-setup.exe
+        size: 301955353
+        sha256: d995cf1347b66e86b641a3dc8d70b93d98f836537dc1fb53c1ea6dc836d2f4e7
+        arch: x64
+      - type: portable
+        filename: Chaebi_2.1.7_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.1.7/Chaebi_2.1.7_x64.zip
+        size: 3631782
+        sha256: 552775e18bef090541cac6d6d55341533c288f289c6f3e083ad8951c1f55bac2
+        arch: x64
   - version: 2.1.6
     date: 2026-12-01
     channel: stable

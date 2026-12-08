@@ -21,6 +21,23 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.6
+    date: 2026-12-08
+    channel: stable
+    tag: primetune-v1.0.6
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.6_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.6/PrimeTune_1.0.6_x64.zip
+        size: 41675165
+        sha256: 346284f9651bb3b2dc0c831d529c150378bf2a58a58443e74daec5b710e09cdf
+        arch: x64
   - version: 1.0.5
     date: 2026-11-30
     channel: stable

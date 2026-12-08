@@ -19,6 +19,23 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.1.1
+    date: 2026-12-08
+    channel: stable
+    tag: malkkeum-v1.1.1
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.1.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.1.1/Malkkeum-1.1.1-win-x64.zip
+        size: 43988163
+        sha256: db4d8d161cdd00534a2a6f3e5e171130038d611b7dfdc7c2b58986a7b35b9196
+        arch: x64
   - version: 1.1.0
     date: 2026-12-02
     channel: stable

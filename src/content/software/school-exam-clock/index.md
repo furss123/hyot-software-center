@@ -17,6 +17,33 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.6
 releases:
+  - version: 1.0.2
+    date: 2026-12-08
+    channel: stable
+    tag: school-exam-clock-v1.0.2
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+      - 시험 화면에는 띄우지 않고 설정 창에서만 알림
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+      - Update notices appear only in Settings, never on the exam screen
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SchoolExamClock_1.0.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.2/SchoolExamClock_1.0.2_x64-setup.exe
+        size: 5455194
+        sha256: 0ecc64d52768696872784adfc8af416fa649595921697ea5446b6edc2f4e0b0e
+        arch: x64
+      - type: portable
+        filename: SchoolExamClock_1.0.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.2/SchoolExamClock_1.0.2_x64.zip
+        size: 3914819
+        sha256: 6469374efad3c1592406c16afde007d094fb0695424cf63cb1d5ce637cba1de4
+        arch: x64
   - version: 1.0.1
     date: 2026-12-03
     channel: stable

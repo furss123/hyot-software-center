@@ -21,6 +21,23 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.1.4
+    date: 2026-12-08
+    channel: stable
+    tag: chaja-v1.1.4
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+    downloads:
+      - type: portable
+        filename: Chaja-1.1.4-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.4/Chaja-1.1.4-win-x64.zip
+        size: 270117
+        sha256: 6ca318b3edcc65c1ba561dc11df3f4f6f427d63281ae334309a11baa6d9d2821
+        arch: x64
   - version: 1.1.3
     date: 2026-11-30
     channel: stable

@@ -20,6 +20,33 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.0.2
+    date: 2026-12-08
+    channel: stable
+    tag: seats-v1.0.2
+    notes:
+      - 새 버전이 나오면 뒤에서 미리 받아 두고 알려 줌. [다시 시작]을 누르면 바로 바뀌고, [나중에]를 누르면 프로그램을 닫을 때 바뀜
+      - "'일주일 동안 보지 않기'를 체크하면 7일 동안 알리지 않음"
+      - 자리를 뽑는 동안에는 알리지 않음
+    notes_en:
+      - New versions now download in the background. Click Restart to update right away, or Later to update when you close the app
+      - Check "Don't show for a week" to pause update notices for 7 days
+      - No update notices while seats are being drawn
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: SeatPicker_1.0.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.2/SeatPicker_1.0.2_x64-setup.exe
+        size: 5639116
+        sha256: 6832a580d61502f92465e74f9beb29dd2922512e249ffc0c11c850c7d4b6eacf
+        arch: x64
+      - type: portable
+        filename: SeatPicker_1.0.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.0.2/SeatPicker_1.0.2_x64.zip
+        size: 4073136
+        sha256: 22cb783fa4cf5a4420b38b0f625f16d6a43b4b47cd2fee6016c1b1a9bf54fd6f
+        arch: x64
   - version: 1.0.1
     date: 2026-12-01
     channel: stable
