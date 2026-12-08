@@ -8,7 +8,7 @@ description_en: |-
 
   The mouse cursor is drawn on your PC, so it follows without delay; the remote PC's own cursor is hidden while you control it.
 
-  Choose 60 or 30 fps, the bitrate and the resolution you receive. From the remote window you can switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
+  The received resolution is automatic by default: when the remote PC gets busy or the network slows down, it drops the resolution to keep the delay low and raises it again once things settle. You can also pick the resolution, 60 or 30 fps and the bitrate yourself, in settings or from the remote window. From the remote window you can also switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
 
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
 category: system
@@ -21,6 +21,27 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.5.0
+    date: 2026-12-08
+    channel: stable
+    tag: neomeo-v1.5.0
+    notes:
+      - 받는 해상도에 '자동' 추가(기본값). 상대 PC가 바쁘거나 네트워크가 느려져 지연이 늘면 해상도를 알아서 낮추고, 괜찮아지면 다시 올림
+      - 원격 창이 작으면 창 크기에 맞춰 받아서 인코딩 지연을 줄임
+      - 원격 창 위쪽 '화면' 메뉴에서 받는 해상도·초당 프레임·최대 전송량을 바로 바꿀 수 있음
+    notes_en:
+      - Added Auto for the received resolution (now the default). When the remote PC gets busy or the network slows down, the resolution drops, then goes back up once things settle
+      - When the remote window is small, the screen is sent at a size that fits it, so encoding takes less time
+      - Change the received resolution, fps and maximum bitrate from the Screen menu at the top of the remote window
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.5.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.5.0/Neomeo_1.5.0_x64-setup.exe
+        size: 94646300
+        sha256: 3cca8a8ceb67dc8199201e9409509bdb7617d6c1c2962bab1f0267a7435419fb
+        arch: x64
   - version: 1.4.0
     date: 2026-12-08
     channel: stable
@@ -101,7 +122,8 @@ releases:
 ### 원격 창
 
 - 위쪽 막대(화면 맨 위로 마우스를 가져가면 내려옴): 전체 화면, 게임 마우스(마우스를 창에 가둠), 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계
-- **화면** 메뉴: 60/30fps, 보낼 모니터, 상대 PC 해상도. 바꾼 해상도는 연결을 끝내면 원래대로 돌아갑니다.
+- **화면** 메뉴: 받는 해상도(자동·원본·1440p·1080p·720p), 60/30fps, 최대 전송량, 보낼 모니터, 상대 PC 해상도. 바꾼 상대 PC 해상도는 연결을 끝내면 원래대로 돌아갑니다.
+- 받는 해상도는 기본이 **자동**입니다. 상대 PC가 바쁘거나 네트워크가 느려져 지연이 늘면 해상도를 낮추고, 괜찮아지면 다시 올립니다. 원격 창이 작으면 창 크기에 맞춰 받습니다.
 - 마우스 커서는 내 PC에서 바로 그려서 지연 없이 따라옵니다. 그동안 상대 PC 화면의 커서는 숨겨지고, 연결을 끝내거나 그 PC 앞에서 마우스를 움직이면 다시 보입니다.
 - 게임 마우스를 켜면 커서는 상대 PC 화면에 그려진 것으로 보입니다.
 - 연결이 끊기면 90초 동안 자동으로 다시 연결합니다.
@@ -115,7 +137,7 @@ releases:
 
 ### 설정
 
-- 원격 화면: 초당 프레임(60/30), 화질(최대 비트레이트), 받는 해상도. 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
+- 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
 - 이 PC 공유: 공유할 화면, 소리 보내기, 잠금 화면 풀기
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
 
