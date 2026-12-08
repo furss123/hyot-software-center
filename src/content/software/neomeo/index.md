@@ -21,6 +21,23 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.5.1
+    date: 2026-12-08
+    channel: stable
+    tag: neomeo-v1.5.1
+    notes:
+      - 상대 PC에 스피커나 이어폰이 없을 때 '띡띡' 소리가 들리던 문제 고침. 이제 소리를 보내지 않고, 원격 창에서 소리를 켜면 이유를 알려 줌
+    notes_en:
+      - Fixed a repeating beep when the remote PC has no speakers or headphones. No sound is sent now, and the remote window tells you why when you turn sound on
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.5.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.5.1/Neomeo_1.5.1_x64-setup.exe
+        size: 94646600
+        sha256: 93edb149768f0ffe2fdb004811ecfdbde023bac578ec7c6beeb92eb8fb1928be
+        arch: x64
   - version: 1.5.0
     date: 2026-12-08
     channel: stable
