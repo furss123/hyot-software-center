@@ -6,9 +6,9 @@ tagline_en: A desktop calendar with events, to-dos, D-Days and notes in one wind
 description_en: |-
   Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar.
 
-  Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and a note can be detached into its own window that stays on top.
+  Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light or dark theme and three text sizes, and drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light or dark theme, three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,47 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.2.0
+    date: 2026-12-08
+    channel: stable
+    tag: chaebi-v2.2.0
+    notes:
+      - Windows를 시작할 때 창이 마지막 위치·크기로 뜨도록 보강. 모니터 구성마다 따로 기억하고, 보조 모니터가 늦게 켜져도 원래 자리로 옮김
+      - 메모 탭을 끌어 순서를 바꾸고, 메모 칸 밖으로 끌어내면 놓은 자리에 메모 창이 열림
+      - "맨 위 시계는 시각을 왼쪽에, 날짜를 '12월 8일 (화)'처럼 같은 크기로 오른쪽에 표시. 월 이동은 가운데로 옮기고 월 제목을 누르면 오늘로 감"
+      - 설정 추가 - 시계(24시간/오전·오후, 초 표시), 한 주의 시작(일요일/월요일), 음력 날짜 표시
+      - 전체 글자 크기를 읽기 편하게 다듬음
+      - 처음 설치하면 Windows 시작할 때 자동 실행이 켜짐 (설정에서 끌 수 있음)
+    notes_en:
+      - The window now reliably opens at its last position and size when Windows starts. Positions are remembered per monitor setup, and the window moves back if a second monitor turns on late
+      - Drag note tabs to reorder them, or drag a tab out of the notes panel to open it in its own window where you drop it
+      - The clock shows the time on the left and the date, such as "12월 8일 (화)", at the same size on the right. Month navigation is centered, and clicking the month title goes back to today
+      - New settings - 24-hour or AM/PM clock, show seconds, week starts on Sunday or Monday, lunar dates
+      - Text sizes across the app are tuned for easier reading
+      - Start with Windows is turned on for new installs (you can turn it off in Settings)
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.2.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.2.0/Chaebi_2.2.0_x64-setup.exe
+        size: 5153188
+        sha256: de4d9e8fa1a6b055883d42d1fa3bad933e5d2938fdfdb520d3d86bee1d6c739c
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.2.0_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.2.0/Chaebi_2.2.0_x64-offline-setup.exe
+        size: 301964298
+        sha256: 446a893f424071f0a810ad48f086e8db053c5b99cddffbc4c32e213a617b936c
+        arch: x64
+      - type: portable
+        filename: Chaebi_2.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.2.0/Chaebi_2.2.0_x64.zip
+        size: 3649505
+        sha256: 961d01a83e4ad6d85fbc9766df43673d00f226e242b70d0ac73da64f8ecd9193
+        arch: x64
   - version: 2.1.7
     date: 2026-12-08
     channel: stable
@@ -257,13 +298,14 @@ releases:
 ### 메모
 
 - 탭을 여러 개 만들 수 있고, 화면 캡처를 붙여 넣을 수 있습니다.
-- 메모를 별도 창으로 떼어 내 화면 어디에나 두고, 항상 맨 위에 고정할 수 있습니다. 다시 실행하면 같은 자리에 열립니다.
+- 탭을 끌어 순서를 바꿉니다. 메모 칸 밖으로 끌어내면 놓은 자리에 별도 창으로 열리고, 항상 맨 위에 고정할 수 있습니다. 다시 실행하면 같은 자리에 열립니다.
 
 ### 화면
 
 - 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
-- 창 위치와 크기를 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
+- 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크 테마와 글자 크기 3단계를 고를 수 있습니다.
+- 시계는 24시간·오전/오후 표기와 초 표시를, 달력은 한 주의 시작 요일(일요일·월요일)과 음력 날짜 표시를 설정에서 고릅니다.
 
 ### 데이터
 
@@ -274,7 +316,7 @@ releases:
 ### 설치와 실행
 
 1. 설치 파일을 실행해 설치합니다. 시작 메뉴에는 **채비**로 추가됩니다. WebView2 런타임이 없는 PC에서는 설치 프로그램이 WebView2부터 설치합니다 (인터넷 연결 없이도 설치됩니다).
-2. Windows 시작할 때 자동으로 실행하려면 설정에서 **자동 실행**을 켭니다.
+2. 처음 설치하면 Windows를 시작할 때 자동으로 실행됩니다. 원하지 않으면 설정에서 **자동 실행**을 끕니다.
 3. 이전 버전(1.x, 또는 'HyoT Calendar'라는 이름의 2.1.1 이하)을 쓰고 있었다면 그대로 설치합니다. 예전 설치본은 자동으로 정리하고, 기존 일정과 메모, 자동 실행 설정을 그대로 이어서 씁니다.
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
