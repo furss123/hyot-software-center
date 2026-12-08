@@ -6,6 +6,8 @@ tagline_en: Remote-control your own PCs with an ID and a password
 description_en: |-
   Neomeo (너머) lets you control one of your own PCs from another, for example your home PC from work and back. Install it on both, then connect with the other PC's 9-digit ID and password. The screen, sound, mouse, keyboard and copied text all go through.
 
+  The mouse cursor is drawn on your PC, so it follows without delay; the remote PC's own cursor is hidden while you control it.
+
   Choose 60 or 30 fps, the bitrate and the resolution you receive. From the remote window you can switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
 
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
@@ -19,6 +21,29 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.4.0
+    date: 2026-12-08
+    channel: stable
+    tag: neomeo-v1.4.0
+    notes:
+      - 마우스 커서를 내 PC에서 바로 그려서 움직임이 바로 따라옴
+      - 받은 화면을 바로 그리고 상대 PC 화면 변화를 더 자주 확인해서 화면 지연을 줄임
+      - 창을 끌거나 스크롤할 때처럼 화면이 크게 바뀔 때 덜 밀림
+      - 화면 인코딩을 지연이 적은 방식으로 고정
+    notes_en:
+      - The mouse cursor is drawn on your PC, so it follows without delay
+      - Lower screen delay. Received frames are drawn right away and the remote screen is checked more often
+      - Less lag when the screen changes a lot, such as dragging windows or scrolling
+      - Screen encoding is fixed to the lower-latency method
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.4.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.4.0/Neomeo_1.4.0_x64-setup.exe
+        size: 94644351
+        sha256: 90212f170a601b4d9ababbc694d92228cdd3e0b0923dbacfe126be1ec79a1066
+        arch: x64
   - version: 1.3.0
     date: 2026-12-08
     channel: stable
@@ -77,7 +102,8 @@ releases:
 
 - 위쪽 막대(화면 맨 위로 마우스를 가져가면 내려옴): 전체 화면, 게임 마우스(마우스를 창에 가둠), 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계
 - **화면** 메뉴: 60/30fps, 보낼 모니터, 상대 PC 해상도. 바꾼 해상도는 연결을 끝내면 원래대로 돌아갑니다.
-- 연결되면 내 마우스 커서는 숨고 상대 PC 커서만 보입니다.
+- 마우스 커서는 내 PC에서 바로 그려서 지연 없이 따라옵니다. 그동안 상대 PC 화면의 커서는 숨겨지고, 연결을 끝내거나 그 PC 앞에서 마우스를 움직이면 다시 보입니다.
+- 게임 마우스를 켜면 커서는 상대 PC 화면에 그려진 것으로 보입니다.
 - 연결이 끊기면 90초 동안 자동으로 다시 연결합니다.
 
 | 키 | 동작 |
