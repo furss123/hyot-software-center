@@ -21,6 +21,23 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.5.3
+    date: 2026-12-09
+    channel: stable
+    tag: neomeo-v1.5.3
+    notes:
+      - 연결된 상태에서 상대 PC에 이어폰이나 스피커를 꽂거나 빼면 몇 초 안에 소리를 켜거나 끔. 출력 장치가 없을 때 '띡띡' 소리가 나지 않게 더 확실히 막음
+    notes_en:
+      - Plugging in or removing headphones or speakers on the remote PC now turns sound on or off within a few seconds, and the beep with no audio output is blocked more reliably
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.5.3_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.5.3/Neomeo_1.5.3_x64-setup.exe
+        size: 94650737
+        sha256: 5795eceb33ed53d4636b9b39657a83c6955396b4ffa1cfcb7770946c2c18f607
+        arch: x64
   - version: 1.5.2
     date: 2026-12-08
     channel: stable
