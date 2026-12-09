@@ -8,7 +8,9 @@ description_en: |-
 
   The mouse cursor is drawn on your PC, so it follows without delay; the remote PC's own cursor is hidden while you control it.
 
-  The received resolution is automatic by default: when the remote PC gets busy or the network slows down, it drops the resolution to keep the delay low and raises it again once things settle. You can also pick the resolution, 60 or 30 fps and the bitrate yourself, in settings or from the remote window. From the remote window you can also switch monitors, change the remote PC's resolution (it goes back when you disconnect), send keys such as Alt+Tab, and lock the mouse to the window for games. If the connection drops it reconnects by itself.
+  The received resolution is automatic by default: when the remote PC gets busy or the network slows down, it drops the resolution to keep the delay low and raises it again once things settle. You can also pick the resolution, 60 or 30 fps and the bitrate yourself, in settings or from the remote window. If the connection drops it reconnects by itself.
+
+  The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
 
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
 category: system
@@ -21,6 +23,25 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.6.0
+    date: 2026-12-09
+    channel: stable
+    tag: neomeo-v1.6.0
+    notes:
+      - 원격 창 위쪽 막대 대신 작은 메뉴 버튼을 둠. 누르면 메뉴가 열리고, 끌어서 원하는 곳으로 옮길 수 있음
+      - 몰입 모드 추가. Win 키, Alt+Tab, Alt+F4 같은 키를 내 PC가 아니라 상대 PC로 보내고, 마우스가 원격 창 밖으로 나가지 않게 할 수 있음. Ctrl+Shift+I로 켜고 끔
+    notes_en:
+      - The top bar in the remote window is replaced by a small menu button. Click it to open the menu, or drag it anywhere
+      - Added immersive mode. Keys such as the Windows key, Alt+Tab and Alt+F4 go to the remote PC instead of yours, and the cursor can be kept inside the remote window. Toggle it with Ctrl+Shift+I
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.6.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.6.0/Neomeo_1.6.0_x64-setup.exe
+        size: 94656697
+        sha256: e091ee8b16dbc77cfb08cb0d53462cc93e1070d96bb527423016be21e91be714
+        arch: x64
   - version: 1.5.3
     date: 2026-12-09
     channel: stable
@@ -174,7 +195,9 @@ releases:
 
 ### 원격 창
 
-- 위쪽 막대(화면 맨 위로 마우스를 가져가면 내려옴): 전체 화면, 게임 마우스(마우스를 창에 가둠), 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계
+- 위쪽 가운데의 작은 아이콘을 누르면 메뉴가 열립니다. 아이콘은 끌어서 원하는 곳에 둘 수 있고, 다음에도 그 자리에 나옵니다.
+- 메뉴: 전체 화면, 게임 마우스(마우스를 창에 가둠), 몰입 모드, 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계, 끊기
+- **몰입 모드**: '키보드'를 고르면 Win 키, Alt+Tab, Alt+F4 같은 키도 내 PC가 아니라 상대 PC로 갑니다. '마우스'를 고르면 커서가 원격 창 밖으로 나가지 않습니다. 원격 창이 맨 앞에 있을 때만 적용되고, Ctrl+Alt+Del은 보낼 수 없습니다.
 - **화면** 메뉴: 받는 해상도(자동·원본·1440p·1080p·720p), 60/30fps, 최대 전송량, 보낼 모니터, 상대 PC 해상도. 바꾼 상대 PC 해상도는 연결을 끝내면 원래대로 돌아갑니다.
 - 받는 해상도는 기본이 **자동**입니다. 상대 PC가 바쁘거나 네트워크가 느려져 지연이 늘면 해상도를 낮추고, 괜찮아지면 다시 올립니다. 원격 창이 작으면 창 크기에 맞춰 받습니다.
 - 마우스 커서는 내 PC에서 바로 그려서 지연 없이 따라옵니다. 그동안 상대 PC 화면의 커서는 숨겨지고, 연결을 끝내거나 그 PC 앞에서 마우스를 움직이면 다시 보입니다.
@@ -184,7 +207,8 @@ releases:
 | 키 | 동작 |
 |---|---|
 | Ctrl+Alt+Shift+F | 전체 화면 |
-| Ctrl+Alt+Shift+M | 게임 마우스 (풀기: Esc) |
+| Ctrl+Alt+Shift+M | 게임 마우스 (풀기: Esc, 몰입 모드 키보드일 때는 Ctrl+Alt+Shift+M) |
+| Ctrl+Shift+I | 몰입 모드 켜기·끄기 |
 | Ctrl+Alt+Shift+S | 통계 |
 | Ctrl+Alt+Shift+Q | 연결 끊기 |
 
