@@ -57,7 +57,7 @@ const detailsLabel = t(locale, 'home.details')
     display: grid;
   }
   .web {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(.65rem, 1.4vw, 1rem);
   }
   .tool-index li { min-width: 0; }
@@ -97,7 +97,7 @@ const detailsLabel = t(locale, 'home.details')
     text-decoration-color: color-mix(in srgb, var(--ink-soft) 50%, transparent);
   }
   .detail-link:hover { color: var(--link); }
-  .desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.75rem); }
+  .desktop { grid-template-columns: minmax(0, 1fr); }
   .desktop li { border-top: 1px solid var(--line); }
   .desktop-entry {
     display: grid;
@@ -105,7 +105,7 @@ const detailsLabel = t(locale, 'home.details')
     align-items: center;
     height: 100%;
     gap: 1rem;
-    padding: 1.3rem .1rem;
+    padding: 1rem .1rem;
   }
   .desktop-entry h3 { font-size: 1.125rem; }
   .desktop-entry p { margin-top: .27rem; }
