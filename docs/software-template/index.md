@@ -27,8 +27,8 @@ releases:                       # 새 버전은 맨 위에 추가
     notes:
       - 첫 공개 버전
     downloads:
-      - type: installer         # installer | portable | msi | apk | store | other
-        url: https://github.com/furss123/hyosample/releases/download/v1.0.0/HyoSample_1.0.0_x64-setup.exe
+      - type: portable          # portable | apk | store | other (installer·msi는 사이트에 안 보이고 업데이트 확인 파일에만 들어감)
+        url: https://github.com/furss123/hyosample/releases/download/v1.0.0/HyoSample_1.0.0_x64.zip
         size: 3104000           # 바이트 수(숫자) 또는 "3 MB" 같은 글자
         sha256: ""              # 선택
 ---

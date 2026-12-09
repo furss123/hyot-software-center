@@ -4,7 +4,7 @@ name_ko: 너머
 tagline: 내 PC 두 대를 ID와 비밀번호로 이어서 원격으로 조종
 tagline_en: Remote-control your own PCs with an ID and a password
 description_en: |-
-  Neomeo (너머) lets you control one of your own PCs from another, for example your home PC from work and back. Install it on both, then connect with the other PC's 9-digit ID and password. The screen, sound, mouse, keyboard and copied text all go through.
+  Neomeo (너머) lets you control one of your own PCs from another, for example your home PC from work and back. Run it on both, then connect with the other PC's 9-digit ID and password. The screen, sound, mouse, keyboard and copied text all go through.
 
   The mouse cursor is drawn on your PC, so it follows without delay; the remote PC's own cursor is hidden while you control it.
 
@@ -21,8 +21,8 @@ icon: ./icon.png
 screenshots: [./connect.png, ./remote.png, ./host.png, ./settings.png]
 screenshot_titles: [연결, 원격 화면, 이 PC 공유, 설정]
 screenshot_titles_en: [Connect, Remote window, Share this PC, Settings]
-requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
-requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
+requirements: [Windows 10·11 64비트, 양쪽 PC에서 실행]
+requirements_en: [Windows 10 or 11, 64-bit, Running on both PCs]
 order: 10
 releases:
   - version: 1.7.0
@@ -43,6 +43,12 @@ releases:
         url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.7.0/Neomeo_1.7.0_x64-setup.exe
         size: 94670430
         sha256: 790a049c12ada10236d1fb2725735733ce946937bb1cc0771d8bdfc9b0e74621
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.7.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.7.0/Neomeo_1.7.0_x64.zip
+        size: 134275294
+        sha256: 64d2f43501f5b7c407b699788a6ee15442dfb97e9b8a1fd92c0ad484ce464b87
         arch: x64
   - version: 1.6.0
     date: 2026-12-09
@@ -206,7 +212,7 @@ releases:
         arch: x64
 ---
 
-집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에 모두 설치하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자를 보냅니다.
+집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에서 모두 실행하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자를 보냅니다.
 
 ### 연결하기
 
@@ -266,9 +272,9 @@ releases:
 - 잠금 화면, 로그인 화면, 관리자 권한 확인(UAC) 창은 보이지 않고 조종할 수 없습니다.
 - 비밀번호가 5번 틀리면 1분 동안 연결을 막습니다.
 
-### 설치
+### 설치와 실행
 
-1. 설치 파일은 관리자 권한 없이 설치됩니다. 관리자 권한 창 조종이나 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다.
+1. 다운로드한 ZIP의 압축을 풀고 **Neomeo** 폴더 안의 **Neomeo.exe**를 실행합니다. 따로 설치할 것은 없고, 관리자 권한 창 조종이나 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다. 압축은 계속 둘 폴더(예: 문서)에 풀어 두세요.
 2. 처음 실행하면 이 PC의 ID와 비밀번호가 만들어집니다. 비밀번호는 **이 PC 공유**에서 바꿀 수 있습니다.
 
 설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`

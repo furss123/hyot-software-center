@@ -123,11 +123,10 @@ releases:
 | Ctrl E | 시간표 |
 | Ctrl , | 설정 |
 
-### 설치
+### 설치와 실행
 
-1. 설치 파일은 관리자 권한 없이 설치됩니다.
-2. 포터블은 압축을 풀고 `SchoolExamClock.exe`를 실행합니다.
-3. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
+1. 다운로드한 ZIP의 압축을 풀고 **SchoolExamClock.exe**를 실행합니다. 따로 설치할 것은 없습니다.
+2. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
 
 시간표와 설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.schoolexamclock\`
 

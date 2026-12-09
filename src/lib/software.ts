@@ -18,6 +18,15 @@ export const latestRelease = (s: Software, channel: 'stable' | 'beta' = 'stable'
 
 export const latestAny = (s: Software) => latestRelease(s) ?? sortedReleases(s)[0]
 
+/**
+ * 사이트에서 내려받게 하는 파일. 설치 파일(.exe·.msi)은 서명이 없어 브라우저와 백신이 다운로드·실행을
+ * 막는 일이 많아서 보여 주지 않고, 압축을 풀면 바로 실행되는 ZIP(과 APK 등)만 보여 준다.
+ * 설치 파일 항목은 releases에 그대로 둔다: 이미 설치해 쓰는 Electron 앱(너머, 오늘 학교 위젯)은
+ * /updates/<폴더>.json의 설치 파일로 자동 업데이트한다.
+ */
+export const siteDownloads = (release: Release | undefined) =>
+  (release?.downloads ?? []).filter((asset) => asset.type !== 'installer' && asset.type !== 'msi')
+
 /** 소개 페이지 주소에 쓰는 이름. 업데이트 확인 주소는 바꿀 수 없어 폴더 이름(id)과 따로 둔다. */
 export const pageSlug = (s: Software) => s.data.page_slug ?? s.id
 

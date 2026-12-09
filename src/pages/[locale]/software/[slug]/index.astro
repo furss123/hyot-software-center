@@ -24,6 +24,7 @@ import {
   latestRelease,
   latestAny,
   sortedReleases,
+  siteDownloads,
   pageSlug,
   type Software,
 } from '../../../../lib/software'
@@ -44,8 +45,9 @@ const description = tagline(software, locale)
 const stable = latestRelease(software)
 const beta = latestRelease(software, 'beta')
 const current = stable ?? latestAny(software)
-const assets = current?.downloads ?? []
-const primary = assets.find((asset) => asset.type === 'installer') ?? assets[0]
+const assets = siteDownloads(current)
+const primary = assets[0]
+const betaDownload = siteDownloads(beta)[0]
 const others = assets.filter((asset) => asset !== primary)
 const platforms = data.platforms.map((platform) => platformNames[platform])
 const requirements = locale === 'en' ? data.requirements_en ?? data.requirements : data.requirements
@@ -149,8 +151,8 @@ const jsonLd = {
           )
         }
         {
-          beta && stable && beta.date > stable.date && beta.downloads[0] && (
-            <a class="beta" href={beta.downloads[0].url}>{t(locale, 'software.beta')} v{beta.version}</a>
+          beta && stable && beta.date > stable.date && betaDownload && (
+            <a class="beta" href={betaDownload.url}>{t(locale, 'software.beta')} v{beta.version}</a>
           )
         }
       </div>

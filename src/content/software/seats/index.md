@@ -119,11 +119,10 @@ releases:
 - xlsx, xls, csv 명렬표. 제목 줄, 좌우 두 벌 양식, 학번, 전출 표시를 알아서 읽습니다.
 - 이름을 붙여 넣거나 학생 수만 넣어도 됩니다.
 
-### 설치
+### 설치와 실행
 
-1. 설치 파일은 관리자 권한 없이 설치됩니다.
-2. 포터블은 압축을 풀고 `SeatPicker.exe`를 실행합니다.
-3. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
+1. 다운로드한 ZIP의 압축을 풀고 **SeatPicker.exe**를 실행합니다. 따로 설치할 것은 없습니다.
+2. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
 
 명단과 배치는 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.seats\`
 

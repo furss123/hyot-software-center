@@ -43,6 +43,14 @@ releases:
         size: 88008128
         sha256: 2f7d15b7224213feb918ab91db3ee58df9580e75e9b81981a786845630ede074
         arch: x64
+      - type: portable
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: 오늘학교-위젯-2.1.4.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.4/today-school-widget-2.1.4-x64.zip
+        size: 122794226
+        sha256: da10e1a01b21910e9e9d25de46965ffa2128fbd48577e428ea78c53fe2d4860b
+        arch: x64
       - type: apk
         label: Android 앱
         label_en: Android app
@@ -220,7 +228,7 @@ releases:
 ### 설치와 실행
 
 - **웹** · [오늘 학교 열기](/ko/today-school/)에서 학교와 학년·반을 선택합니다. 휴대폰 브라우저 메뉴의 **홈 화면에 추가**(iPhone은 공유 → 홈 화면에 추가)를 누르면 앱처럼 설치해 쓸 수 있습니다.
-- **Windows** · 설치 후 시작 메뉴에서 **오늘 학교**를 엽니다. 앱 설정이나 트레이 메뉴에서 로그인 시 자동 시작과 항상 위에 표시를 켜고 끌 수 있습니다.
+- **Windows** · 다운로드한 ZIP의 압축을 풀고 **TodaySchool** 폴더 안의 **TodayMealWidget.exe**를 실행합니다. 따로 설치할 것은 없습니다. 앱 설정이나 트레이 메뉴에서 로그인 시 자동 시작과 항상 위에 표시를 켜고 끌 수 있습니다.
 - **Android** · 휴대폰에 APK를 내려받아 설치합니다. 앱 설치가 부담스러우면 위의 웹 버전을 홈 화면에 추가해도 됩니다.
 
 학교가 나이스에 공개한 정보가 표시됩니다.

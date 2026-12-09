@@ -21,6 +21,16 @@ src/content/software/
 `releases:` 맨 위에 항목을 하나 추가합니다. 홈의 버전 표시, 상세 페이지의 다운로드 정보,
 자동 업데이트 확인 파일(`/updates/<폴더이름>.json`)이 모두 여기서 자동으로 만들어집니다.
 
+## 사이트에는 ZIP만 올립니다
+
+서명 없는 설치 파일(.exe·.msi)은 브라우저와 백신이 다운로드·실행을 막는 일이 많아서, 사이트에는
+`type: portable` ZIP(압축을 풀면 바로 실행되는 exe)만 다운로드 버튼으로 보입니다. `type: installer`·`msi` 항목은
+releases에 적어도 사이트에 나오지 않고, 자동 업데이트 확인 파일(`/updates/<폴더이름>.json`)에만 들어갑니다.
+
+- Tauri 앱(채비, 정각, 학교 시험용 시계, 자리 뽑기)과 .NET·Python 앱은 ZIP으로 자동 업데이트하므로 ZIP만 올리면 됩니다.
+- Electron 앱(너머, 오늘 학교 위젯)은 이미 설치해 쓰는 PC가 **설치 파일**로 자동 업데이트하므로, 새 버전에도
+  설치 파일(`type: installer`)과 ZIP(`type: portable`, `win-unpacked` 폴더를 폴더째 압축)을 둘 다 올립니다.
+
 ## 설치 파일은 어디에?
 
 이 저장소의 GitHub Releases에 올리고 그 주소를 `url`에, 태그를 `tag`에 적습니다.
