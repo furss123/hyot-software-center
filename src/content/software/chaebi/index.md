@@ -19,6 +19,37 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.3.1
+    date: 2026-12-09
+    channel: stable
+    tag: chaebi-v2.3.1
+    notes:
+      - 투명도를 올렸을 때 글자 가장자리가 번져 보이던 것을 고침. 글자는 늘 또렷하게, 대신 흐린 보조 글자(날짜·시간 등)가 투명할수록 진해져서 바탕화면 위에서도 잘 읽힘
+    notes_en:
+      - Text no longer looks blurry around the edges at higher transparency. Text stays sharp, and lighter secondary text such as dates and times gets stronger as transparency goes up so it stays readable on the desktop
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.3.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.1/Chaebi_2.3.1_x64-setup.exe
+        size: 5155010
+        sha256: 4e9eddea10a50c3e25e01edad707aa48573d0a1f0598cc85393abb99fc7ad7d1
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.3.1_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.1/Chaebi_2.3.1_x64-offline-setup.exe
+        size: 301964602
+        sha256: 1bcb833b23be2c551872384a3701caac8c157a87ae08b8b40c399933afc218fa
+        arch: x64
+      - type: portable
+        filename: Chaebi_2.3.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.1/Chaebi_2.3.1_x64.zip
+        size: 3650393
+        sha256: 5706b6016e20a2c31f82d9881d8a4c1c0f9ae4a68aa9021bcdb6fc31929b5d4f
+        arch: x64
   - version: 2.3.0
     date: 2026-12-09
     channel: stable
