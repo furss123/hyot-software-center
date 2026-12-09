@@ -8,17 +8,54 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light or dark theme, three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./main.png, ./event.png, ./settings.png, ./dark.png]
-screenshot_titles: [월간 달력과 사이드바, 일정 추가, 설정, 다크 테마]
-screenshot_titles_en: [Monthly calendar and sidebar, Adding an event, Settings, Dark theme]
+screenshots: [./main.png, ./event.png, ./settings.png, ./dark.png, ./blue.png]
+screenshot_titles: [월간 달력과 사이드바, 일정 추가, 설정, 다크 테마, 블루 테마]
+screenshot_titles_en: [Monthly calendar and sidebar, Adding an event, Settings, Dark theme, Blue theme]
 requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.3.0
+    date: 2026-12-09
+    channel: stable
+    tag: chaebi-v2.3.0
+    notes:
+      - 설정 › 화면에 투명도(0~90%) 추가. 창 바탕과 칸만 옅어지고 글자·일정은 그대로라 바탕화면 위에 띄워 두기 좋음. 메모 창도 같이 바뀜
+      - 블루 테마 추가 - 깊은 파랑 바탕에 유리 같은 반투명 칸 (테마는 시스템·라이트·다크·블루)
+      - 맨 위 날짜와 월 제목이 시계보다 커 보이던 것을 고침. 한글 높이를 시각 숫자 높이에 맞춤
+      - 켤 때 잠깐 다른 테마로 번쩍이지 않고 처음부터 고른 테마·투명도로 뜸
+    notes_en:
+      - Added Transparency (0-90%) under Settings > Display. Only the window background and panels fade; text and events stay solid, so it sits nicely on the desktop. Detached note windows follow too
+      - Added a Blue theme with a deep blue background and glass-like panels (themes are now System, Light, Dark and Blue)
+      - The date and month title at the top no longer look bigger than the clock. Korean text now matches the height of the clock digits
+      - The app now opens in your chosen theme and transparency without briefly flashing a different look
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.3.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.0/Chaebi_2.3.0_x64-setup.exe
+        size: 5154476
+        sha256: f4f7c417336cb9d04e5b31e2d96d86d8de35eca249f29519efa65ff77df83f26
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.3.0_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.0/Chaebi_2.3.0_x64-offline-setup.exe
+        size: 301965357
+        sha256: 3a6344b7df9d59a21dd3861206a2a7b777b4419395db476df50bc54f8a0d2bce
+        arch: x64
+      - type: portable
+        filename: Chaebi_2.3.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.0/Chaebi_2.3.0_x64.zip
+        size: 3650544
+        sha256: 02f48556fe2f03312a3729221cb8e9e5a55949890ec6a4f32d4d338258b405fb
+        arch: x64
   - version: 2.2.0
     date: 2026-12-08
     channel: stable
@@ -304,7 +341,8 @@ releases:
 
 - 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
-- 라이트·다크 테마와 글자 크기 3단계를 고를 수 있습니다.
+- 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
+- 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
 - 시계는 24시간·오전/오후 표기와 초 표시를, 달력은 한 주의 시작 요일(일요일·월요일)과 음력 날짜 표시를 설정에서 고릅니다.
 
 ### 데이터
