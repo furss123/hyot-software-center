@@ -19,6 +19,37 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.3.2
+    date: 2026-12-10
+    channel: stable
+    tag: chaebi-v2.3.2
+    notes:
+      - 앱 아이콘 뒤의 어두운 네모 배경을 없애 투명하게 바꿈. 작업 표시줄·바탕화면·시작 메뉴에서 달력 모양만 보임
+    notes_en:
+      - The app icon no longer has a dark square behind it. The taskbar, desktop and Start menu now show only the calendar shape
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Chaebi_2.3.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.2/Chaebi_2.3.2_x64-setup.exe
+        size: 5154534
+        sha256: f94c5cdd7da0ad933ef07545d96a3ef0a3ca7416a09e7e31b59bacb06c84cccb
+        arch: x64
+      - type: installer
+        label: 오프라인 설치 파일 (WebView2 포함)
+        label_en: Offline installer (includes WebView2)
+        filename: Chaebi_2.3.2_x64-offline-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.2/Chaebi_2.3.2_x64-offline-setup.exe
+        size: 301963840
+        sha256: 2d122e4fb98054d94b892dbe36cd7cadef9c02bf6274c145e71d28151792b179
+        arch: x64
+      - type: portable
+        filename: Chaebi_2.3.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.2/Chaebi_2.3.2_x64.zip
+        size: 3650241
+        sha256: 4c6eecbc08b8ee3c88de4186044e533f6c77dbe9d82375cc54826841073c163b
+        arch: x64
   - version: 2.3.1
     date: 2026-12-09
     channel: stable
