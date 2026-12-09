@@ -12,6 +12,8 @@ description_en: |-
 
   The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
 
+  Windows blocks input from normal programs to windows running as administrator, such as Task Manager or installers. Turn on admin window control on the remote PC (needs administrator rights once) and those windows can be controlled too; otherwise the remote window tells you why input stopped.
+
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
 category: system
 platforms: [windows]
@@ -23,6 +25,25 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에 설치]
 requirements_en: [Windows 10 or 11, 64-bit, Installed on both PCs]
 order: 10
 releases:
+  - version: 1.7.0
+    date: 2026-12-09
+    channel: stable
+    tag: neomeo-v1.7.0
+    notes:
+      - 관리자 권한으로 실행된 창(작업 관리자, 설치 프로그램 등)이 맨 앞에 오면 원격 조종이 멈추던 문제 해결. 조종받을 PC에서 설정 → 이 PC 공유 → '관리자 권한 창 조종'을 켜면 이런 창도 조종할 수 있음(켤 때 관리자 확인 한 번)
+      - 이 설정이 꺼져 있어서 조종이 막히면 원격 창에 이유를 알려 줌. 상대 PC에 관리자 권한 확인(UAC) 창이 떠 있을 때도 알려 줌
+    notes_en:
+      - Fixed control freezing when a window running as administrator (Task Manager, installers and so on) comes to the front. Turn on admin window control under Settings → Share this PC on the remote PC to control those windows too (asks for administrator rights once)
+      - If input is blocked because that setting is off, the remote window tells you why. It also tells you when a UAC prompt is open on the remote PC
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.7.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.7.0/Neomeo_1.7.0_x64-setup.exe
+        size: 94670430
+        sha256: 790a049c12ada10236d1fb2725735733ce946937bb1cc0771d8bdfc9b0e74621
+        arch: x64
   - version: 1.6.0
     date: 2026-12-09
     channel: stable
@@ -215,8 +236,16 @@ releases:
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기, 잠금 화면 풀기
+- 이 PC 공유: 공유할 화면, 소리 보내기, 관리자 권한 창 조종, 잠금 화면 풀기
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
+
+### 관리자 권한 창 조종
+
+작업 관리자나 설치 프로그램처럼 관리자 권한으로 실행된 창이 상대 PC 맨 앞에 오면, Windows가 일반 프로그램의 입력을 막아서 원격 조종이 멈춥니다.
+
+- 조종받을 PC에서 **설정 → 이 PC 공유 → 관리자 권한 창 조종**을 켜 두면, 너머 도우미 서비스가 입력을 대신 넣어서 이런 창도 조종할 수 있습니다. 켤 때 관리자 권한을 한 번 묻습니다.
+- 꺼져 있을 때 조종이 막히면 원격 창 아래에 이유가 나옵니다.
+- 관리자 권한 확인(UAC) 창과 잠금 화면에는 입력하지 않습니다.
 
 ### 잠금 화면 풀기
 
@@ -239,7 +268,7 @@ releases:
 
 ### 설치
 
-1. 설치 파일은 관리자 권한 없이 설치됩니다. 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다.
+1. 설치 파일은 관리자 권한 없이 설치됩니다. 관리자 권한 창 조종이나 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다.
 2. 처음 실행하면 이 PC의 ID와 비밀번호가 만들어집니다. 비밀번호는 **이 PC 공유**에서 바꿀 수 있습니다.
 
 설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`
