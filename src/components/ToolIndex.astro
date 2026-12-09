@@ -1,9 +1,7 @@
 ---
 import AppIcon from './AppIcon.astro'
-import DownloadCount from './DownloadCount.astro'
-import { t, formatDate, type Locale, type UiKey } from '../lib/i18n'
-import { contact } from '../lib/site'
 import type { Tool } from '../lib/tools'
+import { t, type Locale } from '../lib/i18n'
 
 interface Props {
   locale: Locale
@@ -12,261 +10,129 @@ interface Props {
 }
 
 const { locale, tools, kind } = Astro.props
-const webLabels = new Map<string, UiKey>([
-  ['hwp2pdf', 'home.toolPdf'],
-  ['today-meal', 'home.toolSchool'],
-  ['seats', 'home.toolSeats'],
-  ['jeonggak', 'home.toolClock'],
-])
+const ko = locale === 'ko'
+const webCopy: Record<string, [string, string]> = {
+  hwp2pdf: ['한글 문서를 PDF로 바꾸고 PDF 파일을 합치거나 압축합니다.', 'Convert HWP documents, merge PDFs and shrink large files.'],
+  'today-meal': ['우리 반 시간표와 오늘의 급식 메뉴를 한눈에 확인하세요.', 'Check your class timetable and what’s for lunch today.'],
+  seats: ['명렬표로 자리를 뽑고 학생들의 새 자리를 하나씩 공개하세요.', 'Use your class list to assign seats and reveal them one by one.'],
+  jeonggak: ['시험장 화면에 한국 표준시를 초 단위로 크게 띄웁니다.', 'Display Korea Standard Time to the second on a classroom screen.'],
+}
+const detailsLabel = t(locale, 'home.details')
 ---
-
-<ul class:list={['index', { 'web-index': kind === 'web' }]} role="list">
-  {
-    tools.map((tool) => {
-      const webLabel = webLabels.get(tool.key)
-      const title = webLabel ? t(locale, webLabel) : tool.name
-      const subtitle = webLabel && tool.key !== 'seats' ? tool.name : tool.category
-      return (
-        <li>
-          {/* 카드 전체가 소개 페이지 링크(제목 링크를 카드 크기로 늘림). 웹 도구는 "바로 쓰기" 링크를 따로 둔다. */}
-          <article class="card">
-            <div class="card-heading">
-              <AppIcon software={tool.software} src={tool.icon} size={52} />
-              <div>
-                <p class="category">{subtitle}</p>
-                <h3><a class="card-link" href={tool.href}>{title}</a></h3>
-              </div>
-              <span class="arrow-badge" aria-hidden="true" />
-            </div>
-            <p class="tagline">{tool.tagline}</p>
-            {tool.web && (
-              <a class="open-web" href={tool.launch} aria-label={`${title} ${t(locale, 'home.openWeb')}`}>
-                {t(locale, 'home.openWeb')}
-              </a>
-            )}
-            {/* 카드 아래 정보는 모든 카드에서 한 줄: 플랫폼 … 버전 · 다운로드 수(맨 오른쪽). 날짜는 버전에 마우스를 올리면 보인다. */}
-            <div class="facts">
-              <span class="platforms">{tool.platforms}</span>
-              {tool.release ? (
-                <span
-                  class="version num"
-                  title={`${t(locale, 'software.updated')} ${formatDate(tool.release.date, locale)}`}
-                >
-                  v{tool.release.version}
-                </span>
-              ) : (
-                <span>{t(locale, 'home.noInstall')}</span>
-              )}
-              {tool.downloads ? <DownloadCount count={tool.downloads} locale={locale} /> : null}
-            </div>
+<ul class:list={['tool-index', kind]} role="list">
+  {tools.map((tool) => {
+    const title = tool.key === 'jeonggak' ? (ko ? '시험용 시계' : 'Exam clock') : tool.name
+    const copy = webCopy[tool.key]
+    const summary = copy?.[ko ? 0 : 1] ?? tool.tagline
+    const data = tool.software.data
+    const search = [title, tool.key, data.name, data.name_ko, data.tagline, data.tagline_en, tool.category, tool.platforms, summary].filter(Boolean).join(' ')
+    return (
+      <li data-tool data-search={search}>
+        {kind === 'web' ? (
+          <article class="web-entry">
+            <AppIcon software={tool.software} size={46} />
+            <h3><a class="entry-link" href={tool.launch}>{title}</a></h3>
+            <p>{summary}</p>
+            <a class="detail-link" href={tool.href} aria-label={`${title} · ${detailsLabel}`}>{detailsLabel}</a>
           </article>
-        </li>
-      )
-    })
-  }
-  {kind === 'desktop' && <li class="suggest">
-    <div>
-      <h3>{t(locale, 'home.suggestTitle')}</h3>
-      <p>{t(locale, 'home.suggestBody')}</p>
-    </div>
-    <div class="suggest-links">
-      <a class="btn btn-sm" href={`mailto:${contact.email}`}>{t(locale, 'home.suggestMail')}</a>
-      <a class="btn btn-sm" href={contact.issues}>{t(locale, 'home.suggestIssue')}</a>
-    </div>
-  </li>}
+        ) : (
+          <article class="desktop-entry">
+            <AppIcon software={tool.software} size={42} />
+            <div class="app-copy">
+              <h3><a class="entry-link" href={tool.href}>{title}</a></h3>
+              <p>{summary}</p>
+            </div>
+            {tool.release && <span class="version" aria-label={`${ko ? '버전' : 'Version'} ${tool.release.version}`}>v{tool.release.version}</span>}
+          </article>
+        )}
+      </li>
+    )
+  })}
 </ul>
-
 <style>
-  .index {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.9rem, 2vw, 1.25rem);
-    margin: 0;
-    padding: 0;
+  .tool-index {
     list-style: none;
-  }
-  .web-index {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .web-index .card {
-    background: color-mix(in srgb, var(--surface) 78%, var(--surface-toned));
-  }
-  .web-index h3 {
-    font-size: clamp(1.06rem, 1.7vw, 1.32rem);
-  }
-  .card,
-  .suggest {
-    display: flex;
-    flex-direction: column;
-    gap: 0.95rem;
-    height: 100%;
-    padding: clamp(1.05rem, 2.2vw, 1.4rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  .card {
-    position: relative;
-    background: var(--surface);
-    color: var(--ink);
-    transition: border-color 160ms ease;
-  }
-  /* 바로 쓰기 위에 있을 때는 카드(소개 페이지)가 아니라 그 링크만 강조한다. */
-  .card:hover:not(:has(.open-web:hover)),
-  .card:has(.card-link:focus-visible) {
-    border-color: var(--link);
-  }
-  .card-link {
-    color: inherit;
-    text-decoration: none;
-  }
-  /* 제목 링크의 누르는 영역을 카드 전체로 넓힌다. */
-  .card-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-  }
-  .card-link:focus-visible {
-    outline: none;
-  }
-  .card:has(.card-link:focus-visible) {
-    outline: 2px solid var(--focus);
-    outline-offset: 4px;
-  }
-  .card:hover:not(:has(.open-web:hover)) .arrow-badge,
-  .card:has(.card-link:focus-visible) .arrow-badge {
-    border-color: var(--action);
-    background: var(--action);
-    color: var(--on-action);
-  }
-  /* 웹 도구 바로 쓰기: 카드 링크 위에 올려 따로 누를 수 있게 한다. */
-  .open-web {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 2.75rem;
-    margin-block: -0.2rem -0.35rem;
-    padding: 0.5rem 0.95rem;
-    border-radius: var(--radius-sm);
-    background: var(--mark);
-    color: var(--mark-ink);
-    font-size: var(--t-sm);
-    font-weight: 720;
-    text-decoration: none;
-    transition: background-color 160ms ease;
-  }
-  .open-web:hover {
-    background: color-mix(in srgb, var(--mark) 82%, var(--mark-ink));
-  }
-  .card-heading {
+    padding: 0;
+    margin: 0;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.8rem;
   }
-  .category {
-    color: var(--ink-soft);
-    font-size: var(--t-xs);
-    font-weight: 690;
+  .web {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.65rem, 1.4vw, 1rem);
   }
-  h3 {
-    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-    text-wrap: initial;
-  }
-  .tagline {
-    color: var(--ink-soft);
-    line-height: 1.5;
-  }
-  /* 줄바꿈 없이 한 줄로 두어 카드마다 높이가 같다. */
-  .facts {
-    container-type: inline-size;
+  .tool-index li { min-width: 0; }
+  .tool-index li[hidden] { display: none; }
+  .web-entry, .desktop-entry { position: relative; }
+  .web-entry {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.15rem, 2vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    background: var(--surface);
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .web-entry h3 {
+    margin-top: 1.05rem;
+    font-size: clamp(1.13rem, 1.6vw, 1.38rem);
+  }
+  .entry-link { color: var(--ink); text-decoration: none; }
+  .entry-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .entry-link:focus-visible { outline: 0; }
+  article:has(.entry-link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .web-entry:has(.entry-link:hover, .entry-link:focus-visible) { border-color: var(--link); }
+  article:has(.entry-link:hover, .entry-link:focus-visible) h3 a { color: var(--link); }
+  .tool-index p { color: var(--ink-soft); line-height: 1.55; }
+  .web-entry p { margin: .53rem 0 .85rem; }
+  .detail-link {
+    position: relative;
+    align-content: center;
+    display: inline-block;
+    min-height: 2rem;
     margin-top: auto;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--line);
     color: var(--ink-soft);
-    font-size: var(--t-xs);
-    font-weight: 650;
+    font-size: .875rem;
+    text-decoration-color: color-mix(in srgb, var(--ink-soft) 50%, transparent);
+  }
+  .detail-link:hover { color: var(--link); }
+  .desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.75rem); }
+  .desktop li { border-top: 1px solid var(--line); }
+  .desktop-entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    height: 100%;
+    gap: 1rem;
+    padding: 1.3rem .1rem;
+  }
+  .desktop-entry h3 { font-size: 1.125rem; }
+  .desktop-entry p { margin-top: .27rem; }
+  .version {
+    color: var(--ink-soft);
+    font: .8125rem/1.3 ui-monospace, Consolas, monospace;
     white-space: nowrap;
   }
-  /* 플랫폼이 왼쪽 남는 자리를 차지해 버전과 다운로드 수를 오른쪽으로 민다. 아주 좁으면 말줄임표로 줄인다. */
-  .platforms {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  @media (max-width: 920px) {
+    .web { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .web-entry { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .55rem .9rem; }
+    .web-entry h3, .web-entry p { margin: 0; }
+    .web-entry p, .detail-link { grid-column: 1 / -1; }
+    .detail-link { justify-self: start; }
+    .desktop { grid-template-columns: minmax(0, 1fr); }
   }
-  /* 플랫폼이 셋인 카드(Windows · Android · Web)가 한 줄에 안 들어가는 폭에서는 버전을 뺀다. 모든 카드가 같은 폭이라 함께 빠진다. */
-  @container (max-width: 290px) {
-    .version {
-      display: none;
-    }
+  @media (max-width: 540px) {
+    .web { gap: .65rem; }
+    .web-entry { display: flex; align-items: flex-start; gap: 0; padding: 1rem; }
+    .web-entry :global(.app-icon) { width: 36px; height: 36px; }
+    .web-entry h3 { margin-top: .75rem; }
+    .web-entry p { margin: .45rem 0 .5rem; }
+    .desktop-entry { gap: .8rem; padding-block: 1.1rem; }
   }
-  /* 제안 카드는 테두리를 점선으로 두어 도구 카드와 구분한다. */
-  .suggest {
-    justify-content: space-between;
-    border-style: dashed;
-  }
-  .suggest h3 {
-    font-size: clamp(1.15rem, 1.8vw, 1.3rem);
-  }
-  .suggest p {
-    margin-top: 0.45rem;
-    color: var(--ink-soft);
-    line-height: 1.5;
-  }
-  .suggest-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  @media (max-width: 1040px) {
-    .index {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 640px) {
-    .index:not(.web-index) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .web-index {
-      gap: 0.7rem;
-    }
-    .web-index .card {
-      gap: 0.7rem;
-      padding: 0.8rem;
-    }
-    .web-index .card-heading {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.45rem;
-    }
-    .web-index .arrow-badge {
-      display: none;
-    }
-    .web-index .tagline {
-      font-size: var(--t-sm);
-    }
-    .web-index .open-web {
-      margin-block: auto 0;
-    }
-    .web-index .facts {
-      flex-wrap: wrap;
-      gap: 0.25rem 0.55rem;
-      margin-top: 0;
-    }
-    .web-index .platforms {
-      flex-basis: 100%;
-      white-space: normal;
-    }
-  }
-  @media (max-width: 359px) {
-    .web-index {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  @media (max-width: 360px) {
+    .web { grid-template-columns: 1fr; }
+    .web-entry { display: grid; gap: .5rem .75rem; }
+    .web-entry h3, .web-entry p { margin: 0; }
   }
 </style>

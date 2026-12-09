@@ -8,62 +8,50 @@ const { locale } = Astro.props
 const year = new Date().getUTCFullYear()
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
   <div class="wrap footer-inner">
-    <a class="logo" href={path(locale)}><Brand /></a>
-    <div class="footer-end">
-      <nav class="footer-links" aria-label={t(locale, 'footer.label')}>
-        <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
-        <a href={`mailto:${contact.email}`}>
-          <span class="muted">{t(locale, 'footer.contact')}</span> {contact.email}
-        </a>
-        <a href={contact.repo}>GitHub</a>
-      </nav>
-      <p class="muted">© {year} hyot.dev</p>
+    <div class="signature">
+      <a class="logo" href={path(locale)} aria-label={locale === 'ko' ? 'hyot.dev 홈' : 'hyot.dev home'}><Brand /></a>
+      <p>© {year} hyot.dev</p>
     </div>
+    <nav class="footer-links" aria-label={t(locale, 'footer.label')}>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.issues}>{locale === 'ko' ? '의견 보내기' : 'Send feedback'}</a>
+      <a href={contact.repo}>GitHub</a>
+      <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
+    </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: clamp(3rem, 8vw, 6rem);
+    margin-top: clamp(3.5rem, 7vw, 6rem);
     border-top: 1px solid var(--line);
-    padding-block: 1rem;
+    padding-block: clamp(1.4rem, 3.25vw, 2.5rem);
     font-size: var(--t-sm);
   }
-  .footer-inner,
-  .footer-end,
-  .footer-links {
+  .footer-inner, .footer-links {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
+    flex-wrap: wrap;
   }
-  .footer-inner {
-    justify-content: space-between;
-    gap: 0.5rem 1.8rem;
-  }
-  .footer-end {
-    gap: 0 1.8rem;
-  }
-  .footer-links {
-    gap: 0 1.2rem;
-  }
+  .footer-inner { justify-content: space-between; gap: 1rem 2rem; }
+  .signature { display: grid; gap: .55rem; }
+  .signature p { color: var(--ink-soft); font-size: var(--t-xs); }
+  .logo { display: inline-flex; width: fit-content; text-decoration: none; }
+  .footer-links { gap: .1rem clamp(.95rem, 2vw, 1.7rem); }
   .footer-links a {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
     min-height: 2.75rem;
-    color: var(--ink);
+    color: var(--ink-soft);
+    font-weight: 525;
     text-decoration: none;
   }
-  .footer-links a:hover {
-    color: var(--link);
-    text-decoration: underline;
-  }
-  .logo {
-    text-decoration: none;
-  }
-  .logo :global(img) {
-    width: 1.7rem;
+  .footer-links a:hover { color: var(--link); text-decoration: underline; }
+  @media (max-width: 640px) {
+    .footer-inner { display: grid; gap: .65rem; }
+    .signature { display: flex; align-items: center; gap: .85rem; }
+    .footer-links { gap: 0 1rem; }
   }
 </style>

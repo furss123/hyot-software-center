@@ -69,20 +69,18 @@ const downloadInfo = [current && `v${current.version}`, primary?.arch, formatSiz
 // GitHub Releases 누적 다운로드 수(빌드 시점). 모르거나 0이면 표시하지 않는다.
 const downloads = await downloadCount(software)
 const shotTitles = (!korean && data.screenshot_titles_en) || data.screenshot_titles
-// 표지가 없으면 첫 스크린샷을 보여 주고, 스크린샷은 잘리지 않게 액자 모양으로 넣는다.
-const heroImage = data.cover ?? data.screenshots[0]
-const heroFramed = !data.cover || data.cover_fit === 'frame'
-// 스크린샷은 화면 내용을 전하므로 설명을 붙이고, 삽화 표지는 장식이라 비워 둔다.
-const heroAlt = heroFramed
-  ? `${name} ${(!data.cover && shotTitles[0]) || (korean ? '화면' : 'screen')}`
-  : ''
+// 제품을 사용하기 전에 실제 화면을 먼저 살펴볼 수 있게 한다.
+const firstScreenshot = data.screenshots[0]
+const heroImage = firstScreenshot ?? data.cover
+const heroFramed = Boolean(firstScreenshot) || data.cover_fit === 'frame'
+const heroAlt = heroFramed ? `${name} · ${shotTitles[0] || (korean ? '프로그램 화면' : 'App screen')}` : ''
 const { Content } = await render(software)
 const enParagraphs = !korean && data.description_en ? data.description_en.split(/\n{2,}/) : null
 const fileName = (asset: (typeof assets)[number]) => asset.filename ?? asset.url.split('/').pop()
 
 // 검색엔진용 정보
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href
-const ogImage = await ogImageFor(heroImage)
+const ogImage = await ogImageFor(data.cover ?? firstScreenshot)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -105,15 +103,17 @@ const jsonLd = {
 
 <Base locale={locale} title={`${name} – ${description}`} description={description} image={ogImage} jsonLd={jsonLd}>
   <div class="wrap detail">
-    <a class="back" href={`${path(locale)}#utilities`}>
-      <span aria-hidden="true">←</span> {t(locale, 'software.back')}
-    </a>
+    <nav class="trail" aria-label={korean ? '현재 위치' : 'Breadcrumb'}>
+      <a href={`${path(locale)}#utilities`}>{t(locale, 'software.back')}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{name}</span>
+    </nav>
 
     <header class:list={['hero', { 'has-cover': heroImage }]}>
       <div class="hero-copy">
         <div class="app-heading">
-          <AppIcon software={software} size={58} loading="eager" />
-          <p>{categories[data.category][locale]}</p>
+          <AppIcon software={software} size={36} loading="eager" />
+          <p>{categories[data.category][locale]} <span aria-hidden="true">/</span> {platforms.join(' · ')}</p>
         </div>
         <h1>{name}</h1>
         <p class="description">{description}</p>
@@ -121,13 +121,13 @@ const jsonLd = {
         <div class="actions">
           {webPage && (
             <a class="btn btn-primary" href={webPage}>
-              {t(locale, 'software.useWeb')} <span aria-hidden="true">→</span>
+              {t(locale, 'software.useWeb')}
             </a>
           )}
           {
             primary ? (
               <a class:list={['btn', { 'btn-primary': !webPage }]} href={primary.url} download={fileName(primary)}>
-                {primaryLabel} <span aria-hidden="true">↓</span>
+                {primaryLabel}
               </a>
             ) : <p class="muted">{t(locale, 'software.noDownload')}</p>
           }
@@ -136,7 +136,6 @@ const jsonLd = {
               <a class="btn" href={asset.url} download={fileName(asset)}>
                 {assetLabel(asset)}
                 {formatSize(asset.size) && <small class="num">{formatSize(asset.size)}</small>}
-                <span aria-hidden="true">↓</span>
               </a>
             ))
           }
@@ -158,58 +157,20 @@ const jsonLd = {
       {heroImage && <SoftwareCover software={software} image={heroImage} framed={heroFramed} alt={heroAlt} featured />}
     </header>
 
-    {
-      data.screenshots.length > 0 && (
-        <section class="screenshots" aria-labelledby="screenshots-title">
-          <h2 id="screenshots-title">{t(locale, 'software.screenshots')}</h2>
-          <div class="gallery">
-            {data.screenshots.map((image, i) => (
-              <SoftwareScreenshot
-                image={image}
-                title={shotTitles[i] ?? `${name} · ${t(locale, 'software.screenshots')} ${i + 1}`}
-                fullSizeLabel={t(locale, 'software.openScreenshot')}
-              />
-            ))}
-          </div>
-        </section>
-      )
-    }
+    <nav class="contents" aria-label={korean ? '페이지 목차' : 'On this page'}>
+      <a href="#overview-title">{t(locale, 'software.overview')}</a>
+      <a href="#info-title">{t(locale, 'software.info')}</a>
+      {data.screenshots.length > 0 && <a href="#screenshots-title">{t(locale, 'software.screenshots')}</a>}
+      {history.length > 0 && <a href="#history-title">{t(locale, 'software.history')}</a>}
+    </nav>
 
     <div class="detail-body">
-      <div class="main-col">
-        <section class="overview" aria-labelledby="overview-title">
-          <h2 id="overview-title">{t(locale, 'software.overview')}</h2>
-          <div class="prose">
-            {enParagraphs ? enParagraphs.map((paragraph) => <p>{paragraph}</p>) : <Content />}
-          </div>
-        </section>
-
-        {
-          history.length > 0 && (
-            <section class="history" aria-labelledby="history-title">
-              <h2 id="history-title">{t(locale, 'software.history')}</h2>
-              <ol class="releases" role="list">
-                {history.map((release, i) => (
-                  <li>
-                    <details open={i === 0}>
-                      <summary>
-                        <span class="version num">v{release.version}</span>
-                        {release.channel === 'beta' && <span class="badge">{t(locale, 'software.beta')}</span>}
-                        <time class="num" datetime={release.date.toISOString().slice(0, 10)}>
-                          {formatDate(release.date, locale)}
-                        </time>
-                      </summary>
-                      <ul>
-                        {release.lines.map((line) => <li>{line}</li>)}
-                      </ul>
-                    </details>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )
-        }
-      </div>
+      <section class="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">{t(locale, 'software.overview')}</h2>
+        <div class="prose">
+          {enParagraphs ? enParagraphs.map((paragraph) => <p>{paragraph}</p>) : <Content />}
+        </div>
+      </section>
 
       <aside class="info" aria-labelledby="info-title">
         <h2 id="info-title">{t(locale, 'software.info')}</h2>
@@ -254,7 +215,7 @@ const jsonLd = {
             data.repo && (
               <div>
                 <dt>{t(locale, 'software.source')}</dt>
-                <dd><a href={data.repo}>GitHub ↗</a></dd>
+                <dd><a href={data.repo}>GitHub</a></dd>
               </div>
             )
           }
@@ -268,238 +229,290 @@ const jsonLd = {
           }
         </dl>
       </aside>
+      {
+        data.screenshots.length > 0 && (
+          <section class="screenshots" aria-labelledby="screenshots-title">
+            <h2 id="screenshots-title">{t(locale, 'software.screenshots')}</h2>
+            <div class="gallery">
+              {data.screenshots.map((image, i) => (
+                <SoftwareScreenshot
+                  image={image}
+                  title={shotTitles[i] ?? `${name} · ${t(locale, 'software.screenshots')} ${i + 1}`}
+                  fullSizeLabel={t(locale, 'software.openScreenshot')}
+                />
+              ))}
+            </div>
+          </section>
+        )
+      }
+      {
+        history.length > 0 && (
+          <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title">{t(locale, 'software.history')}</h2>
+            <ol class="releases" role="list">
+              {history.map((release, i) => (
+                <li>
+                  <details open={i === 0}>
+                    <summary>
+                      <span class="version num">v{release.version}</span>
+                      {release.channel === 'beta' && <span class="badge">{t(locale, 'software.beta')}</span>}
+                      <time class="num" datetime={release.date.toISOString().slice(0, 10)}>
+                        {formatDate(release.date, locale)}
+                      </time>
+                    </summary>
+                    <ul>
+                      {release.lines.map((line) => <li>{line}</li>)}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
     </div>
   </div>
 </Base>
 
 <style>
   .detail {
-    padding-top: clamp(1.2rem, 4vw, 2.4rem);
+    padding-block: 1.15rem clamp(3.5rem, 7vw, 6rem);
   }
-  .back {
-    display: inline-flex;
+  .trail, .app-heading, .contents, .actions, .download-info {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem;
-    min-height: 2.5rem;
-    margin-bottom: 0.75rem;
-    border-radius: 0.35rem;
+  }
+  .trail {
+    gap: 0.65rem;
     color: var(--ink-soft);
     font-size: var(--t-sm);
-    font-weight: 690;
+  }
+  .trail a, .contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
     text-decoration: none;
   }
-  .back:hover {
+  .trail a:hover, .contents a:hover {
     color: var(--link);
     text-decoration: underline;
   }
+  .trail [aria-current] {
+    color: var(--ink);
+  }
   .hero {
     display: grid;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    overflow: hidden;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4.25rem);
   }
-  .has-cover {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
-  }
-  .has-cover :global(.cover) {
-    min-height: clamp(20rem, 34vw, 26rem);
-    aspect-ratio: auto;
-  }
-  .hero-copy {
-    align-self: center;
-    padding: clamp(1.5rem, 4vw, 3.5rem);
+  .hero.has-cover {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
   .app-heading {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: clamp(0.95rem, 2vw, 1.35rem);
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
     color: var(--ink-soft);
     font-size: var(--t-sm);
-    font-weight: 700;
+    font-weight: 620;
+  }
+  .app-heading p span {
+    margin-inline: 0.3em;
+    color: var(--ink-soft);
   }
   h1 {
-    font-size: clamp(2.15rem, 5.1vw, 4.35rem);
+    font-size: clamp(2.75rem, 5.8vw, 5.25rem);
+    font-weight: 760;
+    line-height: 1.04;
     letter-spacing: -0.065em;
   }
   .description {
-    max-width: 31em;
-    margin-top: 0.7rem;
-    color: var(--ink-soft);
-    font-size: var(--t-md);
+    max-width: 32em;
+    margin-top: 1.15rem;
+    font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+    line-height: 1.5;
+    letter-spacing: -0.035em;
   }
   .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-    margin-top: clamp(1.15rem, 2.5vw, 1.65rem);
+    gap: 0.5rem;
+    margin-top: clamp(1.4rem, 2.5vw, 2.25rem);
+  }
+  .actions .btn {
+    border-radius: 0.25rem;
+    font-size: 0.9375rem;
   }
   .download-info, .beta {
-    margin-top: 0.55rem;
+    margin-top: 0.85rem;
     font-size: var(--t-sm);
   }
   .download-info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.75rem;
+    gap: 0.35rem 0.8rem;
     color: var(--ink-soft);
   }
   .beta {
     display: inline-block;
   }
-  .screenshots, .detail-body {
-    margin-top: clamp(2.1rem, 5vw, 3.8rem);
+  .contents {
+    gap: 0 clamp(1rem, 3.6vw, 3rem);
+    border-block: 1px solid var(--line);
+    font-size: var(--t-sm);
+    font-weight: 690;
   }
-  .screenshots h2, .overview > h2 {
-    margin-bottom: 1rem;
-    font-size: var(--t-lg);
-  }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    align-items: start;
-    gap: 1rem;
+  .contents a {
+    padding-block: 0.45rem;
+    min-height: 3.1rem;
   }
   .detail-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
-    gap: clamp(1.1rem, 3.6vw, 3rem);
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     align-items: start;
+    gap: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
-  .overview {
-    padding-block: 0.8rem;
+  .detail-body h2 {
+    margin-bottom: 1.3rem;
+    font-size: clamp(1.55rem, 2.5vw, 2.125rem);
+    letter-spacing: -0.055em;
+    scroll-margin-top: 6rem;
+  }
+  .prose {
+    max-width: 68ch;
+    line-height: 1.8;
+  }
+  dl, dd, .releases {
+    margin: 0;
+  }
+  dl, .releases {
+    border-top: 1px solid var(--ink);
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(5.25rem, 0.7fr) minmax(0, 1.65fr);
+    align-items: baseline;
+    gap: 0.65rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dt, summary time {
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+  }
+  dd {
+    font-weight: 590;
+  }
+  .hash code {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .screenshots, .history {
+    grid-column: 1 / -1;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem clamp(1rem, 2vw, 1.65rem);
   }
   .history {
-    max-width: 66ch;
-    margin-top: clamp(1.8rem, 4vw, 2.6rem);
-  }
-  .history h2 {
-    margin-bottom: 0.8rem;
-    font-size: var(--t-md);
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.6fr);
+    gap: 1rem;
   }
   .releases {
-    margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--line);
   }
   .releases > li {
     border-bottom: 1px solid var(--line);
   }
   summary {
     display: flex;
-    flex-wrap: wrap;
+    gap: 0.55rem;
     align-items: center;
-    gap: 0.35rem 0.75rem;
-    min-height: 2.75rem;
-    padding-block: 0.5rem;
+    min-height: 3.25rem;
+    padding-block: 0.65rem;
     cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    display: block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-inline: 0.55rem 0.2rem;
+    transform: translateY(-0.15rem) rotate(45deg);
+    border: solid var(--ink-soft);
+    border-width: 0 1.5px 1.5px 0;
+  }
+  details[open] summary::after {
+    transform: translateY(0.15rem) rotate(225deg);
+  }
+  summary:hover .version {
+    color: var(--link);
   }
   .version {
     font-weight: 760;
   }
   summary time {
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
+    margin-inline-start: auto;
   }
   .badge {
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--surface-toned);
-    color: var(--ink-soft);
-    font-size: var(--t-xs);
-    font-weight: 690;
+    color: var(--link);
+    font-size: var(--t-sm);
+    font-weight: 650;
   }
   details ul {
-    margin: 0 0 0.9rem;
-    padding-inline-start: 1.25em;
+    margin: 0 0 1.25rem;
+    padding-left: 1.25em;
     color: var(--ink-soft);
   }
   details li + li {
-    margin-top: 0.35em;
+    margin-top: 0.4em;
   }
-  .prose {
-    max-width: 66ch;
-  }
-  .info {
-    padding: clamp(1rem, 2.75vw, 1.65rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .info h2 {
-    margin-bottom: 0.65rem;
-    font-size: var(--t-md);
-  }
-  dl, dd {
-    margin: 0;
-  }
-  dl > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.45rem 0.85rem;
-    padding-top: 0.65rem;
-    margin-top: 0.65rem;
-    border-top: 1px solid var(--line);
-  }
-  dt {
-    flex: none;
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-  }
-  dd {
-    text-align: end;
-    font-weight: 640;
-  }
-  .hash {
-    flex-direction: column;
-  }
-  .hash dd {
-    text-align: start;
-    font-size: 0.76rem;
-    font-weight: 500;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 760px) {
-    .hero, .detail-body {
+  @media (max-width: 800px) {
+    .hero.has-cover {
       grid-template-columns: minmax(0, 1fr);
     }
-    .has-cover :global(.cover) {
-      min-height: 0;
-      aspect-ratio: 1.75;
+    .detail-body {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     }
-    .has-cover :global(.cover.framed) {
-      aspect-ratio: auto;
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  /* 휴대폰에서는 스크린샷을 세로로 길게 쌓지 않고 옆으로 넘겨 본다. 다음 장이 살짝 보이게 둔다. */
-  @media (max-width: 640px) {
+  @media (max-width: 650px) {
+    .detail-body, .history {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .detail-body {
+      gap: 2.6rem;
+    }
+    .history {
+      gap: 0;
+    }
+    .contents {
+      column-gap: 1.15rem;
+    }
+    .contents a {
+      min-height: 2.8rem;
+    }
     .gallery {
       display: flex;
-      gap: 0.75rem;
-      margin-inline: calc(-1 * var(--gutter));
-      padding: 0 var(--gutter) 0.25rem;
+      gap: 0.85rem;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
-    .gallery::-webkit-scrollbar {
-      display: none;
+      scroll-snap-type: x proximity;
+      padding: 0.3rem 0.25rem 0.5rem;
+      margin: -0.3rem -0.25rem 0;
     }
     .gallery > :global(*) {
-      flex: 0 0 82%;
+      flex: 0 0 86%;
       scroll-snap-align: start;
-    }
-  }
-  /* 휴대폰에서는 다운로드 버튼을 같은 폭으로 쌓는다. */
-  @media (max-width: 520px) {
-    .actions .btn {
-      flex: 1 1 100%;
     }
   }
 </style>

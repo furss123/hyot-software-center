@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import ToolIndex from '../../components/ToolIndex.astro'
+import ToolboxArt from '../../components/ToolboxArt.astro'
 import { t, localeStaticPaths, type Locale } from '../../lib/i18n'
 import { getTools } from '../../lib/tools'
 import { absolute, publisher } from '../../lib/seo'
@@ -8,11 +9,13 @@ import { absolute, publisher } from '../../lib/seo'
 export const getStaticPaths = localeStaticPaths
 
 const locale = Astro.params.locale as Locale
+const ko = locale === 'ko'
 const tools = await getTools(locale)
 const webTools = tools.filter((tool) => tool.web)
 const desktopTools = tools.filter((tool) => !tool.web)
+const systems = [...new Set(desktopTools.map((tool) => tool.platforms))]
 const description = t(locale, 'seo.homeDescription')
-// 검색엔진용: 사이트 정보와 도구 목록
+const searchLabel = t(locale, 'home.search')
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -36,69 +39,234 @@ const jsonLd = [
   },
 ]
 ---
-
 <Base locale={locale} title={t(locale, 'seo.home')} description={description} jsonLd={jsonLd}>
   <div class="wrap landing">
-    <section class="intro" aria-labelledby="hero-title">
-      <h1 id="hero-title">
-        {t(locale, 'home.titleFirst')} <span>{t(locale, 'home.titleSecond')}</span>
+    <header class="intro">
+      <h1>
+        {t(locale, 'home.titleFirst')}<br />
+        {t(locale, 'home.titleSecond')}<span class="period">.</span>
       </h1>
-      <p>{t(locale, 'home.description')}</p>
-    </section>
+      <div class="intro-art"><ToolboxArt /></div>
+      <div class="intro-copy">
+        <p>{t(locale, 'home.description')}</p>
+        <form role="search" class="search" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.4 15.4 4.8 4.8" stroke-linecap="round" />
+          </svg>
+          <input type="search" aria-label={searchLabel} placeholder={t(locale, 'home.placeholder')} aria-controls="utilities" autocomplete="off" enterkeyhint="search" />
+          <kbd aria-hidden="true">/</kbd>
+          <button type="reset" aria-label={t(locale, 'home.clear')} hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </form>
+        <noscript><a href="#utilities">{t(locale, 'home.catalog')}</a></noscript>
+      </div>
+    </header>
 
-    <div class="catalog" id="utilities">
+    <div class="catalog" id="utilities" tabindex="-1">
+      <p class="sr-only" role="status" id="search-status"></p>
       {webTools.length > 0 && (
-        <section aria-labelledby="web-title">
-          <h2 id="web-title">{t(locale, 'home.webTools')}</h2>
+        <section data-group aria-labelledby="web-title">
+          <header class="group-head">
+            <h2 id="web-title">{t(locale, 'home.webTools')} <span data-count>{webTools.length}</span></h2>
+            <p>{t(locale, 'home.browserHint')}</p>
+          </header>
           <ToolIndex locale={locale} tools={webTools} kind="web" />
         </section>
       )}
-      <section aria-labelledby="desktop-title">
-        <h2 id="desktop-title">{t(locale, 'home.desktopTools')}</h2>
-        <ToolIndex locale={locale} tools={desktopTools} kind="desktop" />
-      </section>
+      {desktopTools.length > 0 && (
+        <section data-group aria-labelledby="desktop-title">
+          <header class="group-head">
+            <h2 id="desktop-title">{t(locale, 'home.desktopTools')} <span data-count>{desktopTools.length}</span></h2>
+            {systems.length === 1 && <p>{ko ? `${systems[0]}용` : `For ${systems[0]}`}</p>}
+          </header>
+          <ToolIndex locale={locale} tools={desktopTools} kind="desktop" />
+        </section>
+      )}
+      <div class="empty" hidden>
+        <h2>{t(locale, 'home.emptyTitle')}</h2>
+        <p>{t(locale, 'home.emptyHint')}</p>
+        <button type="button" class="btn btn-sm">{t(locale, 'home.reset')}</button>
+      </div>
     </div>
   </div>
 </Base>
 
+<script>
+  const form = document.querySelector<HTMLFormElement>('.search')!
+  const input = form.querySelector('input')!
+  const reset = form.querySelector('button')!
+  const shortcut = form.querySelector('kbd')!
+  const catalog = document.querySelector<HTMLElement>('#utilities')!
+  const groups = [...catalog.querySelectorAll<HTMLElement>('[data-group]')]
+  const empty = catalog.querySelector<HTMLElement>('.empty')!
+  const status = catalog.querySelector<HTMLElement>('[role="status"]')!
+  const ko = document.documentElement.lang === 'ko'
+  const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
+  function filter() {
+    const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean)
+    let matches = 0
+    for (const group of groups) {
+      let count = 0
+      for (const entry of group.querySelectorAll<HTMLElement>('[data-tool]')) {
+        const text = normalize(entry.dataset.search ?? '')
+        entry.hidden = !terms.every((term) => text.includes(term))
+        if (!entry.hidden) count++
+      }
+      group.hidden = count === 0
+      group.querySelector('[data-count]')!.textContent = String(count)
+      matches += count
+    }
+    empty.hidden = matches > 0
+    reset.hidden = !input.value
+    shortcut.hidden = !reset.hidden
+    status.textContent = terms.length
+      ? (ko ? `검색 결과 ${matches}개` : `${matches} matching ${matches === 1 ? 'tool' : 'tools'}`)
+      : ''
+  }
+  function clear() {
+    input.value = ''
+    filter()
+    input.focus()
+  }
+  input.addEventListener('input', filter)
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    filter()
+    catalog.focus()
+    catalog.scrollIntoView({ block: 'start' })
+  })
+  form.addEventListener('reset', (event) => {
+    event.preventDefault()
+    clear()
+  })
+  empty.querySelector('button')!.addEventListener('click', clear)
+  document.addEventListener('keydown', (event) => {
+    const target = event.target
+    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
+      (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))) return
+    event.preventDefault()
+    input.focus()
+  })
+  window.addEventListener('pageshow', filter)
+  filter()
+  form.hidden = false
+</script>
+
 <style>
-  .landing {
-    padding-top: clamp(1rem, 2.65vw, 2.15rem);
-  }
+  [hidden] { display: none !important; }
   .intro {
-    padding: clamp(1.25rem, 4.2vw, 3rem);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background:
-      linear-gradient(115deg, color-mix(in srgb, var(--link) 13%, var(--surface)), var(--surface) 70%);
-  }
-  h1 {
-    font-size: clamp(1.95rem, 4.3vw, 3.45rem);
-    line-height: 1.12;
-    letter-spacing: -0.055em;
-  }
-  h1:lang(en) {
-    font-size: clamp(1.9rem, 4vw, 3.25rem);
-  }
-  /* 두 줄로 넘어가도 뒷부분은 한 덩어리로 내려간다. */
-  h1 span {
-    display: inline-block;
-    color: var(--link);
-  }
-  .intro p {
-    max-width: 46em;
-    margin-top: 0.75rem;
-    color: var(--ink-soft);
-    line-height: 1.55;
-  }
-  .catalog {
     display: grid;
-    gap: clamp(2rem, 4.5vw, 3.4rem);
-    margin-top: clamp(1.5rem, 3.3vw, 2.45rem);
-    scroll-margin-top: 1.5rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-areas: 'title art' 'copy art';
+    align-content: center;
+    align-items: start;
+    column-gap: clamp(1.5rem, 4.5vw, 4.5rem);
+    padding: clamp(2.6rem, 4vw, 4.3rem) clamp(0rem, 1.5vw, 1.2rem) clamp(2.5rem, 4vw, 3.8rem);
   }
-  h2 {
-    margin-bottom: 0.9rem;
-    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  .intro h1 {
+    grid-area: title;
+    align-self: end;
+    font-size: clamp(3.2rem, 5.5vw, 5.15rem);
+    line-height: 1.06;
+    font-weight: 815;
+    letter-spacing: -.073em;
+  }
+  .intro h1:lang(en) { letter-spacing: -.064em; line-height: .99; }
+  .period { color: var(--link); }
+  .intro-copy { grid-area: copy; }
+  .intro-copy > p {
+    margin-top: 1.05rem;
+    white-space: pre-line;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-size: clamp(1rem, 1.3vw, 1.09rem);
+  }
+  .intro-art { grid-area: art; align-self: center; justify-self: center; width: min(100%, 27.5rem); }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    width: min(100%, 24.5rem);
+    min-height: 2.95rem;
+    padding: 0 .75rem 0 1rem;
+    margin-top: 1.4rem;
+    background: var(--surface);
+    color: var(--ink-soft);
+    border: 1px solid color-mix(in srgb, var(--ink) 34%, var(--surface));
+    border-radius: .42rem;
+    cursor: text;
+  }
+  .search:focus-within { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
+  .search svg { width: 1.15rem; height: 1.15rem; flex: none; pointer-events: none; }
+  .search input {
+    flex: 1;
+    width: 0;
+    height: 2.85rem;
+    padding: 0;
+    appearance: none;
+    border: none;
+    outline: none;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+  }
+  .search input::placeholder { color: var(--ink-soft); opacity: 1; }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search kbd {
+    text-align: center;
+    min-width: 1.45rem;
+    padding: .08rem .32rem;
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    font: .875rem/1.25 ui-monospace, Consolas, monospace;
+  }
+  .search button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -.65rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .catalog { border-top: 1px solid var(--ink); padding-top: clamp(1.3rem, 2vw, 1.75rem); scroll-margin-top: 1rem; }
+  .catalog:focus:not(:focus-visible) { outline: none; }
+  .catalog section + section { margin-top: clamp(2.75rem, 5vw, 4rem); }
+  .catalog section[hidden] + section { margin-top: 0; }
+  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.2rem; }
+  .group-head h2, .empty h2 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); }
+  .group-head h2 span {
+    vertical-align: .45em;
+    display: inline-block;
+    margin-left: .12rem;
+    color: var(--link);
+    font: 650 .875rem/1 ui-monospace, Consolas, monospace;
+    letter-spacing: -.04em;
+  }
+  .group-head > p { color: var(--ink-soft); font-size: .875rem; }
+  .empty { padding: 2.75rem 0 3.5rem; text-align: center; }
+  .empty p { color: var(--ink-soft); margin: .65rem 0 1.1rem; }
+  .empty button { cursor: pointer; }
+  @media (max-width: 700px) {
+    .intro {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+      grid-template-areas: 'title art' 'copy copy';
+      gap: .5rem .5rem;
+      padding: 1.9rem 0 2rem;
+      align-items: center;
+    }
+    .intro h1 { align-self: center; font-size: clamp(2.4rem, 7.25vw, 3.5rem); }
+    .intro-copy > p { margin-top: .25rem; }
+    .search { width: 100%; margin-top: 1rem; }
+    .intro-art { width: min(100%, 13rem); justify-self: end; }
+  }
+  @media (pointer: coarse) { .search kbd { display: none; } }
+  @media (max-width: 400px) {
+    .intro { column-gap: .2rem; grid-template-columns: minmax(0, 1.38fr) minmax(0, .77fr); }
+    .intro h1 { font-size: clamp(1.85rem, 8.8vw, 2.4rem); }
+    .intro-copy > p { white-space: normal; }
   }
 </style>
