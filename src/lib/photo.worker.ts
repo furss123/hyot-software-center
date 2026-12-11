@@ -4,7 +4,7 @@
 // 데스크톱 앱(PhotoResizer/src/photo.worker.ts)과 같은 파일.
 
 import { cropRect, fitSize, sourceRect, applyRotation, type Framing } from './photo-geometry'
-import { bmpSize, encodeBmp, encodeGif, encodeTiff, tiffSize } from './photo-encoders'
+import { bmpSize, encodeBmp, encodeGif, encodeTiff, plainJpeg, tiffSize } from './photo-encoders'
 import { keepsAlpha, lossy, mimeTypes, type Format } from './photo-core'
 
 export type ThumbRequest = { type: 'thumb'; id: number; blob: Blob; size: number }
@@ -31,8 +31,12 @@ const scope = self as unknown as DedicatedWorkerGlobalScope
 class Unsupported extends Error {}
 class Unreadable extends Error {}
 
+// 목표 용량이 없을 때(줄이지 않음) 쓰는 화질
 const MAX_QUALITY = 0.92
+// 목표 용량이 있으면 그 안에 드는 가장 높은 화질을 이 값까지 찾는다. 용량을 남기지 않을수록 원본에 가깝다.
+const TOP_QUALITY = 1
 // 이보다 화질을 낮추면 얼굴이 뭉개져 보여서, 그 전에 픽셀 수를 줄인다.
+// (200KB 안에서 픽셀 수와 화질을 바꿔 가며 원본과 비교해 보면, 화질 0.7~0.8 근처에서 픽셀을 지키는 쪽이 가장 원본에 가깝다.)
 const MIN_QUALITY = 0.7
 const MIN_SIDE = 16
 
@@ -110,6 +114,29 @@ async function encode(
   return blob
 }
 
+/**
+ * 고칠 것이 없는 JPG(이미 목표 용량 안, 자르기·돌리기·크기 줄이기 없음)는 다시 저장하지 않고
+ * 촬영 정보만 뺀 원본을 그대로 쓴다. 다시 저장하면 화질이 조금이라도 떨어지기 때문이다.
+ */
+async function untouched(request: ConvertRequest, bitmap: ImageBitmap, full: { width: number; height: number }) {
+  if (request.format !== 'jpg' && request.format !== 'jpeg') return null
+  if (request.targetBytes !== null && request.blob.size > request.targetBytes) return null
+  if (request.framing.rotation !== 0 || full.width !== bitmap.width || full.height !== bitmap.height) return null
+  const crop = cropRect(bitmap.width, bitmap.height, request.ratio, request.framing)
+  if (Math.abs(crop.width - bitmap.width) >= 0.5 || Math.abs(crop.height - bitmap.height) >= 0.5) return null
+  const blob = plainJpeg(new Uint8Array(await request.blob.arrayBuffer()))
+  if (!blob) return null
+  // 촬영 정보를 뺀 뒤에도 같은 사진으로 읽히는지 확인한다. 조금이라도 이상하면 새로 저장한다.
+  try {
+    const check = await createImageBitmap(blob)
+    const same = check.width === bitmap.width && check.height === bitmap.height
+    check.close()
+    return same ? blob : null
+  } catch {
+    return null
+  }
+}
+
 const scaled = (size: { width: number; height: number }, scale: number) => ({
   width: Math.max(1, Math.round(size.width * scale)),
   height: Math.max(1, Math.round(size.height * scale)),
@@ -131,6 +158,9 @@ async function convert(request: ConvertRequest) {
         height: size.height,
         fits: target === null || blob.size <= target,
       } satisfies PhotoMessage)
+
+    const original = await untouched(request, bitmap, full)
+    if (original) return done(original, full)
 
     if (target === null) {
       const { canvas, ctx } = await render(bitmap, request, full.width, full.height)
@@ -163,15 +193,15 @@ async function convert(request: ConvertRequest) {
         continue
       }
 
-      const best = await encode(canvas, ctx, format, MAX_QUALITY)
+      const best = await encode(canvas, ctx, format, TOP_QUALITY)
       if (best.size <= target) return done(best, size)
       const floor = await encode(canvas, ctx, format, MIN_QUALITY)
       if (floor.size <= target) {
-        // 목표 안에 드는 가장 높은 화질을 찾는다.
+        // 목표 안에 드는 가장 높은 화질을 찾는다. (브라우저는 화질을 0.01 단위로 쓰므로 7번이면 충분하다.)
         let low = MIN_QUALITY
-        let high = MAX_QUALITY
+        let high = TOP_QUALITY
         let fit = floor
-        for (let step = 0; step < 6; step++) {
+        for (let step = 0; step < 7; step++) {
           const quality = (low + high) / 2
           const blob = await encode(canvas, ctx, format, quality)
           if (blob.size <= target) {

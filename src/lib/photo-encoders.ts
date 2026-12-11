@@ -1,5 +1,6 @@
 // 브라우저가 직접 만들지 못하는 형식(BMP, TIFF, GIF)을 픽셀에서 바로 만든다.
 // 넘겨받는 픽셀은 흰 배경 위에 그린 불투명한 사진이라 투명도는 다루지 않는다.
+// 다시 저장할 필요가 없는 JPG에서 촬영 정보만 빼는 plainJpeg도 여기 있다.
 // 데스크톱 앱(PhotoResizer/src/photo-encoders.ts)과 같은 파일.
 
 /** 24비트 BMP 파일 크기. 한 줄은 4바이트 단위로 채운다. */
@@ -306,4 +307,89 @@ export function encodeGif(image: ImageData): Blob {
   p = writeLzw(out, p, 8, indices)
   out[p++] = 0x3b
   return new Blob([out.subarray(0, p)], { type: 'image/gif' })
+}
+
+// ───────────────────────── 그대로 쓰는 JPG ─────────────────────────
+
+const startsWith = (bytes: Uint8Array, text: string) =>
+  bytes.length >= text.length && [...text].every((char, i) => bytes[i] === char.charCodeAt(0))
+
+/** EXIF의 회전 정보(1이면 그대로). 읽을 수 없으면 0. */
+function orientationOf(app1: Uint8Array): number {
+  if (!startsWith(app1, 'Exif\0\0')) return 1 // XMP 같은 다른 APP1: 회전 정보 없음
+  const t = app1.subarray(6)
+  if (t.length < 8) return 0
+  const little = t[0] === 0x49 && t[1] === 0x49
+  if (!little && !(t[0] === 0x4d && t[1] === 0x4d)) return 0
+  const u16 = (o: number) => (little ? t[o] | (t[o + 1] << 8) : (t[o] << 8) | t[o + 1])
+  const u32 = (o: number) =>
+    (little ? t[o] | (t[o + 1] << 8) | (t[o + 2] << 16) | (t[o + 3] << 24) : (t[o] << 24) | (t[o + 1] << 16) | (t[o + 2] << 8) | t[o + 3]) >>> 0
+  const ifd = u32(4)
+  if (ifd + 2 > t.length) return 0
+  const count = u16(ifd)
+  for (let k = 0; k < count; k++) {
+    const entry = ifd + 2 + k * 12
+    if (entry + 12 > t.length) return 0
+    if (u16(entry) === 0x0112) return u16(entry + 8)
+  }
+  return 1
+}
+
+/**
+ * 다시 저장하지 않고 그대로 써도 되는 JPG면, 촬영 정보(EXIF·위치·XMP·메모 등)만 뺀 파일을 돌려준다.
+ * 다시 저장하면 화질이 조금이라도 떨어지므로, 이미 목표 용량 안인 사진은 이렇게 원본을 지킨다. 아니면 null.
+ * - 기본(baseline) JPG에 흑백·컬러(성분 1·3개)만. 그 밖의 종류는 받는 곳에서 못 읽을 수 있어 새로 저장한다.
+ * - 회전 정보가 1(그대로)이 아니면 null. 회전 정보를 빼면 옆으로 누워 보이므로 새로 저장해 똑바로 세운다.
+ * - 색 정보(ICC)와 JFIF·Adobe 머리글은 남겨 색이 바뀌지 않게 한다. 사진 끝 뒤에 붙은 것(휴대폰의 보조 사진 등)은 버린다.
+ */
+export function plainJpeg(data: Uint8Array): Blob | null {
+  if (data.length < 4 || data[0] !== 0xff || data[1] !== 0xd8) return null
+  const keep: Uint8Array[] = [data.subarray(0, 2)]
+  let frame = false
+  let i = 2
+  while (i + 4 <= data.length) {
+    if (data[i] !== 0xff) return null
+    const marker = data[i + 1]
+    if (marker === 0xff) {
+      i++ // 채움 바이트
+      continue
+    }
+    if (marker === 0x01 || marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7)) return null
+    const length = (data[i + 2] << 8) | data[i + 3]
+    if (length < 2 || i + 2 + length > data.length) return null
+    const segment = data.subarray(i, i + 2 + length)
+    const body = data.subarray(i + 4, i + 2 + length)
+    if (marker === 0xda) {
+      if (!frame) return null
+      // 사진 데이터는 끝 표시(FFD9)까지 그대로 둔다. 데이터 안의 FF 뒤에는 00이나 RSTn만 오므로 처음 나오는 FFD9가 끝이다.
+      let end = i + 2 + length
+      while (end + 1 < data.length && !(data[end] === 0xff && data[end + 1] === 0xd9)) end++
+      if (end + 1 >= data.length) return null
+      keep.push(data.subarray(i, end + 2))
+      const out = new Uint8Array(keep.reduce((sum, part) => sum + part.length, 0))
+      let at = 0
+      for (const part of keep) {
+        out.set(part, at)
+        at += part.length
+      }
+      return new Blob([out], { type: 'image/jpeg' })
+    }
+    if (marker === 0xc0 || marker === 0xc1) {
+      if (body.length < 6 || (body[5] !== 1 && body[5] !== 3)) return null
+      frame = true
+      keep.push(segment)
+    } else if (marker >= 0xc2 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return null // 점진(progressive)·무손실·산술 부호화 JPG
+    } else if (marker === 0xe1) {
+      if (orientationOf(body) !== 1) return null // 촬영 정보는 빼되, 돌려 보여야 하는 사진은 새로 저장
+    } else if (marker === 0xe0 || marker === 0xee) {
+      keep.push(segment) // JFIF, Adobe(색 변환 방식)
+    } else if (marker === 0xe2) {
+      if (startsWith(body, 'ICC_PROFILE\0')) keep.push(segment)
+    } else if (!((marker >= 0xe3 && marker <= 0xef) || marker === 0xfe)) {
+      keep.push(segment) // 양자화표·허프만표 등 사진을 읽는 데 필요한 부분 (나머지 APPn·메모는 뺀다)
+    }
+    i += 2 + length
+  }
+  return null
 }

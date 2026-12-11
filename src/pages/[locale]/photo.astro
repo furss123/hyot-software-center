@@ -18,8 +18,7 @@ const jsonLd = webApplication({
 })
 // AVIF는 저장할 수 있는 브라우저에서만 보인다(photo-page.ts가 확인한 뒤 연다).
 const formatChoices = [...formats, 'original'] as const
-const namings = ['original', 'number', 'list'] as const
-const listFormats = ['id', 'id-name', 'name'] as const
+const namings = ['original', 'number'] as const
 ---
 
 <Base
@@ -96,7 +95,6 @@ const listFormats = ['id', 'id-name', 'name'] as const
               <p class="new-name" data-new-name></p>
               <p class="old-name" data-old-name></p>
               <p class="sizes num" data-sizes></p>
-              <select class="entry" data-entry hidden></select>
               <a class="save-one" data-save-one hidden></a>
             </div>
           </li>
@@ -131,7 +129,6 @@ const listFormats = ['id', 'id-name', 'name'] as const
                   </option>
                 ))}
               </select>
-              <p class="hint" data-format-help hidden></p>
             </div>
 
             <div class="field">
@@ -172,25 +169,6 @@ const listFormats = ['id', 'id-name', 'name'] as const
                   </label>
                 </div>
                 <p class="hint">{copy.startHelp}</p>
-              </div>
-              <div class="naming-detail" data-naming-list hidden>
-                <label>
-                  <span class="small-label">{copy.list}</span>
-                  <textarea class="text-input list-input" rows="4" spellcheck="false" placeholder={copy.listPlaceholder} data-list></textarea>
-                </label>
-                <p class="hint">{copy.listHelp}</p>
-                <div class="list-format">
-                  <span class="small-label" id="list-format-label">{copy.listFormat}</span>
-                  <div class="seg seg-small" role="radiogroup" aria-labelledby="list-format-label">
-                    {listFormats.map((value) => (
-                      <label>
-                        <input class="sr-only" type="radio" name="list-format" value={value} checked={value === 'id'} />
-                        <span>{copy.listFormatNames[value]}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-                <p class="hint strong" role="status" data-list-status>{copy.listEmpty}</p>
               </div>
             </div>
 
@@ -383,7 +361,7 @@ const listFormats = ['id', 'id-name', 'name'] as const
     border-radius: 0.85rem;
     background: var(--paper);
   }
-  .card[data-status='over'], .card[data-status='error'], .card[data-warn] { border-color: var(--warn-line); }
+  .card[data-status='over'], .card[data-status='error'] { border-color: var(--warn-line); }
   .thumb {
     position: relative;
     display: block;
@@ -468,19 +446,6 @@ const listFormats = ['id', 'id-name', 'name'] as const
   .sizes strong { color: var(--ink); }
   .card[data-status='fits'] .sizes strong { color: var(--ok-text); }
   .card[data-status='over'] .sizes strong { color: var(--warn-text); }
-  .entry {
-    width: 100%;
-    min-height: 2.25rem;
-    margin-top: 0.35rem;
-    padding: 0.2rem 0.35rem;
-    border: 1px solid var(--line);
-    border-radius: 0.45rem;
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--t-xs);
-  }
-  .card[data-warn] .entry { border-color: var(--warn-line); }
   .save-one { justify-self: start; margin-top: 0.15rem; font-size: var(--t-xs); font-weight: 680; }
 
   /* ───── 설정: 화면 높이 안에 두고, 아래 실행 칸은 늘 보이게 ───── */
@@ -553,7 +518,7 @@ const listFormats = ['id', 'id-name', 'name'] as const
   .tile input:checked + span small { color: inherit; opacity: 0.85; }
   .tile input:focus-visible + span, .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-  /* 파일 이름: 한 줄 세 칸 */
+  /* 파일 이름: 한 줄 두 칸 */
   .seg {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
@@ -578,11 +543,8 @@ const listFormats = ['id', 'id-name', 'name'] as const
   }
   .seg label:hover span { color: var(--ink); }
   .seg input:checked + span { background: var(--action); color: var(--on-action); }
-  .seg-small span { min-height: 2rem; font-size: var(--t-xs); }
 
   .hint { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; }
-  .hint.strong { color: var(--ink); font-weight: 640; }
-  .hint[data-error] { color: var(--warn-text); }
   .unit-input {
     display: inline-flex;
     align-items: center;
@@ -622,7 +584,6 @@ const listFormats = ['id', 'id-name', 'name'] as const
     font-size: var(--t-sm);
   }
   .text-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .list-input { min-height: 6rem; resize: vertical; line-height: 1.5; tab-size: 6; }
 
   /* 크기 제한: 접어 둔다 */
   .more { margin-bottom: 0.9rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--paper); }

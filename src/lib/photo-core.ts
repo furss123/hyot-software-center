@@ -37,8 +37,7 @@ export const shapeRatio: Record<Shape, number | null> = {
 export const targets = ['200', '100', '500', '1000', 'custom', 'none'] as const
 export type TargetChoice = (typeof targets)[number]
 
-export type Naming = 'original' | 'number' | 'list'
-export type ListFormat = 'id' | 'id-name' | 'name'
+export type Naming = 'original' | 'number'
 
 export type Settings = {
   target: TargetChoice
@@ -50,7 +49,6 @@ export type Settings = {
   naming: Naming
   start: string
   prefix: string
-  listFormat: ListFormat
 }
 
 export const defaultSettings = (): Settings => ({
@@ -63,7 +61,6 @@ export const defaultSettings = (): Settings => ({
   naming: 'original',
   start: '1',
   prefix: '',
-  listFormat: 'id',
 })
 
 /** 목표 용량(바이트). 1KB를 1000바이트로 셈해 1024바이트로 세는 곳(Windows 탐색기, 업로드 화면)에서도 넘지 않는다. */
@@ -138,73 +135,4 @@ export function numbered(start: string, index: number): string {
   const first = digits ? Number(digits) : 1
   const width = digits.length
   return String(first + index).padStart(width, '0')
-}
-
-export type Entry = { id: string; name: string; label: string }
-
-const isId = (cell: string) => /^\d[\d-]*$/.test(cell)
-
-/**
- * 붙여 넣은 명렬표를 한 줄에 한 명씩 읽는다. 엑셀에서 복사한 칸(탭), 쉼표, 띄어쓰기로 나눈다.
- * 숫자 칸은 학번, 나머지 칸은 이름으로 본다.
- */
-export function parseList(text: string): Entry[] {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.normalize('NFC').trim())
-    .filter(Boolean)
-    .map((line) => {
-      const cells = line
-        .split(line.includes('\t') ? /\t/ : line.includes(',') ? /,/ : /\s+/)
-        .map((cell) => cell.trim())
-        .filter(Boolean)
-      const ids = cells.filter(isId)
-      const names = cells.filter((cell) => !isId(cell))
-      const id = ids.join('-')
-      const name = names.join(' ')
-      return { id, name, label: [id, name].filter(Boolean).join(' ') }
-    })
-    .filter((entry) => entry.label)
-}
-
-/** 명렬표 한 줄로 만든 파일 이름(확장자 빼고) */
-export function entryName(entry: Entry, format: ListFormat): string {
-  if (format === 'id') return entry.id || entry.name
-  if (format === 'name') return entry.name || entry.id
-  return [entry.id, entry.name].filter(Boolean).join('_')
-}
-
-const squash = (text: string) => text.normalize('NFC').toLowerCase().replace(/[\s_\-.,()[\]{}]+/g, '')
-
-/**
- * 파일 이름에 들어 있는 학생 이름이나 학번으로 사진과 명렬표를 짝짓는다.
- * 짝을 못 찾거나 둘 이상이 맞으면 null. 이름이 하나도 맞지 않으면 순서대로 짝짓는다.
- */
-export function matchEntries(fileNames: string[], entries: Entry[]): { matches: (number | null)[]; byOrder: boolean } {
-  const scored = fileNames.map((fileName) => {
-    const stem = stemOf(fileName).normalize('NFC')
-    const key = squash(stem)
-    let best: number | null = null
-    let bestScore = 0
-    let tie = false
-    entries.forEach((entry, index) => {
-      const name = squash(entry.name)
-      let score = 0
-      if (name.length >= 2 && key.includes(name)) score += 10 + name.length
-      if (entry.id && new RegExp(`(^|\\D)${entry.id.replace(/-/g, '\\D?')}(\\D|$)`).test(stem)) score += 5
-      if (score > bestScore) {
-        bestScore = score
-        best = index
-        tie = false
-      } else if (score > 0 && score === bestScore) {
-        tie = true
-      }
-    })
-    return tie ? null : best
-  })
-  if (scored.some((match) => match !== null)) return { matches: scored, byOrder: false }
-  return {
-    matches: fileNames.map((_, index) => (index < entries.length ? index : null)),
-    byOrder: entries.length > 0,
-  }
 }

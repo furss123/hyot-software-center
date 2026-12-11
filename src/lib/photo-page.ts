@@ -5,14 +5,11 @@ import { photoCopy } from './photo-copy'
 import {
   compareNames,
   defaultSettings,
-  entryName,
   extensionFor,
   formats,
   keepsAlpha,
-  matchEntries,
   numbered,
   originalFormat,
-  parseList,
   safeName,
   shapeRatio,
   shapes,
@@ -21,10 +18,8 @@ import {
   targetLabel,
   targets,
   uniqueNames,
-  type Entry,
   type Format,
   type FormatChoice,
-  type ListFormat,
   type Naming,
   type Settings,
   type Shape,
@@ -72,15 +67,11 @@ const formatSelect = $<HTMLSelectElement>('[data-format-select]')
 const sizeSummary = $('[data-size-summary]')
 const customBox = $('[data-custom]')
 const customInput = $<HTMLInputElement>('[data-custom-kb]')
-const formatHelp = $('[data-format-help]')
 const maxWidthInput = $<HTMLInputElement>('[data-max-width]')
 const maxHeightInput = $<HTMLInputElement>('[data-max-height]')
 const numberBox = $('[data-naming-number]')
-const listBox = $('[data-naming-list]')
 const prefixInput = $<HTMLInputElement>('[data-prefix]')
 const startInput = $<HTMLInputElement>('[data-start]')
-const listInput = $<HTMLTextAreaElement>('[data-list]')
-const listStatus = $('[data-list-status]')
 const runButton = $<HTMLButtonElement>('[data-run]')
 const progress = $('[data-progress]')
 const progressBar = $('[data-progress-bar]')
@@ -110,11 +101,7 @@ type Photo = {
   status: Status
   result: Result | null
   error: 'unreadable' | 'unsupported' | 'failed' | null
-  /** 명렬표에서 직접 고른 줄. undefined면 자동, null이면 원래 이름. */
-  entry: number | null | undefined
-  assigned: number | null
   outputName: string
-  warn: 'noMatch' | 'dup' | null
   el: HTMLLIElement
   canvas: HTMLCanvasElement
   thumbButton: HTMLButtonElement
@@ -122,7 +109,6 @@ type Photo = {
   newName: HTMLElement
   oldName: HTMLElement
   sizes: HTMLElement
-  select: HTMLSelectElement
   saveOne: HTMLAnchorElement
   rotate: HTMLButtonElement
   remove: HTMLButtonElement
@@ -133,8 +119,6 @@ let nextId = 1
 let busy = false
 let saving = false
 let job = 0
-let entries: Entry[] = []
-let byOrder = false
 const supported = new Set<Format>(['jpg', 'jpeg', 'png', 'bmp', 'gif', 'tiff'])
 
 const STORAGE_KEY = 'photo-settings'
@@ -154,12 +138,9 @@ function loadSettings(): Settings {
       shape: shapes.includes(saved.shape as Shape) ? (saved.shape as Shape) : base.shape,
       maxWidth: Number(saved.maxWidth) > 0 ? Number(saved.maxWidth) : null,
       maxHeight: Number(saved.maxHeight) > 0 ? Number(saved.maxHeight) : null,
-      naming: ['original', 'number', 'list'].includes(saved.naming as string) ? (saved.naming as Naming) : base.naming,
+      naming: ['original', 'number'].includes(saved.naming as string) ? (saved.naming as Naming) : base.naming,
       start: typeof saved.start === 'string' ? saved.start.slice(0, 12) : base.start,
       prefix: typeof saved.prefix === 'string' ? saved.prefix.slice(0, 40) : base.prefix,
-      listFormat: ['id', 'id-name', 'name'].includes(saved.listFormat as string)
-        ? (saved.listFormat as ListFormat)
-        : base.listFormat,
     }
   } catch {
     return base
@@ -351,7 +332,7 @@ async function droppedFiles(data: DataTransfer): Promise<File[]> {
   return Array.from(data.files)
 }
 
-function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state' | 'newName' | 'oldName' | 'sizes' | 'select' | 'saveOne' | 'rotate' | 'remove'>): Photo {
+function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state' | 'newName' | 'oldName' | 'sizes' | 'saveOne' | 'rotate' | 'remove'>): Photo {
   const fragment = cardTemplate.content.cloneNode(true) as DocumentFragment
   const el = fragment.querySelector<HTMLLIElement>('.card')!
   const card: Photo = {
@@ -363,7 +344,6 @@ function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state'
     newName: el.querySelector('[data-new-name]')!,
     oldName: el.querySelector('[data-old-name]')!,
     sizes: el.querySelector('[data-sizes]')!,
-    select: el.querySelector('[data-entry]')!,
     saveOne: el.querySelector('[data-save-one]')!,
     rotate: el.querySelector('[data-rotate]')!,
     remove: el.querySelector('[data-remove]')!,
@@ -374,10 +354,6 @@ function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state'
     framingChanged(card)
   })
   card.remove.addEventListener('click', () => removePhoto(card))
-  card.select.addEventListener('change', () => {
-    card.entry = card.select.value === '' ? undefined : Number(card.select.value) < 0 ? null : Number(card.select.value)
-    refreshNames()
-  })
   return card
 }
 
@@ -413,10 +389,7 @@ async function addFiles(files: File[]) {
       status: 'reading',
       result: null,
       error: null,
-      entry: undefined,
-      assigned: null,
       outputName: file.name,
-      warn: null,
     })
     photos.push(photo)
     added.push(photo)
@@ -569,7 +542,6 @@ function drawThumb(photo: Photo) {
 function updateCard(photo: Photo) {
   const name = photo.file.name
   photo.el.dataset.status = photo.status
-  photo.el.toggleAttribute('data-warn', photo.warn !== null)
   photo.thumbButton.setAttribute('aria-label', copy.photoAction(name, copy.adjust))
   photo.thumbButton.title = copy.adjust
   photo.thumbButton.disabled = busy || saving || !photo.thumb
@@ -579,7 +551,6 @@ function updateCard(photo: Photo) {
   photo.remove.setAttribute('aria-label', copy.photoAction(name, copy.remove))
   photo.remove.title = copy.remove
   photo.remove.disabled = busy || saving
-  photo.select.disabled = busy || saving
   photo.el.style.setProperty('--ratio', String(ratio() ?? 3 / 4))
   drawThumb(photo)
 
@@ -621,20 +592,6 @@ function updateCard(photo: Photo) {
     sizes.title = ''
   }
 
-  // 명렬표 고르기
-  const listMode = settings.naming === 'list' && entries.length > 0 && readable(photo)
-  photo.select.hidden = !listMode
-  if (listMode) {
-    if (photo.select.dataset.version !== String(listVersion)) {
-      const options = [new Option(copy.keepName, '-1'), ...entries.map((entry, i) => new Option(entry.label, String(i)))]
-      photo.select.replaceChildren(...options)
-      photo.select.dataset.version = String(listVersion)
-    }
-    photo.select.value = String(photo.assigned ?? -1)
-    photo.select.setAttribute('aria-label', copy.photoAction(name, copy.pick))
-    photo.select.title = photo.warn === 'noMatch' ? copy.noMatch : photo.warn === 'dup' ? copy.dupMatch : copy.pick
-  }
-
   const result = photo.result
   photo.saveOne.hidden = !result
   if (result) {
@@ -648,46 +605,14 @@ function updateCard(photo: Photo) {
 
 // ───────────────────────── 파일 이름 ─────────────────────────
 
-let listVersion = 0
-let listText = ''
-
 function refreshNames() {
-  const text = settings.naming === 'list' ? listInput.value : ''
-  if (text !== listText) {
-    listText = text
-    entries = parseList(text)
-    listVersion++
-    for (const photo of photos) photo.entry = undefined
-  }
-  // 읽지 못한 사진은 번호를 받지 않고 명렬표와도 짝짓지 않는다.
+  // 읽지 못한 사진은 번호를 받지 않는다.
   const usable = photos.filter(readable)
-  const auto = settings.naming === 'list' && entries.length
-    ? matchEntries(usable.map((photo) => photo.file.name), entries)
-    : { matches: usable.map(() => null), byOrder: false }
-  byOrder = auto.byOrder
-
   const stems = photos.map((photo) => {
-    photo.warn = null
-    photo.assigned = null
     const index = usable.indexOf(photo)
-    if (index < 0) return stemOf(photo.file.name)
-    if (settings.naming === 'number') return settings.prefix + numbered(settings.start, index)
-    if (settings.naming === 'list' && entries.length) {
-      const pick = photo.entry !== undefined ? photo.entry : auto.matches[index]
-      if (pick === null || !entries[pick]) {
-        if (photo.entry !== null) photo.warn = 'noMatch'
-        return stemOf(photo.file.name)
-      }
-      photo.assigned = pick
-      return entryName(entries[pick], settings.listFormat)
-    }
+    if (index >= 0 && settings.naming === 'number') return settings.prefix + numbered(settings.start, index)
     return stemOf(photo.file.name)
   })
-
-  // 한 학생에게 사진이 둘 이상 붙으면 알려 준다.
-  const counts = new Map<number, number>()
-  for (const photo of photos) if (photo.assigned !== null) counts.set(photo.assigned, (counts.get(photo.assigned) ?? 0) + 1)
-  for (const photo of photos) if (photo.assigned !== null && counts.get(photo.assigned)! > 1) photo.warn = 'dup'
 
   const names = uniqueNames(
     photos.map((photo, index) => `${safeName(stems[index])}.${extensionFor(outputFormat(photo))}`),
@@ -696,24 +621,6 @@ function refreshNames() {
     photo.outputName = names[index]
     updateCard(photo)
   })
-  updateListStatus()
-}
-
-function updateListStatus() {
-  if (settings.naming !== 'list') return
-  const usable = photos.filter(readable)
-  if (!entries.length || !usable.length) {
-    listStatus.textContent = copy.listEmpty
-    listStatus.removeAttribute('data-error')
-    return
-  }
-  const matched = usable.filter((photo) => photo.assigned !== null).length
-  const missing = usable.filter((photo) => photo.warn !== null).length
-  const lines = [copy.listStatus(matched, usable.length)]
-  if (byOrder) lines.push(copy.listByOrder)
-  if (missing) lines.push(copy.listUnmatched(missing))
-  listStatus.textContent = lines.join(' ')
-  listStatus.toggleAttribute('data-error', byOrder || missing > 0)
 }
 
 // ───────────────────────── 설정 ─────────────────────────
@@ -725,7 +632,6 @@ function writeForm() {
   formatSelect.value = settings.format
   for (const input of radio('shape')) input.checked = input.value === settings.shape
   for (const input of radio('naming')) input.checked = input.value === settings.naming
-  for (const input of radio('list-format')) input.checked = input.value === settings.listFormat
   customInput.value = String(settings.customKb)
   maxWidthInput.value = settings.maxWidth ? String(settings.maxWidth) : ''
   maxHeightInput.value = settings.maxHeight ? String(settings.maxHeight) : ''
@@ -751,7 +657,6 @@ function readForm(): boolean {
   settings.maxWidth = positive(maxWidthInput)
   settings.maxHeight = positive(maxHeightInput)
   settings.naming = (checked('naming') as Naming) ?? settings.naming
-  settings.listFormat = (checked('list-format') as ListFormat) ?? settings.listFormat
   settings.start = startInput.value.trim().slice(0, 12)
   settings.prefix = prefixInput.value.slice(0, 40)
   saveSettings()
@@ -761,13 +666,9 @@ function readForm(): boolean {
 
 function updateSettingsView() {
   customBox.hidden = settings.target !== 'custom'
-  // JPG(기본)는 따로 설명하지 않는다.
-  formatHelp.textContent = copy.formatHelp[settings.format]
-  formatHelp.hidden = settings.format === 'jpg'
   sizeSummary.textContent =
     settings.maxWidth || settings.maxHeight ? copy.sizeSummary(settings.maxWidth, settings.maxHeight) : copy.sizeOff
   numberBox.hidden = settings.naming !== 'number'
-  listBox.hidden = settings.naming !== 'list'
 }
 
 function settingsChanged() {
@@ -779,11 +680,11 @@ function settingsChanged() {
 }
 
 settingsForm.addEventListener('change', settingsChanged)
-for (const input of [customInput, maxWidthInput, maxHeightInput, startInput, prefixInput, listInput]) {
+for (const input of [customInput, maxWidthInput, maxHeightInput, startInput, prefixInput]) {
   input.addEventListener('input', () => {
     // 숫자를 고치는 도중(빈칸 등)에는 결과를 지우지 않도록 조금 기다린다.
     window.clearTimeout(inputTimer)
-    inputTimer = window.setTimeout(settingsChanged, input === listInput ? 250 : 400)
+    inputTimer = window.setTimeout(settingsChanged, 400)
   })
 }
 let inputTimer = 0

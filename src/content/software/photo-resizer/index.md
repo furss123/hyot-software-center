@@ -4,11 +4,11 @@ name_ko: 사진 용량 줄이기
 tagline: 학생 증명사진을 나이스 기준 200KB 이하로 한꺼번에 줄이고 형식·크기·이름을 바꾸는 도구
 tagline_en: Shrink a batch of student ID photos under 200 KB and change their format, size and file names
 description_en: |-
-  Photo Resizer shrinks a whole class of student ID photos in one go, so they fit the 200 KB limit for uploading to NEIS, Korea's school records system. Drop in photos or a whole folder, including iPhone HEIC photos, and every photo is brought under the target size: quality is lowered a little first, and the pixel size only if that is not enough.
+  Photo Resizer shrinks a whole class of student ID photos in one go, so they fit the 200 KB limit for uploading to NEIS, Korea's school records system. Drop in photos or a whole folder, including iPhone HEIC photos, and every photo is brought under the target size: quality is lowered a little first, and the pixel size only if that is not enough. Each photo keeps the highest quality that still fits, and a JPG already under the target is left as it is, with only its camera data removed.
 
   Save as JPG, JPEG, PNG, WebP, BMP, GIF or TIFF, or keep each photo's own format. Crop to a 3×4 ID shape, a 3.5×4.5 passport shape or a square; click a photo to move the crop, zoom in or rotate it, with an oval guide for the face. Set a maximum width and height if you need one.
 
-  Rename every photo at once: keep the original names, number them from a starting number such as 10101, or paste a class list from Excel. With a list, photos whose file names contain a student's name or number are matched automatically, and any that are not can be picked by hand.
+  Rename every photo at once: keep the original names, or number them from a starting number such as 10101, with optional text in front.
 
   Download everything as one ZIP file, or save straight into a folder in Chrome and Edge without overwriting files already there. Photos are processed only on your computer and are never uploaded, and converted photos carry no location or other camera data.
 
@@ -21,6 +21,29 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.0.1
+    date: 2026-12-11
+    channel: stable
+    tag: photo-resizer-v1.0.1
+    notes:
+      - 설정 칸을 짧게 정리. 명렬표로 이름 바꾸기와 저장 형식 설명을 뺌(원래 이름·번호 매기기는 그대로)
+      - 프로그램 맨 위 제목 줄을 빼서 사진 칸을 넓힘
+      - 폴더에 저장한 뒤 안내에 전체 경로 대신 폴더 이름만 보임
+      - 이미 목표 용량보다 작은 JPG는 다시 저장하지 않고 원본 화질 그대로 둠(촬영 정보만 뺌)
+      - 줄여야 하는 사진은 목표 용량 안에서 가장 높은 화질로 저장. 자르거나 돌린 작은 사진도 더 선명해짐
+    notes_en:
+      - A shorter settings panel. Renaming from a class list and the format notes are gone (original names and numbering stay)
+      - The title bar at the top of the program is gone, leaving more room for photos
+      - After saving to a folder, the message shows only the folder name instead of the full path
+      - A JPG already under the target size is no longer saved again, so it keeps its original quality (only its camera data is removed)
+      - Photos are saved at the highest quality that fits the target, so small photos you crop or rotate come out sharper
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.1/PhotoResizer_1.0.1_x64.zip
+        size: 4542798
+        sha256: c6b0e1f4d074c1701dfbeb0afea41ec32dc337d3bfcdaaa01c091551b24daa75
+        arch: x64
   - version: 1.0.0
     date: 2026-12-11
     channel: stable
@@ -48,7 +71,7 @@ releases:
         arch: x64
 ---
 
-학생들이 낸 증명사진을 나이스에 올릴 수 있게 한꺼번에 줄입니다. 사진을 끌어다 놓거나 폴더째 넣고 **변환하기**를 누르면, 모든 사진이 목표 용량(기본 200KB) 이하가 됩니다. 먼저 화질을 조금씩 낮추고, 그래도 크면 사진 크기(픽셀)를 줄입니다. 브라우저에서 [바로 쓰거나](/ko/photo/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다.
+학생들이 낸 증명사진을 나이스에 올릴 수 있게 한꺼번에 줄입니다. 사진을 끌어다 놓거나 폴더째 넣고 **변환하기**를 누르면, 모든 사진이 목표 용량(기본 200KB) 이하가 됩니다. 먼저 화질을 조금씩 낮추고, 그래도 크면 사진 크기(픽셀)를 줄이며, 목표 용량 안에서 가장 높은 화질을 고릅니다. 이미 목표보다 작은 JPG는 다시 저장하지 않고 원본 그대로 둡니다(촬영 정보만 뺌). 브라우저에서 [바로 쓰거나](/ko/photo/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다.
 
 ### 저장 형식
 
@@ -66,7 +89,6 @@ releases:
 
 - **원래 이름**: 확장자만 바뀝니다.
 - **번호 매기기**: 10101, 10102…처럼 시작 번호부터 차례로 붙입니다. 앞에 붙일 글자도 정할 수 있습니다.
-- **명렬표로**: 엑셀에서 학번과 이름을 복사해 붙여 넣으면, 파일 이름에 학생 이름이나 학번이 들어 있는 사진을 알아서 짝짓습니다. 짝을 못 찾은 사진은 사진 아래에서 직접 고릅니다.
 
 ### 저장
 
