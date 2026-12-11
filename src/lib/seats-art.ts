@@ -24,6 +24,7 @@ export const icons = {
   check: svg('<path d="m5.5 12.5 4 4L18.5 7.5"/>'),
   back: svg('<path d="M14.5 6 8.5 12l6 6"/>'),
   edit: svg('<path d="M4.5 19.5h4l10-10a2.8 2.8 0 0 0-4-4l-10 10z"/><path d="m13 7 4 4"/>'),
+  noSeat: svg('<rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/>'),
 }
 
 export type IconName = keyof typeof icons
@@ -51,6 +52,10 @@ export const rosterArt = `<svg class="art" viewBox="0 0 96 76" width="96" height
 /** 가려진 자리 가운데 의자 모양 (CSS mask) */
 export const chairMask =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='6' y='3' width='12' height='6.5' rx='1.8'/%3E%3Crect x='7.6' y='9.4' width='1.6' height='3.6' rx='.8'/%3E%3Crect x='14.8' y='9.4' width='1.6' height='3.6' rx='.8'/%3E%3Crect x='5' y='12.8' width='14' height='2.8' rx='1.3'/%3E%3Crect x='5.8' y='15.4' width='1.7' height='5.6' rx='.85'/%3E%3Crect x='16.5' y='15.4' width='1.7' height='5.6' rx='.85'/%3E%3C/g%3E%3C/svg%3E\")"
+
+/** 앉지 않는 자리의 X (CSS mask) */
+export const offMask =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E\")"
 
 /** data-icon="이름"이 붙은 요소에 아이콘을 넣는다. */
 export function paintIcons(root: ParentNode) {

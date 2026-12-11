@@ -20,6 +20,25 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.1.0
+    date: 2026-12-11
+    channel: stable
+    tag: seats-v1.1.0
+    notes:
+      - "앉지 않을 자리에 X 표시: 왼쪽 '교실 모양'에서 [앉지 않을 자리 X 표시]를 누른 뒤 자리를 누르면 X가 생기고, 다시 누르면 지워짐"
+      - X 자리에는 학생을 뽑지 않음. 홀수 반이나 반마다 다른 교실 모양에 맞춰 빈자리를 직접 정할 수 있음
+      - 저장한 이미지와 인쇄에도 X 표시
+    notes_en:
+      - "Mark seats with an X so no one sits there: click 'Mark unused seats with X' under Classroom, then click seats (click again to remove)"
+      - X seats stay empty when seats are drawn, for odd-sized classes or rooms laid out differently
+      - X marks also show on saved images and prints
+    downloads:
+      - type: portable
+        filename: SeatPicker_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.1.0/SeatPicker_1.1.0_x64.zip
+        size: 4083226
+        sha256: dfd954eac88e112d23561a59a81557b25af4cbbd9976ee6ee5cc8271ad965e68
+        arch: x64
   - version: 1.0.2
     date: 2026-12-08
     channel: stable
@@ -112,7 +131,8 @@ releases:
 ### 조건
 
 - 남녀 짝, 앞자리, 떨어뜨리기, 지난 짝 피하기
-- 자리 고정, 비우기, 두 자리 바꾸기
+- 자리 고정, 두 자리 바꾸기
+- 앉지 않을 자리에 X 표시: 홀수 반이나 반마다 다른 교실 모양에 맞춰 빈자리를 직접 정합니다
 
 ### 명단
 

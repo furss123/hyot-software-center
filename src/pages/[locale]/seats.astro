@@ -83,6 +83,9 @@ const reveals = ['all', 'one'] as const
                   </button>
                 ))}
               </div>
+              <button class="btn btn-sm wide mark-btn" type="button" aria-pressed="false" data-mark>
+                <Fragment set:html={icons.noSeat} /><span data-mark-label>{copy.mark}</span><span class="mark-count num" data-mark-count hidden></span>
+              </button>
               <input class="field" maxlength="40" placeholder={copy.className} aria-label={copy.classAria} autocomplete="off" data-class-name />
             </div>
           </section>
@@ -218,6 +221,12 @@ const reveals = ['all', 'one'] as const
                 <button class="btn btn-sm" type="button" data-toggle-off>{copy.disable}</button>
                 <button class="icon-btn small" type="button" data-deselect aria-label={copy.cancel} title={copy.cancel}><Fragment set:html={icons.close} /></button>
               </div>
+              <div class="mark-bar" data-mark-bar hidden>
+                <strong>{copy.markTip}</strong>
+                <span class="summary" data-mark-summary></span>
+                <button class="btn btn-sm quiet" type="button" data-mark-clear>{copy.markClear}</button>
+                <button class="btn btn-sm btn-primary" type="button" data-mark-done>{copy.markDone}</button>
+              </div>
               <div class="show-bar" data-show-bar hidden>
                 <p class="progress num"><strong data-progress-done>0</strong><span data-progress-total></span></p>
                 <button class="btn btn-sm toggle" type="button" data-auto aria-pressed="false"><Fragment set:html={icons.auto} />{copy.auto}</button>
@@ -284,6 +293,7 @@ const reveals = ['all', 'one'] as const
     --desk: #fffefb;
     --desk-edge: #e2dccf;
     --desk-line: #ece7dd;
+    --off-ink: #c25f1c;
     --board: #2b3442;
     --board-ink: #eef1f6;
     --tray: #b89363;
@@ -313,6 +323,7 @@ const reveals = ['all', 'one'] as const
     --desk: #222836;
     --desk-edge: #0e1117;
     --desk-line: #2e3545;
+    --off-ink: #f29b4f;
     --board: #333d4e;
     --board-ink: #eef1f6;
     --tray: #7d6447;
@@ -1276,7 +1287,32 @@ const reveals = ['all', 'one'] as const
     background: color-mix(in srgb, var(--wood) 14%, var(--desk));
   }
   .room :global(.seat[data-off]) {
-    background: repeating-linear-gradient(135deg, transparent 0 7px, var(--desk-line) 7px 8px), var(--surface-toned);
+    background: var(--surface-toned);
+  }
+  /* 앉지 않는 자리: 가운데 X. 'X 표시' 중에는 마우스를 올린 자리에 옅게 미리 보인다. */
+  .room :global(.seat[data-off]::after),
+  .stage[data-marking] .room :global(.seat:not([data-off]):hover::after) {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2.3em;
+    max-width: 62%;
+    max-height: 62%;
+    aspect-ratio: 1;
+    background: var(--off-ink);
+    -webkit-mask: var(--off-mark) center / contain no-repeat;
+    mask: var(--off-mark) center / contain no-repeat;
+    pointer-events: none;
+  }
+  .stage[data-marking] .room :global(.seat:not([data-off]):hover::after) {
+    opacity: 0.3;
+  }
+  .stage[data-marking] .room :global(.seat:not([data-off]) > *) {
+    opacity: 0.55;
+  }
+  .stage[data-marking] .room :global(.seat[data-off]) {
+    background: color-mix(in srgb, var(--off-ink) 10%, var(--surface-toned));
   }
   .room :global(.seat-name) {
     display: block;
@@ -1493,6 +1529,41 @@ const reveals = ['all', 'one'] as const
     font-size: 1.05rem;
     font-weight: 780;
   }
+  .mark-btn {
+    margin-top: 0.15rem;
+  }
+  .mark-btn[aria-pressed='true'] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .mark-btn[aria-pressed='true']:hover:not(:disabled) {
+    border-color: var(--action);
+    background: color-mix(in srgb, var(--action) 88%, var(--on-action));
+  }
+  .mark-count {
+    min-width: 1.4rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--off-ink) 16%, transparent);
+    color: var(--off-ink);
+    font-size: var(--t-xs);
+    font-weight: 780;
+  }
+  .mark-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .mark-bar strong {
+    color: var(--off-ink);
+    font-size: 1.02rem;
+    font-weight: 780;
+  }
+  .mark-bar .summary {
+    margin: 0 auto 0 0.6rem;
+  }
   .show-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1677,6 +1748,10 @@ const reveals = ['all', 'one'] as const
     }
     .room :global(.seat-lock) {
       display: none;
+    }
+    .room :global(.seat[data-off]) {
+      --off-ink: #888;
+      background: #f1f1f1;
     }
   }
 </style>

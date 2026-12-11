@@ -1,7 +1,7 @@
 // 자리 뽑기 화면. 계산은 seats-core.ts, 한 명씩 공개는 seats-show.ts, 문구는 seats-copy.ts.
 // 명단은 이 브라우저 안에서만 다루며, '명단 기억'을 켰을 때만 localStorage에 저장한다.
 // 데스크톱 앱(SeatPicker/src/main.ts)과 같은 흐름이다.
-import { chairMask, icons } from './seats-art'
+import { chairMask, icons, offMask } from './seats-art'
 import { seatsCopy } from './seats-copy'
 import {
   drawSeats,
@@ -36,6 +36,7 @@ const $$ = <T extends Element = HTMLElement>(selector: string) => [...root.query
 const locale = document.documentElement.lang === 'en' ? 'en' : 'ko'
 const copy = seatsCopy[locale]
 document.documentElement.style.setProperty('--chair', chairMask)
+document.documentElement.style.setProperty('--off-mark', offMask)
 
 const app = $('[data-app]')
 const setup = $('[data-setup]')
@@ -86,6 +87,11 @@ const selection = $('[data-selection]')
 const selectionName = $('[data-selection-name]')
 const lockButton = $<HTMLButtonElement>('[data-lock]')
 const offButton = $<HTMLButtonElement>('[data-toggle-off]')
+const markButton = $<HTMLButtonElement>('[data-mark]')
+const markLabel = $('[data-mark-label]')
+const markCount = $('[data-mark-count]')
+const markBar = $('[data-mark-bar]')
+const markSummary = $('[data-mark-summary]')
 const showBar = $('[data-show-bar]')
 const autoButton = $<HTMLButtonElement>('[data-auto]')
 const revealAllButton = $<HTMLButtonElement>('[data-reveal-all]')
@@ -124,6 +130,8 @@ const state = {
   /** 지금 배치를 만든 날짜(YYYY-MM-DD) */
   currentDate: '',
   selected: null as string | null,
+  /** 'X 표시' 중: 자리를 누르면 바로 X를 넣고 뺀다 */
+  marking: false,
   message: '',
   messageError: false,
 }
@@ -404,9 +412,14 @@ function renderSetup() {
   rosterCount.textContent = roster.length ? copy.people(roster.length) : ''
   startLabel.textContent = roster.length ? copy.replaceRoster : copy.addRoster
   roomSize.textContent = `${state.layout.cols} × ${state.layout.rows}`
+  const offCount = state.layout.off.length
+  markButton.setAttribute('aria-pressed', String(state.marking))
+  markLabel.textContent = state.marking ? copy.markDone : copy.mark
+  markCount.hidden = state.marking || !offCount
+  markCount.textContent = String(offCount)
 
-  // 가운데 시작 화면
-  const starting = roster.length === 0 || state.starting
+  // 가운데 시작 화면 (X 표시 중에는 배치도가 보이게 비킨다)
+  const starting = (roster.length === 0 || state.starting) && !state.marking
   startPanel.hidden = !starting
   stage.toggleAttribute('data-starting', starting)
   for (const view of startViews) view.hidden = view.dataset.startView !== state.startView
@@ -501,6 +514,7 @@ function renderStage() {
   const students = byId()
   const covered = show && !show.ended ? show.covered : null
   stage.dataset.view = state.view
+  stage.toggleAttribute('data-marking', state.marking)
   setPressed(viewButtons, 'data-view', state.view)
   front.textContent = state.view === 'teacher' ? copy.desk : copy.board
   room.style.setProperty('--cols', String(cols))
@@ -531,7 +545,7 @@ function renderStage() {
         seat.toggleAttribute('data-off', off.has(key))
         seat.toggleAttribute('data-locked', locked)
         seat.toggleAttribute('data-selected', state.selected === key)
-        seat.setAttribute('aria-pressed', String(state.selected === key))
+        seat.setAttribute('aria-pressed', String(state.marking ? off.has(key) : state.selected === key))
         const what = hidden ? copy.coveredState : off.has(key) ? copy.offState : student ? nameOf(student) : copy.emptyState
         seat.setAttribute('aria-label', [copy.seatName(row + 1, col + 1), what, locked ? copy.lockedState : ''].filter(Boolean).join(', '))
         desk.append(seat)
@@ -569,6 +583,7 @@ function renderFoot() {
   soundButton.title = state.sound ? copy.soundOn : copy.soundOff
   soundButton.setAttribute('aria-label', soundButton.title)
 
+  markBar.hidden = !state.marking || showing
   if (showing) {
     summary.hidden = selection.hidden = hint.hidden = true
     drawButton.removeAttribute('data-ready')
@@ -583,9 +598,9 @@ function renderFoot() {
   }
 
   // 처음 뽑은 뒤 한 번: 자리를 누르면 바꿀 수 있다는 안내
-  const showHint = !state.hintSeen && state.assignment.size > 0 && !key && !animation
+  const showHint = !state.hintSeen && state.assignment.size > 0 && !key && !animation && !state.marking
   hint.hidden = !showHint
-  summary.hidden = !!key || showHint
+  summary.hidden = !!key || showHint || state.marking
   selection.hidden = !key
   if (key) {
     const student = students.get(state.assignment.get(key) ?? '')
@@ -607,8 +622,15 @@ function renderFoot() {
   summary.replaceChildren(
     figure(copy.students, state.roster.length),
     figure(copy.seats, seatCount),
+    ...(state.layout.off.length ? [span(copy.offCount(state.layout.off.length))] : []),
     ...(state.locked.size ? [span(copy.lockedCount(state.locked.size))] : []),
   )
+  if (state.marking) {
+    markSummary.replaceChildren(
+      ...(state.roster.length ? [figure(copy.students, state.roster.length)] : []),
+      figure(copy.seats, seatCount),
+    )
+  }
 
   drawButton.disabled = !state.roster.length || missing > 0 || !!animation
   // 명단은 넣었는데 아직 안 뽑았으면 뽑기 단추가 다음 할 일
@@ -762,6 +784,7 @@ async function draw() {
   }
   if (!state.roster.length || animation) return
   sound.unlock()
+  state.marking = false
   const locked = new Map<string, string>()
   for (const key of state.locked) {
     const id = state.assignment.get(key)
@@ -878,7 +901,7 @@ async function saveImage() {
   ctx.scale(scale, scale)
   const color = {
     paper: '#f4f3ef', desk: '#fffefb', edge: '#e2dccf', line: '#ece7dd', ink: '#1b2130', soft: '#8a91a1',
-    board: '#2b3442', boardInk: '#eef1f6', tray: '#b89363', off: '#eeece6',
+    board: '#2b3442', boardInk: '#eef1f6', tray: '#b89363', off: '#eeece6', offMark: '#b3ad9f',
   }
   ctx.fillStyle = color.paper
   ctx.fillRect(0, 0, width, height)
@@ -937,6 +960,18 @@ async function saveImage() {
         if (off.has(key)) {
           ctx.fillStyle = color.off
           ctx.fillRect(sx, dy, seatW, seatH)
+          const cx = sx + seatW / 2
+          const cy = dy + seatH / 2
+          const r = 15
+          ctx.strokeStyle = color.offMark
+          ctx.lineWidth = 3.2
+          ctx.lineCap = 'round'
+          ctx.beginPath()
+          ctx.moveTo(cx - r, cy - r)
+          ctx.lineTo(cx + r, cy + r)
+          ctx.moveTo(cx + r, cy - r)
+          ctx.lineTo(cx - r, cy + r)
+          ctx.stroke()
           continue
         }
         const student = students.get(state.assignment.get(key) ?? '')
@@ -1005,6 +1040,7 @@ app.hidden = false
 
 // 시작 화면: 파일 열기 / 이름 붙여넣기 / 번호로 뽑기
 function openStart(view: StartView = 'choose') {
+  state.marking = false
   state.starting = true
   state.startView = view
   state.selected = null
@@ -1193,6 +1229,12 @@ room.addEventListener('click', (event) => {
     return
   }
   const key = seat.dataset.key!
+  if (state.marking) {
+    toggleOff(key)
+    state.message = ''
+    update()
+    return
+  }
   const selected = state.selected
   state.hintSeen = true
   if (!selected || selected === key) {
@@ -1225,6 +1267,19 @@ offButton.addEventListener('click', () => {
   update()
 })
 
+function setMarking(on: boolean) {
+  state.marking = on
+  state.selected = null
+  if (on) state.starting = false
+  update()
+}
+markButton.addEventListener('click', () => setMarking(!state.marking))
+$('[data-mark-done]').addEventListener('click', () => setMarking(false))
+$('[data-mark-clear]').addEventListener('click', () => {
+  state.layout.off = []
+  update()
+})
+
 $('[data-deselect]').addEventListener('click', () => {
   state.selected = null
   update()
@@ -1236,6 +1291,8 @@ document.addEventListener('keydown', (event) => {
   if (show && !show.ended && !typing && (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight')) {
     event.preventDefault()
     if (!show.auto) void draw()
+  } else if (event.key === 'Escape' && state.marking) {
+    setMarking(false)
   } else if (event.key === 'Escape' && state.selected && !document.fullscreenElement) {
     state.selected = null
     update()
