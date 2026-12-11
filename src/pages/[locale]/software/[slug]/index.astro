@@ -131,7 +131,7 @@ const jsonLd = {
               <a class:list={['btn', { 'btn-primary': !webPage }]} href={primary.url} download={fileName(primary)}>
                 {primaryLabel}
               </a>
-            ) : <p class="muted">{t(locale, 'software.noDownload')}</p>
+            ) : !webPage && <p class="muted">{t(locale, 'software.noDownload')}</p>
           }
           {
             others.map((asset) => (

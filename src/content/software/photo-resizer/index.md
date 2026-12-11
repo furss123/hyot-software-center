@@ -1,0 +1,83 @@
+---
+name: Photo Resizer
+name_ko: 사진 용량 줄이기
+tagline: 학생 증명사진을 나이스 기준 200KB 이하로 한꺼번에 줄이고 형식·크기·이름을 바꾸는 도구
+tagline_en: Shrink a batch of student ID photos under 200 KB and change their format, size and file names
+description_en: |-
+  Photo Resizer shrinks a whole class of student ID photos in one go, so they fit the 200 KB limit for uploading to NEIS, Korea's school records system. Drop in photos or a whole folder, including iPhone HEIC photos, and every photo is brought under the target size: quality is lowered a little first, and the pixel size only if that is not enough.
+
+  Save as JPG, JPEG, PNG, WebP, BMP, GIF or TIFF, or keep each photo's own format. Crop to a 3×4 ID shape, a 3.5×4.5 passport shape or a square; click a photo to move the crop, zoom in or rotate it, with an oval guide for the face. Set a maximum width and height if you need one.
+
+  Rename every photo at once: keep the original names, number them from a starting number such as 10101, or paste a class list from Excel. With a list, photos whose file names contain a student's name or number are matched automatically, and any that are not can be picked by hand.
+
+  Download everything as one ZIP file, or save straight into a folder in Chrome and Edge without overwriting files already there. Photos are processed only on your computer and are never uploaded, and converted photos carry no location or other camera data.
+
+  Use it in the browser, or download the Windows program as a ZIP: unzip it and run PhotoResizer.exe, with nothing to install. The program works without an internet connection and saves straight into any folder. The web version is in Korean and English; the program is in Korean.
+category: image
+platforms: [windows, web]
+web: photo
+icon: ./icon.png
+requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Safari 최신 버전]
+requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
+order: 2.5
+releases:
+  - version: 1.0.0
+    date: 2026-12-11
+    channel: stable
+    tag: photo-resizer-v1.0.0
+    notes:
+      - 첫 공개. 여러 장의 사진을 목표 용량(나이스 200KB 등) 이하로 한꺼번에 줄임
+      - JPG, JPEG, PNG, WebP, BMP, GIF, TIFF로 저장. 아이폰 사진(HEIC)도 읽음
+      - 증명사진 비율로 자르기, 사진마다 위치·확대·회전 맞추기, 최대 크기 지정
+      - 원래 이름, 번호 매기기, 명렬표 붙여넣기로 파일 이름을 한 번에 바꿈
+      - ZIP으로 한 번에 받거나 폴더에 바로 저장. 같은 이름의 파일은 덮어쓰지 않음
+      - 설치 없이 쓰는 Windows 프로그램(ZIP)도 함께 공개
+    notes_en:
+      - First release. Shrink many photos under a target size (such as 200 KB for NEIS) at once
+      - Save as JPG, JPEG, PNG, WebP, BMP, GIF or TIFF. Reads iPhone photos (HEIC)
+      - Crop to ID shapes, adjust the crop, zoom and rotation per photo, and set a maximum size
+      - Rename all photos by keeping their names, numbering them or pasting a class list
+      - Download as one ZIP or save straight into a folder, never overwriting files with the same name
+      - Also available as a Windows program (ZIP) that needs no installation
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.0/PhotoResizer_1.0.0_x64.zip
+        size: 4538412
+        sha256: d2a271c2dc8f2788a4aec0ee57b8abfe5ebf942ae60244c1cdfab3c40da9c1fe
+        arch: x64
+---
+
+학생들이 낸 증명사진을 나이스에 올릴 수 있게 한꺼번에 줄입니다. 사진을 끌어다 놓거나 폴더째 넣고 **변환하기**를 누르면, 모든 사진이 목표 용량(기본 200KB) 이하가 됩니다. 먼저 화질을 조금씩 낮추고, 그래도 크면 사진 크기(픽셀)를 줄입니다. 브라우저에서 [바로 쓰거나](/ko/photo/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다.
+
+### 저장 형식
+
+- JPG, JPEG, PNG, WebP, BMP, GIF, TIFF 중에서 고르거나 사진마다 원래 형식을 그대로 둡니다.
+- 아이폰에서 찍은 HEIC 사진도 읽어서 원하는 형식으로 바꿉니다.
+- 투명한 PNG를 JPG로 바꾸면 배경을 흰색으로 채웁니다.
+
+### 모양과 크기
+
+- 3×4 증명사진, 3.5×4.5 여권 사진, 1:1 정사각형으로 자릅니다.
+- 사진을 누르면 자를 위치, 확대, 회전을 사진마다 맞출 수 있습니다. 얼굴 자리를 점선으로 보여 줍니다.
+- 최대 가로·세로(픽셀)를 정하면 비율을 지키며 줄입니다.
+
+### 파일 이름
+
+- **원래 이름**: 확장자만 바뀝니다.
+- **번호 매기기**: 10101, 10102…처럼 시작 번호부터 차례로 붙입니다. 앞에 붙일 글자도 정할 수 있습니다.
+- **명렬표로**: 엑셀에서 학번과 이름을 복사해 붙여 넣으면, 파일 이름에 학생 이름이나 학번이 들어 있는 사진을 알아서 짝짓습니다. 짝을 못 찾은 사진은 사진 아래에서 직접 고릅니다.
+
+### 저장
+
+- 변환한 사진을 ZIP 파일 하나로 받거나, 고른 폴더에 바로 저장합니다(웹 버전은 Chrome·Edge). 폴더에 같은 이름의 파일이 있으면 덮어쓰지 않고 번호를 붙여 따로 저장합니다.
+- 사진마다 따로 받을 수도 있습니다.
+
+### 설치와 실행 (Windows 프로그램)
+
+1. 다운로드한 ZIP의 압축을 풀고 **PhotoResizer.exe**를 실행합니다. 따로 설치할 것은 없습니다.
+2. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
+
+사진은 이 컴퓨터 안에서만 처리되며 어디에도 올라가지 않습니다. 변환한 사진에는 촬영 위치 같은 정보(EXIF)가 남지 않습니다. 프로그램 설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.photo\`
+
+Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.

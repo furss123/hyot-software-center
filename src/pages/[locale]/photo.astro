@@ -1,0 +1,747 @@
+---
+import Base from '../../layouts/Base.astro'
+import ToolHeading from '../../components/ToolHeading.astro'
+import { localeStaticPaths, t, type Locale } from '../../lib/i18n'
+import { photoCopy } from '../../lib/photo-copy'
+import { formats, shapes, targets } from '../../lib/photo-core'
+import { webApplication } from '../../lib/seo'
+
+export const getStaticPaths = localeStaticPaths
+
+const locale = Astro.params.locale as Locale
+const copy = photoCopy[locale]
+const jsonLd = webApplication({
+  name: copy.title,
+  description: copy.description,
+  path: Astro.url.pathname,
+  category: 'image',
+})
+// AVIF는 저장할 수 있는 브라우저에서만 보인다(photo-page.ts가 확인한 뒤 연다).
+const formatChoices = [...formats, 'original'] as const
+const namings = ['original', 'number', 'list'] as const
+const listFormats = ['id', 'id-name', 'name'] as const
+---
+
+<Base
+  locale={locale}
+  title={`${copy.title} – ${t(locale, 'seo.photo')}`}
+  description={copy.description}
+  jsonLd={jsonLd}
+  ads={false}
+>
+  <section class="wrap photo-page" aria-labelledby="photo-title" data-photo>
+    <ToolHeading id="photo-title" title={copy.title} description={copy.description} />
+
+    <noscript><p>{copy.requiresJs}</p></noscript>
+    <div class="workspace" data-app hidden>
+      <section class="panel photos" aria-labelledby="photos-title" data-photos>
+        <div class="panel-heading">
+          <h2 id="photos-title">{copy.photos} <span class="count num" data-count></span></h2>
+          <div class="heading-actions" data-heading-actions hidden>
+            <button class="btn btn-sm" type="button" data-add-more>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+              {copy.addPhotos}
+            </button>
+            <button class="btn btn-sm" type="button" data-add-folder>{copy.chooseFolder}</button>
+            <button class="plain muted-action" type="button" data-clear>{copy.clear}</button>
+          </div>
+        </div>
+
+        <div class="dropzone" data-dropzone>
+          <svg class="art" viewBox="0 0 120 92" aria-hidden="true">
+            <rect class="art-back" x="38" y="6" width="52" height="66" rx="7" transform="rotate(9 64 39)" />
+            <rect class="art-mid" x="30" y="10" width="52" height="66" rx="7" transform="rotate(-6 56 43)" />
+            <g class="art-front">
+              <rect x="34" y="14" width="52" height="68" rx="7" />
+              <circle cx="60" cy="40" r="10.5" />
+              <path d="M41 74c2.5-12 10-17.5 19-17.5S76.5 62 79 74z" />
+            </g>
+            <g class="art-badge">
+              <circle cx="92" cy="70" r="15" />
+              <path d="M92 62v14m-6-6 6 6 6-6" />
+            </g>
+          </svg>
+          <div class="drop-copy">
+            <p class="drop-title">{copy.drop}</p>
+            <p class="drop-sub">{copy.dropSub}</p>
+          </div>
+          <div class="drop-actions">
+            <button class="btn btn-primary" type="button" data-choose>{copy.choose}</button>
+            <button class="btn" type="button" data-choose-folder>{copy.chooseFolder}</button>
+          </div>
+        </div>
+        <input type="file" accept="image/*,.heic,.heif,.avif,.webp" multiple data-files hidden />
+        <!-- 폴더 고르기(webkitdirectory)는 photo-page.ts에서 켠다. -->
+        <input type="file" multiple data-folder hidden />
+
+        <p class="notice" role="status" data-notice></p>
+        <p class="grid-hint" data-grid-hint hidden>{copy.gridHint}</p>
+        <ul class="grid" role="list" data-grid aria-labelledby="photos-title"></ul>
+
+        <template data-card>
+          <li class="card">
+            <button class="thumb" type="button" data-adjust>
+              <canvas width="1" height="1"></canvas>
+              <span class="state" data-state></span>
+            </button>
+            <div class="tools">
+              <button class="icon-button" type="button" data-rotate>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 9.5a5.5 5.5 0 1 1-1.8-4.1M15.5 3.5v3.5H12" /></svg>
+              </button>
+              <button class="icon-button" type="button" data-remove>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9" /></svg>
+              </button>
+            </div>
+            <div class="info">
+              <p class="new-name" data-new-name></p>
+              <p class="old-name" data-old-name></p>
+              <p class="sizes num" data-sizes></p>
+              <select class="entry" data-entry hidden></select>
+              <a class="save-one" data-save-one hidden></a>
+            </div>
+          </li>
+        </template>
+      </section>
+
+      <aside class="panel settings" aria-labelledby="settings-title">
+        <div class="settings-body">
+          <h2 id="settings-title">{copy.settings}</h2>
+          <fieldset class="settings-form" data-settings-form>
+            <legend class="sr-only">{copy.settings}</legend>
+
+            <div class="field">
+              <label class="field-label" for="photo-target">{copy.target}</label>
+              <select class="select" id="photo-target" data-target-select>
+                {targets.map((value) => (
+                  <option value={value} selected={value === '200'}>{copy.targetOptions[value]}</option>
+                ))}
+              </select>
+              <div class="unit-input" data-custom hidden>
+                <input type="number" min="5" max="100000" step="1" inputmode="numeric" aria-label={copy.targetAria} data-custom-kb />
+                <span>{copy.targetUnit}</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="photo-format">{copy.format}</label>
+              <select class="select" id="photo-format" data-format-select>
+                {formatChoices.map((value) => (
+                  <option value={value} selected={value === 'jpg'} hidden={value === 'avif'} disabled={value === 'avif'} data-format-chip={value}>
+                    {copy.formatOptions[value]}
+                  </option>
+                ))}
+              </select>
+              <p class="hint" data-format-help hidden></p>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="shape-label">{copy.shape}</span>
+              <div class="tiles" role="radiogroup" aria-labelledby="shape-label">
+                {shapes.map((value) => (
+                  <label class="tile" title={copy.shapeNames[value]}>
+                    <input class="sr-only" type="radio" name="shape" value={value} checked={value === 'free'} />
+                    <span>
+                      <i class:list={['ratio', `ratio-${value}`]} aria-hidden="true"></i>
+                      <b>{copy.shapeTiles[value][0]}</b>
+                      <small>{copy.shapeTiles[value][1]}</small>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="naming-label">{copy.naming}</span>
+              <div class="seg" role="radiogroup" aria-labelledby="naming-label">
+                {namings.map((value) => (
+                  <label>
+                    <input class="sr-only" type="radio" name="naming" value={value} checked={value === 'original'} />
+                    <span>{copy.namingNames[value]}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="naming-detail" data-naming-number hidden>
+                <div class="pair">
+                  <label>
+                    <span class="small-label">{copy.prefix}</span>
+                    <input class="text-input" maxlength="40" placeholder={copy.prefixPlaceholder} spellcheck="false" autocomplete="off" data-prefix />
+                  </label>
+                  <label>
+                    <span class="small-label">{copy.start}</span>
+                    <input class="text-input num" maxlength="12" inputmode="numeric" spellcheck="false" autocomplete="off" data-start />
+                  </label>
+                </div>
+                <p class="hint">{copy.startHelp}</p>
+              </div>
+              <div class="naming-detail" data-naming-list hidden>
+                <label>
+                  <span class="small-label">{copy.list}</span>
+                  <textarea class="text-input list-input" rows="4" spellcheck="false" placeholder={copy.listPlaceholder} data-list></textarea>
+                </label>
+                <p class="hint">{copy.listHelp}</p>
+                <div class="list-format">
+                  <span class="small-label" id="list-format-label">{copy.listFormat}</span>
+                  <div class="seg seg-small" role="radiogroup" aria-labelledby="list-format-label">
+                    {listFormats.map((value) => (
+                      <label>
+                        <input class="sr-only" type="radio" name="list-format" value={value} checked={value === 'id'} />
+                        <span>{copy.listFormatNames[value]}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                <p class="hint strong" role="status" data-list-status>{copy.listEmpty}</p>
+              </div>
+            </div>
+
+            <details class="more">
+              <summary>
+                <span>{copy.sizeLimit}</span>
+                <span class="more-value num" data-size-summary>{copy.sizeOff}</span>
+              </summary>
+              <div class="size-inputs">
+                <label class="unit-input">
+                  <span class="unit-label">{copy.sizeWidth}</span>
+                  <input type="number" min="16" max="20000" step="1" inputmode="numeric" placeholder={copy.sizeNone} data-max-width />
+                  <span>{copy.sizeUnit}</span>
+                </label>
+                <span class="times" aria-hidden="true">×</span>
+                <label class="unit-input">
+                  <span class="unit-label">{copy.sizeHeight}</span>
+                  <input type="number" min="16" max="20000" step="1" inputmode="numeric" placeholder={copy.sizeNone} data-max-height />
+                  <span>{copy.sizeUnit}</span>
+                </label>
+              </div>
+              <p class="hint">{copy.sizeHelp}</p>
+            </details>
+          </fieldset>
+        </div>
+
+        <div class="run">
+          <p class="report" role="status" data-report>{copy.needPhotos}</p>
+          <div class="progress" data-progress hidden><span data-progress-bar></span></div>
+          <button class="btn btn-primary action" type="button" data-run disabled>{copy.runEmpty}</button>
+          <button class="plain muted-action cancel" type="button" data-cancel hidden>{copy.cancel}</button>
+          <div class="save" data-save hidden>
+            <button class="btn btn-primary" type="button" data-save-zip>
+              {copy.saveZip} <span aria-hidden="true">↓</span>
+            </button>
+            <button class="btn" type="button" data-save-folder hidden>{copy.saveFolder}</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="footnote" data-footnote hidden>
+      {copy.privacy} <a href="/photo-licenses.txt">{copy.licenses}</a>
+    </p>
+
+    <dialog class="framer" aria-labelledby="framer-title" data-framer>
+      <div class="framer-head">
+        <div>
+          <h2 id="framer-title">{copy.framer}</h2>
+          <p class="framer-name" data-framer-name></p>
+        </div>
+        <button class="icon-button" type="button" aria-label={copy.close} data-framer-close>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9" /></svg>
+        </button>
+      </div>
+      <div class="stage">
+        <canvas tabindex="0" role="img" aria-label={copy.stage} data-stage></canvas>
+      </div>
+      <p class="help framer-help" data-framer-help>{copy.framerHelp}</p>
+      <div class="framer-tools">
+        <label class="zoom">
+          <span>{copy.zoom}</span>
+          <input type="range" min="1" max="4" step="0.01" value="1" data-zoom />
+        </label>
+        <div class="framer-buttons">
+          <button class="icon-button" type="button" aria-label={copy.rotateLeft} title={copy.rotateLeft} data-rotate-left>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9.5a5.5 5.5 0 1 0 1.8-4.1M4.5 3.5v3.5H8" /></svg>
+          </button>
+          <button class="icon-button" type="button" aria-label={copy.rotateRight} title={copy.rotateRight} data-rotate-right>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 9.5a5.5 5.5 0 1 1-1.8-4.1M15.5 3.5v3.5H12" /></svg>
+          </button>
+          <button class="plain" type="button" data-reset>{copy.reset}</button>
+        </div>
+      </div>
+      <div class="framer-foot">
+        <div class="pager">
+          <button class="btn btn-sm" type="button" data-prev><span aria-hidden="true">←</span> {copy.prev}</button>
+          <span class="num" data-framer-position></span>
+          <button class="btn btn-sm" type="button" data-next>{copy.next} <span aria-hidden="true">→</span></button>
+        </div>
+        <button class="btn btn-primary" type="button" data-framer-done>{copy.done}</button>
+      </div>
+    </dialog>
+  </section>
+</Base>
+
+<script>
+  import '../../lib/photo-page'
+</script>
+
+<style>
+  /* 버튼·칩에 display가 붙어 있어도 hidden이면 숨긴다. */
+  [hidden] { display: none !important; }
+  .photo-page { padding-top: clamp(1.25rem, 3vw, 2.25rem); padding-bottom: 3rem; }
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
+    align-items: start;
+    gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  }
+  .panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  h2 { font-size: clamp(1.2rem, 2.2vw, 1.4rem); }
+  .plain {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: var(--link);
+    font-size: var(--t-sm);
+    font-weight: 680;
+    white-space: nowrap;
+  }
+  .plain:not(:disabled):hover { background: var(--surface-toned); }
+  .muted-action { color: var(--ink-soft); }
+  button:not(:disabled), a[download], .tile, .seg label, .thumb, summary { cursor: pointer; }
+  button:disabled { opacity: 0.55; cursor: default; }
+
+  /* ───── 사진 ───── */
+  .photos { padding: clamp(0.9rem, 2.5vw, 1.25rem); transition: box-shadow 160ms ease; }
+  .photos[data-dragging] { box-shadow: 0 0 0 2px var(--link); }
+  .panel-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    min-height: 2.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .count { margin-left: 0.3rem; color: var(--ink-soft); font-size: var(--t-sm); font-weight: 600; letter-spacing: 0; }
+  .heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  .heading-actions .btn { gap: 0.35rem; }
+  .heading-actions svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  .dropzone {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.9rem;
+    min-height: min(28rem, 62vh);
+    padding: 1.5rem 1rem;
+    border: 1.5px dashed color-mix(in srgb, var(--line) 50%, var(--link));
+    border-radius: 0.95rem;
+    background: color-mix(in srgb, var(--surface-toned) 60%, var(--surface));
+    text-align: center;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .photos[data-dragging] .dropzone {
+    border-color: var(--link);
+    background: color-mix(in srgb, var(--surface) 82%, var(--link));
+  }
+  .art { width: 8.5rem; height: auto; overflow: visible; }
+  .art-back { fill: color-mix(in srgb, var(--link) 22%, var(--surface)); }
+  .art-mid { fill: color-mix(in srgb, var(--link) 38%, var(--surface)); }
+  .art-front rect { fill: var(--surface); stroke: var(--ink); stroke-width: 2.2; }
+  .art-front circle, .art-front path { fill: color-mix(in srgb, var(--link) 55%, var(--surface)); }
+  .art-badge circle { fill: var(--mark); stroke: var(--surface); stroke-width: 3; }
+  .art-badge path { fill: none; stroke: var(--mark-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .drop-title { font-size: 1.12rem; font-weight: 740; }
+  .drop-sub { margin-top: 0.25rem; color: var(--ink-soft); font-size: var(--t-sm); }
+  .drop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+
+  .notice { color: var(--ink-soft); font-size: var(--t-sm); }
+  .notice:empty { display: none; }
+  .notice[data-error] { color: var(--danger); font-weight: 650; }
+  .grid-hint { margin-top: 0.15rem; color: var(--ink-soft); font-size: var(--t-xs); }
+
+  /* 사진 카드 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+    gap: 0.75rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .grid:empty { display: none; }
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--paper);
+  }
+  .card[data-status='over'], .card[data-status='error'], .card[data-warn] { border-color: var(--warn-line); }
+  .thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--ratio, 3 / 4);
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-toned);
+  }
+  .thumb canvas { display: block; width: 100%; height: 100%; }
+  .thumb:focus-visible { outline-offset: -3px; }
+  .thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0);
+    transition: background-color 160ms ease;
+  }
+  .thumb:hover::after { background: rgb(0 0 0 / 0.08); }
+  .state {
+    position: absolute;
+    left: 0.4rem;
+    bottom: 0.4rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(20 30 24 / 0.78);
+    color: #fff;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .state:empty { display: none; }
+  .state[data-kind='fits'] { background: var(--ok); color: var(--on-ok); }
+  .state[data-kind='over'], .state[data-kind='error'] { background: var(--warn); color: #fff; }
+  .state[data-kind='working']::before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 700ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tools {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.25rem;
+  }
+  .icon-button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .icon-button:not(:disabled):hover { background: var(--surface-toned); border-color: var(--link); }
+  .icon-button svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tools .icon-button { width: 2rem; height: 2rem; background: color-mix(in srgb, var(--surface) 88%, transparent); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+  @media (hover: hover) {
+    .tools { opacity: 0; transition: opacity 140ms ease; }
+    .card:hover .tools, .card:focus-within .tools { opacity: 1; }
+  }
+  .info { display: grid; align-content: start; gap: 0.1rem; min-width: 0; padding: 0.5rem 0.6rem 0.6rem; }
+  .new-name, .old-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .new-name { font-size: var(--t-sm); font-weight: 720; }
+  .old-name { color: var(--ink-soft); font-size: var(--t-xs); }
+  .old-name:empty { display: none; }
+  .sizes { margin-top: 0.15rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 600; }
+  .sizes strong { color: var(--ink); }
+  .card[data-status='fits'] .sizes strong { color: var(--ok-text); }
+  .card[data-status='over'] .sizes strong { color: var(--warn-text); }
+  .entry {
+    width: 100%;
+    min-height: 2.25rem;
+    margin-top: 0.35rem;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-xs);
+  }
+  .card[data-warn] .entry { border-color: var(--warn-line); }
+  .save-one { justify-self: start; margin-top: 0.15rem; font-size: var(--t-xs); font-weight: 680; }
+
+  /* ───── 설정: 화면 높이 안에 두고, 아래 실행 칸은 늘 보이게 ───── */
+  .settings {
+    position: sticky;
+    top: 1rem;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+  }
+  .settings-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(0.9rem, 2.5vw, 1.25rem) clamp(0.9rem, 2.5vw, 1.25rem) 0.25rem;
+  }
+  .settings h2 { margin-bottom: 0.5rem; }
+  .settings-form { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .field { display: grid; gap: 0.3rem; padding-bottom: 0.8rem; }
+  .field-label { color: var(--ink-soft); font-size: var(--t-xs); font-weight: 720; }
+  .select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-sm);
+    font-weight: 660;
+  }
+  .select:hover { border-color: var(--link); }
+  .select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* 모양: 비율 그림이 있는 네 칸 */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; }
+  .tile { position: relative; min-width: 0; }
+  .tile > span {
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    height: 100%;
+    padding: 0.45rem 0.2rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--paper);
+    text-align: center;
+    line-height: 1.2;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .tile b { font-size: var(--t-xs); font-weight: 720; overflow-wrap: anywhere; }
+  .tile small { color: var(--ink-soft); font-size: 0.7rem; font-weight: 600; }
+  .tile:hover > span { border-color: var(--link); }
+  .ratio {
+    display: block;
+    height: 1.2rem;
+    margin-bottom: 0.15rem;
+    border: 1.5px solid currentColor;
+    border-radius: 0.2rem;
+    opacity: 0.75;
+  }
+  .ratio-free { width: 1.8rem; border-style: dashed; }
+  .ratio-3x4 { width: 0.9rem; }
+  .ratio-passport { width: 0.93rem; }
+  .ratio-1x1 { width: 1.2rem; }
+  .tile input:checked + span { border-color: var(--action); background: var(--action); color: var(--on-action); }
+  .tile input:checked + span small { color: inherit; opacity: 0.85; }
+  .tile input:focus-visible + span, .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* 파일 이름: 한 줄 세 칸 */
+  .seg {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--paper);
+  }
+  .seg label { position: relative; min-width: 0; }
+  .seg span {
+    display: grid;
+    place-items: center;
+    min-height: 2.3rem;
+    padding: 0.25rem 0.3rem;
+    border-radius: 0.45rem;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 680;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .seg label:hover span { color: var(--ink); }
+  .seg input:checked + span { background: var(--action); color: var(--on-action); }
+  .seg-small span { min-height: 2rem; font-size: var(--t-xs); }
+
+  .hint { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; }
+  .hint.strong { color: var(--ink); font-weight: 640; }
+  .hint[data-error] { color: var(--warn-text); }
+  .unit-input {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--paper);
+  }
+  .unit-input:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .unit-input input {
+    width: 6.5rem;
+    min-width: 0;
+    min-height: 2.6rem;
+    padding: 0.4rem 0.6rem;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit-input > span:last-child { padding-inline: 0.6rem; color: var(--ink-soft); font-size: var(--t-sm); white-space: nowrap; }
+  [data-custom] { justify-self: start; }
+  .naming-detail { display: grid; gap: 0.4rem; margin-top: 0.35rem; padding: 0.7rem; border-radius: 0.65rem; background: var(--surface-toned); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.5rem; }
+  .small-label { display: block; margin-bottom: 0.25rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 680; }
+  .text-input {
+    display: block;
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.55rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-sm);
+  }
+  .text-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .list-input { min-height: 6rem; resize: vertical; line-height: 1.5; tab-size: 6; }
+
+  /* 크기 제한: 접어 둔다 */
+  .more { margin-bottom: 0.9rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--paper); }
+  .more summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    font-size: var(--t-sm);
+    font-weight: 680;
+    list-style: none;
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.8px solid currentColor;
+    border-bottom: 1.8px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease;
+  }
+  .more[open] summary::before { transform: rotate(45deg); }
+  .more-value { margin-left: auto; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 600; }
+  .more[open] > :not(summary) { margin: 0 0.75rem 0.75rem; }
+  .size-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.35rem; }
+  .size-inputs .unit-input { display: flex; }
+  .size-inputs input { width: 100%; padding-inline: 0.2rem; }
+  .unit-label { padding-left: 0.6rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 650; white-space: nowrap; }
+  .times { color: var(--ink-soft); }
+
+  /* 실행 칸 */
+  .run {
+    flex: none;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.85rem clamp(0.9rem, 2.5vw, 1.25rem) clamp(0.9rem, 2.5vw, 1.25rem);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .action { width: 100%; }
+  .progress { height: 0.4rem; overflow: hidden; border-radius: 999px; background: var(--surface-toned); }
+  .progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--link); transition: width 200ms ease; }
+  .cancel { width: 100%; }
+  .report { color: var(--ink-soft); font-size: var(--t-sm); line-height: 1.5; white-space: pre-line; }
+  .report:empty { display: none; }
+  .report[data-done] { color: var(--ink); font-weight: 650; }
+  .save { display: grid; gap: 0.45rem; }
+  .footnote { margin-top: 1rem; color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.55; }
+
+  /* 위치 맞추기 창 */
+  .framer {
+    width: min(100% - 1.5rem, 46rem);
+    max-height: calc(100dvh - 1.5rem);
+    padding: clamp(0.9rem, 2.5vw, 1.35rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+  }
+  .framer[open] { display: flex; flex-direction: column; gap: 0.7rem; }
+  .framer::backdrop { background: rgb(12 20 15 / 0.55); }
+  .framer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .framer-name { color: var(--ink-soft); font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1 1 auto;
+    min-height: 14rem;
+    height: min(58dvh, 34rem);
+    overflow: hidden;
+    border-radius: 0.8rem;
+    background: #1d2420;
+  }
+  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .stage canvas:active { cursor: grabbing; }
+  .stage canvas:focus-visible { outline-offset: -3px; }
+  .framer-help { margin-top: 0; }
+  .framer-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .zoom { display: flex; flex: 1 1 14rem; align-items: center; gap: 0.6rem; font-size: var(--t-sm); font-weight: 680; }
+  .zoom input { flex: 1; accent-color: var(--action); }
+  .framer-buttons { display: flex; align-items: center; gap: 0.35rem; }
+  .framer-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .pager { display: flex; align-items: center; gap: 0.5rem; }
+  .pager span { min-width: 3.5rem; color: var(--ink-soft); font-size: var(--t-sm); text-align: center; }
+
+  .photo-page {
+    --ok: #2f7a4b;
+    --on-ok: #fff;
+    --ok-text: #276a40;
+    --warn: #b4542c;
+    --warn-text: #a2461f;
+    --warn-line: #d9a48b;
+    --danger: #9c3726;
+  }
+  :global([data-theme='dark']) .photo-page {
+    --ok: #9fd8a5;
+    --on-ok: #10301c;
+    --ok-text: #a9dcaa;
+    --warn: #e58a5f;
+    --warn-text: #ffb28f;
+    --warn-line: #8a4a2e;
+    --danger: #ffb4a6;
+  }
+
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .settings { position: static; max-height: none; overflow: visible; }
+    .settings-body { overflow: visible; }
+    /* 좁은 화면에서는 실행 칸을 화면 아래에 붙인다. */
+    .run { position: sticky; bottom: 0; z-index: 3; border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 -6px 16px rgb(0 0 0 / 0.08); }
+    .dropzone { min-height: 18rem; }
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .pager .btn { padding-inline: 0.7rem; font-size: 0; gap: 0; }
+    .pager .btn span { font-size: 1rem; }
+  }
+</style>

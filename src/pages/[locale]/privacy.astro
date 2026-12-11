@@ -41,7 +41,7 @@ const links = {
         <p>
           hyot.dev 웹사이트와 웹 도구(<a href={path(locale, 'moagyeol-pdf')}>모아결 PDF</a>, <a
           href={path(locale, 'today-school')}>오늘 학교</a>, <a href={path(locale, 'clock')}>시험용 시계</a>, <a
-          href={path(locale, 'seats')}>자리 뽑기</a>)에
+          href={path(locale, 'seats')}>자리 뽑기</a>, <a href={path(locale, 'photo')}>사진 용량 줄이기</a>)에
           적용됩니다. 내려받아 설치하는 프로그램은 이 방침에 포함되지 않으며, 필요한 내용은 이 페이지에 추가하겠습니다.
         </p>
 
@@ -67,7 +67,7 @@ const links = {
             맞춤 광고를 원하지 않으면 <a href={links.adsSettings}>Google 광고 설정</a>에서 끌 수 있습니다.
             제3자 공급업체의 맞춤 광고 쿠키는 <a href={links.aboutAds}>aboutads.info</a>에서 거부할 수 있습니다.
           </li>
-          <li>웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계, 자리 뽑기)와 이 페이지에는 광고를 넣지 않습니다.</li>
+          <li>웹 도구 페이지(모아결 PDF, 오늘 학교, 시험용 시계, 자리 뽑기, 사진 용량 줄이기)와 이 페이지에는 광고를 넣지 않습니다.</li>
         </ul>
 
         <h2>4. 웹 도구가 처리하는 정보</h2>
@@ -97,6 +97,12 @@ const links = {
           올린 명렬표 파일과 입력한 학생 명단은 이용자의 브라우저 안에서만 읽고 자리를 배치하며, 운영자나 다른 서버로
           보내지 않습니다. 엑셀 파일을 읽는 기능만 hyot.dev에서 내려받습니다.
         </p>
+        <h3>사진 용량 줄이기</h3>
+        <p>
+          넣은 사진과 붙여 넣은 명렬표는 이용자의 브라우저 안에서만 줄이고 이름을 바꾸며, 운영자나 다른 서버로
+          보내지 않습니다. 아이폰 사진(HEIC)을 넣으면 그 사진을 읽는 기능만 hyot.dev에서 내려받습니다. 변환한 사진에는
+          촬영 위치 같은 정보(EXIF)를 담지 않습니다.
+        </p>
 
         <h2>5. 기기에 저장하는 정보</h2>
         <p>아래 설정은 이용자 기기의 브라우저 저장소(localStorage)에만 저장되며 서버로 보내지 않습니다.</p>
@@ -108,6 +114,10 @@ const links = {
             표시), 떨어뜨릴 학생, 지금과 지난 자리 배치도 저장하며, 끄면 바로 지웁니다.
           </li>
           <li>오늘 학교: 선택한 학교와 학년·반, 최근에 조회한 시간표·급식, 화면 설정, 알레르기 표시 설정</li>
+          <li>
+            사진 용량 줄이기: 목표 용량, 저장 형식, 모양, 최대 크기, 파일 이름 방식(시작 번호, 앞에 붙일 글자 포함).
+            사진과 명렬표는 저장하지 않습니다.
+          </li>
         </ul>
         <p>브라우저 설정에서 hyot.dev의 사이트 데이터를 삭제하면 모두 지워집니다.</p>
 
@@ -150,7 +160,8 @@ const links = {
           This policy covers the hyot.dev website and its web tools
           (<a href={path(locale, 'moagyeol-pdf')}>Moagyeol PDF</a>, <a
           href={path(locale, 'today-school')}>School Today</a>, <a
-          href={path(locale, 'clock')}>Exam clock</a> and <a href={path(locale, 'seats')}>Seat picker</a>). Programs you
+          href={path(locale, 'clock')}>Exam clock</a>, <a href={path(locale, 'seats')}>Seat picker</a> and <a
+          href={path(locale, 'photo')}>Photo resizer</a>). Programs you
           download and install are not covered yet;
           we will add them to this page.
         </p>
@@ -178,7 +189,7 @@ const links = {
             You can opt out of personalized advertising in <a href={links.adsSettings}>Google Ads Settings</a>,
             or opt out of third-party vendors’ cookies at <a href={links.aboutAds}>aboutads.info</a>.
           </li>
-          <li>The web tool pages (Moagyeol PDF, School Today, Exam clock, Seat picker) and this page show no ads.</li>
+          <li>The web tool pages (Moagyeol PDF, School Today, Exam clock, Seat picker, Photo resizer) and this page show no ads.</li>
         </ul>
 
         <h2>4. Information handled by the web tools</h2>
@@ -211,6 +222,12 @@ const links = {
           The class list file you upload and the names you enter are read and seated inside your browser only. They are
           never sent to us or to any other server. Only the Excel reader is downloaded from hyot.dev.
         </p>
+        <h3>Photo resizer</h3>
+        <p>
+          The photos you add and the class list you paste are resized and renamed inside your browser only. They are
+          never sent to us or to any other server. Only when you add an iPhone photo (HEIC) is the reader for it
+          downloaded from hyot.dev. Converted photos carry no location or other camera data (EXIF).
+        </p>
 
         <h2>5. Information stored on your device</h2>
         <p>These settings are kept only in your browser’s local storage and are never sent to a server.</p>
@@ -225,6 +242,10 @@ const links = {
           <li>
             School Today: your school, grade and class, recently viewed timetables and meals, display settings
             and allergy display settings
+          </li>
+          <li>
+            Photo resizer: target size, format, shape, maximum size and file naming (including the start number and
+            text before it). Photos and class lists are not stored.
           </li>
         </ul>
         <p>Clearing site data for hyot.dev in your browser settings removes all of them.</p>
