@@ -6,7 +6,7 @@ tagline_en: Pack your files onto a USB drive and wipe your traces before handing
 description_en: |-
   Jimssa (짐싸, "pack up") is for the day you hand your PC over to someone else, such as a teacher changing desks at the end of the school year. It copies or moves your files to a USB drive and removes what you leave behind.
 
-  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, and sorts them by type. It can also log you out of every website and desktop app, remove personal programs while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), and clear recent-file lists, clipboard history, temp files and startup entries.
+  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), and clear recent-file lists, clipboard history, unsaved Notepad tabs, temp files and startup entries.
 
   Only files that were copied successfully are deleted from the PC. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
@@ -19,6 +19,29 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.5
+    date: 2026-12-11
+    channel: stable
+    tag: jimssa-v1.0.5
+    notes:
+      - 숨김 파일과 숨김 폴더(.git 등)도 USB로 옮기고 PC에서 삭제합니다.
+      - 업무용이 아닌 프로그램은 제거 창 없이 지웁니다. 자동 제거 방법이 없거나 실패하면 설치 폴더·서비스·등록 정보를 직접 지웁니다.
+      - 누가 설치했는지 알 수 없는 프로그램도 기본으로 제거합니다. Claude 데스크톱처럼 직접 설치한 앱도 목록에 나옵니다.
+      - 쿨메신저는 프로그램을 남기고, 쪽지 기록을 USB에 백업한 뒤 PC의 쪽지 기록과 저장된 로그인을 삭제합니다.
+      - 메모장의 저장하지 않은 탭도 삭제합니다.
+    notes_en:
+      - Hidden files and folders (such as .git) are now moved to the USB drive and removed from the PC too.
+      - Programs not needed for work are removed without uninstall windows. If a program has no silent uninstaller or it fails, its install folder, services and registration are removed directly.
+      - Programs with an unknown installer are now removed by default. Directly installed apps such as Claude desktop now appear in the list.
+      - CoolMessenger stays installed, but its message history is backed up to the USB drive before the history and saved login are removed from the PC.
+      - Unsaved Notepad tabs are removed too.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.5-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.5/Jimssa-1.0.5-win-x64.zip
+        size: 43893372
+        sha256: bd2738317dfb7f8706c6efc5d87c5e66bd5f8249e0b35c79858c8ef834ad553c
+        arch: x64
   - version: 1.0.4
     date: 2026-12-08
     channel: stable
@@ -133,22 +156,23 @@ releases:
 
 ### 찾는 파일
 
-바탕화면, 문서(카카오톡 받은 파일 포함), 다운로드, 사진, 동영상, 음악, 사용자 폴더와 `C:\`·`D:\`에 직접 만든 폴더를 찾습니다. USB에는 원래 폴더 구조 그대로 저장됩니다.
+바탕화면, 문서(카카오톡 받은 파일 포함), 다운로드, 사진, 동영상, 음악, 사용자 폴더와 `C:\`·`D:\`에 직접 만든 폴더를 찾습니다. 숨김 파일과 숨김 폴더도 함께 옮깁니다. USB에는 원래 폴더 구조 그대로 저장됩니다.
 
 ### 삭제하는 개인 정보
 
 | 구분 | 항목 |
 |---|---|
-| 계정 | 모든 웹사이트 로그인·방문 기록·저장된 비밀번호(즐겨찾기는 백업), Claude·ChatGPT·Microsoft 365·OneDrive 등 프로그램 로그인, 카카오톡 PC, Windows 저장 비밀번호, Wi-Fi |
-| 프로그램 | 개인 프로그램 제거와 남은 데이터 삭제. 한컴오피스, Microsoft Office, 학교 보안 모듈, K-에듀파인, 쿨메신저, 프린터 프로그램은 유지 |
+| 계정 | 모든 웹사이트 로그인·방문 기록·저장된 비밀번호(즐겨찾기는 백업), 쿨메신저 쪽지 기록과 로그인, Claude·ChatGPT·Microsoft 365·OneDrive 등 프로그램 로그인, 카카오톡 PC, Windows 저장 비밀번호, Wi-Fi |
+| 프로그램 | 업무용이 아닌 프로그램을 제거 창 없이 제거하고 남은 데이터 삭제. 자동 제거가 안 되면 직접 삭제(강제 제거). 한컴오피스, Microsoft Office, 학교 보안 모듈, K-에듀파인, 쿨메신저, 전자칠판, 프린터·드라이버는 유지 |
 | 인증서와 메모 | GPKI·NPKI 인증서와 스티커 메모를 백업한 뒤 삭제 |
-| 사용 기록 | 최근 문서, 탐색기 검색, 클립보드, 임시 파일, 휴지통 |
+| 사용 기록 | 최근 문서, 탐색기 검색, 클립보드, 메모장의 저장하지 않은 탭, 임시 파일, 휴지통 |
 | 시스템 | 배경 화면, 시작 프로그램·예약 작업, 개발 도구 설정 |
 
 ### 안전하게
 
 - 복사가 끝난 파일만 PC에서 삭제합니다. 중간에 멈추면 원본은 삭제하지 않고, 다시 실행하면 이어서 진행합니다.
-- Windows·프로그램 폴더와 백신의 랜섬웨어 감시용 파일은 건드리지 않습니다.
+- Windows·프로그램 폴더와 백신의 랜섬웨어 감시용 파일은 건드리지 않습니다. 강제 제거도 남길 프로그램이 쓰는 폴더는 지우지 않습니다.
+- 쿨메신저 쪽지는 USB에 백업한 뒤에만 PC에서 삭제합니다.
 - OneDrive·Dropbox·Google Drive 같은 클라우드 동기화 폴더는 기본으로 제외합니다.
 - 처리한 내용은 백업 폴더의 기록 파일에 남습니다.
 
