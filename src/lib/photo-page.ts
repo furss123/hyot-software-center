@@ -8,6 +8,7 @@ import {
   extensionFor,
   formats,
   keepsAlpha,
+  lossy,
   numbered,
   originalFormat,
   safeName,
@@ -109,6 +110,7 @@ type Photo = {
   newName: HTMLElement
   oldName: HTMLElement
   sizes: HTMLElement
+  dims: HTMLElement
   saveOne: HTMLAnchorElement
   rotate: HTMLButtonElement
   remove: HTMLButtonElement
@@ -120,6 +122,9 @@ let busy = false
 let saving = false
 let job = 0
 const supported = new Set<Format>(['jpg', 'jpeg', 'png', 'bmp', 'gif', 'tiff'])
+// 직접 입력하는 목표 용량(KB)과 최대 크기(px)의 범위
+const KB_RANGE = [5, 100_000] as const
+const PX_RANGE = [16, 20_000] as const
 
 const STORAGE_KEY = 'photo-settings'
 const settings: Settings = loadSettings()
@@ -168,23 +173,28 @@ function size(bytes: number) {
 // 사진을 넣을 때의 안내(넣은 장수, 뺀 파일, 아이폰 사진 읽기)를 한 줄로 이어 보여 준다.
 let noticeText = ''
 let noticeError = false
+let noticeQuiet = false
 
 function showNotice() {
   const parts = [noticeText]
   if (heicWaiting > 0) parts.push(copy.heicLoading(heicWaiting))
   notice.textContent = parts.filter(Boolean).join(' ')
   notice.toggleAttribute('data-error', noticeError)
+  // 넣은 장수만 알리는 안내는 제목 옆 장수와 같으므로 화면 읽기 프로그램에만 들려준다.
+  notice.toggleAttribute('data-quiet', noticeQuiet && heicWaiting === 0)
 }
 
-function setNotice(message: string, error = false) {
+function setNotice(message: string, error = false, quiet = false) {
   noticeText = message
   noticeError = error
+  noticeQuiet = quiet
   showNotice()
 }
 
 function addNotice(message: string) {
   noticeText = [noticeText, message].filter(Boolean).join(' ')
   noticeError = true
+  noticeQuiet = false
   showNotice()
 }
 
@@ -197,7 +207,10 @@ function outputFormat(photo: Photo): Format {
 }
 
 const readable = (photo: Photo) => photo.error !== 'unreadable'
-const pending = () => photos.filter((photo) => readable(photo) && !photo.result)
+/** 아직 변환하지 않은 사진. 변환하다 실패한 사진은 저장을 막지 않도록 따로 센다(다시 시도). */
+const pending = () => photos.filter((photo) => readable(photo) && !photo.result && photo.status !== 'error')
+const failedPhotos = () => photos.filter((photo) => readable(photo) && photo.status === 'error')
+const tiffName = /\.tiff?$/i
 
 // ───────────────────────── 워커 묶음 ─────────────────────────
 
@@ -332,7 +345,9 @@ async function droppedFiles(data: DataTransfer): Promise<File[]> {
   return Array.from(data.files)
 }
 
-function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state' | 'newName' | 'oldName' | 'sizes' | 'saveOne' | 'rotate' | 'remove'>): Photo {
+type CardParts = 'el' | 'canvas' | 'thumbButton' | 'state' | 'newName' | 'oldName' | 'sizes' | 'dims' | 'saveOne' | 'rotate' | 'remove'
+
+function createCard(photo: Omit<Photo, CardParts>): Photo {
   const fragment = cardTemplate.content.cloneNode(true) as DocumentFragment
   const el = fragment.querySelector<HTMLLIElement>('.card')!
   const card: Photo = {
@@ -344,6 +359,7 @@ function createCard(photo: Omit<Photo, 'el' | 'canvas' | 'thumbButton' | 'state'
     newName: el.querySelector('[data-new-name]')!,
     oldName: el.querySelector('[data-old-name]')!,
     sizes: el.querySelector('[data-sizes]')!,
+    dims: el.querySelector('[data-dims]')!,
     saveOne: el.querySelector('[data-save-one]')!,
     rotate: el.querySelector('[data-rotate]')!,
     remove: el.querySelector('[data-remove]')!,
@@ -361,7 +377,10 @@ let heicChain: Promise<unknown> = Promise.resolve()
 let heicWaiting = 0
 
 async function addFiles(files: File[]) {
-  if (busy || saving) return
+  if (busy || saving) {
+    setNotice(copy.busyAdd, true)
+    return
+  }
   const images = files.filter(isImage)
   const skipped = files.length - images.length
   const known = new Set(photos.map((photo) => photo.key))
@@ -399,7 +418,7 @@ async function addFiles(files: File[]) {
   if (added.length) messages.push(copy.added(added.length))
   if (duplicates) messages.push(copy.duplicate(duplicates))
   if (skipped) messages.push(copy.skipped(skipped))
-  setNotice(messages.join(' '), !added.length && (skipped > 0 || duplicates > 0))
+  setNotice(messages.join(' '), !added.length && (skipped > 0 || duplicates > 0), added.length > 0 && !skipped && !duplicates)
   if (!added.length) return
 
   photos.sort((a, b) => compareNames(a.file.name, b.file.name) || compareNames(a.path, b.path))
@@ -452,7 +471,7 @@ async function loadThumb(photo: Photo) {
     photo.status = photo.result ? photo.status : 'idle'
     updateCard(photo)
   } else {
-    // 읽지 못한 사진은 번호·명렬표 짝짓기에서 빠지므로 이름을 다시 매긴다.
+    // 읽지 못한 사진은 번호를 받지 않으므로 이름을 다시 매긴다.
     photo.error = 'unreadable'
     photo.status = 'error'
     refreshNames()
@@ -542,12 +561,14 @@ function drawThumb(photo: Photo) {
 function updateCard(photo: Photo) {
   const name = photo.file.name
   photo.el.dataset.status = photo.status
+  photo.el.toggleAttribute('data-unreadable', !readable(photo))
   photo.thumbButton.setAttribute('aria-label', copy.photoAction(name, copy.adjust))
   photo.thumbButton.title = copy.adjust
   photo.thumbButton.disabled = busy || saving || !photo.thumb
   photo.rotate.setAttribute('aria-label', copy.photoAction(name, copy.rotate))
   photo.rotate.title = copy.rotate
   photo.rotate.disabled = busy || saving || !photo.thumb
+  photo.rotate.hidden = !readable(photo)
   photo.remove.setAttribute('aria-label', copy.photoAction(name, copy.remove))
   photo.remove.title = copy.remove
   photo.remove.disabled = busy || saving
@@ -574,7 +595,7 @@ function updateCard(photo: Photo) {
     state.textContent = (photo.result.fits ? '✓ ' : '! ') + size(photo.result.blob.size)
   } else if (photo.status === 'error') {
     state.dataset.kind = 'error'
-    state.textContent = photo.error === 'unreadable' ? copy.unreadable : copy.failed
+    state.textContent = photo.error !== 'unreadable' ? copy.failed : tiffName.test(name) ? copy.unreadableTiff : copy.unreadable
   } else {
     state.textContent = ''
   }
@@ -585,11 +606,10 @@ function updateCard(photo: Photo) {
     const strong = document.createElement('strong')
     strong.textContent = size(photo.result.blob.size)
     sizes.replaceChildren(`${size(photo.file.size)} → `, strong)
-    sizes.title = `${photo.result.width}×${photo.result.height} px`
+    photo.dims.textContent = `${photo.result.width}×${photo.result.height} px`
   } else {
-    const dims = photo.width ? ` · ${photo.width}×${photo.height}` : ''
-    sizes.textContent = photo.error === 'unsupported' ? copy.unsupported : size(photo.file.size) + dims
-    sizes.title = ''
+    sizes.textContent = photo.error === 'unsupported' ? copy.unsupported : size(photo.file.size)
+    photo.dims.textContent = photo.width ? `${photo.width}×${photo.height} px` : ''
   }
 
   const result = photo.result
@@ -641,21 +661,22 @@ function writeForm() {
 
 const checked = (name: string) => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value
 
-const positive = (input: HTMLInputElement) => {
+/** 최대 크기 칸. 비었거나 0 이하면 제한 없음, 범위를 벗어나면 가장 가까운 값으로. */
+const pixels = (input: HTMLInputElement) => {
   const value = Math.round(Number(input.value))
-  return input.value.trim() && Number.isFinite(value) && value >= 16 ? value : null
+  return input.value.trim() && Number.isFinite(value) && value > 0 ? clamp(value, ...PX_RANGE) : null
 }
 
 /** 화면의 설정을 읽는다. 사진을 다시 만들어야 하는 설정이 바뀌면 true. */
 function readForm(): boolean {
   const before = JSON.stringify([targetBytes(settings), settings.format, settings.shape, settings.maxWidth, settings.maxHeight])
   if (targets.includes(targetSelect.value as TargetChoice)) settings.target = targetSelect.value as TargetChoice
-  const custom = Number(customInput.value)
-  if (Number.isFinite(custom) && custom >= 5) settings.customKb = Math.round(custom)
+  const custom = Math.round(Number(customInput.value))
+  if (customInput.value.trim() && Number.isFinite(custom) && custom > 0) settings.customKb = clamp(custom, ...KB_RANGE)
   if (formatSelect.value) settings.format = formatSelect.value as FormatChoice
   settings.shape = (checked('shape') as Shape) ?? settings.shape
-  settings.maxWidth = positive(maxWidthInput)
-  settings.maxHeight = positive(maxHeightInput)
+  settings.maxWidth = pixels(maxWidthInput)
+  settings.maxHeight = pixels(maxHeightInput)
   settings.naming = (checked('naming') as Naming) ?? settings.naming
   settings.start = startInput.value.trim().slice(0, 12)
   settings.prefix = prefixInput.value.slice(0, 40)
@@ -679,7 +700,23 @@ function settingsChanged() {
   updateControls()
 }
 
-settingsForm.addEventListener('change', settingsChanged)
+/** 칸에 적힌 숫자를 실제로 쓰는 값으로 고쳐 보여 준다(범위 밖, 소수, 0 등). */
+function tidyNumbers() {
+  customInput.value = String(settings.customKb)
+  maxWidthInput.value = settings.maxWidth ? String(settings.maxWidth) : ''
+  maxHeightInput.value = settings.maxHeight ? String(settings.maxHeight) : ''
+}
+
+settingsForm.addEventListener('change', (event) => {
+  window.clearTimeout(inputTimer)
+  settingsChanged()
+  if (event.target === customInput || event.target === maxWidthInput || event.target === maxHeightInput) tidyNumbers()
+})
+// 시작 번호는 숫자만 받는다.
+startInput.addEventListener('input', () => {
+  const digits = startInput.value.replace(/\D/g, '')
+  if (digits !== startInput.value) startInput.value = digits
+})
 for (const input of [customInput, maxWidthInput, maxHeightInput, startInput, prefixInput]) {
   input.addEventListener('input', () => {
     // 숫자를 고치는 도중(빈칸 등)에는 결과를 지우지 않도록 조금 기다린다.
@@ -694,6 +731,7 @@ let inputTimer = 0
 function updateControls() {
   const readableCount = photos.filter(readable).length
   const waiting = pending().length
+  const failed = failedPhotos().length
   const converted = photos.filter((photo) => photo.result).length
   const totalSize = photos.reduce((sum, photo) => sum + photo.file.size, 0)
 
@@ -706,13 +744,20 @@ function updateControls() {
   for (const button of [clearButton, chooseButton, folderButton, addMoreButton, addFolderButton]) button.disabled = busy || saving
   settingsForm.disabled = busy || saving
 
-  runButton.hidden = !busy && converted > 0 && waiting === 0
-  runButton.disabled = busy || saving || waiting === 0
+  // 변환하는 동안에는 진행 막대와 [그만하기]만 보인다.
+  runButton.hidden = busy || (converted > 0 && waiting === 0 && failed === 0)
+  runButton.disabled = saving || (waiting === 0 && failed === 0)
   runButton.textContent = !readableCount
     ? copy.runEmpty
-    : converted > 0 && waiting > 0
-      ? copy.rerun(waiting)
-      : copy.run(waiting || readableCount)
+    : waiting > 0
+      ? converted > 0 || failed > 0
+        ? copy.rerun(waiting)
+        : copy.run(waiting)
+      : failed > 0
+        ? copy.retry(failed)
+        : copy.run(readableCount)
+  // 저장 단추와 함께 보일 때 [다시 시도]는 보조 단추로 둔다.
+  runButton.classList.toggle('btn-primary', !(waiting === 0 && failed > 0 && converted > 0))
   cancelButton.hidden = !busy
   progress.hidden = !busy
   saveBox.hidden = busy || waiting > 0 || converted === 0
@@ -722,37 +767,65 @@ function updateControls() {
   if (!busy && !saving) {
     report.removeAttribute('data-done')
     if (!photos.length) report.textContent = copy.needPhotos
-    else if (waiting > 0 || converted === 0) {
-      const format = copy.formatNames[settings.format]
-      report.textContent = copy.ready(waiting || readableCount, targetLabel(settings), format)
-    } else report.textContent = summary()
+    else if (!readableCount) report.textContent = copy.noReadable
+    else if (waiting > 0 || (converted === 0 && failed === 0)) report.textContent = readyText(waiting || readableCount)
+    else report.textContent = summary()
     if (waiting === 0 && converted > 0) report.dataset.done = ''
   }
+}
+
+function readyText(n: number) {
+  const target = targetLabel(settings)
+  const text = copy.ready(n, target, copy.formatNames[settings.format])
+  // PNG·BMP·GIF·TIFF는 화질을 낮출 수 없어 목표 용량에 맞추려면 픽셀 수를 많이 줄인다.
+  const shrinks = target && photos.some((photo) => readable(photo) && !lossy(outputFormat(photo)))
+  return shrinks ? `${text}\n${copy.losslessNote}` : text
 }
 
 function summary() {
   const done = photos.filter((photo) => photo.result)
   const over = done.filter((photo) => !photo.result!.fits).length
-  const failed = photos.filter((photo) => photo.status === 'error').length
+  const failed = failedPhotos().length
+  const unreadable = photos.filter((photo) => !readable(photo)).length
   const before = done.reduce((sum, photo) => sum + photo.file.size, 0)
   const after = done.reduce((sum, photo) => sum + photo.result!.blob.size, 0)
   const target = targetLabel(settings)
-  const lines = [target && !over ? copy.allFit(done.length, target) : copy.allDone(done.length)]
+  const lines: string[] = []
+  if (done.length) lines.push(target && !over ? copy.allFit(done.length, target) : copy.allDone(done.length))
   if (over) lines.push(copy.someOver(over))
   if (failed) lines.push(copy.someFailed(failed))
-  lines.push(copy.total(size(before), size(after)))
+  if (unreadable) lines.push(copy.someUnreadable(unreadable))
+  if (done.length) lines.push(copy.total(size(before), size(after)))
   return lines.join('\n')
 }
 
 async function run() {
   if (busy || saving) return
-  const work = pending().filter((photo) => photo.source)
-  // 아직 읽는 중인 아이폰 사진이 있으면 다 읽을 때까지 기다린다.
-  if (pending().some((photo) => !photo.source)) await heicChain
-  const list = pending().filter((photo) => photo.source)
-  if (!list.length && !work.length) return
+  // 남은 사진이 없으면 변환하지 못한 사진을 다시 해 본다.
+  if (!pending().length) {
+    for (const photo of failedPhotos()) {
+      photo.status = 'idle'
+      photo.error = null
+    }
+  }
+  if (!pending().length) return
+  // 기다리는 동안 두 번 눌리지 않도록 먼저 바쁨으로 둔다.
   busy = true
   const current = ++job
+  if (pending().some((photo) => !photo.source)) {
+    // 아직 읽는 중인 아이폰 사진이 있으면 다 읽을 때까지 기다린다.
+    updateControls()
+    report.textContent = copy.waitHeic
+    await heicChain
+    if (current !== job) return
+  }
+  const list = pending().filter((photo) => photo.source)
+  if (!list.length) {
+    busy = false
+    for (const photo of photos) updateCard(photo)
+    updateControls()
+    return
+  }
   let done = 0
   const total = list.length
   const bytes = targetBytes(settings)

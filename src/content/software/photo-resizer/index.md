@@ -21,6 +21,31 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.0.2
+    date: 2026-12-11
+    channel: stable
+    tag: photo-resizer-v1.0.2
+    notes:
+      - 변환하지 못한 사진이 있어도 나머지는 바로 저장할 수 있고, [다시 시도] 단추로 다시 변환함
+      - 읽을 수 없는 파일은 깨진 사진 그림으로 표시하고, 결과 안내에서도 따로 알려 줌
+      - 변환한 사진마다 크기(픽셀)를 보여 줌
+      - 투명한 곳이 없는 사진은 PNG로 더 크고 선명하게 저장하고, WebP 저장이 빨라짐
+      - 창이 좁아도 설정 칸과 변환 단추가 사진 옆에 보이고, 위치 맞추기 창에서 틀 아래가 잘리던 문제를 고침
+      - 목표 용량·크기 제한 칸에 범위를 벗어난 값을 넣으면 실제로 쓰는 값으로 고쳐 보여 줌
+    notes_en:
+      - Photos that fail to convert no longer block saving the rest, and a Retry button converts them again
+      - Unreadable files show a broken-photo icon and are counted separately in the summary
+      - Each converted photo shows its new size in pixels
+      - Photos without transparency come out larger and sharper as PNG, and saving as WebP is faster
+      - Settings and the Convert button stay beside the photos in narrow windows, and the crop frame is no longer cut off in short windows
+      - Out-of-range values in the target size and size limit boxes are corrected to the value actually used
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.2/PhotoResizer_1.0.2_x64.zip
+        size: 4543848
+        sha256: 3f192a64c2c4b2add810fb201b7ca36a419dd7365ea4eb326e5f8ed0162192d9
+        arch: x64
   - version: 1.0.1
     date: 2026-12-11
     channel: stable

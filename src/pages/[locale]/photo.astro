@@ -41,7 +41,10 @@ const namings = ['original', 'number'] as const
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
               {copy.addPhotos}
             </button>
-            <button class="btn btn-sm" type="button" data-add-folder>{copy.chooseFolder}</button>
+            <button class="btn btn-sm" type="button" data-add-folder>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+              {copy.addFolder}
+            </button>
             <button class="plain muted-action" type="button" data-clear>{copy.clear}</button>
           </div>
         </div>
@@ -95,7 +98,10 @@ const namings = ['original', 'number'] as const
               <p class="new-name" data-new-name></p>
               <p class="old-name" data-old-name></p>
               <p class="sizes num" data-sizes></p>
-              <a class="save-one" data-save-one hidden></a>
+              <div class="meta">
+                <p class="dims num" data-dims></p>
+                <a class="save-one" data-save-one hidden></a>
+              </div>
             </div>
           </li>
         </template>
@@ -264,7 +270,8 @@ const namings = ['original', 'number'] as const
   .photo-page { padding-top: clamp(1.25rem, 3vw, 2.25rem); padding-bottom: 3rem; }
   .workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
+    /* 설정 칸은 창 너비에 따라 18~22rem */
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 34vw, 22rem);
     align-items: start;
     gap: clamp(0.85rem, 2.5vw, 1.5rem);
   }
@@ -339,6 +346,14 @@ const namings = ['original', 'number'] as const
   .notice { color: var(--ink-soft); font-size: var(--t-sm); }
   .notice:empty { display: none; }
   .notice[data-error] { color: var(--danger); font-weight: 650; }
+  .notice[data-quiet] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .grid-hint { margin-top: 0.15rem; color: var(--ink-soft); font-size: var(--t-xs); }
 
   /* 사진 카드 */
@@ -374,6 +389,8 @@ const namings = ['original', 'number'] as const
   }
   .thumb canvas { display: block; width: 100%; height: 100%; }
   .thumb:focus-visible { outline-offset: -3px; }
+  /* 변환하는 동안 누르지 못하게 막아도 사진은 흐리게 하지 않는다. */
+  .thumb:disabled { opacity: 1; cursor: default; }
   .thumb::after {
     content: '';
     position: absolute;
@@ -381,7 +398,23 @@ const namings = ['original', 'number'] as const
     background: rgb(0 0 0 / 0);
     transition: background-color 160ms ease;
   }
-  .thumb:hover::after { background: rgb(0 0 0 / 0.08); }
+  .thumb:not(:disabled):hover::after { background: rgb(0 0 0 / 0.08); }
+  /* 읽지 못한 사진: 빈 칸 대신 깨진 사진 그림 */
+  .card[data-unreadable] .thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    background: var(--ink-soft);
+    opacity: 0.45;
+    -webkit-mask: var(--broken) center / contain no-repeat;
+    mask: var(--broken) center / contain no-repeat;
+  }
+  .photo-page {
+    --broken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2'/%3E%3Ccircle cx='9' cy='9.5' r='1.5'/%3E%3Cpath d='M20 15l-4.5-4.5L7 19'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+  }
   .state {
     position: absolute;
     left: 0.4rem;
@@ -444,12 +477,16 @@ const namings = ['original', 'number'] as const
   .old-name:empty { display: none; }
   .sizes { margin-top: 0.15rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 600; }
   .sizes strong { color: var(--ink); }
+  /* 픽셀 크기와 [받기]를 한 줄에 */
+  .meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.5rem; }
+  .dims { color: var(--ink-soft); font-size: var(--t-xs); opacity: 0.85; }
   .card[data-status='fits'] .sizes strong { color: var(--ok-text); }
   .card[data-status='over'] .sizes strong { color: var(--warn-text); }
-  .save-one { justify-self: start; margin-top: 0.15rem; font-size: var(--t-xs); font-weight: 680; }
+  .save-one { flex: none; font-size: var(--t-xs); font-weight: 680; }
 
   /* ───── 설정: 화면 높이 안에 두고, 아래 실행 칸은 늘 보이게 ───── */
   .settings {
+    container-type: inline-size;
     position: sticky;
     top: 1rem;
     display: flex;
@@ -612,9 +649,16 @@ const namings = ['original', 'number'] as const
   .more[open] > :not(summary) { margin: 0 0.75rem 0.75rem; }
   .size-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.35rem; }
   .size-inputs .unit-input { display: flex; }
-  .size-inputs input { width: 100%; padding-inline: 0.2rem; }
-  .unit-label { padding-left: 0.6rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 650; white-space: nowrap; }
+  .size-inputs input { width: 100%; padding-inline: 0.3rem 0.15rem; }
+  .size-inputs .unit-input > span:last-child { padding-inline: 0 0.5rem; font-size: var(--t-xs); }
+  .unit-label { padding-left: 0.55rem; color: var(--ink-soft); font-size: var(--t-xs); font-weight: 650; white-space: nowrap; }
   .times { color: var(--ink-soft); }
+  /* 설정 칸이 좁으면 모양 타일은 2×2로, 가로·세로 칸은 위아래로 */
+  @container (max-width: 20rem) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .size-inputs { grid-template-columns: minmax(0, 1fr); }
+    .times { display: none; }
+  }
 
   /* 실행 칸 */
   .run {
@@ -661,7 +705,8 @@ const namings = ['original', 'number'] as const
     border-radius: 0.8rem;
     background: #1d2420;
   }
-  .stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  /* 캔버스의 픽셀 크기가 칸 높이를 밀어내지 않도록 칸에 꼭 맞춰 띄운다(창이 낮을 때 틀 아래가 잘리던 문제). */
+  .stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   .stage canvas:active { cursor: grabbing; }
   .stage canvas:focus-visible { outline-offset: -3px; }
   .framer-help { margin-top: 0; }
@@ -692,7 +737,7 @@ const namings = ['original', 'number'] as const
     --danger: #ffb4a6;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 720px) {
     .workspace { grid-template-columns: minmax(0, 1fr); }
     .settings { position: static; max-height: none; overflow: visible; }
     .settings-body { overflow: visible; }

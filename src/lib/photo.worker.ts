@@ -34,7 +34,8 @@ class Unreadable extends Error {}
 // 목표 용량이 없을 때(줄이지 않음) 쓰는 화질
 const MAX_QUALITY = 0.92
 // 목표 용량이 있으면 그 안에 드는 가장 높은 화질을 이 값까지 찾는다. 용량을 남기지 않을수록 원본에 가깝다.
-const TOP_QUALITY = 1
+// WebP·AVIF는 1이면 무손실로 바뀌어 아주 크고 느리므로(사진 한 장에 몇 초) 0.99까지만 찾는다.
+const topQuality = (format: Format) => (format === 'webp' || format === 'avif' ? 0.99 : 1)
 // 이보다 화질을 낮추면 얼굴이 뭉개져 보여서, 그 전에 픽셀 수를 줄인다.
 // (200KB 안에서 픽셀 수와 화질을 바꿔 가며 원본과 비교해 보면, 화질 0.7~0.8 근처에서 픽셀을 지키는 쪽이 가장 원본에 가깝다.)
 const MIN_QUALITY = 0.7
@@ -65,8 +66,26 @@ async function thumb(request: ThumbRequest) {
   scope.postMessage({ type: 'thumb', id: request.id, bitmap: small, width, height } satisfies PhotoMessage, [small])
 }
 
-/** 잘라 낸 영역을 width×height 크기로 그린 캔버스 */
-async function render(bitmap: ImageBitmap, request: ConvertRequest, width: number, height: number) {
+/**
+ * 투명한 곳이 없는 사진인지. 없으면 PNG·WebP를 투명도 없이 저장해 같은 용량에 픽셀을 더 담는다(PNG는 약 20% 작아진다).
+ * JPG·BMP는 투명도가 없고, 나머지는 작게 줄여 그린 뒤 살펴본다(줄이면 투명한 곳이 주변과 섞여 반투명으로 남는다).
+ */
+async function opaque(blob: Blob, bitmap: ImageBitmap) {
+  const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer())
+  if ((head[0] === 0xff && head[1] === 0xd8) || (head[0] === 0x42 && head[1] === 0x4d)) return true
+  const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height))
+  const width = Math.max(1, Math.round(bitmap.width * scale))
+  const height = Math.max(1, Math.round(bitmap.height * scale))
+  const ctx = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })
+  if (!ctx) return false
+  ctx.drawImage(bitmap, 0, 0, width, height)
+  const data = ctx.getImageData(0, 0, width, height).data
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return false
+  return true
+}
+
+/** 잘라 낸 영역을 width×height 크기로 그린 캔버스. alpha가 false면 흰 바탕을 깐다. */
+async function render(bitmap: ImageBitmap, request: ConvertRequest, width: number, height: number, alpha: boolean) {
   const { rotation } = request.framing
   const crop = cropRect(bitmap.width, bitmap.height, request.ratio, request.framing)
   const source = sourceRect(crop, bitmap.width, bitmap.height, rotation)
@@ -84,9 +103,9 @@ async function render(bitmap: ImageBitmap, request: ConvertRequest, width: numbe
     resizeQuality: 'high',
   })
   const canvas = new OffscreenCanvas(width, height)
-  const ctx = canvas.getContext('2d', { alpha: keepsAlpha(request.format) })
+  const ctx = canvas.getContext('2d', { alpha })
   if (!ctx) throw new Error('canvas')
-  if (!keepsAlpha(request.format)) {
+  if (!alpha) {
     ctx.fillStyle = '#fff'
     ctx.fillRect(0, 0, width, height)
   }
@@ -162,8 +181,11 @@ async function convert(request: ConvertRequest) {
     const original = await untouched(request, bitmap, full)
     if (original) return done(original, full)
 
+    const alpha = keepsAlpha(format) && !(await opaque(request.blob, bitmap))
+    const top = topQuality(format)
+
     if (target === null) {
-      const { canvas, ctx } = await render(bitmap, request, full.width, full.height)
+      const { canvas, ctx } = await render(bitmap, request, full.width, full.height, alpha)
       done(await encode(canvas, ctx, format, MAX_QUALITY), full)
       return
     }
@@ -183,7 +205,7 @@ async function convert(request: ConvertRequest) {
     let smallest: { blob: Blob; size: { width: number; height: number } } | null = null
     for (let attempt = 0; attempt < 14; attempt++) {
       const size = scaled(full, scale)
-      const { canvas, ctx } = await render(bitmap, request, size.width, size.height)
+      const { canvas, ctx } = await render(bitmap, request, size.width, size.height, alpha)
       if (!lossy(format)) {
         const blob = await encode(canvas, ctx, format, 1)
         if (blob.size <= target) return done(blob, size)
@@ -193,13 +215,13 @@ async function convert(request: ConvertRequest) {
         continue
       }
 
-      const best = await encode(canvas, ctx, format, TOP_QUALITY)
+      const best = await encode(canvas, ctx, format, top)
       if (best.size <= target) return done(best, size)
       const floor = await encode(canvas, ctx, format, MIN_QUALITY)
       if (floor.size <= target) {
         // 목표 안에 드는 가장 높은 화질을 찾는다. (브라우저는 화질을 0.01 단위로 쓰므로 7번이면 충분하다.)
         let low = MIN_QUALITY
-        let high = TOP_QUALITY
+        let high = top
         let fit = floor
         for (let step = 0; step < 7; step++) {
           const quality = (low + high) / 2
