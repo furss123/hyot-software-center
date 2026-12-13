@@ -19,6 +19,21 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.7
+    date: 2026-12-14
+    channel: stable
+    tag: jimssa-v1.0.7
+    notes:
+      - 파일을 찾는 동안 지금 확인하는 위치와 찾은 파일 수, 진행 막대를 보여 줍니다. 파일 검색이 끝나면 개인 정보 확인 단계도 표시합니다.
+    notes_en:
+      - While scanning, the app now shows the location being checked, the number of files found and a progress bar, followed by the personal data check.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.7-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.7/Jimssa-1.0.7-win-x64.zip
+        size: 43906171
+        sha256: 44f07749ed66f029f631954f04f412358636474dc5457a0ec379a283fa786867
+        arch: x64
   - version: 1.0.6
     date: 2026-12-14
     channel: stable
