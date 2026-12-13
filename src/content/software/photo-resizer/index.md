@@ -21,6 +21,27 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.0.3
+    date: 2026-12-14
+    channel: stable
+    tag: photo-resizer-v1.0.3
+    notes:
+      - 설정 칸 안의 스크롤을 없애 스크롤 막대가 하나만 생김. 설정 칸이 창보다 길면 페이지와 함께 움직이다가 변환·저장 단추가 보이는 곳에서 멈춤
+      - 저장 단추를 자리가 있으면 나란히 놓아 설정 칸이 짧아짐
+      - 사진이 늘어 스크롤 막대가 생겨도 화면이 옆으로 밀리지 않음
+      - 위치 맞추기 창이 열려 있는 동안 뒤 화면이 스크롤되지 않음
+    notes_en:
+      - The settings panel no longer has a scroll bar of its own, so there is only one. When the panel is taller than the window, it moves with the page and stops where the Convert and Save buttons are in view
+      - Save buttons sit side by side when there is room, so the settings panel is shorter
+      - The layout no longer shifts sideways when the scroll bar appears
+      - The page behind the framing window no longer scrolls while it is open
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.3_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.3/PhotoResizer_1.0.3_x64.zip
+        size: 4543897
+        sha256: c61d711734017a65b45b3d8f61bd8f22564b45de11c0c55a53bd690fe37c1c2d
+        arch: x64
   - version: 1.0.2
     date: 2026-12-11
     channel: stable

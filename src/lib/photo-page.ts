@@ -896,6 +896,38 @@ cancelButton.addEventListener('click', () => {
   runButton.focus()
 })
 
+// ───────────────────────── 설정 칸 따라오기 ─────────────────────────
+// 설정 칸 안에는 스크롤을 따로 두지 않는다(스크롤 막대는 페이지 하나만). 칸이 창보다 길면 페이지와 함께 움직이다가
+// 내릴 때는 아래 끝(변환·저장 단추)이 보이는 곳에서, 올릴 때는 위 끝이 보이는 곳에서 멈춘다.
+const settingsPanel = $<HTMLElement>('.settings')
+const oneColumn = window.matchMedia('(max-width: 720px)')
+const STICK_GAP = 16
+let stickTop = STICK_GAP
+let lastScroll = window.scrollY
+
+function placeSettings(delta = 0) {
+  if (oneColumn.matches) {
+    settingsPanel.style.removeProperty('top')
+    return
+  }
+  const lowest = Math.min(STICK_GAP, window.innerHeight - settingsPanel.offsetHeight - STICK_GAP)
+  stickTop = clamp(stickTop - delta, lowest, STICK_GAP)
+  settingsPanel.style.top = `${Math.round(stickTop)}px`
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    const y = window.scrollY
+    placeSettings(y - lastScroll)
+    lastScroll = y
+  },
+  { passive: true },
+)
+window.addEventListener('resize', () => placeSettings())
+oneColumn.addEventListener('change', () => placeSettings())
+new ResizeObserver(() => placeSettings()).observe(settingsPanel)
+
 // ───────────────────────── 저장 ─────────────────────────
 
 const outputs = () => photos.filter((photo) => photo.result).map((photo) => ({ name: photo.outputName, blob: photo.result!.blob }))
