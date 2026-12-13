@@ -6,7 +6,7 @@ tagline_en: Pack your files onto a USB drive and wipe your traces before handing
 description_en: |-
   Jimssa (짐싸, "pack up") is for the day you hand your PC over to someone else, such as a teacher changing desks at the end of the school year. It copies or moves your files to a USB drive and removes what you leave behind.
 
-  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), and clear recent-file lists, clipboard history, unsaved Notepad tabs, temp files and startup entries.
+  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), unpair personal Bluetooth phones and earbuds, and clear recent-file lists, clipboard and notification history, unsaved Notepad tabs, Office autorecover files, document author details, temp files and startup entries.
 
   Only files that were copied successfully are deleted from the PC. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
@@ -19,6 +19,31 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.6
+    date: 2026-12-14
+    channel: stable
+    tag: jimssa-v1.0.6
+    notes:
+      - 블루투스로 연결한 휴대폰·이어폰의 연결을 해제합니다. 키보드·마우스는 유지합니다.
+      - Outlook 메일함 사본, IE 모드(나이스·에듀파인)의 쿠키·방문 기록, 알림 센터 기록, 원격 데스크톱 접속 기록도 삭제합니다.
+      - 엑셀·워드·파워포인트 자동 복구본, OneDrive 문서·OneNote 사본, 캡처 도구 임시본, 탐색기에서 연 폴더 기록을 삭제합니다.
+      - 한글·Office에 저장된 작성자 이름·연락처와 복원 지점을 삭제하고, 작업 표시줄에 고정한 개인 프로그램 아이콘을 정리합니다.
+      - USB 바이러스가 숨김·시스템 파일로 바꿔 둔 내 파일도 옮기고, USB에서는 보이도록 표시를 풀어 둡니다.
+      - Windows에 Microsoft 계정이나 학교 계정이 연결되어 있으면 완료 화면에서 연결을 끊는 방법을 알려 줍니다. 확인 화면은 항목을 묶음별로 나눠 한눈에 보이게 했습니다.
+    notes_en:
+      - Bluetooth phones and earbuds are unpaired. Keyboards and mice stay paired.
+      - Outlook mailbox caches, Edge IE mode cookies and history, notification history and Remote Desktop history are removed too.
+      - Excel, Word and PowerPoint autorecover files, cached OneDrive documents and OneNote notebooks, Snipping Tool temp captures and the list of folders opened in File Explorer are removed.
+      - Author names and contact details saved in Hancom Office and Microsoft Office, and restore points, are removed. Taskbar icons of personal programs are cleaned up.
+      - Files that a USB virus marked as hidden system files are moved too, and they are visible again on the USB drive.
+      - If Windows is linked to a Microsoft or school account, the finish screen shows how to unlink it. The review screen now groups items so everything fits on one screen.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.6-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.6/Jimssa-1.0.6-win-x64.zip
+        size: 43921664
+        sha256: 462309c0b2194a55784b70fd5d0205bd2fcd8173175fe7d053ea3fc27ec09be4
+        arch: x64
   - version: 1.0.5
     date: 2026-12-11
     channel: stable
@@ -156,17 +181,17 @@ releases:
 
 ### 찾는 파일
 
-바탕화면, 문서(카카오톡 받은 파일 포함), 다운로드, 사진, 동영상, 음악, 사용자 폴더와 `C:\`·`D:\`에 직접 만든 폴더를 찾습니다. 숨김 파일과 숨김 폴더도 함께 옮깁니다. USB에는 원래 폴더 구조 그대로 저장됩니다.
+바탕화면, 문서(카카오톡 받은 파일 포함), 다운로드, 사진, 동영상, 음악, 사용자 폴더와 `C:\`·`D:\`에 직접 만든 폴더를 찾습니다. 숨김 파일과 숨김 폴더, USB 바이러스가 숨겨 둔 파일도 함께 옮깁니다. USB에는 원래 폴더 구조 그대로 저장됩니다.
 
 ### 삭제하는 개인 정보
 
 | 구분 | 항목 |
 |---|---|
-| 계정 | 모든 웹사이트 로그인·방문 기록·저장된 비밀번호(즐겨찾기는 백업), 쿨메신저 쪽지 기록과 로그인, Claude·ChatGPT·Microsoft 365·OneDrive 등 프로그램 로그인, 카카오톡 PC, Windows 저장 비밀번호, Wi-Fi |
+| 계정 | 모든 웹사이트 로그인·방문 기록·저장된 비밀번호(IE 모드 포함, 즐겨찾기는 백업), 쿨메신저 쪽지 기록과 로그인, Claude·ChatGPT·Microsoft 365·Outlook·OneDrive 등 프로그램 로그인, 카카오톡 PC, Windows 저장 비밀번호, Wi-Fi, 블루투스로 연결한 휴대폰·이어폰 |
 | 프로그램 | 업무용이 아닌 프로그램을 제거 창 없이 제거하고 남은 데이터 삭제. 자동 제거가 안 되면 직접 삭제(강제 제거). 한컴오피스, Microsoft Office, 학교 보안 모듈, K-에듀파인, 쿨메신저, 전자칠판, 프린터·드라이버는 유지 |
 | 인증서와 메모 | GPKI·NPKI 인증서와 스티커 메모를 백업한 뒤 삭제 |
-| 사용 기록 | 최근 문서, 탐색기 검색, 클립보드, 메모장의 저장하지 않은 탭, 임시 파일, 휴지통 |
-| 시스템 | 배경 화면, 시작 프로그램·예약 작업, 개발 도구 설정 |
+| 사용 기록 | 최근 문서와 열어 본 폴더, 탐색기 검색, 원격 데스크톱 접속 기록, 클립보드, 알림 기록, 메모장의 저장하지 않은 탭, 임시 파일과 오피스 자동 복구본, 휴지통 |
+| 시스템 | 배경 화면, 시작 프로그램·예약 작업·작업 표시줄 아이콘, 개발 도구 설정, 문서 작성자 정보, 복원 지점 |
 
 ### 안전하게
 
@@ -174,6 +199,7 @@ releases:
 - Windows·프로그램 폴더와 백신의 랜섬웨어 감시용 파일은 건드리지 않습니다. 강제 제거도 남길 프로그램이 쓰는 폴더는 지우지 않습니다.
 - 쿨메신저 쪽지는 USB에 백업한 뒤에만 PC에서 삭제합니다.
 - OneDrive·Dropbox·Google Drive 같은 클라우드 동기화 폴더는 기본으로 제외합니다.
+- Microsoft 계정·학교 계정 연결처럼 직접 끊어야 하는 것은 완료 화면에서 방법을 알려 줍니다.
 - 처리한 내용은 백업 폴더의 기록 파일에 남습니다.
 
 ### 설치와 실행
