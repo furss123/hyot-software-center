@@ -120,6 +120,9 @@ const photos: Photo[] = []
 let nextId = 1
 let busy = false
 let saving = false
+// 변환하거나 위치를 맞춘 뒤 아직 모두 저장하지 않음. 창을 닫기 전에 물어본다.
+let unsaved = false
+const needsGuard = () => busy || saving || (unsaved && photos.length > 0)
 let job = 0
 const supported = new Set<Format>(['jpg', 'jpeg', 'png', 'bmp', 'gif', 'tiff'])
 // 직접 입력하는 목표 용량(KB)과 최대 크기(px)의 범위
@@ -516,6 +519,7 @@ function clearAll() {
     closeBitmaps(photo)
   }
   photos.length = 0
+  unsaved = false
   grid.replaceChildren()
   setNotice('')
   refreshNames()
@@ -876,6 +880,7 @@ async function run() {
   )
   if (current !== job) return
   busy = false
+  unsaved = true
   for (const photo of photos) updateCard(photo)
   updateControls()
   if (!saveBox.hidden) zipButton.focus({ preventScroll: true })
@@ -951,6 +956,7 @@ zipButton.addEventListener('click', async () => {
   try {
     const zip = await zipFiles(outputs())
     downloadBlob(zip, `${copy.zipName}.zip`)
+    unsaved = false
   } finally {
     saving = false
     updateControls()
@@ -1004,6 +1010,7 @@ saveFolderButton.addEventListener('click', async () => {
       report.textContent = copy.saving(written, files.length)
     }
     saving = false
+    unsaved = false
     updateControls()
     report.textContent = copy.savedFolder(written, directory.name)
   } catch {
@@ -1137,6 +1144,7 @@ function drawStage() {
 }
 
 function framingChanged(photo: Photo) {
+  unsaved = true
   if (photo.result || photo.status !== 'idle') dropResult(photo)
   updateCard(photo)
   updateControls()
@@ -1295,6 +1303,14 @@ folderInput.addEventListener('change', () => {
   folderInput.value = ''
 })
 clearButton.addEventListener('click', clearAll)
+// Ctrl+V: 탐색기에서 복사한 사진 파일이나 화면 캡처를 붙여 넣는다.
+document.addEventListener('paste', (event) => {
+  if (framer.open || (event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return
+  const files = Array.from(event.clipboardData?.files ?? [])
+  if (!files.length) return
+  event.preventDefault()
+  addFiles(files)
+})
 
 const isFileDrag = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false
 let dragDepth = 0
@@ -1328,6 +1344,10 @@ window.addEventListener('drop', (event) => {
   if (isFileDrag(event)) event.preventDefault()
   dragDepth = 0
   photosPanel.removeAttribute('data-dragging')
+})
+// 저장하지 않은 사진이 있으면 페이지를 닫거나 옮기기 전에 브라우저가 묻는다.
+window.addEventListener('beforeunload', (event) => {
+  if (needsGuard()) event.preventDefault()
 })
 window.addEventListener('pagehide', (event) => {
   if (event.persisted) return

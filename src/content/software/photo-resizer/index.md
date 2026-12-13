@@ -4,13 +4,13 @@ name_ko: 사진 용량 줄이기
 tagline: 학생 증명사진을 나이스 기준 200KB 이하로 한꺼번에 줄이고 형식·크기·이름을 바꾸는 도구
 tagline_en: Shrink a batch of student ID photos under 200 KB and change their format, size and file names
 description_en: |-
-  Photo Resizer shrinks a whole class of student ID photos in one go, so they fit the 200 KB limit for uploading to NEIS, Korea's school records system. Drop in photos or a whole folder, including iPhone HEIC photos, and every photo is brought under the target size: quality is lowered a little first, and the pixel size only if that is not enough. Each photo keeps the highest quality that still fits, and a JPG already under the target is left as it is, with only its camera data removed.
+  Photo Resizer shrinks a whole class of student ID photos in one go, so they fit the 200 KB limit for uploading to NEIS, Korea's school records system. Drop in photos or a whole folder, including iPhone HEIC photos, or paste copied photos with Ctrl+V, and every photo is brought under the target size: quality is lowered a little first, and the pixel size only if that is not enough. Each photo keeps the highest quality that still fits, and a JPG already under the target is left as it is, with only its camera data removed.
 
   Save as JPG, JPEG, PNG, WebP, BMP, GIF or TIFF, or keep each photo's own format. Crop to a 3×4 ID shape, a 3.5×4.5 passport shape or a square; click a photo to move the crop, zoom in or rotate it, with an oval guide for the face. Set a maximum width and height if you need one.
 
   Rename every photo at once: keep the original names, or number them from a starting number such as 10101, with optional text in front.
 
-  Download everything as one ZIP file, or save straight into a folder in Chrome and Edge without overwriting files already there. Photos are processed only on your computer and are never uploaded, and converted photos carry no location or other camera data.
+  Download everything as one ZIP file, or save straight into a folder in Chrome and Edge without overwriting files already there. If you close the window before saving converted photos, it asks first. Photos are processed only on your computer and are never uploaded, and converted photos carry no location or other camera data.
 
   Use it in the browser, or download the Windows program as a ZIP: unzip it and run PhotoResizer.exe, with nothing to install. The program works without an internet connection and saves straight into any folder. The web version is in Korean and English; the program is in Korean.
 category: image
@@ -21,6 +21,27 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.0.4
+    date: 2026-12-14
+    channel: stable
+    tag: photo-resizer-v1.0.4
+    notes:
+      - 변환해 놓고 저장하지 않은 채 창을 닫으려 하면 먼저 물어봄. 저장한 뒤에는 묻지 않고 바로 닫힘
+      - 파일 탐색기에서 복사한 사진이나 화면 캡처를 Ctrl+V로 붙여 넣을 수 있음
+      - 저장 창과 폴더 고르기 창이 마지막으로 저장한 폴더에서 열림
+      - 저장하지 않은 사진이 있는 동안에는 새 버전 알림을 띄우지 않음
+    notes_en:
+      - Closing the window with converted photos that have not been saved now asks first. After saving, it closes right away
+      - Photos copied in File Explorer, or a screenshot, can be pasted with Ctrl+V
+      - The save and folder dialogs open in the folder you last saved to
+      - The new-version notice stays hidden while there are unsaved photos
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.4_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.4/PhotoResizer_1.0.4_x64.zip
+        size: 4547583
+        sha256: 8f9d08b2246832be53cdfc3ebfcdf3357a844845aba449d944cf61cfd434653d
+        arch: x64
   - version: 1.0.3
     date: 2026-12-14
     channel: stable
@@ -117,7 +138,7 @@ releases:
         arch: x64
 ---
 
-학생들이 낸 증명사진을 나이스에 올릴 수 있게 한꺼번에 줄입니다. 사진을 끌어다 놓거나 폴더째 넣고 **변환하기**를 누르면, 모든 사진이 목표 용량(기본 200KB) 이하가 됩니다. 먼저 화질을 조금씩 낮추고, 그래도 크면 사진 크기(픽셀)를 줄이며, 목표 용량 안에서 가장 높은 화질을 고릅니다. 이미 목표보다 작은 JPG는 다시 저장하지 않고 원본 그대로 둡니다(촬영 정보만 뺌). 브라우저에서 [바로 쓰거나](/ko/photo/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다.
+학생들이 낸 증명사진을 나이스에 올릴 수 있게 한꺼번에 줄입니다. 사진을 끌어다 놓거나 폴더째 넣고(복사한 사진은 Ctrl+V로 붙여 넣어도 됩니다) **변환하기**를 누르면, 모든 사진이 목표 용량(기본 200KB) 이하가 됩니다. 먼저 화질을 조금씩 낮추고, 그래도 크면 사진 크기(픽셀)를 줄이며, 목표 용량 안에서 가장 높은 화질을 고릅니다. 이미 목표보다 작은 JPG는 다시 저장하지 않고 원본 그대로 둡니다(촬영 정보만 뺌). 브라우저에서 [바로 쓰거나](/ko/photo/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다.
 
 ### 저장 형식
 
@@ -140,6 +161,8 @@ releases:
 
 - 변환한 사진을 ZIP 파일 하나로 받거나, 고른 폴더에 바로 저장합니다(웹 버전은 Chrome·Edge). 폴더에 같은 이름의 파일이 있으면 덮어쓰지 않고 번호를 붙여 따로 저장합니다.
 - 사진마다 따로 받을 수도 있습니다.
+- 변환한 사진을 저장하지 않은 채 창을 닫으려 하면 먼저 물어봅니다.
+- Windows 프로그램은 마지막으로 저장한 폴더에서 저장 창을 엽니다.
 
 ### 설치와 실행 (Windows 프로그램)
 

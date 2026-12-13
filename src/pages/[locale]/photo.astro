@@ -66,6 +66,7 @@ const namings = ['original', 'number'] as const
           <div class="drop-copy">
             <p class="drop-title">{copy.drop}</p>
             <p class="drop-sub">{copy.dropSub}</p>
+            <p class="drop-sub paste-hint">{copy.pasteHint}</p>
           </div>
           <div class="drop-actions">
             <button class="btn btn-primary" type="button" data-choose>{copy.choose}</button>
@@ -341,6 +342,11 @@ const namings = ['original', 'number'] as const
   .art-badge path { fill: none; stroke: var(--mark-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .drop-title { font-size: 1.12rem; font-weight: 740; }
   .drop-sub { margin-top: 0.25rem; color: var(--ink-soft); font-size: var(--t-sm); }
+  .paste-hint { margin-top: 0.1rem; font-size: var(--t-xs); }
+  /* 손가락으로 쓰는 기기(휴대폰)에는 Ctrl+V가 없다. */
+  @media (hover: none) and (pointer: coarse) {
+    .paste-hint { display: none; }
+  }
   .drop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 
   .notice { color: var(--ink-soft); font-size: var(--t-sm); }
