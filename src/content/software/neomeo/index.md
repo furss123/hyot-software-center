@@ -10,21 +10,56 @@ description_en: |-
 
   The received resolution is automatic by default: when the remote PC gets busy or the network slows down, it drops the resolution to keep the delay low and raises it again once things settle. You can also pick the resolution, 60 or 30 fps and the bitrate yourself, in settings or from the remote window. If the connection drops it reconnects by itself.
 
+  Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right. A sleeping PC can be woken over the network from the recent list.
+
+  From a phone or tablet, open hyot.dev/neomeo in the browser and connect with the same ID and password, with no app to install. Touch works as a trackpad or as direct taps, and you can type, use shortcuts and send or receive files.
+
   The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
 
-  Windows blocks input from normal programs to windows running as administrator, such as Task Manager or installers. Turn on admin window control on the remote PC (needs administrator rights once) and those windows can be controlled too; otherwise the remote window tells you why input stopped.
+  Windows blocks input from normal programs to windows running as administrator, such as Task Manager or installers. Turn on admin window control on the remote PC (needs administrator rights once) and those windows can be controlled too, including UAC prompts; otherwise the remote window tells you why input stopped.
 
-  A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself and UAC prompts cannot be viewed or controlled. The app interface is in Korean.
+  A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself cannot be viewed. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./connect.png, ./remote.png, ./host.png, ./settings.png]
-screenshot_titles: [연결, 원격 화면, 이 PC 공유, 설정]
-screenshot_titles_en: [Connect, Remote window, Share this PC, Settings]
+screenshots: [./connect.png, ./remote.png, ./web.png, ./host.png, ./settings.png]
+screenshot_titles: [연결, 원격 화면, 휴대폰·태블릿, 이 PC 공유, 설정]
+screenshot_titles_en: [Connect, Remote window, Phone and tablet, Share this PC, Settings]
 requirements: [Windows 10·11 64비트, 양쪽 PC에서 실행]
 requirements_en: [Windows 10 or 11, 64-bit, Running on both PCs]
 order: 10
 releases:
+  - version: 1.8.0
+    date: 2026-12-14
+    channel: stable
+    tag: neomeo-v1.8.0
+    notes:
+      - 파일 주고받기. 원격 창 메뉴에서 이 PC의 파일을 상대 PC로 보내거나, 상대 PC에서 복사(Ctrl+C)해 둔 파일을 이 PC로 가져옴. 원격 창에 파일을 끌어다 놓아도 보냄
+      - 모든 모니터를 한 화면으로 보기. Ctrl+Alt+Shift+←/→로 모니터를 바로 바꿈
+      - 네트워크로 깨우기. 절전 중인 PC를 최근 연결의 '깨우기'로 켬
+      - 휴대폰·태블릿 브라우저에서 hyot.dev/neomeo로 조종
+      - "'관리자 권한 창 조종'을 켜 두면 관리자 권한 확인(UAC) 창도 원격에서 보고 누를 수 있음. 이미 켜 둔 PC는 그 PC 설정에 나오는 '업데이트'를 한 번 누름"
+    notes_en:
+      - File transfer. Send files from your PC to the remote PC, or fetch the files copied with Ctrl+C on the remote PC. Dropping files on the remote window sends them too
+      - View all monitors at once, and switch monitors with Ctrl+Alt+Shift+Left/Right
+      - Wake a sleeping PC over the network from the recent list
+      - Control your PC from a phone or tablet browser at hyot.dev/neomeo
+      - With admin window control on, UAC prompts can be seen and clicked remotely. PCs that already had it on need one click on Update in their settings
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.8.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.0/Neomeo_1.8.0_x64-setup.exe
+        size: 94697730
+        sha256: ace08fc3cb4886d8b18e0dd6473984324ad1999f1ea282d720d6d669d1791edc
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.8.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.0/Neomeo_1.8.0_x64.zip
+        size: 134309400
+        sha256: 426b50e5963b624b9dc081683bb7cfe6b6d449c562ac1b9ef50bc160c98cd954
+        arch: x64
   - version: 1.7.0
     date: 2026-12-09
     channel: stable
@@ -212,20 +247,24 @@ releases:
         arch: x64
 ---
 
-집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에서 모두 실행하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자를 보냅니다.
+집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에서 모두 실행하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자, 파일을 주고받습니다.
+
+휴대폰이나 태블릿에서는 앱 없이 브라우저로 [hyot.dev/neomeo](/neomeo/)에 들어가 같은 ID와 비밀번호로 연결합니다.
 
 ### 연결하기
 
 1. 조종받을 PC에서 **이 PC 공유**를 켜 두고 ID와 비밀번호를 확인합니다. Windows를 켜면 트레이에서 조용히 시작해서 늘 연결을 받을 수 있습니다.
 2. 다른 PC에서 **연결**에 ID와 비밀번호를 넣습니다. 비밀번호를 저장해 두면 다음부터는 최근 연결에서 한 번에 들어갑니다.
 3. 최근 연결에 상대 PC가 지금 켜져 있는지 표시됩니다.
+4. 상대 PC가 절전 중이면 최근 연결의 **깨우기**로 켤 수 있습니다(아래 '네트워크로 깨우기').
 
 ### 원격 창
 
 - 위쪽 가운데의 작은 아이콘을 누르면 메뉴가 열립니다. 아이콘은 끌어서 원하는 곳에 둘 수 있고, 다음에도 그 자리에 나옵니다.
 - 메뉴: 전체 화면, 게임 마우스(마우스를 창에 가둠), 몰입 모드, 키 보내기(Win, Alt+Tab, Ctrl+Shift+Esc 등), 화면, 소리, 통계, 끊기
 - **몰입 모드**: '키보드'를 고르면 Win 키, Alt+Tab, Alt+F4 같은 키도 내 PC가 아니라 상대 PC로 갑니다. '마우스'를 고르면 커서가 원격 창 밖으로 나가지 않습니다. 원격 창이 맨 앞에 있을 때만 적용되고, Ctrl+Alt+Del은 보낼 수 없습니다.
-- **화면** 메뉴: 받는 해상도(자동·원본·1440p·1080p·720p), 60/30fps, 최대 전송량, 보낼 모니터, 상대 PC 해상도. 바꾼 상대 PC 해상도는 연결을 끝내면 원래대로 돌아갑니다.
+- **화면** 메뉴: 받는 해상도(자동·원본·1440p·1080p·720p), 60/30fps, 최대 전송량, 보낼 모니터(**모든 모니터**를 고르면 한 화면에 다 보임), 상대 PC 해상도. 바꾼 상대 PC 해상도는 연결을 끝내면 원래대로 돌아갑니다.
+- **파일** 메뉴: '파일 보내기'로 이 PC의 파일을 상대 PC의 다운로드 폴더로 보냅니다. 원격 창에 파일을 끌어다 놓아도 됩니다. '복사한 파일 받기'는 상대 PC 탐색기에서 Ctrl+C로 복사해 둔 파일·폴더를 이 PC의 다운로드 폴더로 가져옵니다. 받는 쪽에서 '파일 주고받기'를 꺼 두면 막힙니다.
 - 받는 해상도는 기본이 **자동**입니다. 상대 PC가 바쁘거나 네트워크가 느려져 지연이 늘면 해상도를 낮추고, 괜찮아지면 다시 올립니다. 원격 창이 작으면 창 크기에 맞춰 받습니다.
 - 마우스 커서는 내 PC에서 바로 그려서 지연 없이 따라옵니다. 그동안 상대 PC 화면의 커서는 숨겨지고, 연결을 끝내거나 그 PC 앞에서 마우스를 움직이면 다시 보입니다.
 - 게임 마우스를 켜면 커서는 상대 PC 화면에 그려진 것으로 보입니다.
@@ -236,22 +275,41 @@ releases:
 | Ctrl+Alt+Shift+F | 전체 화면 |
 | Ctrl+Alt+Shift+M | 게임 마우스 (풀기: Esc, 몰입 모드 키보드일 때는 Ctrl+Alt+Shift+M) |
 | Ctrl+Shift+I | 몰입 모드 켜기·끄기 |
+| Ctrl+Alt+Shift+←/→ | 이전·다음 모니터 |
 | Ctrl+Alt+Shift+S | 통계 |
 | Ctrl+Alt+Shift+Q | 연결 끊기 |
 
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기, 관리자 권한 창 조종, 잠금 화면 풀기
+- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 네트워크로 깨우기, 관리자 권한 창 조종, 잠금 화면 풀기
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
+
+### 휴대폰·태블릿으로 조종
+
+휴대폰이나 태블릿 브라우저에서 [hyot.dev/neomeo](/neomeo/)를 열고 PC의 ID와 비밀번호를 넣습니다. 따로 설치할 것은 없습니다.
+
+- 마우스는 두 가지 방식이 있습니다. **트랙패드**: 손가락으로 커서를 움직이고 톡 치면 클릭, 두 손가락으로 치면 오른쪽 클릭, 두 손가락으로 끌면 스크롤, 두 번 톡 친 뒤 끌면 끌기, 벌리면 확대. **화면 터치**: 누른 곳을 바로 클릭하고, 길게 누르면 오른쪽 클릭.
+- 오른쪽 위 버튼으로 메뉴를 엽니다. 키보드(한글도 입력됨), 소리, 모니터, 화질, 자주 쓰는 단축키, 파일 보내기·받기, 연결 끊기가 있습니다.
+- 휴대폰과 PC가 직접 연결되므로, 회사·학교처럼 막힌 네트워크나 일부 모바일 데이터에서는 연결되지 않을 수 있습니다.
+
+### 네트워크로 깨우기
+
+절전 중인 PC를 다른 PC의 너머에서 켭니다(Wake-on-LAN).
+
+- 한 번 연결했던 PC는 최근 연결에서 꺼져 있을 때 **깨우기** 버튼이 나옵니다.
+- 같은 네트워크에 있으면 바로 깨웁니다. 다른 곳에서 깨울 때는 최근 연결에 비밀번호를 저장해 둔 PC 가운데, 깨울 PC와 같은 네트워크에서 켜져 있는 PC가 대신 깨웁니다.
+- 유선 랜에 연결된 PC만 됩니다. 깨울 PC의 **설정 → 이 PC 공유 → 네트워크로 깨우기**에서 상태를 확인하고, 꺼져 있으면 켜기(관리자 권한 필요)를 누릅니다. 메인보드 BIOS에서 Wake-on-LAN이 꺼져 있으면 깨울 수 없습니다.
+- 완전히 꺼진(시스템 종료) PC는 메인보드에 따라 다릅니다. 절전 상태는 대부분 됩니다.
 
 ### 관리자 권한 창 조종
 
 작업 관리자나 설치 프로그램처럼 관리자 권한으로 실행된 창이 상대 PC 맨 앞에 오면, Windows가 일반 프로그램의 입력을 막아서 원격 조종이 멈춥니다.
 
 - 조종받을 PC에서 **설정 → 이 PC 공유 → 관리자 권한 창 조종**을 켜 두면, 너머 도우미 서비스가 입력을 대신 넣어서 이런 창도 조종할 수 있습니다. 켤 때 관리자 권한을 한 번 묻습니다.
+- 켜 두면 관리자 권한 확인(UAC) 창도 원격 창에 보이고 '예'·'아니요'를 누를 수 있습니다. 1.7.0에서 이미 켜 둔 PC는 그 PC 설정에 나오는 **업데이트**를 한 번 눌러야 합니다.
 - 꺼져 있을 때 조종이 막히면 원격 창 아래에 이유가 나옵니다.
-- 관리자 권한 확인(UAC) 창과 잠금 화면에는 입력하지 않습니다.
+- 잠금 화면과 Ctrl+Alt+Del 화면에는 입력하지 않습니다.
 
 ### 잠금 화면 풀기
 
@@ -269,7 +327,8 @@ releases:
 
 - 두 PC를 이어 주는 신호만 공개 PeerJS 서버를 거치고, 화면과 입력은 두 PC가 직접 주고받습니다(암호화).
 - 중계 서버가 없어서 회사·학교 방화벽처럼 직접 연결이 막힌 네트워크에서는 연결되지 않을 수 있습니다.
-- 잠금 화면, 로그인 화면, 관리자 권한 확인(UAC) 창은 보이지 않고 조종할 수 없습니다.
+- 잠금 화면과 로그인 화면은 보이지 않습니다. 관리자 권한 확인(UAC) 창은 '관리자 권한 창 조종'을 켰을 때만 보이고 누를 수 있습니다.
+- 파일은 두 PC가 직접 주고받고, 받은 파일은 다운로드 폴더에 저장됩니다. 원하지 않으면 받는 PC에서 '파일 주고받기'를 끄면 됩니다.
 - 비밀번호가 5번 틀리면 1분 동안 연결을 막습니다.
 
 ### 설치와 실행
