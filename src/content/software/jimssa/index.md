@@ -8,17 +8,44 @@ description_en: |-
 
   It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), unpair personal Bluetooth phones and earbuds, and clear recent-file lists, clipboard and notification history, unsaved Notepad tabs, Office autorecover files, document author details, temp files and startup entries.
 
+  On the new PC, "Restore to this PC" copies the backup back to the same places (Desktop, Documents, drive folders, GPKI and NPKI certificate folders) without overwriting anything already there.
+
   Only files that were copied successfully are deleted from the PC. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./main.png, ./files.png, ./privacy.png, ./programs.png, ./done.png, ./dark.png]
-screenshot_titles: [정리 방식과 저장 위치, 가져갈 파일, 삭제할 개인 정보, 개인 프로그램 선택, 완료, 다크 모드]
-screenshot_titles_en: [Mode and destination, Files to take, Personal data to remove, Choosing personal programs, Finished, Dark theme]
+screenshots: [./main.png, ./files.png, ./privacy.png, ./programs.png, ./done.png, ./restore.png, ./dark.png]
+screenshot_titles: [정리 방식과 저장 위치, 가져갈 파일, 삭제할 개인 정보, 개인 프로그램 선택, 완료, 새 PC로 가져오기, 다크 모드]
+screenshot_titles_en: [Mode and destination, Files to take, Personal data to remove, Choosing personal programs, Finished, Restoring on a new PC, Dark theme]
 requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.8
+    date: 2026-12-14
+    channel: stable
+    tag: jimssa-v1.0.8
+    notes:
+      - 새 PC에서 첫 화면의 '새 PC로 가져오기'를 누르면 USB의 백업을 원래 자리(바탕화면·문서·D 드라이브 폴더·인증서 폴더)로 복사합니다. 새 PC에 있는 파일은 덮어쓰지 않습니다.
+      - 확인 화면과 파일 화면에서 목록에 없는 폴더를 직접 골라 함께 백업할 수 있습니다.
+      - 왼쪽 아래 '테마'에서 자동·라이트·다크를 고를 수 있습니다. 라이트 모드의 회색 글자를 더 진하게 바꿔 잘 보이게 했습니다.
+      - 복사하는 동안 남은 시간을 보여 주고, 끝날 때까지 PC가 절전 모드로 들어가지 않게 합니다.
+      - 백업 폴더에 짐싸 실행 파일을 함께 넣어 새 PC에서 USB만으로 가져올 수 있습니다.
+      - 확인 화면을 열면 맨 아래로 내려가던 문제를 고쳤습니다.
+    notes_en:
+      - On a new PC, "Restore to this PC" on the first screen copies the backup from the USB drive back to the same places (Desktop, Documents, drive folders, certificate folders) without overwriting existing files.
+      - You can pick extra folders to back up on the confirm and files screens.
+      - Choose Auto, Light or Dark theme from "Theme" at the bottom left. Gray text in the light theme is darker and easier to read.
+      - Copying now shows the estimated time left and keeps the PC from going to sleep until it finishes.
+      - The backup folder now includes the Jimssa executable so you can restore on the new PC with just the USB drive.
+      - Fixed the confirm screen opening scrolled to the bottom.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.8-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.8/Jimssa-1.0.8-win-x64.zip
+        size: 43923690
+        sha256: 9831a8e75b143ce44813ad36feeae8d42e1c5ade75b1110f2b1f45eb134cd2d2
+        arch: x64
   - version: 1.0.7
     date: 2026-12-14
     channel: stable
@@ -192,7 +219,11 @@ releases:
 1. **정리 방식** — `자리 이동`(USB로 옮기고 PC에서 삭제), `백업`(복사만), `삭제`(백업 없이 삭제) 중 하나를 고르고 저장할 USB를 선택합니다.
 2. **파일** — 한글·Office·PDF·이미지·동영상 등 종류별로 선택합니다. `보기`에서 파일을 하나씩 제외할 수 있습니다.
 3. **개인 정보** — 삭제할 항목을 켜고 끕니다.
-4. **확인** — 처리할 내용을 한 화면에서 확인한 뒤 시작합니다.
+4. **확인** — 처리할 내용을 한 화면에서 확인한 뒤 시작합니다. 목록에 없는 폴더도 여기서 골라 함께 백업할 수 있습니다.
+
+새 PC에서는 첫 화면의 `새 PC로 가져오기`를 누르면 USB의 백업을 원래 자리(바탕화면·문서·D 드라이브 폴더·인증서 폴더)로 복사합니다. 새 PC에 있는 파일은 덮어쓰지 않습니다. 백업할 때 USB에 짐싸 실행 파일도 함께 넣어 두므로 USB만 챙기면 됩니다.
+
+화면 테마는 왼쪽 아래 `테마`에서 자동·라이트·다크 중에 고릅니다.
 
 ### 찾는 파일
 
@@ -213,6 +244,7 @@ releases:
 - 복사가 끝난 파일만 PC에서 삭제합니다. 중간에 멈추면 원본은 삭제하지 않고, 다시 실행하면 이어서 진행합니다.
 - Windows·프로그램 폴더와 백신의 랜섬웨어 감시용 파일은 건드리지 않습니다. 강제 제거도 남길 프로그램이 쓰는 폴더는 지우지 않습니다.
 - 쿨메신저 쪽지는 USB에 백업한 뒤에만 PC에서 삭제합니다.
+- 복사하는 동안 남은 시간을 보여 주고, 끝날 때까지 PC가 절전 모드로 들어가지 않게 합니다.
 - OneDrive·Dropbox·Google Drive 같은 클라우드 동기화 폴더는 기본으로 제외합니다.
 - Microsoft 계정·학교 계정 연결처럼 직접 끊어야 하는 것은 완료 화면에서 방법을 알려 줍니다.
 - 처리한 내용은 백업 폴더의 기록 파일에 남습니다.
