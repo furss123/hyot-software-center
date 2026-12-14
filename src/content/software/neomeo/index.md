@@ -29,6 +29,31 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에서 실행]
 requirements_en: [Windows 10 or 11, 64-bit, Running on both PCs]
 order: 10
 releases:
+  - version: 1.8.2
+    date: 2026-12-14
+    channel: stable
+    tag: neomeo-v1.8.2
+    notes:
+      - 새로 설치하면 처음 창을 열 때 관리자 확인 한 번으로 네트워크로 깨우기·관리자 권한 창 조종·잠금 화면 풀기를 모두 켬. 다른 설정은 원래대로 모두 켜진 채로 시작
+      - 이미 쓰던 PC는 설정 → 이 PC 공유에 '모두 켜기'가 생김. 꺼져 있거나 업데이트가 필요한 것만 한 번에 켬
+    notes_en:
+      - New installs turn on Wake on LAN, admin window control and lock screen unlock with one admin prompt the first time the window opens. Every other setting already starts on
+      - Existing installs get a 'Turn all on' button under Settings → Share this PC that turns on (or updates) whatever is off
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.8.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_x64-setup.exe
+        size: 94721261
+        sha256: af02440051feb64ebc31ac52e7c9fe0e7b87c0accabd24dab4016f7d6e7595e9
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.8.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_x64.zip
+        size: 134341841
+        sha256: 61cb643ebfc9880abc2bd0efd62a761d1977c075f9fc9746a198632219749c8f
+        arch: x64
   - version: 1.8.1
     date: 2026-12-14
     channel: stable
@@ -308,6 +333,7 @@ releases:
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
 - 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 네트워크로 깨우기, 관리자 권한 창 조종, 잠금 화면 풀기
+- 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 세 가지(깨우기·관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
 
 ### 휴대폰·태블릿으로 조종
@@ -324,7 +350,7 @@ releases:
 
 - 한 번 연결했던 PC는 최근 연결에서 꺼져 있을 때 **깨우기** 버튼이 나옵니다.
 - 같은 네트워크에 있으면 바로 깨웁니다. 다른 곳에서 깨울 때는 최근 연결에 비밀번호를 저장해 둔 PC 가운데, 깨울 PC와 같은 네트워크에서 켜져 있는 PC가 대신 깨웁니다.
-- 공유기 없이 모뎀에 바로 연결해 공인 IP를 쓰는 PC는 그 주소로도 깨우기 신호를 보냅니다. 통신사에 따라 절전에 들어간 지 오래되면 닿지 않을 수 있습니다.
+- 공유기 없이 모뎀에 바로 연결해 공인 IP를 쓰는 PC는 그 주소로도 깨우기 신호를 보냅니다. 통신사나 학교·회사 방화벽에 따라 닿지 않을 수 있습니다.
 - 유선 랜에 연결된 PC만 됩니다. 깨울 PC의 **설정 → 이 PC 공유 → 네트워크로 깨우기**에서 상태를 확인하고, 꺼져 있으면 켜기(관리자 권한 필요)를 누릅니다. 메인보드 BIOS에서 Wake-on-LAN이 꺼져 있으면 깨울 수 없습니다.
 - 완전히 꺼진(시스템 종료) PC는 메인보드에 따라 다릅니다. 절전 상태는 대부분 됩니다.
 
@@ -359,7 +385,7 @@ releases:
 
 ### 설치와 실행
 
-1. 다운로드한 ZIP의 압축을 풀고 **Neomeo** 폴더 안의 **Neomeo.exe**를 실행합니다. 따로 설치할 것은 없고, 관리자 권한 창 조종이나 잠금 화면 풀기를 켤 때만 관리자 권한을 묻습니다. 압축은 계속 둘 폴더(예: 문서)에 풀어 두세요.
+1. 다운로드한 ZIP의 압축을 풀고 **Neomeo** 폴더 안의 **Neomeo.exe**를 실행합니다. 따로 설치할 것은 없고, 처음 창을 열 때와 관리자 권한이 필요한 기능을 켤 때만 관리자 권한을 묻습니다. 압축은 계속 둘 폴더(예: 문서)에 풀어 두세요.
 2. 처음 실행하면 이 PC의 ID와 비밀번호가 만들어집니다. 비밀번호는 **이 PC 공유**에서 바꿀 수 있습니다.
 
 설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`
