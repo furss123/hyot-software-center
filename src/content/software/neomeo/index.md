@@ -29,6 +29,31 @@ requirements: [Windows 10·11 64비트, 양쪽 PC에서 실행]
 requirements_en: [Windows 10 or 11, 64-bit, Running on both PCs]
 order: 10
 releases:
+  - version: 1.8.1
+    date: 2026-12-14
+    channel: stable
+    tag: neomeo-v1.8.1
+    notes:
+      - 모니터가 여러 대이거나 배율이 다른 PC에서 '관리자 권한 창 조종'을 켜 두면 클릭 위치가 어긋나던 문제 해결. 그 PC 설정에 '업데이트'가 나오면 한 번 눌러 주세요
+      - 공유기 없이 공인 IP를 바로 쓰는 PC는 다른 네트워크에서도 '깨우기'를 시도함
+    notes_en:
+      - Fixed clicks landing in the wrong place with admin window control on PCs with several monitors or mixed scaling. Click Update in that PC's settings once when it appears
+      - PCs that use a public IP directly (no router) can now be woken from other networks too
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.8.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.1/Neomeo_1.8.1_x64-setup.exe
+        size: 94698597
+        sha256: 4b2c3e4b03b5b66d81939dad14c16ef4ec330e5bdf7361fa8f8ea513779a5b26
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.8.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.1/Neomeo_1.8.1_x64.zip
+        size: 134310990
+        sha256: 261205b013fd8ef1e843b26ec5c8549cec05f2da37bdd217fef944031d6d66fa
+        arch: x64
   - version: 1.8.0
     date: 2026-12-14
     channel: stable
@@ -299,6 +324,7 @@ releases:
 
 - 한 번 연결했던 PC는 최근 연결에서 꺼져 있을 때 **깨우기** 버튼이 나옵니다.
 - 같은 네트워크에 있으면 바로 깨웁니다. 다른 곳에서 깨울 때는 최근 연결에 비밀번호를 저장해 둔 PC 가운데, 깨울 PC와 같은 네트워크에서 켜져 있는 PC가 대신 깨웁니다.
+- 공유기 없이 모뎀에 바로 연결해 공인 IP를 쓰는 PC는 그 주소로도 깨우기 신호를 보냅니다. 통신사에 따라 절전에 들어간 지 오래되면 닿지 않을 수 있습니다.
 - 유선 랜에 연결된 PC만 됩니다. 깨울 PC의 **설정 → 이 PC 공유 → 네트워크로 깨우기**에서 상태를 확인하고, 꺼져 있으면 켜기(관리자 권한 필요)를 누릅니다. 메인보드 BIOS에서 Wake-on-LAN이 꺼져 있으면 깨울 수 없습니다.
 - 완전히 꺼진(시스템 종료) PC는 메인보드에 따라 다릅니다. 절전 상태는 대부분 됩니다.
 
