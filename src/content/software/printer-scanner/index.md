@@ -23,6 +23,21 @@ requirements: [Windows 10·11 64비트, 프린터·복합기와 같은 네트워
 requirements_en: [Windows 10 or 11, 64-bit, Same network as the printers and copiers, Administrator rights]
 order: 6.5
 releases:
+  - version: 1.0.1
+    date: 2026-12-16
+    channel: stable
+    tag: printer-scanner-v1.0.1
+    notes:
+      - 왼쪽 아래에 hyot.dev 홈페이지 링크를 넣었습니다.
+    notes_en:
+      - Added a link to the hyot.dev homepage at the bottom left.
+    downloads:
+      - type: portable
+        filename: PrinterScanner-1.0.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.0.1/PrinterScanner-1.0.1-win-x64.zip
+        size: 70461400
+        sha256: 1569af4c59bb835bccaa8a4550904141902b63234804fa96600712cf7068fe0a
+        arch: x64
   - version: 1.0.0
     date: 2026-12-16
     channel: stable
