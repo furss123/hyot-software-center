@@ -106,5 +106,5 @@ const NM = (() => {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  return { PREFIX, randomB64, hmac, sameText, iceServers, peerOptions, fmtId, cleanId, peerId, preferCodecs, tuneAnswer, escapeHtml };
+  return { PREFIX, b64, randomB64, hmac, sameText, iceServers, peerOptions, fmtId, cleanId, peerId, preferCodecs, tuneAnswer, escapeHtml };
 })();

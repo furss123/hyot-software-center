@@ -62,7 +62,7 @@ function deviceName() {
   const tablet = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua));
   const kind = tablet ? '태블릿' : /Mobi|iPhone|Android/i.test(ua) ? '휴대폰' : '브라우저';
   const os = /iPhone|iPad|Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? 'iOS' : /Android/.test(ua) ? 'Android' : '';
-  return `${kind}${os ? ` (${os})` : ''} · 웹`;
+  return `${kind}${os ? ` (${os})` : ''} · ${window.NeomeoAndroid ? '앱' : '웹'}`;
 }
 
 // ───────── 연결 화면 ─────────
@@ -145,10 +145,7 @@ function start(a) {
 
 function goHome() {
   cleanup();
-  ended = true;
   args = null;
-  closeSheet();
-  kbd.blur();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   $('session').hidden = true;
   $('home').hidden = false;
@@ -240,11 +237,26 @@ function sendMove(m) {
 }
 
 function cleanup() {
+  // close()가 즉시 close 이벤트를 보내도 이전 연결이 다음 시도를 중단하지 않게 한다.
+  const oldConn = conn;
+  conn = null;
+  ended = true;
   clearTimeout(connectTimer);
   clearTimeout(dropTimer);
+  clearTimeout(tapTimer);
+  clearTimeout(G.longTimer);
+  tapTimer = 0;
+  G.maxN = 0;
+  G.drag = false;
+  G.two = null;
+  pullAt = 0;
+  closeSheet();
+  kbd.blur();
+  composing = false;
+  kbdReset();
   if (fx) { try { fx.close(); } catch { /* */ } fx = null; }
   if (pc) { try { pc.close(); } catch { /* */ } pc = null; }
-  if (conn) { try { conn.close(); } catch { /* */ } conn = null; }
+  if (oldConn) { try { oldConn.close(); } catch { /* */ } }
   if (peer) { try { peer.destroy(); } catch { /* */ } peer = null; }
   fast = null;
   held = null;
@@ -255,7 +267,14 @@ function cleanup() {
   inputBlock = null;
   filesCap = false;
   curMode = 'video';
+  curShapes.clear();
+  curId = null;
+  curOff = false;
+  cx = cy = 0.5;
+  video.muted = true;
   video.srcObject = null;
+  $('xfer').hidden = true;
+  $('toast').hidden = true;
   renderBanner();
   placeCursor();
   releaseWake();
@@ -264,7 +283,6 @@ function cleanup() {
 function fail(msg, detail = '') {
   if (ended && !args) return;
   cleanup();
-  ended = true;
   overlay(msg, detail, { spin: false, buttons: true });
 }
 
@@ -280,6 +298,7 @@ function errorText(type) {
 function open() {
   cleanup();
   ended = false;
+  if (navigator.onLine === false) { fail('인터넷에 연결되어 있지 않아요', 'Wi-Fi 또는 모바일 데이터를 켜고 다시 연결하세요'); return; }
   chain = Promise.resolve();
   overlay('연결하는 중…', NM.fmtId(args.id));
   let p;
@@ -293,7 +312,7 @@ function open() {
     overlay('상대 PC를 찾는 중…', NM.fmtId(args.id));
     const c = p.connect(NM.peerId(args.id), { reliable: true, serialization: 'json', metadata: { name: deviceName(), v: 1, web: 1 } });
     conn = c;
-    c.on('data', (m) => { if (c === conn) chain = chain.then(() => onMessage(m)).catch((e) => console.error(e)); });
+    c.on('data', (m) => { if (c === conn) chain = chain.then(() => c === conn && onMessage(m)).catch((e) => console.error(e)); });
     c.on('close', () => { if (c === conn) fail('연결이 끊겼어요'); });
     c.on('error', (e) => console.warn('conn', e));
   });
@@ -308,11 +327,14 @@ function open() {
 async function onMessage(m) {
   if (!m || typeof m !== 'object' || ended) return;
   switch (m.t) {
-    case 'hello':
+    case 'hello': {
+      const source = conn;
       hostName = String(m.name || '').slice(0, 60);
       overlay('비밀번호 확인 중…', hostName);
-      send({ t: 'auth', mac: await NM.hmac(args.pw, String(m.nonce || '')), prefs: QUALITY[quality] });
+      const mac = await NM.hmac(args.pw, String(m.nonce || ''));
+      if (conn === source) send({ t: 'auth', mac, prefs: QUALITY[quality] });
       break;
+    }
     case 'ok':
       authed = true;
       hostName = String(m.name || hostName).slice(0, 60);
@@ -378,6 +400,7 @@ async function onOffer(offer) {
   pc = p;
   const ms = new MediaStream();
   p.ontrack = (e) => {
+    if (p !== pc) return;
     try { e.receiver.jitterBufferTarget = 0; } catch { /* */ }
     try { e.receiver.playoutDelayHint = 0; } catch { /* */ }
     ms.addTrack(e.track);
@@ -385,12 +408,13 @@ async function onOffer(offer) {
     video.play().catch(() => {});
   };
   p.ondatachannel = (e) => {
+    if (p !== pc) return;
     const ch = e.channel;
     if (ch.label === 'f') {
       const x = Xfer.create(ch, xferIo, {
         // 받기를 부탁했을 때만 받는다 (부탁하지 않은 파일이 저장되지 않게)
         accept: () => {
-          if (Date.now() - pullAt > 30000) return 'reject';
+          if (!live() || p !== pc || !pullAt || Date.now() - pullAt > 30000) return 'reject';
           pullAt = 0;
           return true;
         },
@@ -415,6 +439,7 @@ async function onOffer(offer) {
   await p.setRemoteDescription({ type: 'offer', sdp: String(offer.sdp || '') });
   const answer = await p.createAnswer();
   await p.setLocalDescription(answer);
+  if (p !== pc) return;
   send({ t: 'sdp', sdp: { type: 'answer', sdp: p.localDescription.sdp } });
 }
 
@@ -701,7 +726,11 @@ function onTouchEnd(e) {
 stage.addEventListener('touchstart', onTouchStart, { passive: false });
 stage.addEventListener('touchmove', onTouchMove, { passive: false });
 stage.addEventListener('touchend', onTouchEnd, { passive: false });
-stage.addEventListener('touchcancel', onTouchEnd, { passive: false });
+stage.addEventListener('touchcancel', () => {
+  endOne();
+  G.maxN = 0;
+  G.two = null;
+}, { passive: false });
 stage.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // 마우스가 있는 기기 (PC 브라우저·태블릿 마우스)
@@ -885,7 +914,7 @@ function renderSheet() {
   seg($('m-q'), 'q', quality);
   $('m-sound-l').textContent = video.muted ? '소리 켜기' : '소리 끄기';
   $('m-sound').classList.toggle('on', !video.muted);
-  $('m-full').hidden = !document.documentElement.requestFullscreen;
+  $('m-full').hidden = !window.NeomeoAndroid && !document.documentElement.requestFullscreen;
   $('m-zoom').hidden = zoom <= 1.01;
   const mons = (disp && disp.monitors) || [];
   $('m-mon-l').hidden = $('m-mon').hidden = mons.length < 2;
@@ -921,6 +950,7 @@ $('m-sound').addEventListener('click', () => {
 });
 $('m-full').addEventListener('click', () => {
   closeSheet();
+  if (window.androidFullscreen) { window.androidFullscreen(); return; }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   else document.documentElement.requestFullscreen().catch(() => {});
 });
@@ -1039,9 +1069,13 @@ function onXfer(st) {
     btn = '취소';
   } else if (st.phase === 'done') {
     title = out ? `보냈어요 · ${name}` : `받았어요 · ${name}`;
-    meta = out ? '상대 PC의 다운로드 폴더에 있어요' : '이 기기의 다운로드에 저장했어요';
+    meta = out ? '상대 PC의 다운로드 폴더에 있어요' : window.NeomeoAndroid ? '다운로드 → 너머 폴더에 저장했어요' : '이 기기의 다운로드에 저장했어요';
   } else if (st.phase === 'cancel') title = '취소했어요';
-  else { title = '파일을 주고받지 못했어요'; meta = Xfer.why(st.why); }
+  else {
+    title = '파일을 주고받지 못했어요';
+    const limits = { 'too-many': '한 번에 파일 1,000개까지 받을 수 있어요', space: '한 번에 1GB까지 받을 수 있어요' };
+    meta = !out && window.NeomeoAndroid && limits[st.why] || Xfer.why(st.why);
+  }
   box.innerHTML = '<div class="x-top"><div class="x-title"></div></div><div class="x-meta"></div><div class="x-bar"><i></i></div>';
   box.querySelector('.x-title').textContent = title;
   box.querySelector('.x-meta').textContent = meta;

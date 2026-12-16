@@ -1,8 +1,8 @@
 ---
 name: Neomeo
 name_ko: 너머
-tagline: 내 PC 두 대를 ID와 비밀번호로 이어서 원격으로 조종
-tagline_en: Remote-control your own PCs with an ID and a password
+tagline: 휴대폰이나 다른 PC에서 내 Windows PC를 원격으로 조종
+tagline_en: Control your Windows PC from a phone or another PC
 description_en: |-
   Neomeo (너머) lets you control one of your own PCs from another, for example your home PC from work and back. Run it on both, then connect with the other PC's 9-digit ID and password. The screen, sound, mouse, keyboard and copied text all go through.
 
@@ -12,7 +12,7 @@ description_en: |-
 
   Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right. A sleeping PC can be woken over the network from the recent list.
 
-  From a phone or tablet, open hyot.dev/neomeo in the browser and connect with the same ID and password, with no app to install. Touch works as a trackpad or as direct taps, and you can type, use shortcuts and send or receive files.
+  On Android 10 or later, extract the Android ZIP and open the APK to install Neomeo. Turn on sharing in Neomeo on the Windows PC and enter its 9-digit ID and password on your phone. Use the screen as a trackpad or tap directly, type, use shortcuts and transfer files. Received files go to Downloads/너머. You can also open https://hyot.dev/neomeo/ in a phone or tablet browser.
 
   The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
 
@@ -20,13 +20,13 @@ description_en: |-
 
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself cannot be viewed. The app interface is in Korean.
 category: system
-platforms: [windows]
+platforms: [windows, android]
 icon: ./icon.png
 screenshots: [./connect.png, ./remote.png, ./web.png, ./host.png, ./settings.png]
 screenshot_titles: [연결, 원격 화면, 휴대폰·태블릿, 이 PC 공유, 설정]
 screenshot_titles_en: [Connect, Remote window, Phone and tablet, Share this PC, Settings]
-requirements: [Windows 10·11 64비트, 양쪽 PC에서 실행]
-requirements_en: [Windows 10 or 11, 64-bit, Running on both PCs]
+requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Android 10 이상, 최신 Android 시스템 WebView 권장]
+requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
   - version: 1.8.2
@@ -34,9 +34,11 @@ releases:
     channel: stable
     tag: neomeo-v1.8.2
     notes:
+      - 12월 17일 Android용 ZIP 추가. 압축을 풀고 APK를 설치하면 휴대폰이나 태블릿에서 PC에 연결할 수 있습니다.
       - 새로 설치하면 처음 창을 열 때 관리자 확인 한 번으로 네트워크로 깨우기·관리자 권한 창 조종·잠금 화면 풀기를 모두 켬. 다른 설정은 원래대로 모두 켜진 채로 시작
       - 이미 쓰던 PC는 설정 → 이 PC 공유에 '모두 켜기'가 생김. 꺼져 있거나 업데이트가 필요한 것만 한 번에 켬
     notes_en:
+      - Added the Android ZIP on December 17. Extract it and install the APK to connect to a PC from your phone or tablet.
       - New installs turn on Wake on LAN, admin window control and lock screen unlock with one admin prompt the first time the window opens. Every other setting already starts on
       - Existing installs get a 'Turn all on' button under Settings → Share this PC that turns on (or updates) whatever is off
     downloads:
@@ -54,6 +56,13 @@ releases:
         size: 134341841
         sha256: 61cb643ebfc9880abc2bd0efd62a761d1977c075f9fc9746a198632219749c8f
         arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK)
+        label_en: Download Android ZIP (APK)
+        filename: Neomeo_1.8.2_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_Android.zip
+        size: 1806106
+        sha256: b6dba53c56229088b0eea378f4afde6ead16b77d952fa55bd6c588eb0ae8a23d
   - version: 1.8.1
     date: 2026-12-14
     channel: stable
@@ -299,7 +308,7 @@ releases:
 
 집 PC와 회사 PC처럼 내 PC 두 대를 서로 원격으로 조종합니다. 두 PC에서 모두 실행하고, 상대 PC의 ID(숫자 9자리)와 비밀번호를 넣으면 연결됩니다. 화면과 소리를 받고, 마우스·키보드와 복사한 글자, 파일을 주고받습니다.
 
-휴대폰이나 태블릿에서는 앱 없이 브라우저로 [hyot.dev/neomeo](/neomeo/)에 들어가 같은 ID와 비밀번호로 연결합니다.
+휴대폰이나 태블릿에서는 Android 앱 또는 [웹 버전](/neomeo/)으로 같은 ID와 비밀번호를 입력해 연결합니다.
 
 ### 연결하기
 
@@ -338,10 +347,13 @@ releases:
 
 ### 휴대폰·태블릿으로 조종
 
-휴대폰이나 태블릿 브라우저에서 [hyot.dev/neomeo](/neomeo/)를 열고 PC의 ID와 비밀번호를 넣습니다. 따로 설치할 것은 없습니다.
+1. Windows PC에서 너머를 실행하고 **이 PC 공유**를 켭니다. 한글을 입력하려면 PC용 너머 1.8.0 이상이 필요합니다.
+2. Android 10 이상에서 **Android용 ZIP 다운로드 (APK)**를 누르고 압축을 푼 뒤 APK를 열어 설치합니다. 설치 없이 쓰려면 휴대폰이나 태블릿 브라우저에서 [hyot.dev/neomeo](/neomeo/)를 엽니다.
+3. 휴대폰에서 PC의 **9자리 ID**와 **비밀번호**를 입력하고 **연결**을 누릅니다. Android 앱은 최근 연결한 PC 이름과 ID만 기억합니다.
 
 - 마우스는 두 가지 방식이 있습니다. **트랙패드**: 손가락으로 커서를 움직이고 톡 치면 클릭, 두 손가락으로 치면 오른쪽 클릭, 두 손가락으로 끌면 스크롤, 두 번 톡 친 뒤 끌면 끌기, 벌리면 확대. **화면 터치**: 누른 곳을 바로 클릭하고, 길게 누르면 오른쪽 클릭.
 - 오른쪽 위 버튼으로 메뉴를 엽니다. 키보드(한글도 입력됨), 소리, 모니터, 화질, 자주 쓰는 단축키, 파일 보내기·받기, 연결 끊기가 있습니다.
+- Android 앱에서 받은 파일은 **다운로드 → 너머** 폴더에 저장됩니다. 한 번에 최대 1GB, 파일 1,000개까지 받을 수 있습니다.
 - 휴대폰과 PC가 직접 연결되므로, 회사·학교처럼 막힌 네트워크나 일부 모바일 데이터에서는 연결되지 않을 수 있습니다.
 
 ### 네트워크로 깨우기

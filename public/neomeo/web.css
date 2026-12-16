@@ -53,6 +53,10 @@ h2 { font-size: 14px; color: var(--sub); margin: 26px 2px 8px; font-weight: 600;
 .foot a { color: var(--faint); }
 
 /* 원격 화면 */
+/* Android 11 기본 WebView 등 inset 단축 속성이 없는 환경 */
+@supports not (inset: 0) {
+  #session, #stage, #view, #overlay, #sheet-bg { top: 0; right: 0; bottom: 0; left: 0; }
+}
 #session { position: fixed; inset: 0; background: #000; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 #stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
 #view { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
