@@ -46,6 +46,13 @@ export async function downloadCount(software: Software): Promise<number | undefi
   countsByTag ??= fetchCountsByTag()
   const counts = await countsByTag
   if (!counts) return undefined
+  const tags = releaseTags(software)
+  if (tags.length === 0) return undefined
+  return tags.reduce((sum, tag) => sum + (counts.get(tag) ?? 0), 0)
+}
+
+/** 프로그램의 릴리스 태그 목록. 홈 화면이 브라우저에서 다운로드 수를 다시 셀 때도 쓴다. */
+export function releaseTags(software: Software): string[] {
   // 릴리스의 tag 값과 다운로드 주소에 들어 있는 태그를 모두 본다. (예전 릴리스는 tag 값이 없기도 하다)
   const tags = new Set<string>()
   for (const release of software.data.releases) {
@@ -55,9 +62,11 @@ export async function downloadCount(software: Software): Promise<number | undefi
       if (tag) tags.add(decodeURIComponent(tag))
     }
   }
-  if (tags.size === 0) return undefined
-  return [...tags].reduce((sum, tag) => sum + (counts.get(tag) ?? 0), 0)
+  return [...tags]
 }
+
+/** GitHub 저장소 이름(owner/name). */
+export const releaseRepo = repo
 
 /** 화면에 보이는 짧은 표기: 1,234회 / 1,234 */
 export const formatCount = (count: number, locale: Locale): string =>

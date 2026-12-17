@@ -12,7 +12,6 @@ import {
   locales,
   formatDate,
   formatSize,
-  categories,
   platformNames,
   assetNames,
   type Locale,
@@ -105,66 +104,56 @@ const jsonLd = {
 
 <Base locale={locale} title={`${name} – ${description}`} description={description} image={ogImage} jsonLd={jsonLd}>
   <div class="wrap detail">
-    <nav class="trail" aria-label={korean ? '현재 위치' : 'Breadcrumb'}>
-      <a href={`${path(locale)}#utilities`}>{t(locale, 'software.back')}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{name}</span>
-    </nav>
+    <a class="back" href={`${path(locale)}#utilities`}>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      {t(locale, 'software.back')}
+    </a>
 
-    <header class:list={['hero', { 'has-cover': heroImage }]}>
-      <div class="hero-copy">
-        <div class="app-heading">
-          <AppIcon software={software} size={36} loading="eager" />
-          <p>{categories[data.category][locale]} <span aria-hidden="true">/</span> {platforms.join(' · ')}</p>
-        </div>
-        <h1>{name}</h1>
-        <p class="description">{description}</p>
+    <header class="hero">
+      <AppIcon software={software} size={72} loading="eager" />
+      <h1>{name}</h1>
+      <p class="description">{description}</p>
 
-        <div class="actions">
-          {webPage && (
-            <a class="btn btn-primary" href={webPage}>
-              {t(locale, 'software.useWeb')}
-            </a>
-          )}
-          {
-            primary ? (
-              <a class:list={['btn', { 'btn-primary': !webPage }]} href={primary.url} download={fileName(primary)}>
-                {primaryLabel}
-              </a>
-            ) : !webPage && <p class="muted">{t(locale, 'software.noDownload')}</p>
-          }
-          {
-            others.map((asset) => (
-              <a class="btn" href={asset.url} download={fileName(asset)}>
-                {assetLabel(asset)}
-                {formatSize(asset.size) && <small class="num">{formatSize(asset.size)}</small>}
-              </a>
-            ))
-          }
-        </div>
+      <div class="actions">
+        {webPage && (
+          <a class="btn btn-primary" href={webPage}>
+            {t(locale, 'software.useWeb')}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        )}
         {
-          primary && (downloadInfo.length > 0 || downloads) && (
-            <p class="download-info num">
-              {downloadInfo.length > 0 && <span>{downloadInfo.join(' · ')}</span>}
-              {downloads ? <DownloadCount count={downloads} locale={locale} /> : null}
-            </p>
-          )
+          primary ? (
+            <a class:list={['btn', { 'btn-primary': !webPage }]} href={primary.url} download={fileName(primary)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {primaryLabel}
+            </a>
+          ) : !webPage && <p class="muted">{t(locale, 'software.noDownload')}</p>
         }
         {
-          beta && stable && beta.date > stable.date && betaDownload && (
-            <a class="beta" href={betaDownload.url}>{t(locale, 'software.beta')} v{beta.version}</a>
-          )
+          others.map((asset) => (
+            <a class="btn" href={asset.url} download={fileName(asset)}>
+              {assetLabel(asset)}
+              {formatSize(asset.size) && <small class="num">{formatSize(asset.size)}</small>}
+            </a>
+          ))
         }
       </div>
-      {heroImage && <SoftwareCover software={software} image={heroImage} framed={heroFramed} alt={heroAlt} featured />}
+      {
+        primary && (downloadInfo.length > 0 || downloads) && (
+          <p class="download-info num">
+            {downloadInfo.length > 0 && <span>{downloadInfo.join(' · ')}</span>}
+            {downloads ? <DownloadCount count={downloads} locale={locale} /> : null}
+          </p>
+        )
+      }
+      {
+        beta && stable && beta.date > stable.date && betaDownload && (
+          <a class="beta" href={betaDownload.url}>{t(locale, 'software.beta')} v{beta.version}</a>
+        )
+      }
     </header>
 
-    <nav class="contents" aria-label={korean ? '페이지 목차' : 'On this page'}>
-      <a href="#overview-title">{t(locale, 'software.overview')}</a>
-      <a href="#info-title">{t(locale, 'software.info')}</a>
-      {data.screenshots.length > 0 && <a href="#screenshots-title">{t(locale, 'software.screenshots')}</a>}
-      {history.length > 0 && <a href="#history-title">{t(locale, 'software.history')}</a>}
-    </nav>
+    {heroImage && <div class="stage"><SoftwareCover software={software} image={heroImage} framed={heroFramed} alt={heroAlt} featured /></div>}
 
     <div class="detail-body">
       <section class="overview" aria-labelledby="overview-title">
@@ -278,243 +267,181 @@ const jsonLd = {
 
 <style>
   .detail {
-    padding-block: 1.15rem clamp(3.5rem, 7vw, 6rem);
+    padding-block: .5rem 0;
   }
-  .trail, .app-heading, .contents, .actions, .download-info {
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    margin-inline-start: -.2rem;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 640;
+    text-decoration: none;
+  }
+  .back svg { width: 1rem; height: 1rem; }
+  .back:hover { color: var(--ink); }
+  .hero {
+    display: grid;
+    justify-items: start;
+    padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem);
+  }
+  .hero :global(.app-icon) {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  h1 {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 850;
+    line-height: .98;
+    letter-spacing: -.075em;
+  }
+  .description {
+    max-width: 30em;
+    margin-top: clamp(.9rem, 2vw, 1.4rem);
+    color: var(--ink-soft);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.45;
+    letter-spacing: -.035em;
+  }
+  .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: .55rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
   }
-  .trail {
-    gap: 0.65rem;
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-  }
-  .trail a, .contents a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: inherit;
-    text-decoration: none;
-  }
-  .trail a:hover, .contents a:hover {
-    color: var(--link);
-    text-decoration: underline;
-  }
-  .trail [aria-current] {
-    color: var(--ink);
-  }
-  .hero {
-    display: grid;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4.25rem);
-  }
-  .hero.has-cover {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  }
-  .app-heading {
-    gap: 0.75rem;
-    margin-bottom: 1.4rem;
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-    font-weight: 620;
-  }
-  .app-heading p span {
-    margin-inline: 0.3em;
-    color: var(--ink-soft);
-  }
-  h1 {
-    font-size: clamp(2.75rem, 5.8vw, 5.25rem);
-    font-weight: 760;
-    line-height: 1.04;
-    letter-spacing: -0.065em;
-  }
-  .description {
-    max-width: 32em;
-    margin-top: 1.15rem;
-    font-size: clamp(1.125rem, 1.65vw, 1.375rem);
-    line-height: 1.5;
-    letter-spacing: -0.035em;
-  }
-  .actions {
-    gap: 0.5rem;
-    margin-top: clamp(1.4rem, 2.5vw, 2.25rem);
-  }
-  .actions .btn {
-    border-radius: 0.25rem;
-    font-size: 0.9375rem;
-  }
-  .download-info, .beta {
-    margin-top: 0.85rem;
-    font-size: var(--t-sm);
-  }
+  .actions .btn { min-height: 3.25rem; padding-inline: 1.4rem; font-size: 1rem; }
+  .actions svg { width: 1.1rem; height: 1.1rem; flex: none; }
   .download-info {
-    gap: 0.35rem 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .9rem;
+    margin-top: .95rem;
     color: var(--ink-soft);
-  }
-  .beta {
-    display: inline-block;
-  }
-  .contents {
-    gap: 0 clamp(1rem, 3.6vw, 3rem);
-    border-block: 1px solid var(--line);
     font-size: var(--t-sm);
-    font-weight: 690;
   }
-  .contents a {
-    padding-block: 0.45rem;
-    min-height: 3.1rem;
+  .beta { display: inline-block; margin-top: .6rem; font-size: var(--t-sm); }
+  .stage :global(.cover) {
+    border-radius: var(--radius-lg);
+    border: 0;
+    background:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+      var(--surface-toned);
   }
+  .stage :global(.cover.framed) { padding: clamp(1rem, 4vw, 3.5rem); }
+  .stage :global(.cover.framed img) { filter: drop-shadow(0 18px 40px rgb(0 0 0 / .16)); }
   .detail-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
     align-items: start;
-    gap: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    gap: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(3rem, 6vw, 5.5rem);
   }
   .detail-body h2 {
-    margin-bottom: 1.3rem;
-    font-size: clamp(1.55rem, 2.5vw, 2.125rem);
-    letter-spacing: -0.055em;
-    scroll-margin-top: 6rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1.4rem;
+    padding-top: .85rem;
+    border-top: 1.5px solid var(--ink);
+    font-size: var(--t-sm);
+    font-weight: 760;
+    letter-spacing: 0;
+  }
+  .detail-body h2::before {
+    content: '';
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: var(--mark);
+    box-shadow: 0 0 0 1.5px var(--ink);
   }
   .prose {
-    max-width: 68ch;
-    line-height: 1.8;
+    max-width: 66ch;
+    font-size: 1.05rem;
+    line-height: 1.85;
   }
-  dl, dd, .releases {
-    margin: 0;
-  }
-  dl, .releases {
-    border-top: 1px solid var(--ink);
-  }
+  dl, dd, .releases { margin: 0; }
   dl > div {
     display: grid;
-    grid-template-columns: minmax(5.25rem, 0.7fr) minmax(0, 1.65fr);
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     align-items: baseline;
-    gap: 0.65rem;
-    padding-block: 0.7rem;
+    gap: .75rem;
+    padding-block: .75rem;
     border-bottom: 1px solid var(--line);
   }
-  dt, summary time {
-    color: var(--ink-soft);
-    font-size: var(--t-sm);
-  }
-  dd {
-    font-weight: 590;
-  }
-  .hash code {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    overflow-wrap: anywhere;
-  }
-  .screenshots, .history {
-    grid-column: 1 / -1;
-  }
+  dl > div:first-child { padding-top: 0; }
+  dt, summary time { color: var(--ink-soft); font-size: var(--t-sm); }
+  dd { font-weight: 640; }
+  .hash code { font-size: .78rem; font-weight: 400; overflow-wrap: anywhere; color: var(--ink-soft); }
+  .screenshots, .history { grid-column: 1 / -1; }
   .gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 1.5rem clamp(1rem, 2vw, 1.65rem);
+    gap: 1.75rem clamp(1rem, 2vw, 1.5rem);
   }
+  .gallery :global(img) { border: 0 !important; border-radius: var(--radius); }
   .history {
     display: grid;
-    grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.6fr);
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .releases {
-    padding: 0;
-    list-style: none;
-  }
-  .releases > li {
-    border-bottom: 1px solid var(--line);
-  }
+  .releases { padding: 0; list-style: none; max-width: 52rem; }
+  .releases > li { border-bottom: 1px solid var(--line); }
+  .releases > li:first-child { border-top: 0; }
   summary {
     display: flex;
-    gap: 0.55rem;
+    gap: .75rem;
     align-items: center;
-    min-height: 3.25rem;
-    padding-block: 0.65rem;
+    min-height: 3.4rem;
+    padding-block: .65rem;
     cursor: pointer;
     list-style: none;
   }
-  summary::-webkit-details-marker {
-    display: none;
-  }
+  summary::-webkit-details-marker { display: none; }
   summary::after {
     content: '';
-    display: block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-inline: 0.55rem 0.2rem;
-    transform: translateY(-0.15rem) rotate(45deg);
+    width: .5rem;
+    height: .5rem;
+    margin-inline: .5rem .2rem;
+    transform: translateY(-.15rem) rotate(45deg);
     border: solid var(--ink-soft);
     border-width: 0 1.5px 1.5px 0;
+    transition: transform .2s var(--ease);
   }
-  details[open] summary::after {
-    transform: translateY(0.15rem) rotate(225deg);
+  details[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+  .version { font-size: 1.05rem; font-weight: 800; letter-spacing: -.02em; }
+  details[open] .version, summary:hover .version {
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 88% / 100% .3em;
   }
-  summary:hover .version {
-    color: var(--link);
-  }
-  .version {
-    font-weight: 760;
-  }
-  summary time {
-    margin-inline-start: auto;
-  }
+  summary time { margin-inline-start: auto; }
   .badge {
-    color: var(--link);
-    font-size: var(--t-sm);
-    font-weight: 650;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .72rem;
+    font-weight: 720;
   }
-  details ul {
-    margin: 0 0 1.25rem;
-    padding-left: 1.25em;
-    color: var(--ink-soft);
-  }
-  details li + li {
-    margin-top: 0.4em;
-  }
+  details ul { margin: 0 0 1.35rem; padding-left: 1.2em; color: var(--ink-soft); }
+  details li + li { margin-top: .4em; }
   @media (max-width: 800px) {
-    .hero.has-cover {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .detail-body {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    }
-    .gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .detail-body { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 650px) {
-    .detail-body, .history {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .detail-body {
-      gap: 2.6rem;
-    }
-    .history {
-      gap: 0;
-    }
-    .contents {
-      column-gap: 1.15rem;
-    }
-    .contents a {
-      min-height: 2.8rem;
-    }
+    .actions { display: grid; width: 100%; }
     .gallery {
       display: flex;
-      gap: 0.85rem;
+      gap: .85rem;
       overflow-x: auto;
       scroll-snap-type: x proximity;
-      padding: 0.3rem 0.25rem 0.5rem;
-      margin: -0.3rem -0.25rem 0;
+      padding: .3rem .25rem .5rem;
+      margin: -.3rem -.25rem 0;
     }
-    .gallery > :global(*) {
-      flex: 0 0 86%;
-      scroll-snap-align: start;
-    }
+    .gallery > :global(*) { flex: 0 0 86%; scroll-snap-align: start; }
   }
 </style>

@@ -1,21 +1,32 @@
 ---
 import Base from '../../layouts/Base.astro'
-import ToolIndex from '../../components/ToolIndex.astro'
-import ToolboxArt from '../../components/ToolboxArt.astro'
+import AppIcon from '../../components/AppIcon.astro'
 import { t, localeStaticPaths, type Locale } from '../../lib/i18n'
 import { getTools } from '../../lib/tools'
+import { downloadCount, releaseTags, releaseRepo, countLabel } from '../../lib/downloads'
 import { absolute, publisher } from '../../lib/seo'
 
 export const getStaticPaths = localeStaticPaths
 
 const locale = Astro.params.locale as Locale
 const ko = locale === 'ko'
-const tools = await getTools(locale)
-const webTools = tools.filter((tool) => tool.web)
-const desktopTools = tools.filter((tool) => !tool.web)
-const systems = [...new Set(desktopTools.map((tool) => tool.platforms))]
+const fmt = (n: number) => n.toLocaleString(ko ? 'ko-KR' : 'en-US')
+
+// 홈은 많이 받은 순서로 보여 준다. 빌드할 때 센 다운로드 수로 먼저 줄을 세우고,
+// 브라우저에서 GitHub의 최신 숫자를 다시 받아 순서가 바뀌었으면 고쳐 세운다(아래 스크립트).
+const tools = await Promise.all(
+  (await getTools(locale)).map(async (tool) => ({
+    ...tool,
+    count: await downloadCount(tool.software),
+    tags: releaseTags(tool.software),
+  })),
+)
+const known = tools.some((tool) => tool.count !== undefined)
+tools.sort((a, b) => (b.count ?? -1) - (a.count ?? -1) || a.software.data.order - b.software.data.order)
+const max = Math.max(1, ...tools.map((tool) => tool.count ?? 0))
+const total = tools.reduce((sum, tool) => sum + (tool.count ?? 0), 0)
+
 const description = t(locale, 'seo.homeDescription')
-const searchLabel = t(locale, 'home.search')
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -40,232 +51,320 @@ const jsonLd = [
 ]
 ---
 <Base locale={locale} title={t(locale, 'seo.home')} description={description} jsonLd={jsonLd}>
-  <div class="wrap landing">
-    <header class="intro">
-      <h1>
-        {t(locale, 'home.titleFirst')}{' '}
-        {t(locale, 'home.titleSecond')}<span class="period">.</span>
-      </h1>
-      <div class="intro-art"><ToolboxArt /></div>
-      <div class="intro-copy">
-        <form role="search" class="search" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.4 15.4 4.8 4.8" stroke-linecap="round" />
-          </svg>
-          <input type="search" aria-label={searchLabel} placeholder={t(locale, 'home.placeholder')} aria-controls="utilities" autocomplete="off" enterkeyhint="search" />
-          <kbd aria-hidden="true">/</kbd>
-          <button type="reset" aria-label={t(locale, 'home.clear')} hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18" /></svg>
-          </button>
-        </form>
-        <noscript><a href="#utilities">{t(locale, 'home.catalog')}</a></noscript>
-      </div>
-      <nav class="jump" aria-label={t(locale, 'home.catalog')}>
-        {desktopTools.length > 0 && <a href="#desktop-title">{t(locale, 'home.desktopTools')}</a>}
-        {webTools.length > 0 && <a href="#web-title">{t(locale, 'home.webTools')}</a>}
-      </nav>
-    </header>
+  <div class="wrap home">
+    <h1 class="hero">
+      {ko ? (
+        <span class="line">무료 도구 <b class="num">{tools.length}</b>개</span>
+      ) : (
+        <span class="line"><b class="num">{tools.length}</b> free tools</span>
+      )}
+      <span class="line soft" data-total-line hidden={!known}>
+        {ko ? (
+          <>다운로드 <b class="num" data-total={total}>{fmt(total)}</b>회</>
+        ) : (
+          <><b class="num" data-total={total}>{fmt(total)}</b> downloads</>
+        )}
+      </span>
+    </h1>
 
-    <div class="catalog" id="utilities" tabindex="-1">
-      <p class="sr-only" role="status" id="search-status"></p>
-      {desktopTools.length > 0 && (
-        <section data-group aria-labelledby="desktop-title">
-          <header class="group-head">
-            <h2 id="desktop-title">{t(locale, 'home.desktopTools')} <span data-count>{desktopTools.length}</span></h2>
-            {systems.length === 1 && <p>{ko ? `${systems[0]}용` : `For ${systems[0]}`}</p>}
-          </header>
-          <ToolIndex locale={locale} tools={desktopTools} kind="desktop" />
-        </section>
-      )}
-      {webTools.length > 0 && (
-        <section data-group aria-labelledby="web-title">
-          <header class="group-head">
-            <h2 id="web-title">{t(locale, 'home.webTools')} <span data-count>{webTools.length}</span></h2>
-            <p>{t(locale, 'home.browserHint')}</p>
-          </header>
-          <ToolIndex locale={locale} tools={webTools} kind="web" />
-        </section>
-      )}
-      <div class="empty" hidden>
-        <h2>{t(locale, 'home.emptyTitle')}</h2>
-        <p>{t(locale, 'home.emptyHint')}</p>
-        <button type="button" class="btn btn-sm">{t(locale, 'home.reset')}</button>
-      </div>
-    </div>
+    <section class="chart" aria-labelledby="chart-title" id="utilities">
+      <h2 id="chart-title">{ko ? '많이 받은 순' : 'Most downloaded'}</h2>
+      <ol class="rank" role="list" data-chart data-repo={releaseRepo} data-max={max}>
+        {tools.map((tool, i) => {
+          const count = tool.count ?? 0
+          return (
+            <li data-tags={tool.tags.join(' ')} data-count={count} data-order={tool.software.data.order} style={`--i:${i}`}>
+              <article class="row">
+                <span class="no num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <AppIcon software={tool.software} size={40} loading="eager" />
+                <div class="copy">
+                  <h3><a class="row-link" href={tool.href} title={tool.tagline}>{tool.name}</a></h3>
+                  <p>{tool.tagline}</p>
+                </div>
+                <div class="meta">
+                  {tool.web && (
+                    <a class="run" href={tool.launch} aria-label={`${tool.name} · ${ko ? '웹에서 실행' : 'Open in browser'}`} title={ko ? '웹에서 실행' : 'Open in browser'}>
+                      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </a>
+                  )}
+                  <span class="count" hidden={!known} title={countLabel(count, locale)}>
+                    <span class="n num" data-n>{fmt(count)}</span>
+                  </span>
+                </div>
+                <span class="bar" aria-hidden="true" hidden={!known}><i style={`--w:${(count / max) * 100}%`}></i></span>
+              </article>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   </div>
 </Base>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('.search')!
-  const input = form.querySelector('input')!
-  const reset = form.querySelector('button')!
-  const shortcut = form.querySelector('kbd')!
-  const catalog = document.querySelector<HTMLElement>('#utilities')!
-  const groups = [...catalog.querySelectorAll<HTMLElement>('[data-group]')]
-  const jump = document.querySelector<HTMLElement>('.jump')!
-  const empty = catalog.querySelector<HTMLElement>('.empty')!
-  const status = catalog.querySelector<HTMLElement>('[role="status"]')!
+  const list = document.querySelector<HTMLOListElement>('[data-chart]')!
+  const totalEl = document.querySelector<HTMLElement>('[data-total]')
+  const totalLine = document.querySelector<HTMLElement>('[data-total-line]')
   const ko = document.documentElement.lang === 'ko'
-  const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '')
-  function filter() {
-    const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean)
-    let matches = 0
-    for (const group of groups) {
-      let count = 0
-      for (const entry of group.querySelectorAll<HTMLElement>('[data-tool]')) {
-        const text = normalize(entry.dataset.search ?? '')
-        entry.hidden = !terms.every((term) => text.includes(term))
-        if (!entry.hidden) count++
-      }
-      group.hidden = count === 0
-      group.querySelector('[data-count]')!.textContent = String(count)
-      matches += count
+  const fmt = (n: number) => n.toLocaleString(ko ? 'ko-KR' : 'en-US')
+  const label = (n: number) => (ko ? `다운로드 ${fmt(n)}회` : `${fmt(n)} download${n === 1 ? '' : 's'}`)
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  function countUp(el: HTMLElement, from: number, to: number) {
+    if (still || from === to) { el.textContent = fmt(to); return }
+    const start = performance.now()
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 1100)
+      el.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))))
+      if (p < 1) requestAnimationFrame(tick)
     }
-    empty.hidden = matches > 0
-    jump.hidden = terms.length > 0
-    reset.hidden = !input.value
-    shortcut.hidden = !reset.hidden
-    status.textContent = terms.length
-      ? (ko ? `검색 결과 ${matches}개` : `${matches} matching ${matches === 1 ? 'tool' : 'tools'}`)
-      : ''
+    requestAnimationFrame(tick)
   }
-  function clear() {
-    input.value = ''
-    filter()
-    input.focus()
+
+  if (totalEl) countUp(totalEl, 0, Number(totalEl.dataset.total))
+
+  // GitHub 릴리스 다운로드 수. 같은 탭에서는 10분 동안 다시 묻지 않는다(요청 한도: IP당 시간당 60회).
+  async function liveCounts(): Promise<Record<string, number> | null> {
+    const key = 'hyot:downloads'
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+      if (cached && Date.now() - cached.t < 10 * 60_000) return cached.v
+    } catch {}
+    const counts: Record<string, number> = {}
+    for (let page = 1; page < 10; page++) {
+      const res = await fetch(`https://api.github.com/repos/${list.dataset.repo}/releases?per_page=100&page=${page}`, {
+        headers: { Accept: 'application/vnd.github+json' },
+      })
+      if (!res.ok) return null
+      const releases = (await res.json()) as { tag_name: string; assets: { download_count: number }[] }[]
+      for (const r of releases) counts[r.tag_name] = r.assets.reduce((sum, a) => sum + a.download_count, 0)
+      if (releases.length < 100) break
+    }
+    try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v: counts })) } catch {}
+    return counts
   }
-  input.addEventListener('input', filter)
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-    filter()
-    catalog.focus()
-    catalog.scrollIntoView({ block: 'start' })
-  })
-  form.addEventListener('reset', (event) => {
-    event.preventDefault()
-    clear()
-  })
-  empty.querySelector('button')!.addEventListener('click', clear)
-  document.addEventListener('keydown', (event) => {
-    const target = event.target
-    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.isComposing ||
-      (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))) return
-    event.preventDefault()
-    input.focus()
-  })
-  window.addEventListener('pageshow', filter)
-  filter()
-  form.hidden = false
+
+  async function refresh() {
+    const counts = await liveCounts().catch(() => null)
+    if (!counts) return
+    const items = [...list.children] as HTMLLIElement[]
+    for (const li of items) {
+      const tags = (li.dataset.tags ?? '').split(' ').filter(Boolean)
+      if (tags.length) li.dataset.count = String(tags.reduce((sum, tag) => sum + (counts[tag] ?? 0), 0))
+    }
+    const num = (li: HTMLLIElement) => Number(li.dataset.count)
+    const sorted = [...items].sort((a, b) => num(b) - num(a) || Number(a.dataset.order) - Number(b.dataset.order))
+    const max = Math.max(1, ...sorted.map(num))
+    const total = sorted.reduce((sum, li) => sum + num(li), 0)
+
+    // FLIP: 자리를 바꾸기 전 위치를 기억했다가 새 자리에서 미끄러지듯 옮긴다.
+    const before = new Map(items.map((li) => [li, li.getBoundingClientRect()]))
+    const moved = sorted.some((li, i) => li !== items[i])
+    if (moved) list.append(...sorted)
+    sorted.forEach((li, i) => {
+      li.querySelector('.no')!.textContent = String(i + 1).padStart(2, '0')
+      const n = li.querySelector<HTMLElement>('[data-n]')!
+      const old = Number(n.textContent!.replace(/\D/g, ''))
+      countUp(n, old, num(li))
+      li.querySelector<HTMLElement>('.count')!.title = label(num(li))
+      li.querySelector<HTMLElement>('.count')!.hidden = false
+      li.querySelector<HTMLElement>('.bar')!.hidden = false
+      li.querySelector<HTMLElement>('.bar i')!.style.setProperty('--w', `${(num(li) / max) * 100}%`)
+      if (moved && !still) {
+        const was = before.get(li)!
+        const now = li.getBoundingClientRect()
+        const dx = was.left - now.left
+        const dy = was.top - now.top
+        if (dx || dy) li.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.7,.1,1)' })
+      }
+    })
+    if (totalEl && totalLine) {
+      const from = totalLine.hidden ? 0 : Number(totalEl.dataset.total)
+      totalEl.dataset.total = String(total)
+      totalLine.hidden = false
+      countUp(totalEl, from, total)
+    }
+  }
+
+  refresh()
 </script>
 
 <style>
-  [hidden] { display: none !important; }
-  .intro {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(15rem, 23rem);
-    grid-template-areas: 'art title copy';
-    align-items: center;
-    gap: 1.25rem;
-    padding-block: clamp(1rem, 2.4vw, 2rem);
+  /* 첫 화면에 모든 도구가 들어오게: 머리는 한 줄, 목록은 넓은 화면에서 3열(세로로 5개씩), 중간 화면에서 2열. */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 .45em;
+    padding-block: clamp(1.25rem, 3.2vw, 2.4rem) clamp(1rem, 2.6vw, 1.9rem);
+    font-size: clamp(2rem, 4.3vw, 3.7rem);
+    font-weight: 850;
+    line-height: 1.05;
+    letter-spacing: -.07em;
   }
-  .intro h1 {
-    grid-area: title;
-    font-size: clamp(1.6rem, 3vw, 2.7rem);
-    line-height: 1.13;
-    letter-spacing: -.06em;
+  .hero .soft { color: var(--ink-soft); }
+  .hero .soft[hidden] { display: none; }
+  .hero b {
+    font-weight: inherit;
+    padding-inline: .04em;
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 92% / 0% .2em;
+    animation: mark 1s var(--ease) .25s forwards;
   }
-  .period { color: var(--link); }
-  .intro-art { grid-area: art; width: clamp(4rem, 7vw, 6rem); }
-  .intro-copy { grid-area: copy; }
-  .jump { display: none; }
-  .search {
+  .hero .soft b { color: var(--ink); animation-delay: .5s; }
+  @keyframes mark { to { background-size: 100% .2em; } }
+
+  .chart h2 {
     display: flex;
     align-items: center;
-    gap: .65rem;
-    width: min(100%, 24.5rem);
-    min-height: 2.95rem;
-    padding: 0 .75rem 0 1rem;
+    gap: .6rem;
+    padding-block: .7rem .35rem;
+    border-top: 1.5px solid var(--ink);
+    font-size: var(--t-sm);
+    font-weight: 760;
+    letter-spacing: 0;
+  }
+  .chart h2::before {
+    content: '';
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background: var(--mark);
+    box-shadow: 0 0 0 1.5px var(--ink);
+  }
 
-    background: var(--surface);
-    color: var(--ink-soft);
-    border: 1px solid color-mix(in srgb, var(--ink) 34%, var(--surface));
-    border-radius: .42rem;
-    cursor: text;
-  }
-  .search:focus-within { border-color: var(--focus); outline: 2px solid var(--focus); outline-offset: 2px; }
-  .search svg { width: 1.15rem; height: 1.15rem; flex: none; pointer-events: none; }
-  .search input {
-    flex: 1;
-    width: 0;
-    height: 2.85rem;
+  .rank {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    appearance: none;
-    border: none;
-    outline: none;
-    font: inherit;
-    color: var(--ink);
-    background: transparent;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
   }
-  .search input::placeholder { color: var(--ink-soft); opacity: 1; }
-  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-  .search kbd {
-    text-align: center;
-    min-width: 1.45rem;
-    padding: .08rem .32rem;
-    border: 1px solid var(--line);
-    border-radius: .25rem;
-    font: .875rem/1.25 ui-monospace, Consolas, monospace;
+  .rank li { min-width: 0; }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.1rem 40px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .85rem;
+    margin-inline: -.6rem;
+    padding: .8rem .6rem;
+    border-radius: var(--radius);
+    transition: background-color .18s ease, color .18s ease;
   }
-  .search button {
+  .row::after {
+    content: '';
+    position: absolute;
+    inset: auto .6rem 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .row:has(.row-link:hover), .row:has(.row-link:focus-visible) {
+    background: var(--mark);
+    color: var(--mark-ink);
+    --ink: var(--mark-ink);
+    --ink-soft: color-mix(in srgb, var(--mark-ink) 72%, var(--mark));
+    --line: color-mix(in srgb, var(--mark-ink) 22%, var(--mark));
+  }
+  .row:has(.row-link:focus-visible) { outline: 2px solid var(--mark-ink); outline-offset: -2px; }
+  .no {
+    color: var(--ink-soft);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -.06em;
+    line-height: 1;
+  }
+  li:nth-child(-n + 3) .no { color: var(--ink); }
+  li:first-child .no { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: .22em; text-underline-offset: .12em; text-decoration-skip-ink: none; }
+  .row :global(.app-icon) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
+  .copy { min-width: 0; }
+  h3 {
+    overflow: hidden;
+    font-size: 1.06rem;
+    letter-spacing: -.045em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-link { color: var(--ink); text-decoration: none; }
+  .row-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .row-link:focus-visible { outline: 0; }
+  .copy p {
+    overflow: hidden;
+    margin-top: .12rem;
+    color: var(--ink-soft);
+    font-size: .82rem;
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .run {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-right: -.65rem;
-    border: 0;
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background-color .15s ease, color .15s ease;
   }
-  .catalog {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    border-top: 1px solid var(--ink);
-    padding-top: 1.5rem;
-    scroll-margin-top: 1rem;
+  .run::before { content: ''; position: absolute; inset: -.4rem; }
+  .run svg { width: .95rem; height: .95rem; }
+  .run:hover { background: var(--ink); color: var(--paper); }
+  .row:has(.run:hover) { background: var(--surface-toned); }
+  .count[hidden], .bar[hidden] { display: none; }
+  .n {
+    display: block;
+    min-width: 2.2rem;
+    text-align: right;
+    font-size: 1rem;
+    font-weight: 780;
+    letter-spacing: -.03em;
   }
-  .catalog:focus:not(:focus-visible) { outline: none; }
-  .empty { grid-column: 1 / -1; }
-  .group-head h2 { scroll-margin-top: 1rem; }
-  .group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.2rem; }
-  .group-head h2, .empty h2 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); }
-  .group-head h2 span {
-    vertical-align: .45em;
-    display: inline-block;
-    margin-left: .12rem;
-    color: var(--link);
-    font: 650 .875rem/1 ui-monospace, Consolas, monospace;
-    letter-spacing: -.04em;
+  /* 다운로드 막대: 줄 밑선 위에 많이 받은 만큼 진하게 겹친다. */
+  .bar {
+    position: absolute;
+    inset: auto .6rem 0;
+    z-index: 1;
+    height: 3px;
+    pointer-events: none;
   }
-  .group-head > p { color: var(--ink-soft); font-size: .875rem; }
-  .empty { padding: 2.75rem 0 3.5rem; text-align: center; }
-  .empty p { color: var(--ink-soft); margin: .65rem 0 1.1rem; }
-  .empty button { cursor: pointer; }
-  @media (max-width: 760px) {
-    .intro {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: 'title art' 'copy copy' 'jump jump';
-      gap: .55rem .7rem;
-      padding: .85rem 0 .35rem;
+  .bar i {
+    display: block;
+    width: var(--w);
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ink);
+    transform-origin: left;
+    animation: grow .9s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 40ms + .2s);
+    transition: width .65s var(--ease);
+  }
+  @keyframes grow { from { transform: scaleX(0); } }
+
+  /* 세로 공간이 넉넉하면 설명을 두 줄까지 보여 준다. */
+  @media (min-height: 800px) {
+    .copy p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
     }
-    .intro h1 { font-size: clamp(1.45rem, 5.6vw, 2rem); }
-    .intro-art { width: 3.5rem; }
-    .search { width: 100%; }
-    .jump { grid-area: jump; display: flex; gap: 1.25rem; }
-    .jump a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .875rem; }
-    .catalog { grid-template-columns: 1fr; padding-top: 1.1rem; }
   }
-  @media (pointer: coarse) { .search kbd { display: none; } }
+  @media (max-width: 1100px) {
+    .rank { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); }
+  }
+  @media (max-width: 680px) {
+    .rank { display: block; }
+    .row { grid-template-columns: 1.9rem 40px minmax(0, 1fr) auto; gap: .75rem; }
+    .no { font-size: 1.2rem; }
+  }
 </style>

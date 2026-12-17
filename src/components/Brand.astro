@@ -1,26 +1,29 @@
-<span class="brand">
-  <img src="/favicon.svg" width="32" height="32" alt="" />
-  <span>hyot.dev</span>
-</span>
+<span class="brand">hyot<span class="dot">.</span>dev</span>
 
 <style>
   .brand {
     display: inline-flex;
-    align-items: center;
-    gap: .55rem;
+    align-items: baseline;
     color: var(--ink);
-    font-size: 1.42rem;
-    font-weight: 850;
-    letter-spacing: -.065em;
+    font-size: 1.35rem;
+    font-weight: 860;
+    letter-spacing: -.06em;
     line-height: 1;
     white-space: nowrap;
   }
-  img {
-    width: 1.85rem;
-    height: 1.85rem;
+  .dot {
+    display: inline-block;
+    width: .42em;
+    height: .42em;
+    margin: 0 .06em 0 .08em;
+    border-radius: 50%;
+    background: var(--ink);
+    color: transparent;
+    overflow: hidden;
+    box-shadow: 0 0 0 .14em var(--mark);
+    transform: translateY(-.02em);
   }
   @media (max-width: 430px) {
-    .brand { gap: .38rem; font-size: 1.16rem; }
-    img { width: 1.55rem; height: 1.55rem; }
+    .brand { font-size: 1.18rem; }
   }
 </style>

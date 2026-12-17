@@ -10,48 +10,50 @@ const year = new Date().getUTCFullYear()
 
 <footer class="site-footer" id="contact">
   <div class="wrap footer-inner">
-    <div class="signature">
-      <a class="logo" href={path(locale)} aria-label={locale === 'ko' ? 'hyot.dev 홈' : 'hyot.dev home'}><Brand /></a>
-      <p>© {year} hyot.dev</p>
-    </div>
+    <a class="logo" href={path(locale)} aria-label={locale === 'ko' ? 'hyot.dev 홈' : 'hyot.dev home'}><Brand /></a>
     <nav class="footer-links" aria-label={t(locale, 'footer.label')}>
       <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      <a href={contact.issues}>{locale === 'ko' ? '의견 보내기' : 'Send feedback'}</a>
+      <a href={contact.issues}>{locale === 'ko' ? '의견 보내기' : 'Feedback'}</a>
       <a href={contact.repo}>GitHub</a>
       <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
     </nav>
+    <p class="year num">© {year}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: clamp(3.5rem, 7vw, 6rem);
-    border-top: 1px solid var(--line);
-    padding-block: clamp(1.4rem, 3.25vw, 2.5rem);
+    margin-top: clamp(4rem, 9vw, 8rem);
+    padding-block: 1.25rem 2rem;
     font-size: var(--t-sm);
   }
-  .footer-inner, .footer-links {
+  .footer-inner {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1.5px solid var(--ink);
   }
-  .footer-inner { justify-content: space-between; gap: 1rem 2rem; }
-  .signature { display: grid; gap: .55rem; }
-  .signature p { color: var(--ink-soft); font-size: var(--t-xs); }
-  .logo { display: inline-flex; width: fit-content; text-decoration: none; }
-  .footer-links { gap: .1rem clamp(.95rem, 2vw, 1.7rem); }
+  .logo { display: inline-flex; min-height: 2.75rem; align-items: center; text-decoration: none; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 2vw, 1.6rem);
+    margin-inline-end: auto;
+  }
   .footer-links a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     color: var(--ink-soft);
-    font-weight: 525;
+    font-weight: 560;
     text-decoration: none;
   }
-  .footer-links a:hover { color: var(--link); text-decoration: underline; }
+  .footer-links a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: .35em; text-underline-offset: -.15em; text-decoration-skip-ink: none; }
+  .year { color: var(--ink-soft); font-size: var(--t-xs); }
   @media (max-width: 640px) {
-    .footer-inner { display: grid; gap: .65rem; }
-    .signature { display: flex; align-items: center; gap: .85rem; }
+    .footer-inner { display: grid; gap: 0; }
     .footer-links { gap: 0 1rem; }
   }
 </style>
