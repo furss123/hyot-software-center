@@ -36,9 +36,11 @@ releases:
     notes:
       - 네트워크로 깨우기(Wake-on-LAN)를 없앰. 최근 연결의 '깨우기' 버튼과 설정의 '네트워크로 깨우기' 줄이 사라지고, 최근 연결에 저장돼 있던 깨우기 정보도 지움
       - 설정의 '모두 켜기'와 새로 설치한 뒤 처음 묻는 관리자 확인은 관리자 권한 창 조종·잠금 화면 풀기 두 가지만 켬
+      - Android 앱 1.8.3: 비밀번호를 저장하면 다음부터 최근 연결에서 바로 접속할 수 있습니다. Windows 버전 변경은 위 두 가지입니다.
     notes_en:
       - Removed Wake on LAN. The Wake button in recent connections and the Wake over the network row in settings are gone, and the saved wake info is deleted
       - Turn all on and the first-run admin prompt now turn on only admin window control and lock screen unlock
+      - Android 1.8.3 can now remember your password for one-tap reconnection
     downloads:
       - type: installer
         label: 설치 파일
@@ -62,22 +64,22 @@ releases:
         sha256: 47ac9c97413131e98e0b7a2d844bc9df36cf747a9bcd072acbdc080b945f433f
         arch: x64
       - type: other
-        label: Android용 ZIP 다운로드 (APK)
-        label_en: Download Android ZIP (APK)
-        filename: Neomeo_1.8.2_Android.zip
-        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_Android.zip
-        size: 1806106
-        sha256: b6dba53c56229088b0eea378f4afde6ead16b77d952fa55bd6c588eb0ae8a23d
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.8.2
     date: 2026-12-14
     channel: stable
     tag: neomeo-v1.8.2
     notes:
-      - Android 앱 1.8.3에서 비밀번호를 저장하면 다음부터 최근 연결에서 바로 접속할 수 있습니다. Windows 버전은 1.8.2입니다.
+      - 12월 17일 Android용 ZIP 추가. 압축을 풀고 APK를 설치하면 휴대폰이나 태블릿에서 PC에 연결할 수 있습니다.
       - 새로 설치하면 처음 창을 열 때 관리자 확인 한 번으로 네트워크로 깨우기·관리자 권한 창 조종·잠금 화면 풀기를 모두 켬. 다른 설정은 원래대로 모두 켜진 채로 시작
       - 이미 쓰던 PC는 설정 → 이 PC 공유에 '모두 켜기'가 생김. 꺼져 있거나 업데이트가 필요한 것만 한 번에 켬
     notes_en:
-      - Android 1.8.3 can now remember your password for one-tap reconnection. The Windows version remains at 1.8.2.
+      - Added the Android ZIP on December 17. Extract it and install the APK to connect to a PC from your phone or tablet.
       - New installs turn on Wake on LAN, admin window control and lock screen unlock with one admin prompt the first time the window opens. Every other setting already starts on
       - Existing installs get a 'Turn all on' button under Settings → Share this PC that turns on (or updates) whatever is off
     downloads:
@@ -103,12 +105,12 @@ releases:
         sha256: 6dafce0ab3bdafa99584b9d166b40dc43eb651afccc47989e18214fbe3867fde
         arch: x64
       - type: other
-        label: Android용 ZIP 다운로드 (APK 1.8.3)
-        label_en: Download Android ZIP (APK 1.8.3)
-        filename: Neomeo_1.8.3_Android.zip
-        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
-        size: 1810443
-        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
+        label: Android용 ZIP 다운로드 (APK)
+        label_en: Download Android ZIP (APK)
+        filename: Neomeo_1.8.2_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_Android.zip
+        size: 1806106
+        sha256: b6dba53c56229088b0eea378f4afde6ead16b77d952fa55bd6c588eb0ae8a23d
   - version: 1.8.1
     date: 2026-12-14
     channel: stable
