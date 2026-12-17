@@ -21,6 +21,21 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.0.5
+    date: 2026-12-17
+    channel: stable
+    tag: photo-resizer-v1.0.5
+    notes:
+      - 시작 화면에서 사진 넣는 칸과 설정 칸이 창 높이만큼 채워져, 아래에 빈 공간이 길게 남지 않음. 안내 글은 창 맨 아래에 놓임
+    notes_en:
+      - On the start screen, the photo area and the settings panel now fill the window height, so no long empty space is left below. The notice sits at the bottom of the window
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.0.5_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.5/PhotoResizer_1.0.5_x64.zip
+        size: 4541156
+        sha256: d1adc443dd6b9990fc9176faca7460f87d3e189d98babdff373b33176f9090a6
+        arch: x64
   - version: 1.0.4
     date: 2026-12-14
     channel: stable
