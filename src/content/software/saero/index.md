@@ -6,7 +6,7 @@ tagline_en: Find outdated drivers and update them all in one click
 description_en: |-
   Saero (새로, "anew") checks every device in the PC, finds newer drivers on Windows Update, the Microsoft Update Catalog and the NVIDIA and AMD websites, and installs them one after another in one click.
 
-  Catalog searches first use the PC or board maker's ID, so you get the driver made for that exact PC before a generic one. Graphics drivers reach the catalog months after the vendors release them, so for NVIDIA and AMD graphics cards Saero checks the vendor's latest WHQL driver directly (desktop and laptop are told apart), takes only the display driver out of the package without running the vendor's installer, and installs it the same way as every other driver.
+  Catalog searches first use the PC or board maker's ID, so you get the driver made for that exact PC before a generic one. Graphics drivers reach the catalog months after the vendors release them, so for NVIDIA and AMD graphics cards (every AMD generation, including Vega/Polaris and Ryzen integrated graphics) Saero checks the vendor's latest WHQL driver directly, takes the display driver and its components out of the package without running the vendor's installer, and installs them the same way as every other driver. It reads the package's INF files the way Windows does, so retired cards that vendors list with an empty placeholder driver are never touched.
 
   It follows the same rules Windows uses to rank drivers: a driver that matches the device ID more precisely wins, then the newer date, then the higher version. It never replaces a vendor driver with an older version or with another company's driver, and only installs files whose Microsoft, NVIDIA or AMD digital signature checks out. Storage controllers and firmware are listed but left unchecked.
 
@@ -21,6 +21,36 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.2.0
+    date: 2026-12-17
+    channel: stable
+    tag: saero-v1.2.0
+    notes:
+      - "AMD 그래픽 전 세대 지원: 최신 세대, RX 5000·6000, Vega·Polaris(RX 400·500, Ryzen 내장 그래픽)를 각각 맞는 AMD 꾸러미로 업데이트"
+      - 드라이버가 아직 없는 NVIDIA 그래픽카드도 장치 번호로 제품 이름을 알아내 NVIDIA 사이트에서 찾음
+      - 회사가 지원을 끝낸 옛 그래픽카드는 꾸러미에 '빈 드라이버'로 적혀 있어 설치하지 않도록 막음 (INF를 Windows처럼 읽음)
+      - 제어판·OpenCL·Vulkan 같은 그래픽 구성 요소도 회사 설치 프로그램처럼 함께 설치
+      - 꾸러미 압축 풀기가 더 빨라짐 (NVIDIA 약 1분 반)
+    notes_en:
+      - "Every AMD graphics generation: current, RX 5000/6000 and Vega/Polaris (RX 400/500 and Ryzen integrated graphics) each get the matching AMD package"
+      - NVIDIA cards with no driver yet are identified by device ID and looked up on the NVIDIA site
+      - Retired graphics cards that vendor packages list with an empty placeholder driver are never installed (INF files are read the way Windows reads them)
+      - Graphics components such as the control panel, OpenCL and Vulkan are installed along with the driver, like the vendor installer does
+      - Faster package extraction (about 1.5 minutes for NVIDIA)
+    downloads:
+      - type: portable
+        filename: Saero-1.2.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.0/Saero-1.2.0-win-x64.zip
+        size: 44971161
+        sha256: bb7a2f92d4aabf4a0074344da40270a0ddb7853106d34b2fb6e99643779dae9d
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.0/Saero_1.2.0_x64_ko.zip
+        size: 44971163
+        sha256: 7fd06a8f5166a3bbbbaff1b421f8cb5b0d1ebcf16d8a253bd4ba9198d282f806
+        arch: x64
   - version: 1.1.0
     date: 2026-12-17
     channel: stable
@@ -121,7 +151,7 @@ releases:
 |---|---|
 | Windows 업데이트 | 이 PC에 맞다고 Microsoft가 내놓은 드라이버 |
 | Microsoft 업데이트 카탈로그 | Windows 업데이트가 자동으로 주지 않는 드라이버까지 장치 ID로 검색. PC·보드 제조사 번호까지 넣어 그 PC용 드라이버를 먼저 찾음 |
-| NVIDIA·AMD 사이트 | 그래픽 드라이버는 카탈로그에 몇 달 늦게 올라오므로 회사 사이트의 최신 정식(WHQL) 드라이버를 직접 확인. 노트북·데스크톱 구분 |
+| NVIDIA·AMD 사이트 | 그래픽 드라이버는 카탈로그에 몇 달 늦게 올라오므로 회사 사이트의 최신 정식(WHQL) 드라이버를 직접 확인. AMD는 세대별 꾸러미 3가지(최신 세대, RX 5000·6000, Vega·Polaris와 Ryzen 내장 그래픽) 모두. 드라이버가 아직 없는 그래픽카드도 찾음 |
 
 Intel, Realtek, NVIDIA, AMD 같은 장치 회사가 Microsoft에 올린 드라이버와, NVIDIA·AMD가 자기 사이트에 올린 정식 드라이버만 다룹니다. 출처를 알 수 없는 드라이버 모음은 쓰지 않습니다.
 
@@ -143,7 +173,7 @@ Windows가 드라이버를 고르는 순서를 그대로 따릅니다.
 
 - 설치 전에 **복원 지점**을 만들고, 바꾸는 장치의 **지금 드라이버를 백업**합니다.
 - 받은 파일은 **Microsoft 디지털 서명**을 확인한 뒤에만 설치합니다. NVIDIA·AMD 사이트 드라이버는 **NVIDIA·AMD 서명**을 확인합니다.
-- 회사 설치 프로그램은 실행하지 않고, 꾸러미에서 그래픽 드라이버만 꺼내 다른 드라이버와 같은 방법으로 설치합니다. 꾸러미에 이 그래픽카드의 장치 ID가 그대로 적혀 있을 때만 설치합니다.
+- 회사 설치 프로그램은 실행하지 않고, 꾸러미에서 그래픽 드라이버만 꺼내 다른 드라이버와 같은 방법으로 설치합니다. INF를 Windows처럼 읽어, 이 그래픽카드에 실제 드라이버가 설치될 때만 설치합니다. 회사가 지원을 끝낸 옛 그래픽카드는 꾸러미에 '빈 드라이버'로 적혀 있어 걸러 냅니다. 제어판·OpenCL·Vulkan 같은 구성 요소도 함께 넣습니다.
 - 저장 장치 컨트롤러와 펌웨어는 잘못되면 Windows가 켜지지 않을 수 있어, 목록에만 보이고 직접 체크해야 설치합니다.
 - 설치 후 장치에 오류가 생기면 **백업한 드라이버로 자동 복원**합니다.
 - `되돌리기` 화면에서 업데이트한 드라이버를 이전 버전으로 되돌릴 수 있습니다.
@@ -159,4 +189,4 @@ Windows가 드라이버를 고르는 순서를 그대로 따릅니다.
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다. 백신이 실행을 막으면 예외로 등록한 뒤 다시 실행합니다.
 
-Microsoft에 올라오지 않은 드라이버(일부 노트북 전용 드라이버, 베타 그래픽 드라이버)는 찾지 못합니다. NVIDIA·AMD 그래픽 드라이버는 1GB쯤 받고 푸는 데 몇 분 걸립니다. Intel 그래픽과 AMD 옛 세대(RX 400·500, Vega)는 Microsoft 카탈로그의 드라이버로 업데이트합니다. Microsoft 카탈로그가 검색을 잠시 막으면 일부 장치를 확인하지 못할 수 있으니, 몇 분 뒤 다시 찾아 보세요.
+Microsoft에 올라오지 않은 드라이버(일부 노트북 전용 드라이버, 베타 그래픽 드라이버)는 찾지 못합니다. NVIDIA·AMD 그래픽 드라이버는 1GB쯤 받고 푸는 데 몇 분 걸립니다. Intel 그래픽은 Intel 사이트가 자동 접근을 막아 Microsoft 카탈로그의 드라이버로 업데이트합니다. AMD 회사 드라이버는 Windows 10 21H2 이상에서만 확인합니다. Microsoft 카탈로그가 검색을 잠시 막으면 일부 장치를 확인하지 못할 수 있으니, 몇 분 뒤 다시 찾아 보세요.
