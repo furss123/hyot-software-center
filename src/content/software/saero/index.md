@@ -4,9 +4,11 @@ name_ko: 새로
 tagline: 오래된 드라이버를 찾아 한 번에 업데이트하는 프로그램
 tagline_en: Find outdated drivers and update them all in one click
 description_en: |-
-  Saero (새로, "anew") checks every device in the PC, finds newer drivers on Windows Update and the Microsoft Update Catalog, and installs them in one click.
+  Saero (새로, "anew") checks every device in the PC, finds newer drivers on Windows Update, the Microsoft Update Catalog and the NVIDIA and AMD websites, and installs them one after another in one click.
 
-  It follows the same rules Windows uses to rank drivers: a driver that matches the device ID more precisely wins, then the newer date, then the higher version. It never replaces a vendor driver with an older version or with another company's driver, and only installs packages whose SHA1 and Microsoft digital signature check out.
+  Catalog searches first use the PC or board maker's ID, so you get the driver made for that exact PC before a generic one. Graphics drivers reach the catalog months after the vendors release them, so for NVIDIA and AMD graphics cards Saero checks the vendor's latest WHQL driver directly (desktop and laptop are told apart), takes only the display driver out of the package without running the vendor's installer, and installs it the same way as every other driver.
+
+  It follows the same rules Windows uses to rank drivers: a driver that matches the device ID more precisely wins, then the newer date, then the higher version. It never replaces a vendor driver with an older version or with another company's driver, and only installs files whose Microsoft, NVIDIA or AMD digital signature checks out. Storage controllers and firmware are listed but left unchecked.
 
   Before installing, it creates a restore point and backs up the current driver. If a device reports an error after the update, the previous driver is restored automatically, and any update can be rolled back later from the Roll back screen. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
@@ -19,6 +21,38 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.1.0
+    date: 2026-12-17
+    channel: stable
+    tag: saero-v1.1.0
+    notes:
+      - NVIDIA·AMD 그래픽카드는 회사 사이트의 최신 정식(WHQL) 드라이버를 직접 확인해 설치. Microsoft 카탈로그보다 몇 달 빠름 (노트북·데스크톱 구분)
+      - "카탈로그에서 PC·보드 제조사 번호까지 넣어 그 PC용 드라이버를 먼저 찾음 (예: 보드 회사용 Realtek 사운드)"
+      - 찾는 장치 확대. Windows 기본 드라이버로 돌아가는 사운드·네트워크·블루투스·카메라·지문·센서·카드 리더 장치도 회사 드라이버를 찾음
+      - 저장 장치 컨트롤러·펌웨어는 목록에만 보이고 직접 체크해야 설치
+      - Microsoft 카탈로그가 검색을 잠시 막으면 기다렸다 다시 찾고, 못 찾은 장치 수를 알려 줌. 찾은 결과는 저장해 두어 다음 검색이 빠름
+      - 같은 드라이버를 장치마다 다시 설치하던 문제, 받기가 멈추면 끝없이 기다리던 문제 수정
+    notes_en:
+      - NVIDIA and AMD graphics cards now get the vendor's latest WHQL driver straight from the vendor site, months ahead of the Microsoft catalog (desktop and laptop told apart)
+      - Catalog searches try the PC or board maker's ID first, finding drivers made for that exact PC (e.g. board-specific Realtek audio)
+      - More devices checked, including audio, network, Bluetooth, camera, fingerprint, sensor and card reader devices running on Windows' built-in drivers
+      - Storage controllers and firmware are listed but must be ticked by hand
+      - When the Microsoft catalog throttles searches, Saero waits and retries and tells you how many devices it could not check. Results are cached so the next scan is faster
+      - Fixed the same driver being installed once per device, and downloads waiting forever when they stalled
+    downloads:
+      - type: portable
+        filename: Saero-1.1.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.1.0/Saero-1.1.0-win-x64.zip
+        size: 44346013
+        sha256: 8b8f70512a461807107d94cd511843e9217b5c76b998dbd7b611a6466a859d21
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.1.0/Saero_1.1.0_x64_ko.zip
+        size: 44346015
+        sha256: b2ee867dd2ddebc4a8d3ae00b96dbd72eecfe7a62aca5326b4e5de33d86920fd
+        arch: x64
   - version: 1.0.2
     date: 2026-12-08
     channel: stable
@@ -79,16 +113,21 @@ releases:
         arch: x64
 ---
 
-새로는 PC의 장치를 확인해 **더 새 드라이버가 있는 장치만** 골라 보여 주고, `모두 업데이트` 한 번으로 설치하는 프로그램입니다. 드라이버가 없는 장치도 찾아서 설치합니다.
+새로는 PC의 장치를 확인해 **더 새 드라이버가 있는 장치만** 골라 보여 주고, `모두 업데이트` 한 번으로 차례대로 설치하는 프로그램입니다. 드라이버가 없는 장치도 찾아서 설치합니다.
 
 ### 찾는 곳
 
 | 곳 | 내용 |
 |---|---|
 | Windows 업데이트 | 이 PC에 맞다고 Microsoft가 내놓은 드라이버 |
-| Microsoft 업데이트 카탈로그 | Windows 업데이트가 자동으로 주지 않는 드라이버까지 장치 ID로 검색 |
+| Microsoft 업데이트 카탈로그 | Windows 업데이트가 자동으로 주지 않는 드라이버까지 장치 ID로 검색. PC·보드 제조사 번호까지 넣어 그 PC용 드라이버를 먼저 찾음 |
+| NVIDIA·AMD 사이트 | 그래픽 드라이버는 카탈로그에 몇 달 늦게 올라오므로 회사 사이트의 최신 정식(WHQL) 드라이버를 직접 확인. 노트북·데스크톱 구분 |
 
-Intel, Realtek, NVIDIA, AMD 같은 장치 회사가 Microsoft에 올린 드라이버만 다룹니다. 출처를 알 수 없는 드라이버 모음은 쓰지 않습니다.
+Intel, Realtek, NVIDIA, AMD 같은 장치 회사가 Microsoft에 올린 드라이버와, NVIDIA·AMD가 자기 사이트에 올린 정식 드라이버만 다룹니다. 출처를 알 수 없는 드라이버 모음은 쓰지 않습니다.
+
+### 찾는 장치
+
+그래픽, 사운드, 네트워크(유선·무선), 블루투스, 카메라, 칩셋, 저장 장치 컨트롤러, 카드 리더, 지문 인식, 센서, 터치패드 같은 PC 안의 장치와 드라이버가 없는 장치를 모두 확인합니다. Windows 기본 드라이버로 돌아가는 장치도 회사 드라이버가 있으면 찾습니다. 모니터·디스크·키보드처럼 Windows 기본 드라이버가 맞는 장치는 건너뜁니다.
 
 ### 고르는 방법
 
@@ -103,7 +142,9 @@ Windows가 드라이버를 고르는 순서를 그대로 따릅니다.
 ### 안전하게
 
 - 설치 전에 **복원 지점**을 만들고, 바꾸는 장치의 **지금 드라이버를 백업**합니다.
-- 받은 파일은 **Microsoft 디지털 서명**을 확인한 뒤에만 설치합니다.
+- 받은 파일은 **Microsoft 디지털 서명**을 확인한 뒤에만 설치합니다. NVIDIA·AMD 사이트 드라이버는 **NVIDIA·AMD 서명**을 확인합니다.
+- 회사 설치 프로그램은 실행하지 않고, 꾸러미에서 그래픽 드라이버만 꺼내 다른 드라이버와 같은 방법으로 설치합니다. 꾸러미에 이 그래픽카드의 장치 ID가 그대로 적혀 있을 때만 설치합니다.
+- 저장 장치 컨트롤러와 펌웨어는 잘못되면 Windows가 켜지지 않을 수 있어, 목록에만 보이고 직접 체크해야 설치합니다.
 - 설치 후 장치에 오류가 생기면 **백업한 드라이버로 자동 복원**합니다.
 - `되돌리기` 화면에서 업데이트한 드라이버를 이전 버전으로 되돌릴 수 있습니다.
 - 그래픽 드라이버는 화면이 잠깐 꺼지므로 마지막에 설치합니다.
@@ -118,4 +159,4 @@ Windows가 드라이버를 고르는 순서를 그대로 따릅니다.
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다. 백신이 실행을 막으면 예외로 등록한 뒤 다시 실행합니다.
 
-Microsoft에 올라오지 않은 드라이버(일부 노트북 전용 드라이버, 베타 그래픽 드라이버)는 찾지 못합니다. NVIDIA·AMD 그래픽 드라이버는 회사 사이트보다 조금 늦게 올라옵니다.
+Microsoft에 올라오지 않은 드라이버(일부 노트북 전용 드라이버, 베타 그래픽 드라이버)는 찾지 못합니다. NVIDIA·AMD 그래픽 드라이버는 1GB쯤 받고 푸는 데 몇 분 걸립니다. Intel 그래픽과 AMD 옛 세대(RX 400·500, Vega)는 Microsoft 카탈로그의 드라이버로 업데이트합니다. Microsoft 카탈로그가 검색을 잠시 막으면 일부 장치를 확인하지 못할 수 있으니, 몇 분 뒤 다시 찾아 보세요.
