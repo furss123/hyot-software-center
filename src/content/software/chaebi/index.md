@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.4.2
+    date: 2026-12-17
+    channel: stable
+    tag: chaebi-v2.4.2
+    notes:
+      - 설정의 데이터 항목에서 불필요한 설명 문구를 없앰
+    notes_en:
+      - Removed an unnecessary description from the Data section in Settings
+    downloads:
+      - type: portable
+        filename: Chaebi_2.4.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.4.2/Chaebi_2.4.2_x64.zip
+        size: 3657602
+        sha256: 6991597c110253296bd3bfaf08b303e282ac342848da8d9bd427063f8e576149
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.4.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.4.2/Chaebi_2.4.2_x64_ko.zip
+        size: 3657602
+        sha256: 8329fb71d09dbfd1bd71eb41a20e795a73bcc49cbd55c0722db7a05052335183
+        arch: x64
   - version: 2.4.1
     date: 2026-12-17
     channel: stable
