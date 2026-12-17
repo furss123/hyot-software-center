@@ -1,28 +1,52 @@
 ---
 name: Printer Auto Connect
 name_ko: 프린터 자동 연결
-tagline: 포맷한 PC에 학교·회사 프린터 드라이버를 알아서 깔고 깔끔하게 연결해 주는 도구
-tagline_en: Installs the right driver and connects school or office network printers on a freshly formatted PC, neatly
+tagline: 학교·회사 프린터를 찾아 드라이버 설치부터 연결까지 알아서 해 주는 도구
+tagline_en: Finds school or office network printers, installs the right driver and connects them for you, neatly
 description_en: |-
-  Printer Auto Connect handles the chore that comes after formatting a school or office PC: installing printer drivers and connecting the network printers.
+  Printer Auto Connect handles the chore of connecting school or office printers: installing printer drivers and adding the network printers, one by one.
 
   It finds printers and multifunction copiers on the same network and shows each one as a card with its model and IP address. "Connect printing" finds a matching driver (one already on the PC, Microsoft Update or the manufacturer's universal driver) and adds the printer under its model name, adding the IP only when the same model appears more than once. If no model driver is available it uses a driver built into Windows (IPP, PCL6 or PostScript). If no default printer is set, the new printer becomes the default.
 
   Printer cleanup finds the mess Windows leaves behind: the same printer added twice, names that are only a device ID such as "SEC842519EA5279", and WSD connections that keep going offline. Each one can be fixed with one click (keep one, rename to the model, or switch to an IP connection), and nothing changes until you press the button. When a printer's IP address changes, the app finds it again by serial number or MAC address and repoints it.
 
-  The printer list is saved automatically to a "프린터스캐너 백업" folder on drive D (or a USB drive). After formatting, open the app and reconnect every printer in one go. The same list file can be given to colleagues; it contains no passwords.
-
-  The troubleshooting page checks the print spooler, stuck jobs, the default printer and each printer's response, and fixes what it can. Version 1.1 removed the scan-to-PC feature; on PCs where 1.0.x had set it up, the first run of 1.1 removes the scan account, share, firewall rules and tray program it created and leaves received files in place. The app interface is in Korean.
+  The troubleshooting page checks the print spooler, stuck jobs, the default printer and each printer's response, and fixes what it can. Version 1.1 removed the scan-to-PC feature, and version 1.2 removed the backup-for-formatting tab, leaving two simple tabs: devices and troubleshooting. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./devices.png, ./fix.png, ./backup.png, ./dark.png]
-screenshot_titles: [같은 네트워크의 프린터·복합기, 문제 해결과 프린터 정리, 포맷 대비, 다크 모드]
-screenshot_titles_en: [Printers and copiers on the network, Troubleshooting and printer cleanup, Backup for formatting, Dark theme]
+screenshots: [./devices.png, ./fix.png, ./dark.png]
+screenshot_titles: [같은 네트워크의 프린터·복합기, 문제 해결과 프린터 정리, 다크 모드]
+screenshot_titles_en: [Printers and copiers on the network, Troubleshooting and printer cleanup, Dark theme]
 requirements: [Windows 10·11 64비트, 프린터·복합기와 같은 네트워크, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Same network as the printers and copiers, Administrator rights]
 order: 6.5
 releases:
+  - version: 1.2.0
+    date: 2026-12-17
+    channel: stable
+    tag: printer-scanner-v1.2.0
+    notes:
+      - 포맷 대비 탭과 프린터 목록 자동 저장·되살리기를 없앴습니다.
+      - 왼쪽 메뉴 대신 위쪽 탭(장치 · 문제 해결)으로 바꿨습니다. 장치 카드는 연결 상태와 단추만 남겨 한눈에 보입니다.
+      - 예전 버전이 D 드라이브에 자동으로 저장해 둔 프린터 목록 파일(프린터스캐너 백업\설정-PC이름.json)은 새 버전을 처음 열 때 이 프로그램이 만든 것만 지웁니다. 직접 저장해 둔 목록 파일은 그대로 둡니다.
+    notes_en:
+      - Removed the backup-for-formatting tab and the automatic saving and restoring of the printer list.
+      - Replaced the left menu with two tabs at the top (Devices and Troubleshooting). Device cards now show just the connection status and buttons.
+      - On the first run, the printer-list file that earlier versions saved automatically on another drive (프린터스캐너 백업\설정-<PC name>.json) is deleted, but only if this app created it. Lists you saved yourself are left alone.
+    downloads:
+      - type: portable
+        filename: PrinterScanner-1.2.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.2.0/PrinterScanner-1.2.0-win-x64.zip
+        size: 62365045
+        sha256: f4b08dee16633f769ec720f02c110dc31929108133ca8f6f5ce2281833ad04f7
+        arch: x64
+      - type: portable
+        lang: en
+        filename: PrinterAutoConnect_1.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.2.0/PrinterAutoConnect_1.2.0_x64.zip
+        size: 62365045
+        sha256: f4b08dee16633f769ec720f02c110dc31929108133ca8f6f5ce2281833ad04f7
+        arch: x64
   - version: 1.1.0
     date: 2026-12-17
     channel: stable
@@ -87,7 +111,7 @@ releases:
         arch: x64
 ---
 
-PC를 포맷하고 나면 프린터 드라이버를 찾아 깔고 프린터를 하나하나 다시 연결해야 합니다. 이 프로그램은 그 일을 알아서 해 줍니다. 압축을 풀고 `PrinterScanner.exe`를 실행하세요(설치 없음, 관리자 권한을 물으면 **예**).
+새로 포맷한 PC나 자리를 옮긴 PC에서 프린터 드라이버를 찾아 깔고 프린터를 하나하나 연결하는 일은 번거롭습니다. 이 프로그램은 그 일을 알아서 해 줍니다. 압축을 풀고 `PrinterScanner.exe`를 실행하세요(설치 없음, 관리자 권한을 물으면 **예**).
 
 ### 프린터 연결
 
@@ -106,17 +130,13 @@ Windows가 네트워크 프린터를 저절로 잡으면서 생기는 지저분�
 - `SEC842519EA5279`처럼 장치 번호뿐인 이름 → 모델 이름으로 **이름 바꾸기**
 - 가끔 '오프라인'이 되는 WSD 연결 → **IP 방식으로 바꾸기** (드라이버와 설정은 그대로)
 
-### 포맷 대비
-
-- 연결한 프린터 목록을 D 드라이브(없으면 USB)의 `프린터스캐너 백업` 폴더에 자동으로 저장합니다.
-- 포맷한 뒤 프로그램을 열면 저장된 목록을 찾아 **한 번에 연결하기**로 돌려놓습니다.
-- **파일로 저장**한 목록을 동료에게 주면, 동료 PC에서도 같은 프린터를 한 번에 연결할 수 있습니다(비밀번호 같은 개인 정보는 들어 있지 않음).
-
 ### 문제 해결
 
 인쇄 서비스(스풀러), 멈춘 인쇄 작업, 기본 프린터, 프린터마다의 응답을 확인하고, 고칠 수 있는 것은 **고치기**로 바로 고칩니다. 그래도 안 되면 학교·회사 보안 프로그램(NAC)이 막고 있는지 확인해 주세요. 기록 파일은 `C:\ProgramData\PrinterScanner\log.txt`에 있습니다.
 
-### 1.0.x를 쓰던 PC
+### 이전 버전을 쓰던 PC
+
+1.2부터는 포맷 대비(프린터 목록을 D 드라이브·USB에 저장해 두었다가 다시 연결하는 기능)도 없습니다. 예전 버전이 D 드라이브에 자동으로 저장해 둔 프린터 목록 파일(`프린터스캐너 백업\설정-PC이름.json`)은 새 버전을 처음 열 때 이 프로그램이 만든 것만 지웁니다. 직접 저장해 둔 목록 파일은 그대로 둡니다.
 
 1.1부터는 프린터 연결만 하고, 스캔 받기 기능은 뺐습니다. 1.0.x에서 스캔 받기를 켰던 PC는 새 버전을 처음 열 때 그 설정(스캔 계정 `scan`, 폴더 공유, 방화벽 허용, 알림 영역 프로그램)을 이 프로그램이 만든 것만 골라 자동으로 지웁니다. 받은 스캔 파일과 폴더는 그대로 둡니다. 프로그램이 복합기 주소록에 넣었던 이 PC 항목이 있으면 알려 주니, 복합기에서 지우면 됩니다.
 
@@ -127,4 +147,4 @@ Windows가 네트워크 프린터를 저절로 잡으면서 생기는 지저분�
 | 프린터 드라이버·프린터·프린터 포트 추가 | 인쇄 연결 |
 | 기본 프린터 정하기 (없을 때, 또는 누를 때) | 바로 인쇄할 수 있게 |
 | 프린터 이름 바꾸기·지우기·포트 바꾸기 (누를 때만) | 프린터 정리 |
-| `C:\ProgramData\PrinterScanner` (설정·기록), D 드라이브 `프린터스캐너 백업` | 포맷 대비 |
+| `C:\ProgramData\PrinterScanner` (연결한 프린터 기록·로그) | 주소가 바뀐 프린터를 다시 찾기 |
