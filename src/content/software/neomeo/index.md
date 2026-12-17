@@ -10,7 +10,7 @@ description_en: |-
 
   The received resolution is automatic by default: when the remote PC gets busy or the network slows down, it drops the resolution to keep the delay low and raises it again once things settle. You can also pick the resolution, 60 or 30 fps and the bitrate yourself, in settings or from the remote window. If the connection drops it reconnects by itself.
 
-  Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right. A sleeping PC can be woken over the network from the recent list.
+  Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right.
 
   On Android 10 or later, extract the Android ZIP and open the APK to install Neomeo. Turn on sharing in Neomeo on the Windows PC and enter its 9-digit ID and password on your phone. Use the screen as a trackpad or tap directly, type, use shortcuts and transfer files. Received files go to Downloads/너머. You can also open https://hyot.dev/neomeo/ in a phone or tablet browser.
 
@@ -29,6 +29,45 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.8.3
+    date: 2026-12-17
+    channel: stable
+    tag: neomeo-v1.8.3
+    notes:
+      - 네트워크로 깨우기(Wake-on-LAN)를 없앰. 최근 연결의 '깨우기' 버튼과 설정의 '네트워크로 깨우기' 줄이 사라지고, 최근 연결에 저장돼 있던 깨우기 정보도 지움
+      - 설정의 '모두 켜기'와 새로 설치한 뒤 처음 묻는 관리자 확인은 관리자 권한 창 조종·잠금 화면 풀기 두 가지만 켬
+    notes_en:
+      - Removed Wake on LAN. The Wake button in recent connections and the Wake over the network row in settings are gone, and the saved wake info is deleted
+      - Turn all on and the first-run admin prompt now turn on only admin window control and lock screen unlock
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.8.3_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.3/Neomeo_1.8.3_x64-setup.exe
+        size: 94715888
+        sha256: d7dcf767f2a35042ffb78bf4af86d37bc6f9fa4c46e66795a4df7e7174a6ff0a
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.8.3_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.3/Neomeo_1.8.3_x64.zip
+        size: 134917610
+        sha256: 7bb710150fb37a6c12b90c74b28fa58c69c8fa61abfda5e6c9267471149f06ca
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.8.3_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.3/Neomeo_1.8.3_x64_ko.zip
+        size: 134917610
+        sha256: 47ac9c97413131e98e0b7a2d844bc9df36cf747a9bcd072acbdc080b945f433f
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK)
+        label_en: Download Android ZIP (APK)
+        filename: Neomeo_1.8.2_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_Android.zip
+        size: 1806106
+        sha256: b6dba53c56229088b0eea378f4afde6ead16b77d952fa55bd6c588eb0ae8a23d
   - version: 1.8.2
     date: 2026-12-14
     channel: stable
@@ -322,7 +361,6 @@ releases:
 1. 조종받을 PC에서 **이 PC 공유**를 켜 두고 ID와 비밀번호를 확인합니다. Windows를 켜면 트레이에서 조용히 시작해서 늘 연결을 받을 수 있습니다.
 2. 다른 PC에서 **연결**에 ID와 비밀번호를 넣습니다. 비밀번호를 저장해 두면 다음부터는 최근 연결에서 한 번에 들어갑니다.
 3. 최근 연결에 상대 PC가 지금 켜져 있는지 표시됩니다.
-4. 상대 PC가 절전 중이면 최근 연결의 **깨우기**로 켤 수 있습니다(아래 '네트워크로 깨우기').
 
 ### 원격 창
 
@@ -348,8 +386,8 @@ releases:
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 네트워크로 깨우기, 관리자 권한 창 조종, 잠금 화면 풀기
-- 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 세 가지(깨우기·관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
+- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 관리자 권한 창 조종, 잠금 화면 풀기
+- 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 두 가지(관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
 
 ### 휴대폰·태블릿으로 조종
@@ -362,16 +400,6 @@ releases:
 - 오른쪽 위 버튼으로 메뉴를 엽니다. 키보드(한글도 입력됨), 소리, 모니터, 화질, 자주 쓰는 단축키, 파일 보내기·받기, 연결 끊기가 있습니다.
 - Android 앱에서 받은 파일은 **다운로드 → 너머** 폴더에 저장됩니다. 한 번에 최대 1GB, 파일 1,000개까지 받을 수 있습니다.
 - 휴대폰과 PC가 직접 연결되므로, 회사·학교처럼 막힌 네트워크나 일부 모바일 데이터에서는 연결되지 않을 수 있습니다.
-
-### 네트워크로 깨우기
-
-절전 중인 PC를 다른 PC의 너머에서 켭니다(Wake-on-LAN).
-
-- 한 번 연결했던 PC는 최근 연결에서 꺼져 있을 때 **깨우기** 버튼이 나옵니다.
-- 같은 네트워크에 있으면 바로 깨웁니다. 다른 곳에서 깨울 때는 최근 연결에 비밀번호를 저장해 둔 PC 가운데, 깨울 PC와 같은 네트워크에서 켜져 있는 PC가 대신 깨웁니다.
-- 공유기 없이 모뎀에 바로 연결해 공인 IP를 쓰는 PC는 그 주소로도 깨우기 신호를 보냅니다. 통신사나 학교·회사 방화벽에 따라 닿지 않을 수 있습니다.
-- 유선 랜에 연결된 PC만 됩니다. 깨울 PC의 **설정 → 이 PC 공유 → 네트워크로 깨우기**에서 상태를 확인하고, 꺼져 있으면 켜기(관리자 권한 필요)를 누릅니다. 메인보드 BIOS에서 Wake-on-LAN이 꺼져 있으면 깨울 수 없습니다.
-- 완전히 꺼진(시스템 종료) PC는 메인보드에 따라 다릅니다. 절전 상태는 대부분 됩니다.
 
 ### 관리자 권한 창 조종
 
