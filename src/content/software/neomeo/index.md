@@ -36,7 +36,7 @@ releases:
     notes:
       - 네트워크로 깨우기(Wake-on-LAN)를 없앰. 최근 연결의 '깨우기' 버튼과 설정의 '네트워크로 깨우기' 줄이 사라지고, 최근 연결에 저장돼 있던 깨우기 정보도 지움
       - 설정의 '모두 켜기'와 새로 설치한 뒤 처음 묻는 관리자 확인은 관리자 권한 창 조종·잠금 화면 풀기 두 가지만 켬
-      - Android 앱 1.8.3: 비밀번호를 저장하면 다음부터 최근 연결에서 바로 접속할 수 있습니다. Windows 버전 변경은 위 두 가지입니다.
+      - Android 앱 1.8.3은 비밀번호를 저장하면 다음부터 최근 연결에서 바로 접속할 수 있습니다. Windows 버전 변경은 위 두 가지입니다.
     notes_en:
       - Removed Wake on LAN. The Wake button in recent connections and the Wake over the network row in settings are gone, and the saved wake info is deleted
       - Turn all on and the first-run admin prompt now turn on only admin window control and lock screen unlock
