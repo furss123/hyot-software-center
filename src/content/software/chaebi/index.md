@@ -19,6 +19,30 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.4.1
+    date: 2026-12-17
+    channel: stable
+    tag: chaebi-v2.4.1
+    notes:
+      - 맨 위 시계를 새로 배치함. 시각을 크게, 그 옆에 날짜(월·일)와 요일을 두 줄로 묶어 같은 기준선에 맞추고 구분선을 둠. 날짜 글자는 시각 숫자 높이에 맞춤
+      - 12시간 표기에서는 오전·오후와 초를 시각 옆에 쌓아 숫자 높이에 맞춤
+    notes_en:
+      - The clock at the top is laid out again. The time stays large, with the date and weekday stacked in two lines next to it on the same baseline and a thin divider between them. The date text is sized to the height of the clock digits
+      - With the AM/PM clock, AM/PM and seconds are stacked beside the time at the height of the digits
+    downloads:
+      - type: portable
+        filename: Chaebi_2.4.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.4.1/Chaebi_2.4.1_x64.zip
+        size: 3657703
+        sha256: 84bdecf7c16ee6a97fd55a1b8aa62ba0a4508e520c0554eefae5932fe1b33a1a
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.4.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.4.1/Chaebi_2.4.1_x64_ko.zip
+        size: 3657703
+        sha256: 24c912403a9ab6681e5772c07e60863a67237048ff628a4f95baaeac030e0a32
+        arch: x64
   - version: 2.3.2
     date: 2026-12-10
     channel: stable
@@ -412,6 +436,7 @@ releases:
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
 - 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
+- 맨 위에는 큰 시각과 그 옆에 날짜·요일이 두 줄로 놓입니다. 토요일은 파랑, 일요일과 공휴일은 빨강으로 요일을 표시합니다.
 - 시계는 24시간·오전/오후 표기와 초 표시를, 달력은 한 주의 시작 요일(일요일·월요일)과 음력 날짜 표시를 설정에서 고릅니다.
 
 ### 데이터
