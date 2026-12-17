@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.5.1
+    date: 2026-12-17
+    channel: stable
+    tag: chaebi-v2.5.1
+    notes:
+      - 맨 위 시계(시각·구분선·날짜)를 왼쪽 칸 폭의 가운데로 옮기고, 날짜 두 줄을 시각과 세로 가운데로 맞춤
+    notes_en:
+      - The clock at the top (time, divider and date) is now centered across the left column, and the two date lines are vertically centered against the time
+    downloads:
+      - type: portable
+        filename: Chaebi_2.5.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.5.1/Chaebi_2.5.1_x64.zip
+        size: 3658795
+        sha256: aa49e60e961a48c7170141617bf551df2cf296e65320f354deb6965fbcac5da3
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.5.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.5.1/Chaebi_2.5.1_x64_ko.zip
+        size: 3658795
+        sha256: 51d2de746bf374dc6fedb7c347a4a408b1a85b5cd1109204fe9f9ab9f6d2fd4f
+        arch: x64
   - version: 2.5.0
     date: 2026-12-17
     channel: stable
