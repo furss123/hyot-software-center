@@ -12,7 +12,7 @@ description_en: |-
 
   Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right.
 
-  On Android 10 or later, extract the Android ZIP and open the APK to install Neomeo. Turn on sharing in Neomeo on the Windows PC and enter its 9-digit ID and password on your phone. Use the screen as a trackpad or tap directly, type, use shortcuts and transfer files. Received files go to Downloads/너머. You can also open https://hyot.dev/neomeo/ in a phone or tablet browser.
+  On Android 10 or later, extract the Android ZIP and open the APK to install Neomeo. Turn on sharing in Neomeo on the Windows PC and enter its 9-digit ID and password on your phone. Android 1.8.3 saves the password on this device by default after a successful login. Tap the PC in your recent connections to reconnect. Tap × to remove both the entry and its saved password. Use the screen as a trackpad or tap directly, type, use shortcuts and transfer files. Received files go to Downloads/너머. You can also open https://hyot.dev/neomeo/ in a phone or tablet browser.
 
   The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
 
@@ -73,11 +73,11 @@ releases:
     channel: stable
     tag: neomeo-v1.8.2
     notes:
-      - 12월 17일 Android용 ZIP 추가. 압축을 풀고 APK를 설치하면 휴대폰이나 태블릿에서 PC에 연결할 수 있습니다.
+      - Android 앱 1.8.3에서 비밀번호를 저장하면 다음부터 최근 연결에서 바로 접속할 수 있습니다. Windows 버전은 1.8.2입니다.
       - 새로 설치하면 처음 창을 열 때 관리자 확인 한 번으로 네트워크로 깨우기·관리자 권한 창 조종·잠금 화면 풀기를 모두 켬. 다른 설정은 원래대로 모두 켜진 채로 시작
       - 이미 쓰던 PC는 설정 → 이 PC 공유에 '모두 켜기'가 생김. 꺼져 있거나 업데이트가 필요한 것만 한 번에 켬
     notes_en:
-      - Added the Android ZIP on December 17. Extract it and install the APK to connect to a PC from your phone or tablet.
+      - Android 1.8.3 can now remember your password for one-tap reconnection. The Windows version remains at 1.8.2.
       - New installs turn on Wake on LAN, admin window control and lock screen unlock with one admin prompt the first time the window opens. Every other setting already starts on
       - Existing installs get a 'Turn all on' button under Settings → Share this PC that turns on (or updates) whatever is off
     downloads:
@@ -103,12 +103,12 @@ releases:
         sha256: 6dafce0ab3bdafa99584b9d166b40dc43eb651afccc47989e18214fbe3867fde
         arch: x64
       - type: other
-        label: Android용 ZIP 다운로드 (APK)
-        label_en: Download Android ZIP (APK)
-        filename: Neomeo_1.8.2_Android.zip
-        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_Android.zip
-        size: 1806106
-        sha256: b6dba53c56229088b0eea378f4afde6ead16b77d952fa55bd6c588eb0ae8a23d
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.8.1
     date: 2026-12-14
     channel: stable
@@ -393,8 +393,9 @@ releases:
 ### 휴대폰·태블릿으로 조종
 
 1. Windows PC에서 너머를 실행하고 **이 PC 공유**를 켭니다. 한글을 입력하려면 PC용 너머 1.8.0 이상이 필요합니다.
-2. Android 10 이상에서 **Android용 ZIP 다운로드 (APK)**를 누르고 압축을 푼 뒤 APK를 열어 설치합니다. 설치 없이 쓰려면 휴대폰이나 태블릿 브라우저에서 [hyot.dev/neomeo](/neomeo/)를 엽니다.
-3. 휴대폰에서 PC의 **9자리 ID**와 **비밀번호**를 입력하고 **연결**을 누릅니다. Android 앱은 최근 연결한 PC 이름과 ID만 기억합니다.
+2. Android 10 이상에서 **Android용 ZIP 다운로드**를 누르고 압축을 푼 뒤 APK를 열어 설치합니다. 설치 없이 쓰려면 휴대폰이나 태블릿 브라우저에서 [hyot.dev/neomeo](/neomeo/)를 엽니다.
+3. 휴대폰에서 PC의 **9자리 ID**와 **비밀번호**를 입력하고 **연결**을 누릅니다. Android 앱에서 **이 기기에 비밀번호 저장**을 켜 두면 인증에 성공한 뒤 비밀번호가 기기에 암호화되어 저장됩니다. 공용 기기에서는 체크를 해제하세요.
+4. 다음부터는 최근 연결에서 **바로 연결**을 누릅니다. 이전 버전에서 연결한 PC나 비밀번호를 바꾼 PC는 한 번 더 입력해 주세요. **×**를 누르면 이 기기에서 연결 기록과 저장된 비밀번호가 함께 삭제됩니다.
 
 - 마우스는 두 가지 방식이 있습니다. **트랙패드**: 손가락으로 커서를 움직이고 톡 치면 클릭, 두 손가락으로 치면 오른쪽 클릭, 두 손가락으로 끌면 스크롤, 두 번 톡 친 뒤 끌면 끌기, 벌리면 확대. **화면 터치**: 누른 곳을 바로 클릭하고, 길게 누르면 오른쪽 클릭.
 - 오른쪽 위 버튼으로 메뉴를 엽니다. 키보드(한글도 입력됨), 소리, 모니터, 화질, 자주 쓰는 단축키, 파일 보내기·받기, 연결 끊기가 있습니다.

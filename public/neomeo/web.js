@@ -69,9 +69,19 @@ function deviceName() {
 
 function recentList() { return store.get(RECENT_KEY, []).filter((r) => r && /^\d{9}$/.test(r.id)); }
 
+function hasLogin(id) { return !!window.savedPcs && window.savedPcs.has(id); }
+
+function updatePasswordHint() {
+  const useSaved = hasLogin(NM.cleanId($('f-id').value));
+  $('f-pw').required = !useSaved;
+  $('f-pw').placeholder = useSaved ? '저장된 비밀번호로 연결' : '';
+}
+
 function renderRecent() {
   const list = recentList();
   $('recent-box').hidden = !list.length;
+  $('recent-tip').hidden = !list.some(r => hasLogin(r.id));
+  updatePasswordHint();
   const ul = $('recent');
   ul.textContent = '';
   for (const r of list) {
@@ -89,17 +99,32 @@ function renderRecent() {
     x.className = 'x';
     x.type = 'button';
     x.textContent = '×';
-    x.setAttribute('aria-label', '목록에서 지우기');
-    x.addEventListener('click', (e) => {
+    x.setAttribute('aria-label', hasLogin(r.id) ? '연결 기록과 저장된 비밀번호 삭제' : '목록에서 지우기');
+    x.addEventListener('click', async (e) => {
       e.stopPropagation();
+      if (window.savedPcs && !await window.savedPcs.forget(r.id)) {
+        formError('비밀번호를 지우지 못했어요. 다시 시도해 주세요.');
+        return;
+      }
       store.set(RECENT_KEY, recentList().filter((v) => v.id !== r.id));
       renderRecent();
     });
-    li.append(who, x);
+    li.append(who);
+    if (hasLogin(r.id)) {
+      const quick = document.createElement('button');
+      quick.className = 'quick';
+      quick.type = 'button';
+      quick.textContent = '바로 연결';
+      li.append(quick);
+    }
+    li.append(x);
     li.addEventListener('click', () => {
       $('f-id').value = NM.fmtId(r.id);
       $('f-pw').value = '';
-      $('f-pw').focus();
+      updatePasswordHint();
+      formError('');
+      if (hasLogin(r.id)) start({ id: r.id, saved: true });
+      else $('f-pw').focus();
     });
     ul.appendChild(li);
   }
@@ -121,6 +146,7 @@ $('f-id').addEventListener('input', () => {
   const el = $('f-id');
   const v = NM.fmtId(el.value);
   if (v !== el.value) el.value = v;
+  updatePasswordHint();
 });
 
 $('form').addEventListener('submit', (e) => {
@@ -128,9 +154,10 @@ $('form').addEventListener('submit', (e) => {
   const id = NM.cleanId($('f-id').value);
   const pw = $('f-pw').value;
   if (id.length !== 9) { formError('ID는 숫자 9자리예요'); return; }
-  if (!pw) { formError('비밀번호를 넣으세요'); return; }
+  if (!pw && !hasLogin(id)) { formError('비밀번호를 넣으세요'); return; }
   formError('');
-  start({ id, pw });
+  $('f-pw').value = '';
+  start({ id, pw, saved: !pw, save: !!window.savedPcs && $('save-pw').checked });
 });
 
 function start(a) {
@@ -297,6 +324,7 @@ function errorText(type) {
 
 function open() {
   cleanup();
+  args.responded = false;
   ended = false;
   if (navigator.onLine === false) { fail('인터넷에 연결되어 있지 않아요', 'Wi-Fi 또는 모바일 데이터를 켜고 다시 연결하세요'); return; }
   chain = Promise.resolve();
@@ -305,7 +333,14 @@ function open() {
   try { p = new Peer(NM.peerOptions()); } catch { fail('연결하지 못했어요', errorText('browser-incompatible')); return; }
   peer = p;
   connectTimer = setTimeout(() => {
-    if (p === peer && !shown) fail('응답이 없어요', '상대 PC가 켜져 있고 공유가 켜져 있는지 확인하세요');
+    if (p !== peer || shown) return;
+    const transport = conn && conn.peerConnection;
+    if (window.NeomeoAndroid && transport && transport.remoteDescription && !authed &&
+        transport.localDescription && !transport.localDescription.sdp.includes('a=candidate:')) {
+      fail('연결 경로를 찾지 못했어요', 'Android 시스템 WebView를 업데이트하거나 다른 네트워크에서 다시 연결하세요');
+    } else {
+      fail('응답이 없어요', '상대 PC가 켜져 있고 공유가 켜져 있는지 확인하세요');
+    }
   }, 30000);
   p.on('open', () => {
     if (p !== peer) return;
@@ -331,11 +366,17 @@ async function onMessage(m) {
       const source = conn;
       hostName = String(m.name || '').slice(0, 60);
       overlay('비밀번호 확인 중…', hostName);
-      const mac = await NM.hmac(args.pw, String(m.nonce || ''));
-      if (conn === source) send({ t: 'auth', mac, prefs: QUALITY[quality] });
+      if (authed || args.responded) return;
+      const nonce = String(m.nonce || '');
+      const mac = args.saved ? await window.savedPcs.sign(args.id, nonce) : await NM.hmac(args.pw, nonce);
+      if (conn !== source) return;
+      if (!mac) { resetSavedLogin('저장한 비밀번호를 사용할 수 없어요. 다시 입력해 주세요.'); return; }
+      args.responded = true;
+      send({ t: 'auth', mac, prefs: QUALITY[quality] });
       break;
     }
     case 'ok':
+      if (!args.responded || authed) return;
       authed = true;
       hostName = String(m.name || hostName).slice(0, 60);
       canUnlock = !!m.unlock;
@@ -344,10 +385,23 @@ async function onMessage(m) {
       canTxt = m.txt === 1;
       if (curCap) send({ t: 'lc', on: true });
       remember(args.id, hostName);
+      if (window.savedPcs && !args.saved) {
+        const session = args;
+        const action = session.save ? window.savedPcs.save(session.id, session.pw) : window.savedPcs.forget(session.id);
+        action.then(ok => {
+          if (!ok) {
+            if (session === args) toast(session.save ? '비밀번호를 저장하지 못했어요' : '저장한 비밀번호를 지우지 못했어요');
+          } else if (session.save) {
+            session.pw = '';
+            session.saved = true;
+          }
+        });
+      }
       overlay('화면을 받는 중…', hostName);
       break;
     case 'deny':
-      if (m.reason === 'password') fail('비밀번호가 틀렸어요', '상대 PC의 너머 > 이 PC 공유에서 비밀번호를 확인하세요');
+      if (m.reason === 'password' && args.saved) resetSavedLogin('저장한 비밀번호가 맞지 않아요. 새 비밀번호를 입력해 주세요.');
+      else if (m.reason === 'password') fail('비밀번호가 틀렸어요', '상대 PC의 너머 > 이 PC 공유에서 비밀번호를 확인하세요');
       else if (m.reason === 'locked') fail('잠시 막혔어요', `비밀번호가 여러 번 틀렸어요. ${m.wait || 60}초 뒤에 다시 시도하세요`);
       else if (m.reason === 'busy') fail('연결할 수 없어요', '상대 PC에 이미 연결된 PC가 많아요');
       else fail('연결을 거부했어요');
@@ -393,6 +447,16 @@ async function onMessage(m) {
       break;
     default:
   }
+}
+
+function resetSavedLogin(message) {
+  const id = args.id;
+  window.savedPcs.forget(id);
+  goHome();
+  $('f-id').value = NM.fmtId(id);
+  updatePasswordHint();
+  formError(message);
+  $('f-pw').focus();
 }
 
 async function onOffer(offer) {

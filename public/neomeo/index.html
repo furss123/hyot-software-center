@@ -37,6 +37,10 @@
       <span>비밀번호</span>
       <input id="f-pw" type="password" maxlength="64" spellcheck="false" required>
     </label>
+    <label id="save-row" hidden>
+      <input id="save-pw" type="checkbox" checked>
+      <span>이 기기에 비밀번호 저장</span>
+    </label>
     <button class="btn primary" id="f-go" type="submit">연결</button>
     <p class="error" id="f-err" role="alert" hidden></p>
   </form>
@@ -44,6 +48,7 @@
   <section id="recent-box" hidden>
     <h2>최근 연결</h2>
     <ul id="recent"></ul>
+    <p id="recent-tip" hidden>바로 연결을 누르면 저장한 비밀번호로 접속해요. ×를 누르면 이 기기에서 연결 기록과 비밀번호가 함께 삭제돼요.</p>
   </section>
 
   <section class="help">
