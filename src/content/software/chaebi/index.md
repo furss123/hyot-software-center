@@ -8,7 +8,7 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.5.0
+    date: 2026-12-17
+    channel: stable
+    tag: chaebi-v2.5.0
+    notes:
+      - 왼쪽 카드(D-Day·할 일·메모)의 위아래 순서를 끌어서 바꿀 수 있게 함. 카드 머리글의 빈 곳이나 마우스를 올리면 나타나는 위쪽 가운데 손잡이를 잡고 끌면 다른 카드가 비켜서고, Esc로 취소하고, 손잡이를 두 번 클릭하면 기본 순서로 돌아감
+    notes_en:
+      - You can now reorder the left cards (D-Day, to-dos, notes) by dragging. Drag an empty part of a card header, or the handle that appears at the top center on hover. The other cards slide out of the way, Esc cancels, and double-clicking the handle restores the default order
+    downloads:
+      - type: portable
+        filename: Chaebi_2.5.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.5.0/Chaebi_2.5.0_x64.zip
+        size: 3658708
+        sha256: ad4a3888850c33676448fa7dd2829a235ef4b6606150c55abae709042eceabf3
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.5.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.5.0/Chaebi_2.5.0_x64_ko.zip
+        size: 3658708
+        sha256: 781279def804e8976a51747df3d9c900df0623ddb5c60cdcdbf6cd437fabf3dc
+        arch: x64
   - version: 2.4.2
     date: 2026-12-17
     channel: stable
@@ -455,6 +477,7 @@ releases:
 ### 화면
 
 - 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
+- 왼쪽 카드 세 장(D-Day·할 일·메모)은 머리글을 끌어 위아래 순서를 바꿀 수 있습니다. 순서는 PC에 기억하고, 손잡이를 두 번 클릭하면 기본 순서로 돌아갑니다.
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
 - 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
