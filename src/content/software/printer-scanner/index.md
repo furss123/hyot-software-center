@@ -21,6 +21,37 @@ requirements: [Windows 10·11 64비트, 프린터·복합기와 같은 네트워
 requirements_en: [Windows 10 or 11, 64-bit, Same network as the printers and copiers, Administrator rights]
 order: 6.5
 releases:
+  - version: 1.2.1
+    date: 2026-12-18
+    channel: stable
+    tag: printer-scanner-v1.2.1
+    notes:
+      - 프로그램 파일 이름에 남아 있던 옛 이름(PrinterScanner)을 바꿨습니다. 실행 파일은 PrinterAutoConnect.exe이고, 한글 다운로드는 프로그램 이름이 '프린터 자동 연결.exe'입니다.
+      - 기능과 화면은 1.2.0과 같습니다. 연결한 프린터 기록과 설정은 그대로 이어서 씁니다.
+    notes_en:
+      - Renamed the program file, which still carried the old name (PrinterScanner). The executable is now PrinterAutoConnect.exe.
+      - Features and screens are the same as 1.2.0. Your recorded printers and settings carry over.
+    downloads:
+      - type: portable
+        filename: PrinterScanner-1.2.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.2.1/PrinterScanner-1.2.1-win-x64.zip
+        size: 62365018
+        sha256: dd912566087f0e0c336aaa3211885c693113ec3a8eef098a2f636f57cc983e95
+        arch: x64
+      - type: portable
+        lang: en
+        filename: PrinterAutoConnect_1.2.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.2.1/PrinterAutoConnect_1.2.1_x64.zip
+        size: 62365026
+        sha256: 1ee43804f06083ea3a1d7f3d309f4acf3734798ef9292ed61a4d30ab5476018f
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrinterAutoConnect_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.2.1/PrinterAutoConnect_1.2.1_x64_ko.zip
+        size: 62365036
+        sha256: cc3516f1aa51b813d696163990d87d149e1b921a0c095498e43472971bbceb5e
+        arch: x64
   - version: 1.2.0
     date: 2026-12-17
     channel: stable
@@ -111,7 +142,7 @@ releases:
         arch: x64
 ---
 
-새로 포맷한 PC나 자리를 옮긴 PC에서 프린터 드라이버를 찾아 깔고 프린터를 하나하나 연결하는 일은 번거롭습니다. 이 프로그램은 그 일을 알아서 해 줍니다. 압축을 풀고 `PrinterScanner.exe`를 실행하세요(설치 없음, 관리자 권한을 물으면 **예**).
+새로 포맷한 PC나 자리를 옮긴 PC에서 프린터 드라이버를 찾아 깔고 프린터를 하나하나 연결하는 일은 번거롭습니다. 이 프로그램은 그 일을 알아서 해 줍니다. 압축을 풀고 `프린터 자동 연결.exe`(영문판은 `PrinterAutoConnect.exe`)를 실행하세요(설치 없음, 관리자 권한을 물으면 **예**).
 
 ### 프린터 연결
 
