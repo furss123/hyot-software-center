@@ -8,7 +8,7 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,30 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.6.0
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.6.0
+    notes:
+      - 설정 › 카드에서 보일 카드(D-Day·오늘 일정·메모)를 고르고, 카드 칸을 달력 왼쪽이나 오른쪽에 둘 수 있게 함. 카드를 모두 끄면 달력만 보임
+      - 직접 바꾼 카드 순서에서 끌다가 Esc를 누르면 기본 순서로 돌아가던 문제 고침
+    notes_en:
+      - In Settings › Cards, choose which panels to show (D-Day, today and notes) and place them on the left or right of the calendar. Turn them all off to see only the calendar
+      - Fixed a custom panel order resetting to the default when Esc was pressed while dragging a panel
+    downloads:
+      - type: portable
+        filename: Chaebi_2.6.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.0/Chaebi_2.6.0_x64.zip
+        size: 3659492
+        sha256: 64d1fe8b63c1a5780c771a35598626913bf09399bb8d8cfcd71c29af97c7d74e
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.6.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.0/Chaebi_2.6.0_x64_ko.zip
+        size: 3659492
+        sha256: 810db55d037df502d882006a793a956780d0693c1e7da44099cfb5c2573f9a92
+        arch: x64
   - version: 2.5.1
     date: 2026-12-17
     channel: stable
@@ -498,8 +522,9 @@ releases:
 
 ### 화면
 
-- 카드 사이 빈틈을 마우스로 끌어 왼쪽 칸 너비와 D-Day·할 일·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
-- 왼쪽 카드 세 장(D-Day·할 일·메모)은 머리글을 끌어 위아래 순서를 바꿀 수 있습니다. 순서는 PC에 기억하고, 손잡이를 두 번 클릭하면 기본 순서로 돌아갑니다.
+- 카드 사이 빈틈을 마우스로 끌어 카드 칸 너비와 D-Day·오늘 일정·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
+- 카드 세 장(D-Day·오늘 일정·메모)은 머리글을 끌어 위아래 순서를 바꿀 수 있습니다. 순서는 PC에 기억하고, 손잡이를 두 번 클릭하면 기본 순서로 돌아갑니다.
+- 설정 › 카드에서 보일 카드만 고르고, 카드 칸을 달력 왼쪽이나 오른쪽에 둘 수 있습니다. 카드를 모두 끄면 달력만 보입니다.
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
 - 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
