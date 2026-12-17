@@ -21,6 +21,23 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.9
+    date: 2026-12-17
+    channel: stable
+    tag: jimssa-v1.0.9
+    notes:
+      - 확인 화면에 '예상 소요 시간'을 보여 줍니다. 저장 위치(USB)에 작은 시험 파일을 잠깐 써서 쓰기 속도를 직접 재고, 파일 수·용량·프로그램 제거·기록 정리를 더해 계산합니다. 시험 파일은 바로 지웁니다.
+      - USB 쓰기 속도가 느리면 확인 화면에서 알려 줍니다.
+    notes_en:
+      - The confirm screen now shows the estimated time. It briefly writes a small test file to the destination (USB) to measure the real write speed, then adds file count and size, program removal and cleanup. The test file is deleted right away.
+      - If the USB drive is slow, the confirm screen tells you.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.9-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.9/Jimssa-1.0.9-win-x64.zip
+        size: 43957223
+        sha256: 74a0b6b49b8170dc26c9f1dc7829b688ec9ed2f26972eaf2d796f633d7dede90
+        arch: x64
   - version: 1.0.8
     date: 2026-12-14
     channel: stable
