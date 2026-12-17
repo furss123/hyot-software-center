@@ -21,6 +21,28 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.10
+    date: 2026-12-18
+    channel: stable
+    tag: jimssa-v1.0.10
+    notes:
+      - 한글 페이지에서 받은 ZIP은 폴더와 실행 파일 이름이 '짐싸'로 나옵니다. 이름이 바뀐 실행 파일도 백업 폴더에 함께 복사됩니다.
+    notes_en:
+      - The ZIP downloaded from the Korean page now has a Korean folder and executable name. A renamed executable is copied to the backup folder too.
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.10-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.10/Jimssa-1.0.10-win-x64.zip
+        size: 43944130
+        sha256: 4cc048c23a2f990ddb092b64292df4735aebf094f48f55d4e350faf03ebc495e
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.0.10_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.10/Jimssa_1.0.10_x64_ko.zip
+        size: 43944158
+        sha256: 71d70f5f1cd0f0e2fbac4b1942d716245c52dc81663f08c14d51593b1969b206
+        arch: x64
   - version: 1.0.9
     date: 2026-12-17
     channel: stable
