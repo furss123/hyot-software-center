@@ -24,8 +24,13 @@ export const latestAny = (s: Software) => latestRelease(s) ?? sortedReleases(s)[
  * 설치 파일 항목은 releases에 그대로 둔다: 이미 설치해 쓰는 Electron 앱(너머, 오늘 학교 위젯)은
  * /updates/<폴더>.json의 설치 파일로 자동 업데이트한다.
  */
-export const siteDownloads = (release: Release | undefined) =>
-  (release?.downloads ?? []).filter((asset) => asset.type !== 'installer' && asset.type !== 'msi')
+export const siteDownloads = (release: Release | undefined, locale: Locale) => {
+  const shown = (release?.downloads ?? []).filter((asset) => asset.type !== 'installer' && asset.type !== 'msi')
+  // 언어별 파일(lang)이 있으면 그 언어 페이지에는 그 파일만 보이고, 같은 종류의 언어 구분 없는 파일은 숨긴다.
+  // 한글 페이지에서 받으면 한글 이름 파일, 영어 페이지에서 받으면 영문 이름 파일이 된다.
+  const localized = new Set(shown.filter((asset) => asset.lang === locale).map((asset) => asset.type))
+  return shown.filter((asset) => (asset.lang ? asset.lang === locale : !localized.has(asset.type)))
+}
 
 /** 소개 페이지 주소에 쓰는 이름. 업데이트 확인 주소는 바꿀 수 없어 폴더 이름(id)과 따로 둔다. */
 export const pageSlug = (s: Software) => s.data.page_slug ?? s.id

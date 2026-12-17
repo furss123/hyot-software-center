@@ -51,6 +51,24 @@ releases:
         size: 122794226
         sha256: da10e1a01b21910e9e9d25de46965ffa2128fbd48577e428ea78c53fe2d4860b
         arch: x64
+      - type: portable
+        lang: ko
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.1.4_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.4/SchoolToday_2.1.4_x64_ko.zip
+        size: 123335378
+        sha256: f4a9c86d2e8f00274d215983296bc9d7d18894ab27635ea4a3979a2b853a9325
+        arch: x64
+      - type: portable
+        lang: en
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.1.4_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.4/SchoolToday_2.1.4_x64.zip
+        size: 123335232
+        sha256: a88996441fb53b270e5c3cd06e295965639753571d931a645620ad356222eee3
+        arch: x64
       - type: apk
         label: Android 앱
         label_en: Android app

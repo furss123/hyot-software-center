@@ -36,6 +36,13 @@ releases:
         size: 43988163
         sha256: db4d8d161cdd00534a2a6f3e5e171130038d611b7dfdc7c2b58986a7b35b9196
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.1.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.1.1/Malkkeum_1.1.1_x64_ko.zip
+        size: 43988159
+        sha256: 086113a6950732267c60405d99940de89597d559557e2815fcb98565d9b739a8
+        arch: x64
   - version: 1.1.0
     date: 2026-12-02
     channel: stable

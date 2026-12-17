@@ -9,6 +9,8 @@ const asset = z.object({
   type: z.enum(['installer', 'portable', 'msi', 'apk', 'store', 'other']).default('installer'),
   label: z.string().optional(),
   label_en: z.string().optional(),
+  // 언어별 파일(한글 이름 ZIP / 영문 이름 ZIP). 해당 언어 페이지에만 보이고 자동 업데이트 매니페스트에는 넣지 않는다.
+  lang: z.enum(['ko', 'en']).optional(),
   filename: z.string().optional(),
   url: z.string(),
   size: z.union([z.number(), z.string()]).optional(),

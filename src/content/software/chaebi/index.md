@@ -50,6 +50,13 @@ releases:
         size: 3650241
         sha256: 4c6eecbc08b8ee3c88de4186044e533f6c77dbe9d82375cc54826841073c163b
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.3.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.3.2/Chaebi_2.3.2_x64_ko.zip
+        size: 3650241
+        sha256: 62f6382caa1bf436c448c2104bf373ca754941c35444b61f41563626243b8567
+        arch: x64
   - version: 2.3.1
     date: 2026-12-09
     channel: stable

@@ -39,6 +39,13 @@ releases:
         size: 4083226
         sha256: dfd954eac88e112d23561a59a81557b25af4cbbd9976ee6ee5cc8271ad965e68
         arch: x64
+      - type: portable
+        lang: ko
+        filename: SeatPicker_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.1.0/SeatPicker_1.1.0_x64_ko.zip
+        size: 4083230
+        sha256: 414b9a9b07eb7bebaed26e4b9e57f78fa198aaf3f9b801b560fba1926f83d4cc
+        arch: x64
   - version: 1.0.2
     date: 2026-12-08
     channel: stable

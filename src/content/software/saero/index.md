@@ -36,6 +36,13 @@ releases:
         size: 43937667
         sha256: d0d1263f346dde433e9fd6353d70aa473fdd8eac21d64417ecd5ec59306a29b0
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.0.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.0.2/Saero_1.0.2_x64_ko.zip
+        size: 43937669
+        sha256: 75c86a0e108a1bf6646ebc2735339e71a82f17a59cf8f3586384113702907c34
+        arch: x64
   - version: 1.0.1
     date: 2026-11-30
     channel: stable

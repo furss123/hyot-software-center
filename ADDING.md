@@ -51,3 +51,12 @@ gh release create <이름>-v1.2.3 파일.zip --title "<이름> 1.2.3" --notes-fi
 npm install
 npm run dev     # http://localhost:4321/ko/
 ```
+
+## 한글·영문 ZIP 따로 올리기
+
+한글 페이지에서 받으면 한글 이름, 영어 페이지에서 받으면 영문 이름이 되도록 최신 버전의 ZIP을 둘로 만듭니다.
+`type: portable` 항목에 `lang: ko` 또는 `lang: en`을 적으면 그 언어 페이지에만 보이고, 같은 종류의 `lang` 없는 ZIP은 그 언어 페이지에서 숨겨집니다.
+`lang`이 있는 항목은 자동 업데이트 매니페스트(`/updates/<폴더>.json`)에 들어가지 않으므로, 자동 업데이트용 원본 ZIP(`lang` 없음)은 그대로 둡니다.
+
+- GitHub Releases는 파일 이름에서 한글을 지웁니다. 한글판 ZIP 파일 이름은 `<영문이름>_<버전>_x64_ko.zip`으로 올리고, 압축 안의 폴더·exe 이름을 한글로 만듭니다.
+- exe 이름을 바꾸면 안 되는 앱(너머: 도우미가 `neomeo.exe`만 허용, 짐싸: USB 복사 확인, 프라임튠: 자동 업데이트, 프린터 자동 연결, 오늘 학교)은 압축 안 폴더 이름만 바꿉니다.

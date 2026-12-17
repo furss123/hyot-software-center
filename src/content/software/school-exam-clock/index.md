@@ -44,6 +44,13 @@ releases:
         size: 3914819
         sha256: 6469374efad3c1592406c16afde007d094fb0695424cf63cb1d5ce637cba1de4
         arch: x64
+      - type: portable
+        lang: ko
+        filename: SchoolExamClock_1.0.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-exam-clock-v1.0.2/SchoolExamClock_1.0.2_x64_ko.zip
+        size: 3921321
+        sha256: 268dc7dece4b8b9fe7e613a2505e39be8f21107eb62f60e98325ea8938d7b9d5
+        arch: x64
   - version: 1.0.1
     date: 2026-12-03
     channel: stable

@@ -45,9 +45,9 @@ const description = tagline(software, locale)
 const stable = latestRelease(software)
 const beta = latestRelease(software, 'beta')
 const current = stable ?? latestAny(software)
-const assets = siteDownloads(current)
+const assets = siteDownloads(current, locale)
 const primary = assets[0]
-const betaDownload = siteDownloads(beta)[0]
+const betaDownload = siteDownloads(beta, locale)[0]
 const others = assets.filter((asset) => asset !== primary)
 const platforms = data.platforms.map((platform) => platformNames[platform])
 const requirements = locale === 'en' ? data.requirements_en ?? data.requirements : data.requirements

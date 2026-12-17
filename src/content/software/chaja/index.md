@@ -38,6 +38,13 @@ releases:
         size: 270117
         sha256: 6ca318b3edcc65c1ba561dc11df3f4f6f427d63281ae334309a11baa6d9d2821
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.1.4_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.4/Chaja_1.1.4_x64_ko.zip
+        size: 270119
+        sha256: c2a6e7e646a5af364c93625fb2f90777baaac7286c92d84e90ce18f873099199
+        arch: x64
   - version: 1.1.3
     date: 2026-11-30
     channel: stable

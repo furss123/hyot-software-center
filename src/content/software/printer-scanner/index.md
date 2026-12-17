@@ -44,6 +44,13 @@ releases:
         size: 62375079
         sha256: 4473ea8eb59b5b0cdac132e38f7eda7f720bd2e5b38d5785d6695dfac906a829
         arch: x64
+      - type: portable
+        lang: en
+        filename: PrinterAutoConnect_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.1.0/PrinterAutoConnect_1.1.0_x64.zip
+        size: 62375079
+        sha256: 26191e8b84b8c57cbcd5b3540d58ef65840c05c9ee933397df3f40af2d5d540d
+        arch: x64
   - version: 1.0.1
     date: 2026-12-16
     channel: stable

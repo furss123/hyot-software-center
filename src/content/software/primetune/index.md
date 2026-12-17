@@ -38,6 +38,13 @@ releases:
         size: 41675165
         sha256: 346284f9651bb3b2dc0c831d529c150378bf2a58a58443e74daec5b710e09cdf
         arch: x64
+      - type: portable
+        lang: ko
+        filename: PrimeTune_1.0.6_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.6/PrimeTune_1.0.6_x64_ko.zip
+        size: 41858671
+        sha256: b7a3799af8f6cee4e43540ea1b2ca710bfae3bd78cf59ecb3c746c71d0f63b2d
+        arch: x64
   - version: 1.0.5
     date: 2026-11-30
     channel: stable

@@ -47,6 +47,13 @@ releases:
         size: 3819513
         sha256: ef249957a8c0f2a9998d9eb48dadd0d525118164ba299607b1aa838d8396748b
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Jeonggak_1.1.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.1.2/Jeonggak_1.1.2_x64_ko.zip
+        size: 3824794
+        sha256: f1522fd34edc9ae85fc0ffcd200fa8b48e13ce04ec7570b14eb621f89ad6269f
+        arch: x64
   - version: 1.1.1
     date: 2026-12-02
     channel: stable

@@ -56,6 +56,13 @@ releases:
         size: 134341841
         sha256: 61cb643ebfc9880abc2bd0efd62a761d1977c075f9fc9746a198632219749c8f
         arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.8.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.8.2/Neomeo_1.8.2_x64_ko.zip
+        size: 134924923
+        sha256: 6dafce0ab3bdafa99584b9d166b40dc43eb651afccc47989e18214fbe3867fde
+        arch: x64
       - type: other
         label: Android용 ZIP 다운로드 (APK)
         label_en: Download Android ZIP (APK)

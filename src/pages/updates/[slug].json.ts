@@ -30,7 +30,7 @@ export const GET: APIRoute = ({ props }) => {
       beta: latestRelease(s, 'beta')?.version ?? null,
     },
     releases: sortedReleases(s).map((r) => {
-      const assets = r.downloads.map(asset)
+      const assets = r.downloads.filter((a) => !a.lang).map(asset) // 언어별 다운로드용 ZIP은 자동 업데이트 대상이 아니다
       return {
         version: r.version,
         channel: r.channel,
