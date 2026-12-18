@@ -4,7 +4,7 @@ name_ko: 채비
 tagline: 일정·할 일·D-Day·메모를 한 화면에 모은 바탕화면 달력
 tagline_en: A desktop calendar with events, to-dos, D-Days and notes in one window
 description_en: |-
-  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar.
+  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can repeat weekly, monthly or yearly, and you can change or delete a single occurrence or the whole series.
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.8.0
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.8.0
+    notes:
+      - 반복 일정을 넣을 수 있어요. 매주(같은 요일)·매월(같은 날)·매년(생일·기념일)을 고르고, 끝나는 날을 정하거나 계속 반복해요
+      - 반복 일정을 고치거나 지울 때 '이 일정만'과 '모두' 중에서 골라요. 지운 일정은 알림의 되돌리기로 다시 살려요
+      - 매월 31일처럼 그 날이 없는 달에는 그달 마지막 날에, 2월 29일은 평년에 2월 28일에 보여요
+    notes_en:
+      - Repeating events - weekly (same weekday), monthly (same date) or yearly (birthdays and anniversaries), with an optional end date
+      - When you edit or delete a repeating event, choose this event only or all events. Deleted events can be restored with Undo
+      - Monthly events on the 29th to 31st fall on the last day of shorter months, and February 29 falls on February 28 in common years
+    downloads:
+      - type: portable
+        filename: Chaebi_2.8.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.8.0/Chaebi_2.8.0_x64.zip
+        size: 3707038
+        sha256: 9b30307cc1f9cde695127920b09156bf4aedebb1ca5796cad550c988fa5cdcba
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.8.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.8.0/Chaebi_2.8.0_x64_ko.zip
+        size: 3707038
+        sha256: 27912aa672aa2fe71679c9e56d0df35a1e32194b70fffe97d2fc84d4d7dd2831
+        arch: x64
   - version: 2.7.1
     date: 2026-12-18
     channel: stable
@@ -611,6 +637,7 @@ releases:
 - 한국 공휴일과 대체공휴일을 자동으로 표시합니다.
 - 날짜를 두 번 클릭하거나 ＋ 버튼으로 일정을 추가합니다. 색은 6가지, 시간은 선택입니다.
 - 여러 날에 걸친 일정은 이어진 막대로 표시합니다.
+- 매주·매월·매년 반복하는 일정을 만들고 끝나는 날을 정할 수 있습니다. 고치거나 지울 때 그 날만 바꿀지 모두 바꿀지 고릅니다.
 
 ### 할 일과 D-Day
 
