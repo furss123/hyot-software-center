@@ -4,16 +4,22 @@
 import { chairMask, icons, offMask } from './seats-art'
 import { seatsCopy } from './seats-copy'
 import {
+  canChooseLabel,
   drawSeats,
+  labelModes,
   limits,
   numberedRoster,
+  numbersOnly,
   parseKey,
   rosterFromRows,
   rowsFromText,
   seatKey,
+  seatParts,
   seatsOf,
+  seatText,
   type Gender,
   type Layout,
+  type LabelMode,
   type PairRule,
   type RosterResult,
   type Student,
@@ -21,7 +27,7 @@ import {
 import { Show } from './seats-show'
 import { Sound } from './seats-sound'
 
-type StartView = 'choose' | 'text'
+type StartView = 'choose' | 'text' | 'count'
 type View = 'student' | 'teacher'
 type Reveal = 'all' | 'one'
 type Saved = { arrangement: [string, string][]; locked: string[]; date: string }
@@ -59,6 +65,8 @@ const rosterCount = $('[data-roster-count]')
 const rosterMeta = $('[data-roster-meta]')
 const rosterList = $<HTMLOListElement>('[data-roster-list]')
 const classInput = $<HTMLInputElement>('[data-class-name]')
+const labelPick = $('[data-label-pick]')
+const labelButtons = $$<HTMLButtonElement>('[data-label]')
 const groupButtons = $$<HTMLButtonElement>('[data-group]')
 const pairButtons = $$<HTMLButtonElement>('[data-pair]')
 const frontBox = $('[data-front-box]')
@@ -66,6 +74,7 @@ const separateA = $<HTMLSelectElement>('[data-separate-a]')
 const separateB = $<HTMLSelectElement>('[data-separate-b]')
 const separateAdd = $<HTMLButtonElement>('[data-separate-add]')
 const pairsList = $<HTMLUListElement>('[data-pairs]')
+const separateBox = $('[data-separate-box]')
 const avoidBox = $('[data-avoid-box]')
 const avoidInput = $<HTMLInputElement>('[data-avoid]')
 const previousDate = $('[data-previous-date]')
@@ -80,7 +89,6 @@ const printButton = $<HTMLButtonElement>('[data-print]')
 const stage = $('[data-stage]')
 const front = $('[data-front]')
 const room = $('[data-room]')
-const classTitle = $('[data-class-title]')
 const printTitle = $('[data-print-title]')
 const summary = $('[data-summary]')
 const selection = $('[data-selection]')
@@ -117,6 +125,8 @@ const state = {
   avoid: true,
   separate: [] as [string, string][],
   view: 'student' as View,
+  /** 자리에 보이는 방식: 번호 이름 / 이름 / 번호 */
+  label: 'both' as LabelMode,
   reveal: 'all' as Reveal,
   sound: true,
   title: '',
@@ -183,6 +193,7 @@ function load() {
   if (typeof settings.avoid === 'boolean') state.avoid = settings.avoid
   if (settings.view === 'student' || settings.view === 'teacher') state.view = settings.view
   if (settings.reveal === 'all' || settings.reveal === 'one') state.reveal = settings.reveal
+  if (labelModes.includes(settings.label as LabelMode)) state.label = settings.label as LabelMode
   if (typeof settings.sound === 'boolean') state.sound = settings.sound
   if (typeof settings.title === 'string') state.title = settings.title.slice(0, 40)
   if (typeof settings.hintSeen === 'boolean') state.hintSeen = settings.hintSeen
@@ -219,8 +230,11 @@ function load() {
 
 function save() {
   try {
-    const { layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen, count } = state
-    localStorage.setItem(settingsKey, JSON.stringify({ layout, pairRule, frontRows, avoid, view, reveal, sound, title, remember, hintSeen, count }))
+    const { layout, pairRule, frontRows, avoid, view, label, reveal, sound, title, remember, hintSeen, count } = state
+    localStorage.setItem(
+      settingsKey,
+      JSON.stringify({ layout, pairRule, frontRows, avoid, view, label, reveal, sound, title, remember, hintSeen, count }),
+    )
     if (!remember) {
       localStorage.removeItem(dataKey)
       return
@@ -240,7 +254,6 @@ function save() {
 /* ───────────── 상태 바꾸기 ───────────── */
 
 const byId = () => new Map(state.roster.map((s) => [s.id, s]))
-const numbersOnly = (s: Student) => s.no !== null && s.name === String(s.no)
 const nameOf = (s: Student) => (numbersOnly(s) ? copy.numberName(s.no!) : s.name)
 const listLabel = (s: Student) => (s.no !== null && !numbersOnly(s) ? `${s.no}. ${s.name}` : nameOf(s))
 
@@ -464,6 +477,7 @@ function renderSetup() {
   if (roster.some((s) => s.id === selectedB)) separateB.value = selectedB
   else if (roster.length > 1) separateB.selectedIndex = 1
   separateA.disabled = separateB.disabled = separateAdd.disabled = roster.length < 2
+  separateBox.hidden = roster.length < 2
   const students = byId()
   pairsList.replaceChildren(
     ...state.separate.map(([a, b]) => {
@@ -493,17 +507,22 @@ function renderSetup() {
 const lockIcon =
   '<svg class="seat-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 7V5.3a3.4 3.4 0 0 1 6.8 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="7" width="10" height="7.5" rx="1.8" fill="currentColor"/></svg>'
 
+/** 자리 안 글: 방식에 따라 ‘번호 이름’ / 이름 / 번호 */
 function seatContent(seat: HTMLButtonElement, student: Student | undefined) {
   seat.replaceChildren()
   if (!student) return
-  if (student.no !== null && !numbersOnly(student)) {
-    const no = span(String(student.no))
-    no.className = 'seat-no'
-    seat.append(no)
+  const { no, name, big } = seatParts(student, state.label)
+  const label = document.createElement('span')
+  label.className = 'seat-label'
+  if (no) {
+    const number = span(no)
+    number.className = 'seat-no'
+    label.append(number)
   }
-  const name = span(numbersOnly(student) ? String(student.no) : student.name)
-  name.className = numbersOnly(student) ? 'seat-name big' : 'seat-name'
-  seat.append(name)
+  const text = span(name)
+  text.className = big ? 'seat-name big' : 'seat-name'
+  label.append(text)
+  seat.append(label)
 }
 
 function renderStage() {
@@ -514,12 +533,16 @@ function renderStage() {
   const students = byId()
   const covered = show && !show.ended ? show.covered : null
   stage.dataset.view = state.view
+  stage.dataset.label = state.label
+  // 칸이 많아 자리가 좁으면 번호를 이름 위에 놓는다.
+  stage.toggleAttribute('data-dense', cols >= 9)
   stage.toggleAttribute('data-marking', state.marking)
   setPressed(viewButtons, 'data-view', state.view)
+  setPressed(labelButtons, 'data-label', state.label)
+  labelPick.hidden = !canChooseLabel(state.roster)
   front.textContent = state.view === 'teacher' ? copy.desk : copy.board
   room.style.setProperty('--cols', String(cols))
   stage.style.setProperty('--cols', String(cols))
-  classTitle.textContent = state.title
 
   const rowsElements: HTMLElement[] = []
   for (let row = 0; row < rows; row++) {
@@ -575,6 +598,8 @@ function renderFoot() {
   // 한 명씩 공개 중에는 설정을 잠근다.
   setup.inert = showing
   viewSwitch.inert = showing
+  labelPick.inert = showing
+  classInput.disabled = showing
   imageButton.disabled = printButton.disabled = showing
   showBar.hidden = !showing
   revealSwitch.hidden = showing
@@ -600,7 +625,7 @@ function renderFoot() {
   // 처음 뽑은 뒤 한 번: 자리를 누르면 바꿀 수 있다는 안내
   const showHint = !state.hintSeen && state.assignment.size > 0 && !key && !animation && !state.marking
   hint.hidden = !showHint
-  summary.hidden = !!key || showHint || state.marking
+  summary.hidden = !!key || showHint || state.marking || !state.roster.length
   selection.hidden = !key
   if (key) {
     const student = students.get(state.assignment.get(key) ?? '')
@@ -661,7 +686,7 @@ function reveal(skip: Set<string>): Promise<void> {
   if (!seats.length) return Promise.resolve()
   // 움직임 줄이기를 켠 기기에서도 이름만 제자리에서 바뀐다. 대신 더 느리게 바꾼다.
   const interval = matchMedia('(prefers-reduced-motion: reduce)').matches ? 140 : 70
-  const names = state.roster.map((s) => (numbersOnly(s) ? String(s.no) : s.name))
+  const names = state.roster.map((s) => seatText(s, state.label))
   const start = performance.now()
   const step = Math.min(60, 1500 / seats.length)
   const items = seats.map((seat, index) => {
@@ -744,7 +769,7 @@ function startShow() {
   const students = byId()
   const nameAt = (key: string) => {
     const student = students.get(state.assignment.get(key) ?? '')
-    return student ? (numbersOnly(student) ? String(student.no) : student.name) : ''
+    return student ? seatText(student, state.label) : ''
   }
   show = new Show({
     stage,
@@ -976,25 +1001,33 @@ async function saveImage() {
         }
         const student = students.get(state.assignment.get(key) ?? '')
         if (!student) continue
-        const big = numbersOnly(student)
-        const label = big ? String(student.no) : student.name
+        const { no, name, big } = seatParts(student, state.label)
         let size = big ? 32 : 26
-        ctx.font = `750 ${size}px ${family}`
-        while (size > 12 && ctx.measureText(label).width > seatW - 22) {
-          size -= 1
-          ctx.font = `750 ${size}px ${family}`
+        const noFont = (n: number) => `650 ${Math.round(n * 0.64)}px ${family}`
+        const gap = 9
+        // 번호와 이름을 한 줄에 놓고, 칸을 넘으면 글자를 줄인다.
+        const widthOf = (n: number) => {
+          ctx.font = `750 ${n}px ${family}`
+          const nameW = ctx.measureText(name).width
+          if (!no) return nameW
+          ctx.font = noFont(n)
+          return ctx.measureText(no).width + gap + nameW
+        }
+        while (size > 12 && widthOf(size) > seatW - 22) size -= 1
+        const total = widthOf(size)
+        ctx.textBaseline = 'alphabetic'
+        const baseline = dy + seatH / 2 + size * 0.34
+        let left = sx + (seatW - total) / 2
+        ctx.textAlign = 'left'
+        if (no) {
+          ctx.fillStyle = color.soft
+          ctx.font = noFont(size)
+          ctx.fillText(no, left, baseline)
+          left += ctx.measureText(no).width + gap
         }
         ctx.fillStyle = color.ink
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'middle'
-        ctx.fillText(label, sx + seatW / 2, dy + seatH / 2 + 4)
-        if (!big && student.no !== null) {
-          ctx.fillStyle = color.soft
-          ctx.font = `650 13px ${family}`
-          ctx.textAlign = 'left'
-          ctx.textBaseline = 'top'
-          ctx.fillText(String(student.no), sx + 10, dy + 9)
-        }
+        ctx.font = `750 ${size}px ${family}`
+        ctx.fillText(name, left, baseline)
       }
       ctx.restore()
       ctx.strokeStyle = color.line
@@ -1047,7 +1080,7 @@ function openStart(view: StartView = 'choose') {
   report(rosterReport, '')
   update()
   if (view === 'text') textInput.focus()
-  else countInput.select()
+  else if (view === 'count') countInput.select()
   if (matchMedia('(max-width: 960px)').matches) stage.scrollIntoView({ block: 'center', behavior: 'smooth' })
 }
 
@@ -1137,6 +1170,16 @@ classInput.addEventListener('input', () => {
   state.title = classInput.value.trim().slice(0, 40)
   update()
 })
+classInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === 'Escape') classInput.blur()
+})
+
+for (const button of labelButtons) {
+  button.addEventListener('click', () => {
+    state.label = button.dataset.label as LabelMode
+    update()
+  })
+}
 
 for (const button of $$<HTMLButtonElement>('[data-step-btn]')) {
   button.addEventListener('click', () => {

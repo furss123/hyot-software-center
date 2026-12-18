@@ -192,6 +192,35 @@ export function withIds(list: Omit<Student, 'id'>[]): Student[] {
   })
 }
 
+/* ───────────── 자리에 보이는 글 ───────────── */
+
+/** 자리에 보이는 방식: 번호와 이름 / 이름만 / 번호만 */
+export type LabelMode = 'both' | 'name' | 'number'
+export const labelModes: readonly LabelMode[] = ['both', 'name', 'number']
+
+/** 번호만으로 만든 명단(이름 칸이 번호와 같은 학생)인지 */
+export const numbersOnly = (s: Student) => s.no !== null && s.name === String(s.no)
+
+/** 명단에 번호와 이름이 함께 있는 학생이 있으면 표시 방식을 고를 수 있다. */
+export const canChooseLabel = (students: Student[]) => students.some((s) => s.no !== null && !numbersOnly(s))
+
+/**
+ * 자리에 쓸 글. 번호가 없는 학생은 어느 방식에서도 이름이 나오고,
+ * 번호만 만든 명단은 번호가 크게 나온다(big).
+ */
+export function seatParts(s: Student, mode: LabelMode): { no: string; name: string; big: boolean } {
+  if (numbersOnly(s)) return { no: '', name: String(s.no), big: true }
+  if (s.no === null || mode === 'name') return { no: '', name: s.name, big: false }
+  if (mode === 'number') return { no: '', name: String(s.no), big: true }
+  return { no: String(s.no), name: s.name, big: false }
+}
+
+/** 이미지·공개 연출처럼 한 줄 글자만 쓰는 곳의 표시 */
+export function seatText(s: Student, mode: LabelMode): string {
+  const { no, name } = seatParts(s, mode)
+  return no ? `${no} ${name}` : name
+}
+
 /** 번호만으로 명단 만들기 */
 export const numberedRoster = (count: number): Student[] =>
   withIds(Array.from({ length: count }, (_, i) => ({ no: i + 1, name: String(i + 1), gender: '' as Gender, front: false })))

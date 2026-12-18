@@ -4,7 +4,7 @@ name_ko: 자리 뽑기
 tagline: 명렬표로 교실 자리를 뽑고 한 명씩 공개하는 도구
 tagline_en: Seat a class from its list and reveal the seats one by one
 description_en: |-
-  Seat Picker (자리 뽑기) draws a classroom seating chart from an Excel or CSV class list, pasted names or just a number of students. Rules cover boy–girl partners, front-row students, students kept apart and last time's partners.
+  Seat Picker (자리 뽑기) draws a classroom seating chart from an Excel or CSV class list, pasted names or just a number of students. Download the simple class list template, fill in numbers and names, upload it, and each seat shows "No. Name" (or the name or number alone, your choice). Rules cover boy–girl partners, front-row students, students kept apart and last time's partners.
 
   Reveal the chart all at once, or one seat at a time: a spotlight sweeps the room and stops on a seat, the names spin and slow down, and partners are announced on their own, with sound and confetti for the classroom display.
 
@@ -20,6 +20,36 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.2.0
+    date: 2026-12-18
+    channel: stable
+    tag: seats-v1.2.0
+    notes:
+      - "자리에 '번호 이름'으로 표시: 위 막대의 [자리 표시]에서 번호 이름·이름·번호 가운데 고르면 배치도, 한 명씩 공개, 저장한 이미지, 인쇄에 모두 같게 나옴"
+      - 새 명렬표 양식(번호·이름·성별·앞자리)을 받아 적어 올리면 바로 읽음. 성별·앞자리는 칸에서 골라 넣을 수 있음
+      - "처음 화면을 '양식 받기 → 파일 올리기' 두 단계로 정리. 이름 붙여넣기와 번호로 시작은 '다른 방법'으로 이동"
+      - 학급 이름을 위 막대에서 바로 쓰고, 이미지·인쇄 단추에 글자를 붙임
+      - 명단이 없을 때 쓸모없는 항목(따로 앉힐 학생, 학생·자리 수)을 숨김
+    notes_en:
+      - "Seats can show 'No. Name': pick Seat label above the chart (No. + name, Name or No.); it applies to the chart, the one-by-one reveal, saved images and prints"
+      - A new class list template (No, Name, Gender, Front row) is read as soon as you upload it. Gender and front row are drop-downs
+      - "The start screen is now two steps, get the template then upload it. Pasting names and starting with numbers moved under 'Other ways'"
+      - Type the class name right in the top bar; Image and Print buttons now have labels
+      - Items that do nothing without a class list (keep apart, student and seat counts) are hidden until you add one
+    downloads:
+      - type: portable
+        filename: SeatPicker_1.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.2.0/SeatPicker_1.2.0_x64.zip
+        size: 4074421
+        sha256: 5fac432044054d128ce913f232b2be0af9bddf2c573d2524828a1f0ff8551abc
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: SeatPicker_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.2.0/SeatPicker_1.2.0_x64_ko.zip
+        size: 4074427
+        sha256: 43d78ba7b1435b52a433da4d0bb2592a65e4feeecdc99475d0231b6d74f97082
+        arch: x64
   - version: 1.1.0
     date: 2026-12-11
     channel: stable
@@ -129,7 +159,7 @@ releases:
         arch: x64
 ---
 
-조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 학생 수만 정해 번호로 바로 뽑을 수 있고, 이름을 붙여넣거나 엑셀 명렬표를 넣어도 됩니다. 교실 모양과 조건은 왼쪽 단계를 따라 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
+조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 명렬표 양식을 받아 번호와 이름을 적어 올리면 됩니다. 이름을 붙여넣거나 학생 수만 정해 번호로 바로 뽑아도 됩니다. 자리에는 ‘번호 이름’, 이름, 번호 가운데 보이는 방식을 고를 수 있습니다. 교실 모양과 조건은 왼쪽 단계를 따라 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
 
 ### 한 명씩 공개
 
@@ -145,6 +175,7 @@ releases:
 
 - xlsx, xls, csv 명렬표. 제목 줄, 좌우 두 벌 양식, 학번, 전출 표시를 알아서 읽습니다.
 - 이름을 붙여 넣거나 학생 수만 넣어도 됩니다.
+- 앱 안의 [엑셀 양식 받기]로 번호·이름·성별·앞자리 양식을 받을 수 있습니다.
 
 ### 설치와 실행
 

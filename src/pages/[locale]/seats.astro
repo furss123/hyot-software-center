@@ -4,6 +4,7 @@ import ToolHeading from '../../components/ToolHeading.astro'
 import { localeStaticPaths, path, t, type Locale } from '../../lib/i18n'
 import { icons, rosterArt } from '../../lib/seats-art'
 import { seatsCopy } from '../../lib/seats-copy'
+import { labelModes } from '../../lib/seats-core'
 import { webApplication } from '../../lib/seo'
 
 export const getStaticPaths = localeStaticPaths
@@ -13,7 +14,6 @@ const copy = seatsCopy[locale]
 const title = t(locale, 'nav.seats')
 const description = t(locale, 'seats.description')
 const jsonLd = webApplication({ name: title, description, path: Astro.url.pathname, category: 'classroom' })
-const modes = ['file', 'text', 'count'] as const
 const pairRules = ['any', 'mixed', 'same'] as const
 const views = ['student', 'teacher'] as const
 const reveals = ['all', 'one'] as const
@@ -49,6 +49,7 @@ const reveals = ['all', 'one'] as const
                 </details>
               </div>
               <button class="btn btn-sm wide" type="button" data-open-start><span data-start-label>{copy.addRoster}</span></button>
+              <a class="link side-link" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.sideTemplate}</a>
             </div>
           </section>
 
@@ -86,7 +87,6 @@ const reveals = ['all', 'one'] as const
               <button class="btn btn-sm wide mark-btn" type="button" aria-pressed="false" data-mark>
                 <Fragment set:html={icons.noSeat} /><span data-mark-label>{copy.mark}</span><span class="mark-count num" data-mark-count hidden></span>
               </button>
-              <input class="field" maxlength="40" placeholder={copy.className} aria-label={copy.classAria} autocomplete="off" data-class-name />
             </div>
           </section>
 
@@ -113,7 +113,7 @@ const reveals = ['all', 'one'] as const
                   <button type="button" aria-label={copy.more(copy.frontRows)} data-step-btn="front" data-delta="1">+</button>
                 </div>
               </div>
-              <div class="rule">
+              <div class="rule" data-separate-box hidden>
                 <span class="label" id="separate-label">{copy.separate}</span>
                 <div class="separate-form" role="group" aria-labelledby="separate-label">
                   <select class="field" aria-label={copy.separateA} data-separate-a disabled></select>
@@ -149,14 +149,24 @@ const reveals = ['all', 'one'] as const
                 <button type="button" data-view={view} aria-pressed={view === 'student' ? 'true' : 'false'} title={copy.viewTitles[view]}>{copy.views[view]}</button>
               ))}
             </div>
-            <p class="class-title" data-class-title></p>
-            <div class="chart-actions">
-              <button class="icon-btn" type="button" data-sound></button>
-              <button class="icon-btn" type="button" data-fullscreen title={copy.fullscreen} aria-label={copy.fullscreen} hidden>
-                <Fragment set:html={icons.fullscreen} />
-              </button>
-              <button class="icon-btn" type="button" data-image title={copy.image} aria-label={copy.image}><Fragment set:html={icons.image} /></button>
-              <button class="icon-btn" type="button" data-print title={copy.print} aria-label={copy.print}><Fragment set:html={icons.print} /></button>
+            <input class="class-title" maxlength="40" placeholder={copy.className} aria-label={copy.classAria} autocomplete="off" spellcheck="false" data-class-name />
+            <div class="bar-right">
+              <div class="label-pick" data-label-pick hidden>
+                <span class="bar-label" id="label-title">{copy.labelTitle}</span>
+                <div class="segmented label-switch" role="group" aria-labelledby="label-title" data-label-switch>
+                  {labelModes.map((mode) => (
+                    <button type="button" data-label={mode} aria-pressed={mode === 'both' ? 'true' : 'false'} title={copy.labelTitles[mode]}>{copy.labels[mode]}</button>
+                  ))}
+                </div>
+              </div>
+              <div class="chart-actions">
+                <button class="icon-btn" type="button" data-sound></button>
+                <button class="icon-btn" type="button" data-fullscreen title={copy.fullscreen} aria-label={copy.fullscreen} hidden>
+                  <Fragment set:html={icons.fullscreen} />
+                </button>
+                <button class="tool-btn" type="button" data-image title={copy.image} aria-label={copy.image}><Fragment set:html={icons.image} /><span class="tool-text">{copy.imageShort}</span></button>
+                <button class="tool-btn" type="button" data-print title={copy.print} aria-label={copy.print}><Fragment set:html={icons.print} /><span class="tool-text">{copy.printShort}</span></button>
+              </div>
             </div>
           </div>
 
@@ -167,29 +177,33 @@ const reveals = ['all', 'one'] as const
 
             <div class="start" data-start hidden>
               <div class="start-card" data-dropzone>
-                <!-- 기본: 번호로 뽑기 → 이름 붙여넣기 → 엑셀 명렬표 -->
                 <div class="start-view" data-start-view="choose">
                   <Fragment set:html={rosterArt} />
-                  <h2 class="start-title">{copy.start.count}</h2>
-                  <p class="start-sub">{copy.start.countHelp}</p>
-                  <div class="big-stepper" role="group" aria-label={copy.start.countAria}>
-                    <button type="button" aria-label="−" data-count-step="-1">−</button>
-                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.countAria} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
-                    <button type="button" aria-label="+" data-count-step="1">+</button>
-                  </div>
-                  <button class="btn btn-primary start-main" type="button" data-count-load><Fragment set:html={icons.hash} />{copy.start.countStart}</button>
-                  <p class="start-or">{copy.start.or}</p>
+                  <h2 class="start-title">{copy.start.title}</h2>
+                  <p class="start-sub">{copy.start.sub}</p>
+                  <ol class="flow">
+                    <li class="flow-step">
+                      <span class="flow-no" aria-hidden="true">1</span>
+                      <div class="flow-text"><b>{copy.start.step1}</b><small>{copy.start.step1Sub}</small></div>
+                      <a class="btn btn-sm" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.start.step1Button}</a>
+                    </li>
+                    <li class="flow-step">
+                      <span class="flow-no" aria-hidden="true">2</span>
+                      <div class="flow-text"><b>{copy.start.step2}</b><small>{copy.start.step2Sub}</small></div>
+                      <button class="btn btn-sm btn-primary" type="button" data-choose><Fragment set:html={icons.open} />{copy.start.step2Button}</button>
+                    </li>
+                  </ol>
+                  <p class="start-or">{copy.start.other}</p>
                   <div class="start-choices">
                     <button class="choice" type="button" data-start-go="text">
                       <span class="choice-icon"><Fragment set:html={icons.paste} /></span>
                       <span><b>{copy.start.paste}</b><small>{copy.start.pasteSub}</small></span>
                     </button>
-                    <button class="choice" type="button" data-choose>
-                      <span class="choice-icon"><Fragment set:html={icons.open} /></span>
-                      <span><b>{copy.start.excel}</b><small>{copy.start.excelSub}</small></span>
+                    <button class="choice" type="button" data-start-go="count">
+                      <span class="choice-icon"><Fragment set:html={icons.hash} /></span>
+                      <span><b>{copy.start.countStart}</b><small>{copy.start.countSub}</small></span>
                     </button>
                   </div>
-                  <a class="link" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.start.template}</a>
                 </div>
 
                 <div class="start-view" data-start-view="text" hidden>
@@ -200,6 +214,20 @@ const reveals = ['all', 'one'] as const
                   <div class="start-actions">
                     <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
                     <button class="btn btn-primary" type="button" data-text-load>{copy.start.make}</button>
+                  </div>
+                </div>
+
+                <div class="start-view" data-start-view="count" hidden>
+                  <h2 class="start-title">{copy.start.count}</h2>
+                  <p class="start-sub">{copy.start.countHelp}</p>
+                  <div class="big-stepper" role="group" aria-label={copy.start.countAria}>
+                    <button type="button" aria-label="−" data-count-step="-1">−</button>
+                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.countAria} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
+                    <button type="button" aria-label="+" data-count-step="1">+</button>
+                  </div>
+                  <div class="start-actions">
+                    <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
+                    <button class="btn btn-primary" type="button" data-count-load>{copy.start.countStart}</button>
                   </div>
                 </div>
 
@@ -668,6 +696,60 @@ const reveals = ['all', 'one'] as const
   .start-main :global(.ico) {
     width: 1.2rem;
     height: 1.2rem;
+  }
+
+  /* 시작 화면의 두 단계: 양식 받기 → 올리기 */
+  .flow {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--paper);
+  }
+  .flow-no {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--on-action);
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .flow-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .flow-text b {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 760;
+  }
+  .flow-text small {
+    display: block;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+  }
+  .flow-step .btn {
+    flex: none;
+    color: inherit;
+    text-decoration: none;
+  }
+  .side-link {
+    justify-self: start;
+    margin-left: -0.5rem;
   }
 
   .start-or {
@@ -1160,20 +1242,92 @@ const reveals = ['all', 'one'] as const
     width: 9rem;
     flex: none;
   }
+  /* 학급 이름: 막대 가운데에서 바로 쓴다. 평소에는 글자처럼 보이고, 누르면 입력 칸이 된다. */
   .class-title {
-    flex: 1;
+    flex: 1 1 8rem;
     min-width: 0;
-    overflow: hidden;
+    min-height: 2.3rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
     font-size: 1.05rem;
     font-weight: 780;
     letter-spacing: -0.035em;
     text-align: center;
     text-overflow: ellipsis;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .class-title:hover:not(:disabled) {
+    border-color: var(--line);
+  }
+  .class-title:focus-visible {
+    outline: none;
+    border-color: var(--focus);
+    background: var(--paper);
+  }
+  .class-title::placeholder {
+    color: var(--ink-faint);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .class-title:disabled {
+    opacity: 1;
+  }
+  .bar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    flex: none;
+  }
+  .label-pick {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .bar-label {
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+    font-weight: 700;
     white-space: nowrap;
+  }
+  .label-switch {
+    flex: none;
+  }
+  .label-switch button {
+    flex: none;
+    padding-inline: 0.75rem;
   }
   .chart-actions {
     display: flex;
+    align-items: center;
     gap: 0.1rem;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: var(--t-sm);
+    font-weight: 680;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .tool-btn:hover:not(:disabled) {
+    background: var(--surface-toned);
+    color: var(--ink);
+  }
+  .tool-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
   .stage {
     --seat-font: clamp(0.74rem, calc(100cqi / var(--cols, 6) * 0.155), 1.45rem);
@@ -1327,14 +1481,33 @@ const reveals = ['all', 'one'] as const
     font-size: 1.25em;
     font-variant-numeric: tabular-nums;
   }
+  /* ‘번호 이름’: 번호는 이름 앞에 작고 옅게 */
+  .room :global(.seat-label) {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.4em;
+    max-width: 100%;
+    min-width: 0;
+  }
   .room :global(.seat-no) {
-    position: absolute;
-    top: 0.32em;
-    left: 0.5em;
+    flex: none;
     color: var(--ink-faint);
-    font-size: 0.58em;
-    font-weight: 650;
+    font-size: 0.62em;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
+  }
+  .stage[data-label='both'] .room :global(.seat-name) {
+    font-size: 0.92em;
+  }
+  .stage[data-label='both'] .room :global(.seat-name.big) {
+    font-size: 1.25em;
+  }
+  .stage[data-dense][data-label='both'] .room :global(.seat-label) {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.05;
   }
   .room :global(.seat-lock) {
     position: absolute;
@@ -1643,9 +1816,33 @@ const reveals = ['all', 'one'] as const
       position: static;
     }
   }
+  @media (max-width: 1180px) {
+    .tool-text {
+      display: none;
+    }
+    .tool-btn {
+      width: 2.5rem;
+      justify-content: center;
+      padding: 0;
+    }
+  }
   @media (max-width: 560px) {
     .view {
       flex: 1;
+    }
+    .class-title {
+      order: 3;
+      flex-basis: 100%;
+    }
+    .bar-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .flow-step {
+      flex-wrap: wrap;
+    }
+    .flow-text {
+      flex-basis: 60%;
     }
     .start {
       padding: 0.75rem;
