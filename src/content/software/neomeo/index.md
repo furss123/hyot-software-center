@@ -18,7 +18,7 @@ description_en: |-
 
   Windows blocks input from normal programs to windows running as administrator, such as Task Manager or installers. Turn on admin window control on the remote PC (needs administrator rights once) and those windows can be controlled too, including UAC prompts; otherwise the remote window tells you why input stopped.
 
-  The remote PC does not need a monitor. If its monitor is off or unplugged, turn on remote control without a monitor there (needs administrator rights once) and Neomeo adds a virtual monitor only while you are connected, sized to your screen, and removes it when you disconnect or a real monitor comes back.
+  The remote PC does not need a monitor. If its monitor is off or unplugged, remote control without a monitor (on by default; asks for administrator rights once the first time the window opens) makes Neomeo add a virtual monitor only while you are connected, sized to your screen, and removes it when you disconnect or a real monitor comes back.
 
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself cannot be viewed. The app interface is in Korean.
 category: system
@@ -31,6 +31,45 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.9.2
+    date: 2026-12-18
+    channel: stable
+    tag: neomeo-v1.9.2
+    notes:
+      - 모니터 없이 원격 조종이 기본으로 켜짐. 예전부터 쓰던 PC도 업데이트한 뒤 너머 창을 처음 열 때 관리자 확인을 한 번 묻고 켬. 관리자 권한 창 조종·잠금 화면 풀기는 지금 상태 그대로 둠
+      - 업데이트 직후 저절로 다시 뜬 창이나 원격 연결 중에는 묻지 않음(아무도 누를 사람이 없는 확인 창이 원격 조종을 막지 않게). 거절하면 다시 묻지 않고, 나중에 설정에서 켤 수 있음
+    notes_en:
+      - Remote control without a monitor is now on by default. PCs that already had Neomeo ask for administrator rights once, the first time you open the window after updating. Admin window control and lock screen unlock stay as they are
+      - It does not ask in the window that reopens right after an update or during a remote session, so an unanswered prompt cannot block remote control. If you decline it does not ask again, and you can turn it on later in settings
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.9.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.2/Neomeo_1.9.2_x64-setup.exe
+        size: 94962209
+        sha256: 21e686d3620a149f70d77f98d34b1823c953029feca79ce6d1769a982715501f
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.9.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.2/Neomeo_1.9.2_x64.zip
+        size: 134633007
+        sha256: c6f4b6235429331f14655a96695ab51a343e525c1f1e5df37bc4abcc15e266fb
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.9.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.2/Neomeo_1.9.2_x64_ko.zip
+        size: 134633007
+        sha256: cf7f2c16fb6f4fb6984ba22899523e8ced5b786aaf8d09fe378f2ed5e9cc6b62
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.9.1
     date: 2026-12-18
     channel: stable
@@ -494,7 +533,7 @@ releases:
 
 모니터를 끄거나 빼 둔 PC도 원격으로 볼 수 있습니다.
 
-- 조종받을 PC에서 **설정 → 이 PC 공유 → 모니터 없이 원격 조종**을 켭니다. 켤 때 관리자 권한을 한 번 묻습니다.
+- 기본으로 켜집니다. 새로 설치했거나 예전부터 쓰던 PC 모두, 너머 창을 처음 열 때 관리자 확인을 한 번 묻습니다. 거절했다면 **설정 → 이 PC 공유 → 모니터 없이 원격 조종**에서 켭니다.
 - 켜진 모니터가 하나도 없을 때만, 연결하는 동안 가상 모니터를 만듭니다. 해상도는 보는 PC 화면 비율에 맞추고(받는 해상도 설정을 넘지 않음), 원격 창 **화면** 메뉴에서 바꿀 수 있습니다.
 - 연결을 끊고 1분이 지나거나 실제 모니터가 다시 켜지면 가상 모니터를 바로 없앱니다. 실제 모니터가 켜져 있으면 만들지 않습니다.
 - 가상 모니터는 너머가 직접 만든 드라이버를 씁니다. 켤 때 그 PC에서만 쓰는 서명을 새로 만들어 드라이버를 등록하고, 서명용 키는 바로 지웁니다. 끄거나 너머를 지우면 드라이버와 서명도 함께 지웁니다.
