@@ -19,6 +19,30 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.7.1
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.7.1
+    notes:
+      - 설정에서 카드를 모두 꺼 둔 상태에서도 '달력 왼쪽·오른쪽'을 미리 골라 둘 수 있어요
+      - 설정 카드 항목의 불필요한 안내 문구를 지웠어요
+    notes_en:
+      - You can now pick Calendar left or right in Settings even while every panel is turned off
+      - Removed unnecessary hint text from the panels settings
+    downloads:
+      - type: portable
+        filename: Chaebi_2.7.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.7.1/Chaebi_2.7.1_x64.zip
+        size: 3704658
+        sha256: 1be30a890ea52a4dacd66c07acd66a01c0d8450baa526e747bea51dfc1d3232e
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.7.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.7.1/Chaebi_2.7.1_x64_ko.zip
+        size: 3704658
+        sha256: 14bba0757eb0af70c16ba1ae2f6cce79ba8b9a07462f5d58f61b896221f8b7f4
+        arch: x64
   - version: 2.7.0
     date: 2026-12-18
     channel: stable
