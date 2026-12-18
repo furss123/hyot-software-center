@@ -21,6 +21,38 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.1.5
+    date: 2026-12-18
+    channel: stable
+    tag: chaja-v1.1.5
+    notes:
+      - 폴더를 다른 폴더로 옮겨도 안에 있던 파일이 검색에서 사라지지 않음
+      - USB 같은 이동식 드라이브를 꽂으면 자동으로 색인하고, 안전하게 제거할 때 막지 않음. 설정에서 연결 안 된 드라이브도 그대로 유지
+      - 이름순·경로순 정렬이 더 빠르고, 새로 검색하면 바로 멈춤
+      - 다시 색인이 겹치거나 감시 기록이 넘쳐도 해당 드라이브만 다시 색인
+      - 받아 둔 업데이트 파일을 적용하기 직전에 다시 확인
+      - "`프로젝트\\*.hwp`처럼 경로와 와일드카드를 함께 쓴 검색이 안 되던 문제, 단축키에 Win 키를 쓸 수 없던 문제, 결과 목록에 빈 줄이 남던 문제를 고침"
+    notes_en:
+      - Files inside a folder you move to another folder no longer disappear from search
+      - Removable drives such as USB sticks are indexed when connected and no longer block safe removal. Drives that are not connected stay in Settings
+      - Sorting by name or path is faster and stops right away when you search again
+      - Overlapping re-indexes or a full watch buffer now re-index only the affected drive
+      - Downloaded updates are verified again right before they are applied
+      - Fixed path + wildcard searches such as folder\*.hwp, the Win key in the hotkey, and blank rows left in the results
+    downloads:
+      - type: portable
+        filename: Chaja-1.1.5-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.5/Chaja-1.1.5-win-x64.zip
+        size: 276377
+        sha256: a7285431fa255aa4375fc07130b21e7b9f41e56e12c6407b1093aeb4eb78c6db
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.1.5_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.1.5/Chaja_1.1.5_x64_ko.zip
+        size: 276379
+        sha256: 9987a3aa534e33c187b968bc74c6094a78484397ffe1e23c0faeb4a09c9696a8
+        arch: x64
   - version: 1.1.4
     date: 2026-12-08
     channel: stable
