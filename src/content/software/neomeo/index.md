@@ -18,6 +18,8 @@ description_en: |-
 
   Windows blocks input from normal programs to windows running as administrator, such as Task Manager or installers. Turn on admin window control on the remote PC (needs administrator rights once) and those windows can be controlled too, including UAC prompts; otherwise the remote window tells you why input stopped.
 
+  The remote PC does not need a monitor. If its monitor is off or unplugged, turn on remote control without a monitor there (needs administrator rights once) and Neomeo adds a virtual monitor only while you are connected, sized to your screen, and removes it when you disconnect or a real monitor comes back.
+
   A public signaling server only introduces the two PCs; the screen and input go directly between them, encrypted. There is no relay server, so some networks cannot connect. A locked remote PC can be unlocked with its Windows password or PIN once you turn on lock screen unlock there (needs administrator rights once); the lock screen itself cannot be viewed. The app interface is in Korean.
 category: system
 platforms: [windows, android]
@@ -29,6 +31,51 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.9.0
+    date: 2026-12-18
+    channel: stable
+    tag: neomeo-v1.9.0
+    notes:
+      - 모니터 없이 원격 조종. 상대 PC의 모니터가 꺼져 있거나 빠져 있어도 연결하는 동안만 가상 모니터를 만들어 화면을 보여 줌. 해상도는 보는 PC 화면 비율에 맞추고, 연결을 끊거나 실제 모니터가 다시 켜지면 바로 없앰
+      - 설정 → 이 PC 공유 → '모니터 없이 원격 조종'에서 켬(관리자 확인 한 번). '모두 켜기'와 새로 설치한 뒤 처음 묻는 관리자 확인에도 들어감
+      - 가상 모니터는 너머가 직접 만든 드라이버로, 그 PC에서만 쓰는 서명으로 등록하고 너머를 지우면 함께 지움
+      - 새 화면 엔진. 상대 PC 화면을 직접 캡처·압축해서 보내서 화면이 크게 바뀔 때 더 빨리 보임. 안 되는 PC는 예전 방식으로 자동으로 돌아감
+      - 연결 중에 모니터를 꽂거나 빼면 원격 창 '화면' 메뉴의 모니터 목록이 바로 바뀜
+    notes_en:
+      - Remote control without a monitor. If the remote PC's monitor is off or unplugged, Neomeo adds a virtual monitor only while you are connected, sized to your screen, and removes it when you disconnect or a real monitor comes back
+      - Turn it on in Settings → Share this PC → Remote control without a monitor (administrator rights once). Turn all on and the first-run prompt include it
+      - The virtual monitor uses Neomeo's own driver, signed for that PC only, and is removed when you uninstall Neomeo
+      - New screen engine that captures and encodes the remote screen directly, so big screen changes show up faster. PCs where it cannot run fall back to the previous method
+      - The monitor list in the remote window's screen menu updates right away when a monitor is plugged in or removed
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.9.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.0/Neomeo_1.9.0_x64-setup.exe
+        size: 94960824
+        sha256: 75af4be31807be816eb0a2aba7a563060eb160019480da0895edf3e2de570716
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.9.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.0/Neomeo_1.9.0_x64.zip
+        size: 134631117
+        sha256: ab6fdefcc483ba0c6e6cc9830f2d4c35b728bdb2e50b767f86f36dafddc387f8
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.9.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.0/Neomeo_1.9.0_x64_ko.zip
+        size: 134631117
+        sha256: c176fee07b1e5735c8e1dd4fc76b1bad0733273ed349acff4f24e40dd618f90d
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.8.3
     date: 2026-12-17
     channel: stable
@@ -388,8 +435,8 @@ releases:
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 관리자 권한 창 조종, 잠금 화면 풀기
-- 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 두 가지(관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
+- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 모니터 없이 원격 조종, 관리자 권한 창 조종, 잠금 화면 풀기
+- 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 세 가지(모니터 없이 원격 조종·관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
 
 ### 휴대폰·태블릿으로 조종
@@ -403,6 +450,15 @@ releases:
 - 오른쪽 위 버튼으로 메뉴를 엽니다. 키보드(한글도 입력됨), 소리, 모니터, 화질, 자주 쓰는 단축키, 파일 보내기·받기, 연결 끊기가 있습니다.
 - Android 앱에서 받은 파일은 **다운로드 → 너머** 폴더에 저장됩니다. 한 번에 최대 1GB, 파일 1,000개까지 받을 수 있습니다.
 - 휴대폰과 PC가 직접 연결되므로, 회사·학교처럼 막힌 네트워크나 일부 모바일 데이터에서는 연결되지 않을 수 있습니다.
+
+### 모니터 없이 원격 조종
+
+모니터를 끄거나 빼 둔 PC도 원격으로 볼 수 있습니다.
+
+- 조종받을 PC에서 **설정 → 이 PC 공유 → 모니터 없이 원격 조종**을 켭니다. 켤 때 관리자 권한을 한 번 묻습니다.
+- 켜진 모니터가 하나도 없을 때만, 연결하는 동안 가상 모니터를 만듭니다. 해상도는 보는 PC 화면 비율에 맞추고(받는 해상도 설정을 넘지 않음), 원격 창 **화면** 메뉴에서 바꿀 수 있습니다.
+- 연결을 끊고 1분이 지나거나 실제 모니터가 다시 켜지면 가상 모니터를 바로 없앱니다. 실제 모니터가 켜져 있으면 만들지 않습니다.
+- 가상 모니터는 너머가 직접 만든 드라이버를 씁니다. 켤 때 그 PC에서만 쓰는 서명을 새로 만들어 드라이버를 등록하고, 서명용 키는 바로 지웁니다. 끄거나 너머를 지우면 드라이버와 서명도 함께 지웁니다.
 
 ### 관리자 권한 창 조종
 
@@ -429,6 +485,7 @@ releases:
 
 - 두 PC를 이어 주는 신호만 공개 PeerJS 서버를 거치고, 화면과 입력은 두 PC가 직접 주고받습니다(암호화).
 - 중계 서버가 없어서 회사·학교 방화벽처럼 직접 연결이 막힌 네트워크에서는 연결되지 않을 수 있습니다.
+- 상대 PC에 켜진 모니터가 없으면 '모니터 없이 원격 조종'을 켜 둔 PC만 볼 수 있습니다. 꺼져 있으면 원격 창에 이유가 나옵니다.
 - 잠금 화면과 로그인 화면은 보이지 않습니다. 관리자 권한 확인(UAC) 창은 '관리자 권한 창 조종'을 켰을 때만 보이고 누를 수 있습니다.
 - 파일은 두 PC가 직접 주고받고, 받은 파일은 다운로드 폴더에 저장됩니다. 원하지 않으면 받는 PC에서 '파일 주고받기'를 끄면 됩니다.
 - 비밀번호가 5번 틀리면 1분 동안 연결을 막습니다.
