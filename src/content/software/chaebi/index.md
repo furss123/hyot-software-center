@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.6.1
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.6.1
+    notes:
+      - 맨 위 시계의 날짜·구분선을 숫자와 세로 가운데로 다시 맞춤
+      - 달력 칸 구분선을 라이트·다크·블루 모두 또렷하게 하고 요일 줄에 옅은 바탕을 넣음
+      - 오른쪽 위 X를 누르면 끝나지 않고 트레이 아이콘으로 감. 트레이 아이콘을 왼쪽 클릭하면 열리고, 오른쪽 클릭 메뉴에서 열기·끝내기를 고름
+    notes_en:
+      - The date and divider next to the clock are vertically centered on the digits again
+      - Calendar cell borders are clearer in the light, dark and blue themes, and the weekday row has a soft tint
+      - The X button now sends the window to the tray icon instead of quitting. Left-click the tray icon to open it; right-click for Open and Quit
+    downloads:
+      - type: portable
+        filename: Chaebi_2.6.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.1/Chaebi_2.6.1_x64.zip
+        size: 3701085
+        sha256: 140319a632fe06897a129888d501b5afc5e89977847221c854005eb08dc7e7d7
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.6.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.1/Chaebi_2.6.1_x64_ko.zip
+        size: 3701085
+        sha256: becf2154759362c1769912ff0e3feb2e1027170a042dc2794582a235323f59d8
+        arch: x64
   - version: 2.6.0
     date: 2026-12-18
     channel: stable
@@ -525,6 +551,7 @@ releases:
 - 카드 사이 빈틈을 마우스로 끌어 카드 칸 너비와 D-Day·오늘 일정·메모 칸 높이를 조절합니다. 두 번 클릭하면 원래 크기로 돌아갑니다.
 - 카드 세 장(D-Day·오늘 일정·메모)은 머리글을 끌어 위아래 순서를 바꿀 수 있습니다. 순서는 PC에 기억하고, 손잡이를 두 번 클릭하면 기본 순서로 돌아갑니다.
 - 설정 › 카드에서 보일 카드만 고르고, 카드 칸을 달력 왼쪽이나 오른쪽에 둘 수 있습니다. 카드를 모두 끄면 달력만 보입니다.
+- 오른쪽 위 X를 누르면 앱이 끝나지 않고 트레이 아이콘으로 내려갑니다. 트레이 아이콘을 왼쪽 클릭하면 다시 열리고, 오른쪽 클릭 메뉴에서 끝낼 수 있습니다.
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
 - 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
 - 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
