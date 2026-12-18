@@ -19,6 +19,34 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.9.0
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.9.0
+    notes:
+      - 라이트·다크·블루 테마 색을 다듬었어요. 달력 일정 막대 왼쪽에 일정 색 띠가 생겨 색이 더 잘 구분돼요
+      - 다크·블루 테마에서 지난달·다음달 날짜 칸을 어둡게 해서 이번 달과 바로 구분돼요
+      - 다크·블루 테마에서 테마·글자 크기 같은 선택 단추의 고른 칸이 또렷하게 보여요
+      - 블루 테마의 일정 창에서 고른 색이 잘 안 보이던 것을 고쳤어요
+    notes_en:
+      - Refined the light, dark and blue themes. Event bars now have a colored edge so colors are easier to tell apart
+      - In the dark and blue themes, days outside the current month are shaded darker
+      - In the dark and blue themes, the selected option in choice buttons such as theme and text size stands out clearly
+      - Fixed the selected color being hard to see in the event window in the blue theme
+    downloads:
+      - type: portable
+        filename: Chaebi_2.9.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.9.0/Chaebi_2.9.0_x64.zip
+        size: 3702738
+        sha256: 3e9e9f5307bb312562876d206d00e2a79a72439098ede7e93872cf451d7ff7c0
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.9.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.9.0/Chaebi_2.9.0_x64_ko.zip
+        size: 3702738
+        sha256: 48392b8e65953511b74a4ee28e7a7cd51e72107e64537aa46620e0484efb6186
+        arch: x64
   - version: 2.8.0
     date: 2026-12-18
     channel: stable
