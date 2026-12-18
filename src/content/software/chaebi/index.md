@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.6.2
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.6.2
+    notes:
+      - 달력 칸 구분선을 아주 조금 더 두껍게 해서 칸이 더 또렷하게 나뉘어 보여요
+    notes_en:
+      - Calendar cell borders are slightly thicker, so the cells are easier to tell apart
+    downloads:
+      - type: portable
+        filename: Chaebi_2.6.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.2/Chaebi_2.6.2_x64.zip
+        size: 3693741
+        sha256: 91e3ee2a84cd54f3d650b9ad2d8e32a6ce58bae3d334f8c0178e33f7f44a99db
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.6.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.6.2/Chaebi_2.6.2_x64_ko.zip
+        size: 3693741
+        sha256: c0fe21ae84373257afb696fb6d7836329a1d9051a0d5f19d74196b57bab0a236
+        arch: x64
   - version: 2.6.1
     date: 2026-12-18
     channel: stable
