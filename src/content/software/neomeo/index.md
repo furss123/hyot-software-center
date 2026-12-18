@@ -31,6 +31,45 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.9.1
+    date: 2026-12-18
+    channel: stable
+    tag: neomeo-v1.9.1
+    notes:
+      - 원격 창 메뉴에서 항목에 마우스를 올리면 메뉴 아래쪽에 무엇을 하는 기능인지 짧은 설명이 나옴. 몰입 모드·화면·파일·키 보내기 하위 메뉴의 항목도 하나하나 설명함
+      - 설정에서 설명이 없던 '공유할 화면'·'소리 보내기'·'창을 닫으면 트레이로'에도 설명을 붙임
+    notes_en:
+      - In the remote window's menu, hovering an item shows a short description of what it does at the bottom of the menu, including every item in the immersive mode, screen, file and send keys submenus
+      - Added descriptions to the settings rows that had none
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.9.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.1/Neomeo_1.9.1_x64-setup.exe
+        size: 94961823
+        sha256: d3d7acc8b8117f8a591f560559da8c0af13bab7fc58e735f13f843c6aaa5f1f1
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.9.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.1/Neomeo_1.9.1_x64.zip
+        size: 134632571
+        sha256: 60c81c401b8833db596a7a00fc20ff89466e997b370b06fb30784e0a26f88693
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.9.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.9.1/Neomeo_1.9.1_x64_ko.zip
+        size: 134632571
+        sha256: 463b4f96c451ca60c39f74e288ddb87ea5bbe32b82a7cbfeeacb4c118557ea30
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.9.0
     date: 2026-12-18
     channel: stable
