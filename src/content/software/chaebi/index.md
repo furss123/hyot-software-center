@@ -8,7 +8,7 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a 24-hour or AM/PM clock, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,36 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.7.0
+    date: 2026-12-18
+    channel: stable
+    tag: chaebi-v2.7.0
+    notes:
+      - 맨 위 시계 모양을 고를 수 있어요. 기본·한 줄·날짜 크게·아날로그·숨김 중에 고르고 초·요일·연도·음력 표시와 숫자 굵기도 정해요
+      - 지운 할 일·일정·D-Day를 알림의 되돌리기 단추로 다시 살려요
+      - 날짜별 자동 백업을 최근 7일치 남겨요. 백업 불러오기를 누르면 그 폴더가 열려요
+      - PageUp·PageDown 키나 달력 위 마우스 휠로 달을 넘기고, Home 키로 오늘로 가요
+      - 시계 초가 정확히 1초마다 바뀌어요
+    notes_en:
+      - "Choose the clock style at the top: standard, one line, big date, analog or hidden, with seconds, weekday, year, lunar date and digit weight options"
+      - Deleted to-dos, events and D-Days can be brought back with Undo in the notice
+      - Daily automatic backups are kept for the last 7 days, and Load backup opens that folder
+      - Move between months with Page Up, Page Down or the mouse wheel over the calendar, and press Home for today
+      - The clock now ticks exactly on each second
+    downloads:
+      - type: portable
+        filename: Chaebi_2.7.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.7.0/Chaebi_2.7.0_x64.zip
+        size: 3704503
+        sha256: fa72e38871d422e5f1edf2d5f83f9d5f882306ea9b8a57c78b454a5cb68214a0
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.7.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.7.0/Chaebi_2.7.0_x64_ko.zip
+        size: 3704503
+        sha256: 5f676ee2566e7cc260eb3b4f0aeecbc1859858fdaa7db893b1e3fbda7aa30dfb
+        arch: x64
   - version: 2.6.2
     date: 2026-12-18
     channel: stable
