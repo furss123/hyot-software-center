@@ -21,6 +21,28 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.2.1
+    date: 2026-12-18
+    channel: stable
+    tag: saero-v1.2.1
+    notes:
+      - "자동 업데이트가 받아 둔 새 버전 파일을 바꾸기 직전에 한 번 더 확인함. 받아 둔 뒤 내용이 바뀌었으면 적용하지 않음"
+    notes_en:
+      - "Auto-update checks the downloaded new version once more right before replacing the program. If it changed after downloading, it is not applied."
+    downloads:
+      - type: portable
+        filename: Saero-1.2.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.1/Saero-1.2.1-win-x64.zip
+        size: 44971609
+        sha256: 6a8416200003c8c9f983879d6807ff6bf45c9e22e11a1787dc51504993c4dedd
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.1/Saero_1.2.1_x64_ko.zip
+        size: 44971611
+        sha256: 9cb199fae31a3d6dfe8fb6bb0477cb000a09c5782246a6a6e82cc7d60493e998
+        arch: x64
   - version: 1.2.0
     date: 2026-12-17
     channel: stable

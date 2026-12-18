@@ -21,6 +21,28 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.11
+    date: 2026-12-18
+    channel: stable
+    tag: jimssa-v1.0.11
+    notes:
+      - "자동 업데이트가 받아 둔 새 버전 파일을 바꾸기 직전에 한 번 더 확인합니다. 받아 둔 뒤 내용이 바뀌었으면 적용하지 않습니다."
+    notes_en:
+      - "Auto-update checks the downloaded new version once more right before replacing the program. If it changed after downloading, it is not applied."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.11-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.11/Jimssa-1.0.11-win-x64.zip
+        size: 43935758
+        sha256: 2e7c4835febda3f7a1a08dff7b2410f6134caf1c1370406cd7ec8910d1adbc40
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.0.11_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.11/Jimssa_1.0.11_x64_ko.zip
+        size: 43935786
+        sha256: 398d822c69aa03cbc0a14368b63e7d778dc58a29df3df9229c1d05908d24579d
+        arch: x64
   - version: 1.0.10
     date: 2026-12-18
     channel: stable

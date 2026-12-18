@@ -19,6 +19,36 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.1.3
+    date: 2026-12-18
+    channel: stable
+    tag: malkkeum-v1.1.3
+    notes:
+      - "'모두 지우기'에 '프로그램 로그인' 항목 추가: 실행 중인 프로그램을 닫고 로그인 정보와 쿨메신저 쪽지를 지움 (쿨메신저 쪽지는 따로 백업하지 않으니 확인 화면에서 알려 줌)"
+      - "'모두 지우기'에서 숨김 파일과 폴더도 지움"
+      - "스토어 밖에서 설치한 앱(MSIX)도 프로그램 목록에 나오고, 앱에 서명한 회사로 업무용·개인용을 나눔"
+      - "메모장에 열어 둔 탭 기록도 지움"
+      - "자동 업데이트가 받아 둔 새 버전 파일을 바꾸기 직전에 한 번 더 확인함. 받아 둔 뒤 내용이 바뀌었으면 적용하지 않음"
+    notes_en:
+      - "New \"Program sign-ins\" item in Remove everything: closes running programs and removes sign-in data and CoolMessenger messages (CoolMessenger messages are not backed up, so the review screen warns you)"
+      - "Remove everything also removes hidden files and folders"
+      - "Apps installed outside the Store (MSIX) now appear in the program list and are sorted as work or personal by the company that signed them"
+      - "Notepad tab history is removed too"
+      - "Auto-update checks the downloaded new version once more right before replacing the program. If it changed after downloading, it is not applied."
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.1.3-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.1.3/Malkkeum-1.1.3-win-x64.zip
+        size: 43990895
+        sha256: df622a9fab750b1353302ed916cf08d1d1c479afe15eb74658a3de03649b8048
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.1.3_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.1.3/Malkkeum_1.1.3_x64_ko.zip
+        size: 43990891
+        sha256: 34f19e882abe78d6a1e5bfd735712b96e00182e43a315841148e12f76dea128f
+        arch: x64
   - version: 1.1.1
     date: 2026-12-08
     channel: stable
