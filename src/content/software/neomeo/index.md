@@ -12,6 +12,8 @@ description_en: |-
 
   Files go both ways: send files from your PC to the remote PC's Downloads folder (or drop them on the remote window), or fetch the files you copied with Ctrl+C on the remote PC. You can also view all the remote monitors at once and switch between them with Ctrl+Alt+Shift+Left/Right.
 
+  Copy and paste works for files too: copy or cut files with Ctrl+C or Ctrl+X on one PC and paste them with Ctrl+V on the other, in Explorer or any folder, up to 1 GB at a time. A cut file is moved: once pasted, the original goes to the Recycle Bin on the PC it came from. Turn it off in settings if you don't want it.
+
   On Android 10 or later, extract the Android ZIP and open the APK to install Neomeo. Turn on sharing in Neomeo on the Windows PC and enter its 9-digit ID and password on your phone. Android 1.8.3 saves the password on this device by default after a successful login. Tap the PC in your recent connections to reconnect. Tap × to remove both the entry and its saved password. Use the screen as a trackpad or tap directly, type, use shortcuts and transfer files. Received files go to Downloads/너머. You can also open https://hyot.dev/neomeo/ in a phone or tablet browser.
 
   The remote window has a small menu button at the top that you can drag anywhere. Its menu switches monitors, changes the remote PC's resolution (it goes back when you disconnect), sends keys such as Alt+Tab and locks the mouse to the window for games. Immersive mode (Ctrl+Shift+I) sends keys such as the Windows key, Alt+Tab and Alt+F4 to the remote PC instead of yours, and can keep the cursor inside the remote window.
@@ -31,6 +33,47 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.0
+    date: 2026-12-21
+    channel: stable
+    tag: neomeo-v1.10.0
+    notes:
+      - 원격 PC와 파일 복사·붙여넣기·잘라내기 붙여넣기가 됨. 한쪽 PC 탐색기에서 파일이나 폴더를 Ctrl+C(복사) 또는 Ctrl+X(잘라내기)하면 반대쪽 PC에서 Ctrl+V로 바로 붙여넣을 수 있음. 보내는 진행 상황은 원격 창 아래에 표시됨
+      - 잘라내기한 파일은 붙여넣어 옮겨지면 원래 PC의 원본이 휴지통으로 감(복사는 원본이 그대로). 연결하기 전에 복사해 둔 파일과 1GB가 넘는 파일은 자동으로 옮기지 않고, 큰 파일은 메뉴 '파일'로 보냄
+      - 설정에 '복사·잘라내기한 파일 붙여넣기' 추가(기본 켜짐). 받는 PC에서 '파일 주고받기'도 켜져 있어야 함. 붙여넣기용 임시 파일은 너머를 끄면 지워짐
+    notes_en:
+      - Files can now be copied, cut and pasted between PCs. Press Ctrl+C or Ctrl+X on files or folders in Explorer on one PC, then Ctrl+V on the other. Progress shows at the bottom of the remote window
+      - 'A cut file is moved: once pasted, the original goes to the Recycle Bin on the PC it came from (copying leaves it). Files copied before connecting and anything over 1 GB are not moved automatically; send big files from the "File" menu'
+      - New setting "Paste copied and cut files" (on by default). The receiving PC also needs "File transfer" turned on. The temporary files made for pasting are deleted when Neomeo quits
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.0/Neomeo_1.10.0_x64-setup.exe
+        size: 94967133
+        sha256: 22cde5032208c135a088df993fdf80ea9bb6c340bf37d5e0ec1cd8da903784fa
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.0/Neomeo_1.10.0_x64.zip
+        size: 135223828
+        sha256: 07b139a4e2158d64c1a9904279eea2c87a547ec789ef63a930aae22ca034a5e0
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.0/Neomeo_1.10.0_x64_ko.zip
+        size: 135223828
+        sha256: e1ac03851186ef6c2c5abdf763137b048fe432b6f01a78a0b7e07c320953d5b5
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.9.3
     date: 2026-12-18
     channel: stable
@@ -535,6 +578,7 @@ releases:
 - **몰입 모드**: '키보드'를 고르면 Win 키, Alt+Tab, Alt+F4 같은 키도 내 PC가 아니라 상대 PC로 갑니다. '마우스'를 고르면 커서가 원격 창 밖으로 나가지 않습니다. 원격 창이 맨 앞에 있을 때만 적용되고, Ctrl+Alt+Del은 보낼 수 없습니다.
 - **화면** 메뉴: 받는 해상도(자동·원본·1440p·1080p·720p), 60/30fps, 최대 전송량, 보낼 모니터(**모든 모니터**를 고르면 한 화면에 다 보임), 상대 PC 해상도. 바꾼 상대 PC 해상도는 연결을 끝내면 원래대로 돌아갑니다.
 - **파일** 메뉴: '파일 보내기'로 이 PC의 파일을 상대 PC의 다운로드 폴더로 보냅니다. 원격 창에 파일을 끌어다 놓아도 됩니다. '복사한 파일 받기'는 상대 PC 탐색기에서 Ctrl+C로 복사해 둔 파일·폴더를 이 PC의 다운로드 폴더로 가져옵니다. 받는 쪽에서 '파일 주고받기'를 꺼 두면 막힙니다.
+- **복사·붙여넣기**: 한쪽 PC 탐색기에서 파일이나 폴더를 Ctrl+C(복사) 또는 Ctrl+X(잘라내기)하면 반대쪽 PC에서 Ctrl+V로 바로 붙여넣을 수 있습니다. 상대 PC 화면 안의 탐색기에서 복사해도, 이 PC에서 복사한 걸 상대 PC 화면 안에 붙여넣어도 됩니다. 잘라내기는 붙여넣어 옮겨지면 원래 PC의 원본이 휴지통으로 갑니다. 연결하기 전에 복사해 둔 파일과 1GB가 넘는 파일은 자동으로 옮기지 않으니 위의 '파일 보내기'를 쓰세요.
 - 받는 해상도는 기본이 **자동**입니다. 상대 PC가 바쁘거나 네트워크가 느려져 지연이 늘면 해상도를 낮추고, 괜찮아지면 다시 올립니다. 원격 창이 작으면 창 크기에 맞춰 받습니다.
 - 마우스 커서는 내 PC에서 바로 그려서 지연 없이 따라옵니다. 그동안 상대 PC 화면의 커서는 숨겨지고, 연결을 끝내거나 그 PC 앞에서 마우스를 움직이면 다시 보입니다.
 - 게임 마우스를 켜면 커서는 상대 PC 화면에 그려진 것으로 보입니다.
@@ -552,7 +596,7 @@ releases:
 ### 설정
 
 - 원격 화면: 초당 프레임(60/30), 최대 전송량, 받는 해상도(기본 자동). 보는 쪽에서 정하고, 연결 중에 바꿔도 바로 적용됩니다.
-- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 모니터 없이 원격 조종, 관리자 권한 창 조종, 잠금 화면 풀기
+- 이 PC 공유: 공유할 화면, 소리 보내기, 파일 주고받기, 복사·잘라내기한 파일 붙여넣기, 모니터 없이 원격 조종, 관리자 권한 창 조종, 잠금 화면 풀기
 - 처음 설치하면 모두 켜진 채로 시작합니다. 관리자 권한이 필요한 세 가지(모니터 없이 원격 조종·관리자 권한 창 조종·잠금 화면 풀기)는 처음 창을 열 때 관리자 확인을 한 번 묻고, 거절하면 다시 묻지 않습니다. 나중에 켜려면 **이 PC 공유**의 **모두 켜기**를 누릅니다.
 - 클립보드 공유, Windows 시작할 때 실행, 공유 중 절전 막기, 창을 닫으면 트레이로
 

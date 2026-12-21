@@ -6,6 +6,7 @@
 // 보내는 쪽: 조각 [x(4바이트)][항목 번호(4바이트)][내용] … 다 보내면 {t:'f-end', x}
 // 받는 쪽: 받은 만큼(r)과 디스크에 쓴 만큼(b) {t:'f-ack', x, r, b} → 다 쓰면 {t:'f-ok', x} / {t:'f-fail', x, why}
 // 어느 쪽이든 {t:'f-cancel', x}로 그만둔다.
+// 복사·붙여넣기: f-offer에 meta:{paste:1, eff:'copy'|'move', id}가 있으면 받는 쪽은 임시 폴더에 받아 클립보드에 올린다.
 //
 // 화면이 먼저: 받았다는 확인이 오는 데 걸리는 시간이 평소보다 늘면(네트워크에 줄이 생김) 덜 보내고, 그대로면 더 보낸다.
 // 디스크에 아직 못 쓴 양도 정해 둔 만큼만 앞서 보낸다.
@@ -60,7 +61,10 @@ const Xfer = (() => {
       const h0 = o.hist[0];
       const rate = now - h0[0] > 300 ? ((bytes - h0[1]) * 1000) / (now - h0[0]) : 0;
       try {
-        ev.state({ dir: o.dir, phase, name: o.sum.name, count: o.sum.count, files: o.sum.files, total: o.total, bytes, rate, ...extra });
+        ev.state({
+          dir: o.dir, phase, name: o.sum.name, count: o.sum.count, files: o.sum.files, total: o.total, bytes, rate,
+          paste: !!(o.meta && o.meta.paste), eff: o.meta && o.meta.eff === 'move' ? 'move' : 'copy', ...extra,
+        });
       } catch (e) { console.warn('xfer state', e); }
     }
 
@@ -109,13 +113,13 @@ const Xfer = (() => {
       const o = {
         dir: 'out', x: rand32(), job, total: job.total, sum: summary(job.items),
         sent: 0, rcv: 0, acked: 0, got: 0, win: 1024 * 1024, base: null, baseAt: performance.now(), winLow: Infinity, cutAt: 0,
-        marks: [], cancel: false, accept: null, result: null, ackAt: 0, reportAt: 0, hist: [],
+        marks: [], cancel: false, accept: null, result: null, ackAt: 0, reportAt: 0, hist: [], meta: job.meta || null,
       };
       out = o;
       const tick = setInterval(wake, 100);
       try {
         report(o, 'wait');
-        if (!sendJson({ t: 'f-offer', x: o.x, items: job.items, total: job.total })) throw new Error('closed');
+        if (!sendJson({ t: 'f-offer', x: o.x, items: job.items, total: job.total, ...(job.meta ? { meta: job.meta } : {}) })) throw new Error('closed');
         const acc = await waitReply(o, 'accept', 30000);
         if (!acc.ok) throw Object.assign(new Error(acc.why || 'reject'), { why: acc.why || 'reject' });
         o.hist = [];
@@ -169,7 +173,7 @@ const Xfer = (() => {
       pumping = false;
     }
 
-    // job = { token, items, total } (nm.xferScan 결과)
+    // job = { token, items, total, meta? } (nm.xferScan 결과)
     function send(job) {
       if (closed || !job || !job.items || !job.items.length) return false;
       queue.push(job);
@@ -219,16 +223,18 @@ const Xfer = (() => {
       if (inc) { sendJson({ t: 'f-reject', x, why: 'busy' }); return; }
       const c = cleanItems(m.items);
       if (!c || Number(m.total) !== c.total) { sendJson({ t: 'f-reject', x, why: 'bad' }); return; }
+      const mm = m.meta && typeof m.meta === 'object' && m.meta.paste === 1
+        ? { paste: 1, eff: m.meta.eff === 'move' ? 'move' : 'copy', id: String(m.meta.id || '').slice(0, 40) } : null;
       const o = {
-        dir: 'in', x, total: c.total, sum: summary(c.items), items: c.items, token: '',
+        dir: 'in', x, total: c.total, sum: summary(c.items), items: c.items, token: '', meta: mm,
         got: 0, acked: 0, rcv: 0, rcvAcked: 0, chain: Promise.resolve(), failed: false, pend: null, flushTimer: 0, reportAt: 0, hist: [],
       };
       inc = o; // 묻는 동안 다른 제안은 거절
       let ok;
-      try { ok = await ev.accept({ name: o.sum.name, count: o.sum.count, files: o.sum.files, total: o.total }); } catch { ok = 'error'; }
+      try { ok = await ev.accept({ name: o.sum.name, count: o.sum.count, files: o.sum.files, total: o.total, meta: mm }); } catch { ok = 'error'; }
       if (ok !== true) { inc = null; sendJson({ t: 'f-reject', x, why: String(ok || 'reject') }); return; }
       let r;
-      try { r = await io.recvOpen(c.items, c.total); } catch { r = { ok: false, why: 'error' }; }
+      try { r = await io.recvOpen(c.items, c.total, mm); } catch { r = { ok: false, why: 'error' }; }
       if (inc !== o) { if (r && r.ok) io.recvAbort(r.token); return; }
       if (!r || !r.ok) { inc = null; sendJson({ t: 'f-reject', x, why: (r && r.why) || 'error' }); report(o, 'fail', { why: (r && r.why) || 'error' }); return; }
       o.token = r.token;
@@ -335,6 +341,17 @@ const Xfer = (() => {
       }
     }
 
+    // 복사·붙여넣기용 전송만 그만둔다 (새로 복사했을 때 앞의 것을 바꾸려고). 직접 보내던 파일은 그대로
+    function cancelPaste(dir) {
+      if (dir === 'out') {
+        for (let i = queue.length - 1; i >= 0; i--) if (queue[i].meta && queue[i].meta.paste) { io.sendDone(queue[i].token).catch(() => {}); queue.splice(i, 1); }
+        if (out && out.meta && out.meta.paste) { out.cancel = true; sendJson({ t: 'f-cancel', x: out.x }); wake(); }
+      } else if (inc && inc.meta && inc.meta.paste) {
+        sendJson({ t: 'f-cancel', x: inc.x });
+        failIn(inc, 'cancel', false);
+      }
+    }
+
     function close() {
       if (closed) return;
       queue.length = 0;
@@ -346,7 +363,7 @@ const Xfer = (() => {
     ch.addEventListener('close', close);
 
     return {
-      send, cancel, close,
+      send, cancel, cancelPaste, close,
       get busy() { return !!(out || inc || queue.length); },
       get open() { return !closed && ch.readyState === 'open'; },
       debug() { return { out: out && { sent: out.sent, rcv: out.rcv, acked: out.acked, win: out.win, base: out.base }, inc: inc && { got: inc.got, total: inc.total }, queue: queue.length }; },
@@ -373,6 +390,8 @@ const Xfer = (() => {
     closed: '연결이 끊겼어요',
     timeout: '응답이 없어요',
     'too-many': '파일이 너무 많아요 (2만 개까지)',
+    clip: '받은 파일을 클립보드에 올리지 못했어요',
+    big: '크기가 커서 자동으로 옮기지 않아요',
   };
   const why = (w) => WHY[w] || '파일을 주고받지 못했어요';
 
