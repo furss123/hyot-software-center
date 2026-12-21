@@ -6,7 +6,7 @@ tagline_en: Records movement while you are away and shows your camera live on yo
 description_en: |-
   Jikyeo (지켜, "guard") turns a PC with a webcam into a small security camera. While it is guarding, it records only when something moves, starting a few seconds before the movement. When you are out, open the camera on your phone and see the room live.
 
-  Guarding can start with a button, when you lock Windows, or when nobody has used the PC for a while. It stops when you unlock or use the PC again. A small sign stays in the corner of the screen while it is guarding. You can choose the sensitivity and mark parts of the picture to ignore, such as a window or a TV. Sound is not recorded.
+  Guarding can start with a button, when you lock Windows, or when nobody has used the PC for a while. It stops when you unlock or use the PC again. A small sign stays in the corner of the screen while it is guarding. You can choose the sensitivity and mark parts of the picture to ignore, such as a window or a TV. It keeps recording while Windows is locked. Sound is off by default; if you turn it on, the microphone is used only while a recording is being made.
 
   Recordings are ordinary MP4 files on your PC. Browse them by day on a timeline, keep the ones you need, and old ones are deleted by age or total size.
 
@@ -19,10 +19,51 @@ icon: ./icon.png
 screenshots: [./live.png, ./app.png, ./clips.png, ./phone.png, ./settings.png]
 screenshot_titles: [지키는 중, 휴대폰 앱, 녹화된 움직임, 휴대폰 연결, 설정]
 screenshot_titles_en: [Guarding, Phone app, Recordings, Connecting a phone, Settings]
-requirements: [Windows 10·11 64비트, PC에 연결한 웹캠, 휴대폰 앱은 Android 10 이상, 아이폰은 iOS 16.4 이상 사파리]
-requirements_en: [Windows 10 or 11 (64-bit), A webcam connected to the PC, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
+requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이상, 아이폰은 iOS 16.4 이상 사파리]
+requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.2.0
+    date: 2026-12-21
+    channel: stable
+    tag: jikyeo-v1.2.0
+    notes:
+      - 화면을 잠그고 15초쯤 지나면 카메라가 꺼지던 문제를 고침. 잠금 상태에서도 녹화와 휴대폰 실시간 보기가 이어짐
+      - 소리도 녹음하는 설정 추가(기본은 꺼짐). 움직임이 잡힌 뒤부터 녹화가 끝날 때까지만 마이크를 켬
+      - 휴대폰 앱은 1.1.0 그대로 쓰면 됨
+    notes_en:
+      - Fixed the camera turning off about 15 seconds after locking Windows. Recording and the live view on your phone now continue while the PC is locked
+      - Added an option to record sound (off by default). The microphone is used only from the moment movement is detected until the recording ends
+      - The phone app stays at 1.1.0
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.0/Jikyeo_1.2.0_x64.zip
+        size: 79070568
+        sha256: 43161b7fecc247b8a7bd822db271d1b3ef62d153aecfd3daca36f66061a846ea
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.0/Jikyeo_1.2.0_x64_ko.zip
+        size: 79070568
+        sha256: ba5718344f556ea0a6a8334ad28d28debeaf67b17e8ca567d8890c7bb9424759
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.2.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.0/Jikyeo_1.2.0_x64-setup.exe
+        size: 94693721
+        sha256: 93e84441aa2e6e9b3b20ccaee92cc2886e5166e57dea35eb356b671b562694cb
+        arch: x64
   - version: 1.1.0
     date: 2026-12-21
     channel: stable
@@ -72,8 +113,10 @@ releases:
 
 - 지키는 동안 움직임이 잡히면 녹화합니다. 움직이기 몇 초 전 모습부터 남고, 멈추면 녹화도 끝납니다.
 - 지키기는 단추로 켜거나, 화면을 잠갔을 때(Win+L), PC를 한동안 쓰지 않을 때 저절로 켜지게 할 수 있습니다. 돌아와서 잠금을 풀거나 PC를 쓰면 멈춥니다.
+- 화면이 잠겨 있어도 녹화와 휴대폰 실시간 보기가 끊기지 않습니다.
 - 창밖이나 TV처럼 늘 움직이는 곳은 **보지 않을 곳**으로 정해 뺄 수 있습니다.
-- 지키는 동안에는 화면 구석에 표시가 뜹니다. 소리는 녹음하지 않습니다.
+- 지키는 동안에는 화면 구석에 표시가 뜹니다.
+- 소리는 녹음하지 않는 것이 기본입니다. **설정 → 녹화 → 소리도 녹음**을 켜면 움직임이 잡힌 뒤부터 녹화가 끝날 때까지만 마이크를 켭니다. 휴대폰 실시간 보기에는 소리가 나오지 않습니다.
 
 ### 녹화 영상
 
@@ -95,9 +138,9 @@ releases:
 
 - 영상은 PC에서 휴대폰으로 바로 가고(암호화) 다른 서버에 저장되지 않습니다. 두 기기를 이어 주는 신호만 공개 PeerJS 서버를 거칩니다.
 - 연결 코드는 10분 동안 한 번만 쓸 수 있습니다. 등록한 휴대폰은 PC에서 언제든 연결을 해제할 수 있습니다.
-- PC가 켜져 있어야 합니다. 지키는 동안에는 절전 모드로 들어가지 않습니다.
+- PC가 켜져 있어야 합니다. 지키는 동안에는 절전 모드로 들어가지 않습니다. 노트북은 덮개를 닫거나 배터리만으로 오래 두면 Windows가 절전으로 넣으므로, 충전기를 꽂고 덮개를 열어 두세요.
 - 중계 서버가 없어서 회사·학교 Wi-Fi처럼 직접 연결이 막힌 곳에서는 연결되지 않을 수 있습니다. 이때는 모바일 데이터로 바꿔 보세요.
-- 다른 사람이 드나드는 곳에 카메라를 두려면 찍는다는 것을 미리 알리고 동의를 받아야 합니다.
+- 다른 사람이 드나드는 곳에 카메라를 두려면 찍는다는 것을 미리 알리고 동의를 받아야 합니다. 내가 없는 자리에서 다른 사람들이 나눈 대화를 녹음하면 통신비밀보호법에 어긋날 수 있으니, 소리 녹음은 혼자 쓰는 공간에서만 켜세요.
 
 ### 설치와 실행
 
