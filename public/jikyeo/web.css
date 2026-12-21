@@ -31,13 +31,25 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .error { margin-top: 12px; color: var(--ember); font-size: 14.500px; }
 
 /* ── 처음 ── */
-#home { max-width: 460px; margin: 0 auto; padding: calc(40px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
-.hello img { border-radius: 15px; display: block; }
+#home { max-width: 460px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); }
+.hello { position: relative; }
+.hello .icon { position: absolute; right: -8px; top: 6px; }
+.hello img { border-radius: 14px; display: block; }
 .hello h1 { margin-top: 14px; font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
-.hello p { color: var(--sub); }
-#pcs-box { margin-top: 24px; }
+.hello p { margin-top: 4px; color: var(--sub); }
+#pcs-box { margin-top: 26px; }
+#pcs-box h2 { margin: 0 2px 10px; font-size: 16px; font-weight: 700; }
+.wide { width: 100%; margin-top: 10px; }
+#steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: s; }
+#steps li { position: relative; padding: 0 0 14px 38px; counter-increment: s; font-size: 15.500px; }
+#steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--shade); color: var(--sub); font-size: 13.500px; font-weight: 700; line-height: 25px; text-align: center; }
+#steps small { display: block; font-size: 13.500px; color: var(--sub); }
+.link { display: block; width: 100%; min-height: 46px; margin-top: 6px; border: 0; background: none; color: var(--pine); font-weight: 600; }
+.up-week { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--sub); }
+.up-week input { width: 18px; height: 18px; margin: 0; accent-color: var(--pine); }
 #pcs { display: grid; gap: 10px; }
 #pcs button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 64px; padding: 0 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); font-size: 17px; font-weight: 600; text-align: left; }
+#pcs small { display: block; font-size: 13.500px; font-weight: 400; color: var(--sub); }
 #pcs svg { width: 20px; color: var(--faint); }
 .card { margin-top: 24px; padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
 .card h2 { font-size: 18px; font-weight: 700; }
@@ -45,7 +57,11 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .card label { display: block; margin-top: 16px; font-size: 14px; color: var(--sub); }
 .card input { display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: 20px; font-weight: 600; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
 .card input::placeholder { color: var(--faint); opacity: .6; }
-.card .btn { width: 100%; margin-top: 18px; }
+.card .btn { width: 100%; margin-top: 12px; }
+#fields { padding-bottom: 6px; }
+#get-app { display: block; color: inherit; text-decoration: none; }
+#get-app b { display: block; font-size: 16px; }
+#get-app span { font-size: 14.500px; color: var(--sub); }
 #home footer { margin-top: 28px; font-size: 13px; }
 #home footer a { color: var(--faint); text-decoration: none; }
 
@@ -111,18 +127,42 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .p-load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0b0f0d; color: #a9b8b0; font-size: 14.500px; font-variant-numeric: tabular-nums; }
 .barbox { width: min(240px, 60vw); height: 5px; border-radius: 3px; background: #26332d; overflow: hidden; }
 .barbox i { display: block; height: 100%; width: 0; background: #58c79a; }
-.p-act { display: flex; gap: 10px; padding: 12px 16px 16px; }
+.p-act { display: flex; gap: 8px; padding: 12px 16px 16px; }
 .p-act button { flex: 1; min-height: 50px; border: 0; border-radius: 13px; background: #22302a; color: #eaf0ec; font-weight: 600; }
 .p-act button:disabled { opacity: .5; }
 
 /* ── 설정 ── */
-#sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgb(8 13 11 / .5); }
-#sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-width: 760px; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--card); animation: up .2s ease-out; }
-@keyframes up { from { transform: translateY(24px); opacity: 0; } }
-.s-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 62px; padding: 10px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; font-weight: 600; text-align: left; }
+#panel { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding-top: env(safe-area-inset-top); }
+#panel .top { position: sticky; top: 0; z-index: 1; max-width: 640px; margin: 0 auto; background: var(--paper); }
+.pn-body { max-width: 640px; margin: 0 auto; padding: 4px 16px calc(32px + env(safe-area-inset-bottom)); }
+#pn-lead { margin: 4px 4px 0; color: var(--sub); }
+.pn-body h2 { margin: 24px 4px 8px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.pn-body h3 { margin: 20px 4px 8px; font-size: 14px; font-weight: 600; color: var(--sub); }
+.group { border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+.s-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 9px 16px; font-weight: 600; }
+.s-row + .s-row { border-top: 1px solid var(--line); }
+.s-row > span:first-child { flex: 1; min-width: 0; }
 .s-row small { display: block; font-size: 13.500px; font-weight: 400; color: var(--sub); }
-.s-row.danger { color: var(--ember); }
-#sheet .btn { width: 100%; margin-top: 14px; }
+.s-row select, .s-row > input { max-width: 52%; height: 44px; border: 0; border-radius: 10px; background: var(--shade); color: var(--ink); font: inherit; font-weight: 600; }
+.s-row select { padding: 0 34px 0 14px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(-45deg, transparent 50%, var(--sub) 50%); background-size: 6px 6px; background-position: right 18px center, right 12px center; background-repeat: no-repeat; text-overflow: ellipsis; }
+.s-row > input { width: 52%; padding: 0 14px; text-align: right; }
+.s-row select:disabled { opacity: .5; }
+.s-row option { background: var(--card); color: var(--ink); }
+.btn.small { min-height: 42px; padding: 0 16px; }
+.s-forget { display: block; width: 100%; min-height: 52px; margin-top: 24px; border: 0; background: none; color: var(--ember); font-weight: 600; }
+#pn-done { width: 100%; margin-top: 24px; min-height: 52px; }
+#panel.setup .s-row:not(.setup), #panel.setup h2, #panel.setup .s-forget, #panel.setup .later { display: none; }
+#panel.setup .group { margin-top: 16px; }
+#panel.setup h3 + .group { margin-top: 0; }
+#panel.nopc .pc-only, #panel.nopc #pn-pc { display: none; }
+body:not(.app) .app-only { display: none !important; }
+
+#ask-bg { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgb(8 13 11 / .55); }
+#ask { width: min(340px, 100%); padding: 22px 20px 18px; border-radius: 20px; background: var(--card); }
+#ask strong { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+#ask p { margin-top: 6px; color: var(--sub); font-size: 15px; }
+#ask div { display: flex; gap: 8px; margin-top: 18px; }
+#ask .btn { flex: 1; }
 .switch { position: relative; flex: none; width: 50px; height: 30px; }
 .switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
 .switch i { position: absolute; inset: 0; border-radius: 15px; background: color-mix(in srgb, var(--ink) 24%, transparent); transition: background .16s; pointer-events: none; }
@@ -138,4 +178,4 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
   .stage:not(.full) { align-self: start; position: sticky; top: 0; }
   .body { padding-top: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } #sheet { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }

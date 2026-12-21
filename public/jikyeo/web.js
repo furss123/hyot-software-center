@@ -2,6 +2,13 @@
 /* global JK, Peer */
 // 지켜 휴대폰 화면. PC(src/ui/host.js)에 연결해 카메라를 실시간으로 보고, 녹화된 움직임을 받아 보고, 지키기를 켜고 끈다.
 // 연결 순서와 열쇠 확인은 common.js 맨 위 설명 참고. 열쇠는 이 휴대폰 브라우저에만 저장한다.
+// 안드로이드 앱(android/)도 이 화면을 그대로 쓴다. 앱에서는 android.js가 먼저 window.JkApp(QR 찍기·알림·저장·잠금·업데이트)을 만든다.
+
+const App = window.JkApp || null;
+if (App) {
+  document.body.classList.add('app');
+  document.getElementById('step-scan').textContent = '아래 단추를 눌러 PC에 뜬 QR 코드를 찍어요.';
+}
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -45,6 +52,8 @@ function toast(text, ms = 3000) {
 }
 
 async function deviceName() {
+  if (prefs.name) return prefs.name;
+  if (App) return App.device;
   if (/iPhone/.test(navigator.userAgent)) return '아이폰';
   if (isIOS) return '아이패드';
   try {
@@ -54,9 +63,36 @@ async function deviceName() {
   return /Android/.test(navigator.userAgent) ? 'Android 휴대폰' : '브라우저';
 }
 
+// 예/아니요를 묻는 창
+let answer = null;
+function askUser(title, text, yes, danger) {
+  if (answer) answer(false);
+  $('ask-t').textContent = title;
+  $('ask-s').textContent = text;
+  $('ask-yes').textContent = yes;
+  $('ask-yes').style.background = $('ask-yes').style.borderColor = danger ? 'var(--ember)' : '';
+  $('ask-bg').hidden = false;
+  $('ask-no').focus({ preventScroll: true });
+  return new Promise((r) => { answer = (v) => { answer = null; $('ask-bg').hidden = true; r(v); }; });
+}
+$('ask-no').onclick = () => { if (answer) answer(false); };
+$('ask-yes').onclick = () => { if (answer) answer(true); };
+$('ask-bg').onclick = (e) => { if (e.target === $('ask-bg') && answer) answer(false); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && answer) answer(false); });
+
+function ago(t) {
+  if (!t) return '';
+  const m = Math.floor((Date.now() - t) / 60000);
+  if (m < 1) return '방금 봤어요';
+  if (m < 60) return `${m}분 전에 봤어요`;
+  if (dayStart(t) === dayStart(Date.now())) return `오늘 ${hms(t).slice(0, 5)}에 봤어요`;
+  return `${dayName(t)}에 봤어요`;
+}
+
 // ───────── 처음 화면 ─────────
 
 let link = null; // QR로 들어온 { id, code }
+let adding = false; // PC 추가를 눌렀는지
 
 function showHome(err) {
   disconnect();
@@ -65,18 +101,56 @@ function showHome(err) {
   $('home').hidden = false;
   document.title = '지켜';
   const list = pcs();
-  $('pcs-box').hidden = !list.length || !!link;
+  const form = !list.length || adding || !!link;
+  $('panel').hidden = true;
+  closePlayer();
+  $('pcs-box').hidden = form;
+  $('form').hidden = !form;
+  $('hello-s').hidden = !!list.length;
   $('pcs').replaceChildren(...list.map((p) => {
-    const li = el('li'), b = el('button', '', p.name || JK.fmtId(p.id));
+    const li = el('li'), b = el('button'), w = el('span', '', p.name || JK.fmtId(p.id));
+    w.append(el('small', '', ago(p.last)));
+    b.append(w);
     b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24"><path d="M9.500 5.500L16 12l-6.500 6.500"/></svg>');
     b.onclick = () => open(p);
     li.append(b);
     return li;
   }));
-  $('fields').hidden = !!link;
-  $('form-t').textContent = link ? '이 휴대폰을 연결할까요?' : list.length ? '다른 PC 연결하기' : 'PC 연결하기';
-  $('form-s').textContent = link ? `PC 번호 ${JK.fmtId(link.id)}의 카메라와 녹화된 영상을 이 휴대폰에서 볼 수 있게 돼요.` : 'PC에서 지켜 > 휴대폰 > QR 코드 보기를 누르고, 휴대폰 카메라로 찍으세요. 찍을 수 없으면 아래에 적으세요.';
+  $('steps').hidden = $('f-manual').hidden = !!link;
+  $('f-scan').hidden = !App || !!link;
+  $('form-t').textContent = link ? '이 휴대폰을 연결할까요?' : 'PC 등록하기';
+  $('form-s').hidden = !link;
+  if (link) $('form-s').textContent = `PC 번호 ${JK.fmtId(link.id)}의 카메라와 녹화된 영상을 이 휴대폰에서 볼 수 있게 돼요.`;
+  $('f-cancel').hidden = !link && !list.length;
+  $('get-app').hidden = !!App || !/Android/.test(navigator.userAgent);
+  manual(!link && !$('fields').hidden);
   formError(err || '');
+  if (err && !form) toast(err, 6000); // 다른 PC가 있으면 등록 칸이 안 보인다
+}
+
+// 번호로 등록하는 칸 펼치기
+function manual(on) {
+  $('fields').hidden = !on;
+  $('f-manual').setAttribute('aria-expanded', on);
+  $('f-go').hidden = !on && !link;
+  $('f-go').classList.toggle('primary', true);
+}
+$('f-manual').onclick = () => { manual($('fields').hidden); if (!$('fields').hidden) $('f-id').focus(); };
+$('add-open').onclick = () => { adding = true; showHome(); scrollTo(0, 0); };
+$('f-cancel').onclick = () => { adding = false; link = null; manual(false); showHome(); };
+$('f-scan').onclick = async () => {
+  formError('');
+  const r = await App.scan();
+  if (r.error === 'denied') { formError('카메라를 쓸 수 없어요. 휴대폰 설정에서 지켜의 카메라 권한을 허용하거나 번호로 등록해 주세요.'); return; }
+  if (r.text && !takeLink(r.text)) formError('지켜의 QR 코드가 아니에요. PC에서 지켜 > 휴대폰 > QR 코드 보기를 눌러 주세요.');
+};
+// QR 주소에서 PC 번호와 연결 코드를 꺼낸다
+function takeLink(text) {
+  const m = /^https:\/\/hyot\.dev\/jikyeo\/#p=(\d{9})\.([A-Z0-9]{8})$/i.exec(String(text).trim());
+  if (!m) return false;
+  link = { id: m[1], code: m[2].toUpperCase() };
+  showHome();
+  return true;
 }
 
 function formError(t) { $('f-err').textContent = t; $('f-err').hidden = !t; $('f-go').disabled = false; $('f-go').textContent = '연결'; }
@@ -88,6 +162,7 @@ $('form').onsubmit = (e) => {
   const id = link ? link.id : JK.cleanId($('f-id').value), code = link ? link.code : JK.cleanCode($('f-code').value);
   if (id.length !== 9) { formError('PC 번호는 숫자 9자리예요'); return; }
   if (code.length !== 8) { formError('연결 코드는 8자리예요'); return; }
+  if (document.activeElement) document.activeElement.blur();
   formError('');
   $('f-go').disabled = true;
   $('f-go').textContent = '연결하는 중';
@@ -106,6 +181,8 @@ let wantClip = ''; // 알림을 눌러 들어온 영상
 function open(p) {
   target = p;
   link = null;
+  adding = false;
+  setup = null;
   retryN = 0;
   items = [];
   more = false;
@@ -221,15 +298,18 @@ async function onMessage(l, m) {
     const first = !!target.code;
     p.name = name;
     p.vapid = String(m.vapid || '');
+    p.last = Date.now();
+    l.ver = String(m.ver || '');
     target = p;
     store.set('jk-pcs', [p, ...pcs().filter((x) => x.id !== p.id)]);
     if (first && !pcs().some((x) => x.id === p.id)) toast('이 브라우저는 연결을 저장하지 못해요. 사생활 보호 모드를 꺼 주세요.', 6000);
-    if (first) { link = null; items = []; $('home').hidden = true; $('session').hidden = false; }
+    if (first) { link = null; adding = false; manual(false); $('f-id').value = $('f-code').value = ''; items = []; host = null; setup = null; $('home').hidden = true; $('session').hidden = false; }
     $('t-name').textContent = name;
     document.title = `지켜 · ${name}`;
     cover('영상을 받는 중');
-    live(!document.hidden);
-    ask(true);
+    if (l.ver) send({ t: 'cfg' });
+    if (first) openPanel(true); else live(watching());
+    askList(true);
     l.beat = setInterval(() => ping(l), 10000);
     refreshPush();
     return;
@@ -238,7 +318,7 @@ async function onMessage(l, m) {
     case 'state':
       host = m;
       host.skew = m.now - Date.now();
-      if (m.name && m.name !== $('t-name').textContent) $('t-name').textContent = m.name;
+      if (m.name && m.name !== target.name) renamed(String(m.name).slice(0, 40));
       renderGuard();
       renderStage();
       break;
@@ -248,6 +328,9 @@ async function onMessage(l, m) {
     case 'new': if (!items.some((x) => x.id === m.item.id)) { items.unshift(m.item); renderList(); } break;
     case 'push': if (l.pushDone) l.pushDone(m.ok); break;
     case 'pong': l.pong = Date.now(); break;
+    case 'cfg': setup = m; renderCfg(); break;
+    case 'would': if (l.would && m.q === l.wouldQ) l.would(Number(m.n) || 0); break;
+    case 'gone': gone(String(m.id)); break;
     case 'bye':
       if (m.reason === 'removed') { forget(target.id); showHome('PC에서 이 휴대폰의 연결을 해제했어요.'); } else if (m.reason === 'off') broken('PC에서 휴대폰 연결을 껐어요', '', { stop: true });
       else if (m.reason === 'again') broken('다른 창에서 보고 있어요', '여기서 보려면 다시 연결하세요', { stop: true });
@@ -255,6 +338,14 @@ async function onMessage(l, m) {
       break;
     default:
   }
+}
+
+// PC 이름이 바뀌면 목록과 제목도 바꾼다
+function renamed(name) {
+  target.name = name;
+  store.set('jk-pcs', pcs().map((p) => (p.id === target.id ? { ...p, name } : p)));
+  $('t-name').textContent = $('pn-h-pc').textContent = name;
+  document.title = `지켜 · ${name}`;
 }
 
 function ping(l) {
@@ -285,7 +376,8 @@ let liveOn = false;
 let lastFrame = 0;
 let wake = null;
 
-function live(on) {
+function live(want) {
+  const on = want && !!target && !target.code; // 영상을 보는 사이 PC 등록이 풀렸으면 켜지 않는다
   liveOn = on;
   lastFrame = 0;
   send({ t: 'live', on, save: !!prefs.save });
@@ -294,6 +386,7 @@ function live(on) {
 }
 
 async function lock(on) {
+  if (App) { App.awake(on); return; }
   try {
     if (on && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
     if (!on && wake) { const w = wake; wake = null; await w.release(); }
@@ -328,16 +421,19 @@ function renderStage() {
 }
 $('c-retry').onclick = () => { retryN = 0; if (target) connect(target); };
 
-$('a-full').onclick = async () => {
-  const s = $('stage'), on = !s.classList.contains('full');
+$('a-full').onclick = () => full(!$('stage').classList.contains('full'));
+async function full(on) {
+  const s = $('stage');
   s.classList.toggle('full', on);
+  if (App) { App.full(on); return; }
   try {
     if (on && document.documentElement.requestFullscreen) { await s.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape').catch(() => {}); } else if (document.fullscreenElement) await document.exitFullscreen();
   } catch { /* 아이폰: 화면 안에서만 크게 */ }
-};
+}
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('stage').classList.remove('full'); });
 
 async function saveFile(blob, name) {
+  if (App) { toast(await App.save(blob, name) ? '갤러리에 저장했어요' : '저장하지 못했어요. 휴대폰의 빈 공간을 확인해 주세요.'); return; }
   const f = new File([blob], name, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [f] }) && navigator.maxTouchPoints > 0) {
     try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -393,7 +489,7 @@ const thumbs = new Map(); // id → 주소
 const jobs = new Map(); // 'thumb:id' | 'clip:id' → 받는 중
 const byN = new Map();
 
-function ask(fresh) {
+function askList(fresh) {
   listFresh = fresh;
   send({ t: 'list', q: ++q, before: fresh ? 0 : items.length ? items[items.length - 1].at : 0 });
 }
@@ -437,7 +533,7 @@ function renderList() {
   for (const b of $('list').querySelectorAll('[data-need]')) seer.observe(b);
   if (waiting && items.some((x) => x.id === waiting)) { const id = waiting; waiting = ''; play(id); }
 }
-$('more').onclick = () => ask(false);
+$('more').onclick = () => askList(false);
 
 // 화면에 보이는 것만 작은 그림을 받는다
 const seer = new IntersectionObserver((es) => {
@@ -501,10 +597,12 @@ async function play(id) {
   $('p-s').textContent = `${lenText(c.dur)} · ${mb(c.size)}`;
   $('p-star').textContent = c.star ? '★ 보관 중' : '보관';
   $('p-save').disabled = true;
+  $('p-del').hidden = !(link0 && link0.ver);
+  $('p-del').disabled = false;
   $('p-load').hidden = false;
   $('p-bar').style.width = '0';
   $('p-pct').textContent = '영상을 받는 중';
-  if ($('player').hidden) { $('player').hidden = false; history.pushState({ player: 1 }, ''); }
+  if ($('player').hidden) { full(false); $('player').hidden = false; history.pushState({ player: 1 }, ''); if (App) App.dark(true); }
   live(false); // 받는 동안 실시간 영상은 잠시 멈춘다
   if (!c.seen) { c.seen = 1; send({ t: 'seen', id }); }
   try {
@@ -530,18 +628,33 @@ function closePlayer() {
   v.removeAttribute('src');
   v.load();
   $('player').hidden = true;
+  if (App) App.dark(false);
   renderList();
-  live(!document.hidden);
+  live(watching());
 }
 $('p-close').onclick = () => history.back();
-addEventListener('popstate', () => { closePlayer(); sheet(false); });
+addEventListener('popstate', () => { if (answer) answer(false); closePlayer(); closePanel(); });
 $('p-star').onclick = () => { const c = items.find((x) => x.id === cur); c.star = c.star ? 0 : 1; send({ t: 'star', id: cur, on: !!c.star }); $('p-star').textContent = c.star ? '★ 보관 중' : '보관'; toast(c.star ? '자동으로 지우지 않아요' : '보관을 풀었어요'); };
+$('p-del').onclick = async () => {
+  const id = cur;
+  if (!(await askUser('이 영상을 지울까요?', 'PC의 휴지통으로 옮겨요.', '지우기', true)) || cur !== id) return;
+  $('p-del').disabled = true;
+  send({ t: 'del', id });
+  setTimeout(() => { if (cur === id && !$('player').hidden) { $('p-del').disabled = false; toast('지우지 못했어요. PC에서 확인해 주세요.'); } }, 8000);
+};
+// PC에서 지워진 영상
+function gone(id) {
+  const was = cur === id && !$('player').hidden;
+  items = items.filter((x) => x.id !== id);
+  renderList();
+  if (was) { toast('지웠어요'); history.back(); }
+}
 $('p-save').onclick = () => { const c = items.find((x) => x.id === cur); if (curBlob) saveFile(curBlob, `${stampName(c.at)}.mp4`); };
 
 // ───────── 알림 ─────────
 // PC마다 따로 등록한다 (PC가 가진 열쇠로 등록해야 그 PC만 알림을 보낼 수 있다)
 
-const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const canPush = () => !!App || 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const scopeOf = (id) => `./push/${id}/`;
 
 async function pushReg(id, make) {
@@ -555,16 +668,31 @@ async function pushReg(id, make) {
   return r || null;
 }
 
+// 지금 등록되어 있는 알림 주소
+async function curSub(id) {
+  if (App) return App.push.sub(id);
+  const r = await pushReg(id, false), s = r && await r.pushManager.getSubscription();
+  return s ? s.toJSON() : null;
+}
+
 async function tellPush(sub) {
   const l = link0;
   if (!l || !l.ok) return false;
   const done = new Promise((r) => { l.pushDone = r; setTimeout(() => r(false), 8000); });
-  send({ t: 'push', sub: sub ? sub.toJSON() : null });
+  send({ t: 'push', sub: sub || null });
   return done;
 }
 
 async function enablePush() {
   if (!canPush()) { toast(isIOS && !standalone ? '공유 > 홈 화면에 추가로 만든 앱에서 켤 수 있어요' : '이 브라우저는 알림을 받을 수 없어요', 5000); return false; }
+  if (App) {
+    const p = target, r = await App.push.enable(p.id, p.vapid);
+    if (r.error === 'denied') { toast('알림이 막혀 있어요. 휴대폰 설정에서 지켜의 알림을 허용해 주세요.', 5000); return false; }
+    if (r.error === 'nogms') { toast('이 휴대폰에는 Google Play 서비스가 없어서 알림을 받을 수 없어요.', 6000); return false; }
+    if (r.error || !(await tellPush(r.sub))) { toast('알림을 켜지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', 5000); return false; }
+    toast('움직임이 잡히면 알려 드릴게요');
+    return true;
+  }
   if ((await Notification.requestPermission()) !== 'granted') { toast('알림이 막혀 있어요. 브라우저 설정에서 허용해 주세요.', 5000); return false; }
   try {
     const p = target;
@@ -573,17 +701,19 @@ async function enablePush() {
     let sub = await r.pushManager.getSubscription();
     if (sub && JK.b64(sub.options.applicationServerKey) !== JK.b64(key)) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-    if (!(await tellPush(sub))) throw new Error('PC가 받지 않음');
+    if (!(await tellPush(sub.toJSON()))) throw new Error('PC가 받지 않음');
     toast('움직임이 잡히면 알려 드릴게요');
     return true;
   } catch (e) { console.error(e); toast('알림을 켜지 못했어요. 잠시 뒤에 다시 해 주세요.'); return false; }
 }
 
 async function dropPush(id) {
+  if (App) { await App.push.drop(id); return; }
   try { const r = await pushReg(id, false); if (r) { const s = await r.pushManager.getSubscription(); if (s) await s.unsubscribe(); await r.unregister(); } } catch { /* */ }
 }
 
 async function pushOn() {
+  if (App) return !!target && App.push.on(target.id);
   if (!canPush() || Notification.permission !== 'granted' || !target) return false;
   const r = await pushReg(target.id, false);
   return !!(r && await r.pushManager.getSubscription());
@@ -591,10 +721,11 @@ async function pushOn() {
 
 // 연결할 때마다: 켜 둔 알림은 PC에 다시 알려 주고(등록이 바뀌었을 수 있음), 안 켰으면 한 번 권한다
 async function refreshPush() {
-  if (await pushOn()) { const r = await pushReg(target.id, false); tellPush(await r.pushManager.getSubscription()); $('tip').hidden = true; return; }
+  if (!target) return;
+  if (await pushOn()) { const s = await curSub(target.id); if (s) tellPush(s); $('tip').hidden = true; return; }
   const said = store.get('jk-tip', {})[target.id];
   const iosTip = isIOS && !standalone;
-  if (said || (!canPush() && !iosTip) || (canPush() && Notification.permission === 'denied')) { $('tip').hidden = true; return; }
+  if (said || (!canPush() && !iosTip) || (!App && canPush() && Notification.permission === 'denied')) { $('tip').hidden = true; return; }
   $('tip-t').textContent = iosTip ? '아이폰은 홈 화면에 추가해야 알림을 받을 수 있어요. 사파리 아래쪽 공유 버튼에서 홈 화면에 추가를 고르고, 새로 생긴 앱에서 연결 코드를 한 번 더 넣어 주세요.' : '지키는 중에 움직임이 잡히면 이 휴대폰으로 알려 드릴까요?';
   $('tip-yes').hidden = iosTip;
   $('tip-no').textContent = iosTip ? '알겠어요' : '나중에';
@@ -605,33 +736,153 @@ $('tip-no').onclick = tipDone;
 $('tip-yes').onclick = async () => { if (await enablePush()) tipDone(); };
 
 // ───────── 설정 ─────────
+// 이 휴대폰 설정(알림·데이터 절약·앱 잠금)과, PC가 허락한 PC 설정. 처음 연결한 직후에는 꼭 필요한 것만 보여 준다.
 
-async function sheet(on) {
-  if (!on) { $('sheet').hidden = $('sheet-bg').hidden = true; return; }
+let setup = null; // PC 설정 { v, cams, use }
+const watching = () => !document.hidden && $('player').hidden && $('panel').hidden;
+
+async function openPanel(first) {
+  const pc = !!(target && !target.code);
+  $('panel').className = `${first ? 'setup' : ''}${pc ? '' : ' nopc'}`;
+  $('pn-t').textContent = first ? '기본 설정' : '설정';
+  $('pn-lead').hidden = $('pn-done').hidden = !first;
+  $('pn-h-pc').textContent = (pc && target.name) || 'PC';
   $('s-save').checked = !!prefs.save;
-  $('s-push').checked = await pushOn();
+  $('s-name').value = await deviceName();
+  if (App) { $('s-lock').checked = App.lock; $('s-ver').textContent = App.version; }
+  $('s-push').checked = pc && await pushOn();
   $('s-push-s').textContent = canPush() ? '지키는 중에 움직임이 잡히거나 카메라가 끊기면' : isIOS && !standalone ? '홈 화면에 추가하면 켤 수 있어요' : '이 브라우저는 알림을 받을 수 없어요';
   $('s-push').disabled = !canPush();
-  $('sheet').hidden = $('sheet-bg').hidden = false;
+  if (pc && link0 && link0.ver) send({ t: 'cfg' });
+  renderCfg();
+  if ($('panel').hidden) { full(false); $('panel').hidden = false; $('panel').scrollTop = 0; history.pushState({ panel: 1 }, ''); }
+  if (pc) live(false); // 설정을 보는 동안 실시간 영상은 쉰다
 }
-$('t-menu').onclick = () => sheet(true);
-$('s-close').onclick = $('sheet-bg').onclick = () => sheet(false);
+function closePanel() {
+  if ($('panel').hidden) return;
+  if (document.activeElement) document.activeElement.blur(); // 고치던 이름을 저장한다
+  $('panel').hidden = true;
+  if (target && !target.code) { if (!$('tip').hidden) refreshPush(); live(watching()); }
+}
+$('t-menu').onclick = $('h-set').onclick = () => openPanel(false);
+$('pn-back').onclick = $('pn-done').onclick = () => history.back();
+
+const SENS = { low: '가까이에서 크게 움직이면', mid: '방 안에서 사람이 움직이면', high: '멀리서 작게 움직여도' };
+const gb = (b) => (b >= 1024 ** 3 ? `${(b / 1024 ** 3).toFixed(1)} GB` : `${Math.round(b / 1024 ** 2)} MB`);
+
+function renderCfg() {
+  const old = !!(link0 && link0.ok && !link0.ver);
+  $('pn-old').hidden = !old;
+  $('pn-cfg').hidden = !setup || old;
+  if (!setup) return;
+  const v = setup.v, cam = $('s-cam');
+  const opts = [['', '자동 (첫 번째 카메라)'], ...setup.cams.map((c, i) => [c.id, c.label.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/i, '') || `카메라 ${i + 1}`])];
+  if (v.cameraId && !setup.cams.some((c) => c.id === v.cameraId)) opts.push([v.cameraId, '빠져 있는 카메라']);
+  cam.replaceChildren(...opts.map(([id, name]) => { const o = el('option', '', name); o.value = id; return o; }));
+  $('s-cam-row').hidden = opts.length < 3 && !v.cameraId;
+  for (const e of $('pn-cfg').querySelectorAll('[data-k]')) {
+    if (e.type === 'checkbox') e.checked = !!v[e.dataset.k];
+    else if (e !== document.activeElement || e.tagName === 'SELECT') e.value = v[e.dataset.k];
+  }
+  $('pn-cfg').querySelector('[data-k=idleMin]').disabled = !v.autoIdle;
+  $('s-sens').textContent = SENS[v.sensitivity] || '';
+  $('s-use').textContent = setup.use ? `지금 ${gb(setup.use.used)}${setup.use.free != null ? ` · 디스크에 ${gb(setup.use.free)} 남음` : ''}` : '';
+}
+
+function would(p) {
+  const l = link0;
+  if (!l || !l.ok) return Promise.resolve(0);
+  l.wouldQ = (l.wouldQ || 0) + 1;
+  return new Promise((r) => { l.would = r; setTimeout(() => r(0), 5000); send({ t: 'would', q: l.wouldQ, p }); });
+}
+
+$('pn-cfg').addEventListener('change', async (ev) => {
+  const e = ev.target, k = e.dataset.k;
+  if (!k || !setup) return;
+  if (!link0 || !link0.ok) { toast('PC와 연결이 끊겨 바꾸지 못했어요'); renderCfg(); return; }
+  const v = setup.v;
+  let x = e.type === 'checkbox' ? e.checked : typeof v[k] === 'number' ? Number(e.value) : e.value;
+  if (k === 'pcName') { x = x.trim(); if (!x || x === v.pcName) { e.value = v.pcName; return; } }
+  const patch = { [k]: x };
+  if (k === 'cameraId') patch.cameraLabel = (setup.cams.find((c) => c.id === x) || {}).label || '';
+  if (k === 'keepDays' || k === 'maxGB') {
+    const n = await would({ keepDays: v.keepDays, maxGB: v.maxGB, [k]: x });
+    if (n && !(await askUser('오래된 영상을 지울까요?', `이렇게 바꾸면 영상 ${n}개가 바로 지워지고 되돌릴 수 없어요.`, '바꾸기', true))) { renderCfg(); return; }
+  }
+  v[k] = x;
+  renderCfg();
+  send({ t: 'set', p: patch });
+});
+for (const e of document.querySelectorAll('#panel input:not([type=checkbox])')) e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') e.blur(); });
+
+$('s-name').onchange = (e) => {
+  const n = e.target.value.trim().slice(0, 40);
+  prefs.name = n;
+  store.set('jk-prefs', prefs);
+  if (n) send({ t: 'name', name: n }); else deviceName().then((d) => { e.target.value = d; send({ t: 'name', name: d }); });
+};
 $('s-save').onchange = (e) => { prefs.save = e.target.checked; store.set('jk-prefs', prefs); if (liveOn) live(true); };
+$('s-lock').onchange = async (e) => {
+  const t = e.target, r = await App.setLock(t.checked);
+  if (r.error === 'nolock') toast('휴대폰 설정에서 화면 잠금(지문·PIN·패턴)을 먼저 만들어 주세요', 5000);
+  t.checked = App.lock;
+};
 $('s-push').onchange = async (e) => {
   const t = e.target;
   t.disabled = true;
   if (t.checked) t.checked = await enablePush(); else { await tellPush(null); await dropPush(target.id); }
   t.disabled = false;
-  if (t.checked) $('tip').hidden = true;
+  tipDone(); // 여기서 정했으니 다시 권하지 않는다
 };
 $('s-forget').onclick = async () => {
-  if (!confirm('이 휴대폰에서 지울까요? 다시 보려면 PC에서 QR 코드로 새로 연결해야 해요.')) return;
-  sheet(false);
+  if (!(await askUser('이 휴대폰에서 PC를 지울까요?', '다시 보려면 PC에서 QR 코드로 새로 연결해야 해요.', '지우기', true))) return;
   await tellPush(null);
   forget(target.id);
-  showHome();
+  history.back();
+  setTimeout(() => showHome(), 50);
 };
-$('t-back').onclick = () => showHome();
+$('t-back').onclick = () => { full(false); showHome(); };
+
+// ───────── 앱 업데이트 (안드로이드 앱) ─────────
+
+async function showUpdate(force) {
+  const u = await App.update.check(force);
+  if (u.version && (force || !u.snoozed)) {
+    $('up-t').textContent = `새 버전 ${u.version}이 나왔어요. 지금은 ${App.version}이에요.`;
+    $('up-week').checked = false;
+    $('update').hidden = false;
+  } else $('update').hidden = true;
+  return u;
+}
+async function runUpdate(b) {
+  b.disabled = true;
+  const r = await App.update.install((p) => { b.textContent = `받는 중 ${p}%`; });
+  b.disabled = false;
+  b.textContent = b === $('s-check') ? '업데이트 확인' : '업데이트';
+  if (r.error === 'permission') toast('이 앱이 업데이트를 설치하도록 허용한 뒤 다시 눌러 주세요', 6000);
+  else if (r.error) toast('업데이트를 받지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', 5000);
+}
+if (App) {
+  $('up-no').onclick = () => { if ($('up-week').checked) App.update.snooze(); $('update').hidden = true; };
+  $('up-yes').onclick = () => runUpdate($('up-yes'));
+  $('s-check').onclick = async () => {
+    const b = $('s-check');
+    b.disabled = true;
+    const u = await showUpdate(true);
+    b.disabled = false;
+    if (u.error) { toast('확인하지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+    if (!u.version) { toast('지금이 최신 버전이에요'); return; }
+    if (await askUser(`새 버전 ${u.version}`, '받아서 바로 설치해요. 등록한 PC와 설정은 그대로예요.', '업데이트')) runUpdate(b);
+  };
+  // 안드로이드 뒤로 버튼: 처리했으면 true, 앱을 나가도 되면 false
+  window.jkBack = () => {
+    if (answer) { answer(false); return true; }
+    if ($('stage').classList.contains('full')) { full(false); return true; }
+    if (!$('player').hidden || !$('panel').hidden) { history.back(); return true; }
+    if ($('home').hidden ? pcs().length > 1 : link || adding) { adding = false; link = null; showHome(); return true; }
+    return false;
+  };
+}
 
 // ───────── 화면이 가려지거나 돌아올 때 ─────────
 
@@ -645,7 +896,7 @@ document.addEventListener('visibilitychange', () => {
   }
   clearTimeout(hideTimer);
   if (!link0 || !link0.ok || !link0.conn.open) { retryN = 0; connect(target, true); return; }
-  if ($('player').hidden) live(true);
+  if (watching()) live(true);
   ping(link0);
 });
 addEventListener('online', () => { if (target && !target.code && !link0) { retryN = 0; connect(target, true); } });
@@ -655,16 +906,21 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('mess
 function openFrom(pc, id) {
   const p = pcs().find((x) => x.id === pc);
   if (!p) return false;
-  if (target && target.id === pc && link0 && link0.ok) { if (id) { if (items.some((x) => x.id === id)) play(id); else { wantClip = id; ask(true); } } return true; }
+  if (target && target.id === pc && link0 && link0.ok) { if (id) { if (!$('panel').hidden) history.back(); if (items.some((x) => x.id === id)) play(id); else { wantClip = id; askList(true); } } return true; }
   wantClip = id || '';
   open(p);
   return true;
 }
 
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = '';
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* 잘못된 주소 */ }
   // 연결 코드가 주소창·방문 기록에 남지 않게 바로 지운다
-  if (h) history.replaceState(null, '', location.pathname);
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  go(h);
+}
+// p=<PC 번호>.<연결 코드>  등록,  e=<PC 번호>.<영상>  알림에서 열기
+function go(h) {
   const p = /^p=(\d{9})\.([A-Z0-9]{8})$/i.exec(h);
   if (p) { link = { id: p[1], code: p[2].toUpperCase() }; showHome(); return; }
   const e = /^e=(\d{9})\.([\w-]*)$/.exec(h);
@@ -672,5 +928,10 @@ function route() {
   const list = pcs();
   if (list.length === 1 && !target) open(list[0]); else if (!target) showHome();
 }
-addEventListener('hashchange', route);
-route();
+if (App) {
+  App.onGo = go;
+  App.ready.then((h) => { go(h); showUpdate(false); });
+} else {
+  addEventListener('hashchange', route);
+  route();
+}

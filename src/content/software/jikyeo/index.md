@@ -1,0 +1,109 @@
+---
+name: Jikyeo
+name_ko: 지켜
+tagline: 자리를 비운 사이 움직임을 녹화하고 휴대폰으로 실시간 확인
+tagline_en: Records movement while you are away and shows your camera live on your phone
+description_en: |-
+  Jikyeo (지켜, "guard") turns a PC with a webcam into a small security camera. While it is guarding, it records only when something moves, starting a few seconds before the movement. When you are out, open the camera on your phone and see the room live.
+
+  Guarding can start with a button, when you lock Windows, or when nobody has used the PC for a while. It stops when you unlock or use the PC again. A small sign stays in the corner of the screen while it is guarding. You can choose the sensitivity and mark parts of the picture to ignore, such as a window or a TV. Sound is not recorded.
+
+  Recordings are ordinary MP4 files on your PC. Browse them by day on a timeline, keep the ones you need, and old ones are deleted by age or total size.
+
+  On Android 10 or later, install the Jikyeo app, scan the QR code shown on the PC and the PC is registered. In the app you can watch live, start and stop guarding, play recordings, save them to your gallery, get a notification when something moves, change the PC's settings and lock the app with your fingerprint or screen lock. Several PCs can be registered. On an iPhone or any other phone, scan the same QR code and use it in the browser.
+
+  Video goes straight from your PC to your phone, encrypted, and is not stored on any server. A public signaling server only introduces the two devices. There is no relay server, so some networks cannot connect. The app interface is in Korean.
+category: system
+platforms: [windows, android]
+icon: ./icon.png
+screenshots: [./live.png, ./app.png, ./clips.png, ./phone.png, ./settings.png]
+screenshot_titles: [지키는 중, 휴대폰 앱, 녹화된 움직임, 휴대폰 연결, 설정]
+screenshot_titles_en: [Guarding, Phone app, Recordings, Connecting a phone, Settings]
+requirements: [Windows 10·11 64비트, PC에 연결한 웹캠, 휴대폰 앱은 Android 10 이상, 아이폰은 iOS 16.4 이상 사파리]
+requirements_en: [Windows 10 or 11 (64-bit), A webcam connected to the PC, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
+order: 11
+releases:
+  - version: 1.1.0
+    date: 2026-12-21
+    channel: stable
+    tag: jikyeo-v1.1.0
+    notes:
+      - 첫 공개. 자리를 비운 사이 웹캠에 움직임이 잡히면 녹화하고, 밖에서 휴대폰으로 카메라를 실시간으로 볼 수 있음
+      - 안드로이드 앱. QR 코드로 PC를 등록하고 지키기 켜고 끄기, 녹화 영상 보기·저장·지우기, 움직임 알림, PC 설정 바꾸기, 앱 잠금을 할 수 있음
+      - 설치 없이 실행 파일 하나로 실행. 새 버전은 자동으로 받아서 바꿈
+    notes_en:
+      - First public release. Records when the webcam sees movement while you are away, and shows the camera live on your phone
+      - Android app. Register a PC with a QR code, start and stop guarding, watch, save and delete recordings, get movement notifications, change the PC's settings and lock the app
+      - Runs from a single file without installing. New versions are downloaded and applied automatically
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_x64.zip
+        size: 79066132
+        sha256: 4896b2884ed4de278f8271003396c4dc16c18dc45132709f16fcef613eb27d82
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_x64_ko.zip
+        size: 79066132
+        sha256: bbbca81a6b967cdb7e3a9434b88a910c50b77cbe8c89f3dce7e074fb08c3e407
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.1.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_x64-setup.exe
+        size: 94689339
+        sha256: c2bbcae6174323f368e257805d66b7ce26d886acd2c115bb4167f59ecb76338c
+        arch: x64
+---
+
+웹캠이 달린 PC를 집이나 사무실을 지키는 카메라로 씁니다. 자리를 비운 사이 움직임이 잡히면 그때만 녹화하고, 밖에서는 휴대폰으로 지금 모습을 실시간으로 볼 수 있습니다.
+
+### 움직일 때만 녹화
+
+- 지키는 동안 움직임이 잡히면 녹화합니다. 움직이기 몇 초 전 모습부터 남고, 멈추면 녹화도 끝납니다.
+- 지키기는 단추로 켜거나, 화면을 잠갔을 때(Win+L), PC를 한동안 쓰지 않을 때 저절로 켜지게 할 수 있습니다. 돌아와서 잠금을 풀거나 PC를 쓰면 멈춥니다.
+- 창밖이나 TV처럼 늘 움직이는 곳은 **보지 않을 곳**으로 정해 뺄 수 있습니다.
+- 지키는 동안에는 화면 구석에 표시가 뜹니다. 소리는 녹음하지 않습니다.
+
+### 녹화 영상
+
+- 날짜별로 시간표에 표시되고, 눌러서 바로 봅니다. 영상은 일반 MP4 파일로 이 PC에 저장됩니다.
+- 정한 기간이나 용량을 넘으면 오래된 것부터 지웁니다. **보관**으로 표시한 영상은 남습니다.
+
+### 휴대폰에서 보기
+
+1. PC에서 지켜를 켜고 위쪽 **휴대폰 → QR 코드 보기**를 누릅니다.
+2. 안드로이드폰은 지켜 앱을 받아 **QR 코드 찍기**로 찍습니다. 아이폰은 기본 카메라로 찍으면 사파리에서 열립니다.
+3. 등록하면 기본 설정이 나옵니다. 그다음부터는 앱을 열면 바로 연결됩니다.
+
+- 카메라를 실시간으로 보고, 지키기를 켜고 끄고, 녹화 영상을 보거나 휴대폰에 저장하고 지울 수 있습니다.
+- 움직임이 잡히거나 카메라가 끊기면 휴대폰으로 알립니다. 아이폰은 사파리에서 홈 화면에 추가한 뒤 켤 수 있습니다.
+- PC 이름, 자동으로 지키기, 민감도, 화질, 보관 기간 같은 PC 설정을 휴대폰에서도 바꿀 수 있습니다.
+- 앱에서는 지문이나 화면 잠금으로 여는 **앱 잠금**을 걸 수 있고, PC를 여러 대 등록할 수 있습니다.
+
+### 알아 둘 점
+
+- 영상은 PC에서 휴대폰으로 바로 가고(암호화) 다른 서버에 저장되지 않습니다. 두 기기를 이어 주는 신호만 공개 PeerJS 서버를 거칩니다.
+- 연결 코드는 10분 동안 한 번만 쓸 수 있습니다. 등록한 휴대폰은 PC에서 언제든 연결을 해제할 수 있습니다.
+- PC가 켜져 있어야 합니다. 지키는 동안에는 절전 모드로 들어가지 않습니다.
+- 중계 서버가 없어서 회사·학교 Wi-Fi처럼 직접 연결이 막힌 곳에서는 연결되지 않을 수 있습니다. 이때는 모바일 데이터로 바꿔 보세요.
+- 다른 사람이 드나드는 곳에 카메라를 두려면 찍는다는 것을 미리 알리고 동의를 받아야 합니다.
+
+### 설치와 실행
+
+1. 다운로드한 ZIP의 압축을 풀고 **지켜.exe**를 계속 둘 폴더(예: 문서)에 옮긴 뒤 실행합니다. 처음 한 번만 준비하는 데 10초쯤 걸립니다.
+2. 안드로이드 앱은 휴대폰에서 이 페이지를 열어 받습니다. 설치할 때 **출처를 알 수 없는 앱** 허용을 물으면 허용합니다.
+
+지울 때는 **설정 → 일반 → 이 PC에서 지우기**를 누르고 실행 파일을 지웁니다. 녹화한 영상은 남습니다. 녹화 영상 위치: `동영상\지켜`, 설정 위치: `%APPDATA%\Jikyeo\`
+
+Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.

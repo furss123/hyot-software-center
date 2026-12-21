@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.hyot.jikyeo",
+      "sha256_cert_fingerprints": ["D6:B4:41:7E:99:CA:5F:E9:EA:B9:40:BD:E5:85:9B:CA:C1:3B:5E:A4:37:58:9E:13:5D:9B:8D:0F:FF:70:5E:1E"]
+    }
+  }
+]

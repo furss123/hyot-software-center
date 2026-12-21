@@ -40,6 +40,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
+          # /.well-known/assetlinks.json: 지켜 앱이 hyot.dev/jikyeo 주소를 바로 열게 하는 확인 파일
+          include-hidden-files: true
 
   deploy:
     needs: build
