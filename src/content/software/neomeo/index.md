@@ -33,6 +33,45 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.1
+    date: 2026-12-23
+    channel: stable
+    tag: neomeo-v1.10.1
+    notes:
+      - 도우미 파일(NeomeoUnlock.exe)이 없어 모니터 없이 원격 조종·관리자 권한 창 조종·잠금 화면 풀기를 쓸 수 없을 때, 설정에 이유와 '다시 받기' 버튼이 나옴. 누르면 같은 버전을 내려받아 빠진 파일만 채움
+      - 백신이 파일을 막거나 다시 지우면 어디서 확인해야 하는지 알려 줌
+    notes_en:
+      - When the helper file (NeomeoUnlock.exe) is missing, so remote control without a monitor, admin window control and lock screen unlock can't be used, settings now says why and shows a "다시 받기" (download again) button. It downloads the same version and puts back only the missing files
+      - If antivirus software blocks or removes the file again, settings tells you where to check
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.1/Neomeo_1.10.1_x64-setup.exe
+        size: 94968899
+        sha256: 2f372b5580a4eb8ae65e48e90445072729f1b295961b4cbcd7950fd3bd514ef5
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.1/Neomeo_1.10.1_x64.zip
+        size: 134642615
+        sha256: f88d55a2c3d673ed39f12e0c0d7cec685451e7e8657993c80a38711e8b1448f7
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.1/Neomeo_1.10.1_x64_ko.zip
+        size: 134642615
+        sha256: b10a36cdfc5b1fec44e41ea27c033c26584e71f31d46fd3130fa91d2245aa24a
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.10.0
     date: 2026-12-21
     channel: stable
@@ -659,3 +698,5 @@ releases:
 설정은 이 PC에만 저장합니다. 데이터 위치: `%APPDATA%\Neomeo\`
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.
+
+설정에 "도우미 파일이 없어요"가 나오면 백신이 `NeomeoUnlock.exe`를 지웠을 수 있습니다. 백신의 검역소(Windows 보안은 **바이러스 및 위협 방지** → **보호 기록**)를 확인하고, hyot.dev에서 받은 너머가 맞으면 허용한 뒤 **다시 받기**를 누릅니다.
