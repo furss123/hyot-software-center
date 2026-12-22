@@ -33,6 +33,43 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.2
+    date: 2026-12-23
+    channel: stable
+    tag: neomeo-v1.10.2
+    notes:
+      - 자동 업데이트와 도우미 파일 '다시 받기'가 내려받기 서버에서 거절되어 실패할 수 있던 문제를 고침. 1.10.1 이하에서 업데이트가 되지 않으면 이 버전을 직접 받아 설치
+    notes_en:
+      - Fixed auto-update and the helper file re-download failing because the download server could refuse the request. If updating from 1.10.1 or earlier doesn't work, download and install this version yourself
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.2/Neomeo_1.10.2_x64-setup.exe
+        size: 94968921
+        sha256: 1c7f48e88bd75691cf99e9460e98c9f6aeccc51286dca63e0784d0e223a36dd4
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.2/Neomeo_1.10.2_x64.zip
+        size: 134642813
+        sha256: ff67f565145b503b361ad09763780a656c2ad718f75208ba026546ec8d18e356
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.2/Neomeo_1.10.2_x64_ko.zip
+        size: 134642813
+        sha256: 7a8c7adf02685fb00cbf7612c43a01b09635c4f34b6153397f6ae7b17d8810f1
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.10.1
     date: 2026-12-23
     channel: stable
