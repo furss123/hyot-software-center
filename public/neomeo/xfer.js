@@ -328,13 +328,15 @@ const Xfer = (() => {
       }
     });
 
+    const dropQueue = () => { for (const j of queue.splice(0)) Promise.resolve(io.sendDone(j.token)).catch(() => {}); };
+
     function cancel(dir) {
       if ((!dir || dir === 'out') && out) {
         out.cancel = true;
         sendJson({ t: 'f-cancel', x: out.x });
         wake();
       }
-      if ((!dir || dir === 'out')) queue.length = 0;
+      if (!dir || dir === 'out') dropQueue();
       if ((!dir || dir === 'in') && inc) {
         sendJson({ t: 'f-cancel', x: inc.x });
         failIn(inc, 'cancel', false);
@@ -354,7 +356,7 @@ const Xfer = (() => {
 
     function close() {
       if (closed) return;
-      queue.length = 0;
+      dropQueue();
       if (inc) failIn(inc, 'closed', false);
       closed = true;
       if (out) out.cancel = true;

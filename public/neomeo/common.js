@@ -108,3 +108,158 @@ const NM = (() => {
 
   return { PREFIX, b64, randomB64, hmac, sameText, iceServers, peerOptions, fmtId, cleanId, peerId, preferCodecs, tuneAnswer, escapeHtml };
 })();
+
+// 키보드 이벤트 → 상대 PC로 보낼 키 { c, k }. PC판 원격 화면(viewer.js)과 웹(web.js)이 같이 쓴다.
+// c = 자리(KeyboardEvent.code), k = 자리만으로 정해지지 않는 키의 이름 (한/영, 숫자판의 숫자 등. 예전 버전은 모르는 이름을 무시함)
+const Keys = (() => {
+  const NAV = new Set(['Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Insert', 'Delete']);
+  const ONCE = new Set(['HangulMode', 'HanjaMode']);
+  // 자리(code)가 비어 있는 키: 화상 키보드·매크로 키보드·다른 프로그램이 스캔 코드 없이 넣은 것 → 키 번호로 찾는다
+  const BY_NUM = {
+    8: 'Backspace', 9: 'Tab', 13: 'Enter', 19: 'Pause', 20: 'CapsLock', 27: 'Escape', 32: 'Space', 33: 'PageUp', 34: 'PageDown', 35: 'End', 36: 'Home',
+    37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 44: 'PrintScreen', 45: 'Insert', 46: 'Delete', 91: 'MetaLeft', 92: 'MetaRight', 93: 'ContextMenu',
+    106: 'NumpadMultiply', 107: 'NumpadAdd', 109: 'NumpadSubtract', 110: 'NumpadDecimal', 111: 'NumpadDivide', 144: 'NumLock', 145: 'ScrollLock',
+    166: 'BrowserBack', 167: 'BrowserForward', 168: 'BrowserRefresh', 169: 'BrowserStop', 170: 'BrowserSearch', 171: 'BrowserFavorites', 172: 'BrowserHome',
+    173: 'AudioVolumeMute', 174: 'AudioVolumeDown', 175: 'AudioVolumeUp', 176: 'MediaTrackNext', 177: 'MediaTrackPrevious', 178: 'MediaStop', 179: 'MediaPlayPause',
+    180: 'LaunchMail', 181: 'MediaSelect', 182: 'LaunchApp1', 183: 'LaunchApp2',
+    186: 'Semicolon', 187: 'Equal', 188: 'Comma', 189: 'Minus', 190: 'Period', 191: 'Slash', 192: 'Backquote', 219: 'BracketLeft', 220: 'Backslash', 221: 'BracketRight', 222: 'Quote',
+  };
+
+  function codeOf(e) {
+    if (e.code && e.code !== 'Unidentified') return e.code;
+    const n = e.keyCode | 0;
+    const side = e.location === 2 ? 'Right' : 'Left';
+    if (n === 16) return 'Shift' + side;
+    if (n === 17) return 'Control' + side;
+    if (n === 18) return 'Alt' + side;
+    if (n >= 65 && n <= 90) return 'Key' + String.fromCharCode(n);
+    if (n >= 48 && n <= 57) return 'Digit' + (n - 48);
+    if (n >= 96 && n <= 105) return 'Numpad' + (n - 96);
+    if (n >= 112 && n <= 135) return 'F' + (n - 111);
+    return BY_NUM[n] || '';
+  }
+
+  function of(e) {
+    const c = codeOf(e), key = String(e.key || ''), n = e.keyCode | 0;
+    const ime = key === 'Process' || n === 229; // 입력기가 먼저 받아서 이름이 가려짐
+    if (key === 'HangulMode' || key === 'KanaMode' || n === 21 || c === 'Lang1' || (ime && c === 'AltRight')) return { c: c || 'Lang1', k: 'HangulMode' };
+    if (key === 'HanjaMode' || key === 'KanjiMode' || n === 25 || c === 'Lang2' || (ime && c === 'ControlRight')) return { c: c || 'Lang2', k: 'HanjaMode' };
+    if (key === 'Cancel' || n === 3) return { c: 'Pause', k: 'Cancel' }; // Ctrl+Pause
+    // 숫자판: 이 PC에서 숫자였으면 숫자로, 이동 키였으면 이동 키로 (상대 PC의 NumLock과 상관없이)
+    if (/^Numpad(\d|Decimal)$/.test(c)) {
+      if (NAV.has(key)) return { c: key, k: '' };
+      if (key === 'Clear') return { c: 'Numpad5', k: 'Clear' };
+      if (/^\d$/.test(key)) return { c, k: c.slice(6) };
+      if (key === '.' || key === ',') return { c, k: '.' };
+    }
+    return { c, k: '' };
+  }
+
+  // 누른 키를 기억하면서 보낸다
+  function tracker(send) {
+    const pressed = new Map(); // 누른 자리 → 보낸 키 { c, k, raw } (뗄 때 같은 키로 보냄)
+    const phys = new Set(); // 실제로 누르고 있는 자리 (단축키를 쓰면서 상대 PC에서는 먼저 뗀 키까지)
+    const one = { id: '', at: 0, other: false, noUp: false };
+
+    const out = (x, d) => send(x.k ? { t: 'k', c: x.c, k: x.k, d } : { t: 'k', c: x.c, d });
+    const tap = (x) => { out(x, 1); out(x, 0); };
+
+    // 한/영·한자는 누를 때 한 번만 보낸다. 길게 누르면 누름이 반복해서 들어오는데, 그대로 보내면 한글과 영문이 계속 바뀐다.
+    // 뗐다는 신호가 없는 키보드도 있어서, 그 사이 다른 키를 눌렀으면 새로 누른 것으로 본다
+    function first(id) {
+      const now = performance.now();
+      const same = one.id === id;
+      const rep = same && !one.other && now - one.at < (one.noUp ? 120 : 1200);
+      if (same && one.other) one.noUp = true;
+      Object.assign(one, { id, at: now, other: false });
+      return !rep;
+    }
+
+    // raw = 몰입 모드로 가로챈 키 (이 창의 Ctrl·Shift 상태에는 나타나지 않음)
+    function put(id, x, down, rep, raw) {
+      if (!down) {
+        if (one.id === id) { one.id = ''; one.noUp = false; }
+        const was = pressed.get(id);
+        if (!was) return;
+        pressed.delete(id);
+        out(was, 0);
+        return;
+      }
+      if (ONCE.has(x.k)) { if (first(id)) tap(x); return; }
+      if (!x.c) return;
+      one.other = true;
+      const was = pressed.get(id);
+      if (was && (was.c !== x.c || was.k !== x.k)) {
+        if (rep) x = was; // 누르고 있는 동안 NumLock 등이 바뀌어도 같은 키로
+        else out(was, 0);
+      }
+      pressed.set(id, { c: x.c, k: x.k, raw: !!raw });
+      out(x, 1);
+    }
+
+    // 눌린 채 남은 키를 모두 뗀다
+    function release() {
+      const list = [...pressed.values()];
+      const has = (re) => list.some((x) => re.test(x.c));
+      // Alt·Win만 눌렀다 뗀 것이 되면 상대 PC에서 메뉴가 열리고, Alt+Shift·Ctrl+Shift면 입력 언어가 바뀌므로 빈 키를 끼운다
+      if (has(/^(Alt|Meta)/) || (has(/^Control/) && has(/^Shift/))) tap({ c: 'Mask', k: '' });
+      for (const x of list) out(x, 0);
+      pressed.clear();
+    }
+
+    // 창을 벗어났다 돌아오면 무엇을 누르고 있는지 알 수 없으므로 처음부터
+    function reset() {
+      release();
+      phys.clear();
+      one.id = '';
+    }
+
+    // 뗐다는 신호를 놓친 Ctrl·Alt·Shift를 상대 PC에서도 뗀다 (양쪽 Shift를 같이 눌렀을 때 등)
+    function sync(e, id) {
+      if (e.getModifierState && e.getModifierState('AltGraph')) return;
+      for (const [on, name] of [[e.ctrlKey, 'Control'], [e.altKey, 'Alt'], [e.shiftKey, 'Shift']]) {
+        if (on) continue;
+        for (const m of [name + 'Left', name + 'Right']) {
+          const x = pressed.get(m);
+          if (!x || x.raw || m === id) continue;
+          pressed.delete(m);
+          phys.delete(m);
+          out(x, 0);
+        }
+      }
+    }
+
+    // 실제로 누르고 있는 키를 적어 두고, 누른 채 반복된 것이면 true
+    function note(id, down, repeat) {
+      const rep = down && !!repeat && phys.has(id);
+      if (down) phys.add(id); else phys.delete(id);
+      return rep;
+    }
+
+    const idOf = (e) => (e.code && e.code !== 'Unidentified' ? e.code : codeOf(e) || `#${e.keyCode}`);
+
+    // 키보드 이벤트 하나를 보낸다
+    function event(e, rep) {
+      const down = e.type === 'keydown';
+      const id = idOf(e);
+      sync(e, id);
+      const x = of(e);
+      if (!down && x.c === 'PrintScreen' && !pressed.has(id)) { tap(x); return; } // Windows가 누름은 알려 주지 않음
+      if (rep && !pressed.has(id) && !ONCE.has(x.k)) return; // 단축키를 쓰면서 이미 뗀 키
+      put(id, x, down, rep, false);
+    }
+
+    const held = (a) => phys.has(a + 'Left') || phys.has(a + 'Right');
+    return {
+      event, put, note, release, reset, idOf,
+      mods: () => ({ ctrl: held('Control'), alt: held('Alt'), shift: held('Shift'), meta: held('Meta') }),
+      sent: (id) => pressed.has(id),
+      get size() { return pressed.size; },
+    };
+  }
+
+  // 다른 프로그램이 글자를 그대로 넣은 것 (이모지 창, 화상 키보드 등): 키가 아니라 뒤따르는 keypress의 글자로 보낸다
+  const isText = (e) => e.keyCode === 231;
+
+  return { of, codeOf, tracker, isText, ONCE };
+})();

@@ -33,6 +33,57 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.5
+    date: 2026-12-23
+    channel: stable
+    tag: neomeo-v1.10.5
+    notes:
+      - "한/영 키를 실제 키보드와 같은 신호로 보냄. 조금 길게 눌러도 한글과 영문이 여러 번 바뀌지 않음"
+      - "Print Screen, 뒤로 가기·계산기 같은 특수 키, 화상 키보드로 누른 키도 상대 PC로 감"
+      - "숫자판이 상대 PC의 Num Lock과 상관없이 누른 대로 들어감"
+      - "몰입 모드에서 오른쪽 Shift가 안 되던 문제를 고침"
+      - "Alt+Tab으로 원격 창을 벗어날 때 상대 PC 프로그램의 메뉴가 열리거나, Shift가 눌린 채 남던 문제를 고침"
+      - "글을 복사하고 바로 붙여넣으면 전에 복사한 글이 들어가던 문제를 고침"
+      - "브라우저로 연결했을 때 한/영 키가 안 되던 문제와, 트랙패드 방식에서 가끔 다른 곳이 눌리던 문제를 고침"
+      - "두 PC를 모두 업데이트해야 키 관련 수정이 다 적용됨"
+    notes_en:
+      - "The Korean/English key is now sent exactly as a real keyboard sends it. Holding it a little long no longer switches back and forth"
+      - "Print Screen, special keys such as Back and Calculator, and keys from on-screen keyboards now reach the remote PC"
+      - "The number pad types what you pressed whatever the remote PC's Num Lock state"
+      - "Fixed the right Shift key not working in immersive mode"
+      - "Fixed a menu opening on the remote PC when you left the window with Alt+Tab, and Shift staying pressed"
+      - "Fixed the previously copied text being pasted when you pasted right after copying"
+      - "In a browser, fixed the Korean/English key not working and taps in trackpad mode sometimes landing in the wrong place"
+      - "Update both PCs to get all of the keyboard fixes"
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.5_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.5/Neomeo_1.10.5_x64-setup.exe
+        size: 116532738
+        sha256: 3b16afddd980445def73fbb222238c62abde25c8dcf1dab4ce21b3de0e7190b2
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.5_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.5/Neomeo_1.10.5_x64.zip
+        size: 159276451
+        sha256: d31818bd27b0bbb8f0cf995a7e99f7b96a3f331f7d4be60da18a2fc87e8157e8
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.5_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.5/Neomeo_1.10.5_x64_ko.zip
+        size: 159276451
+        sha256: 815c40085a4680a3cd83663ccefaa2582c3998d7ad67b46eabc1f48dc1af5f0a
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.10.4
     date: 2026-12-23
     channel: stable

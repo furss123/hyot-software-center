@@ -279,6 +279,8 @@ function cleanup() {
   pullAt = 0;
   closeSheet();
   kbd.blur();
+  hwKeys.reset();
+  padMoved = false;
   composing = false;
   kbdReset();
   if (fx) { try { fx.close(); } catch { /* */ } fx = null; }
@@ -628,7 +630,11 @@ let tapTimer = 0;
 let lastTap = { at: 0, x: 0, y: 0 };
 let wheelAcc = { x: 0, y: 0 };
 
-function click(b, p) {
+// 트랙패드 방식: 움직임은 가끔 빠질 수 있는 빠른 채널로 가므로, 누를 때 커서 자리를 같이 보내 엉뚱한 곳을 누르지 않게 한다
+let padMoved = false;
+const padPos = () => (mode === 'pad' && padMoved ? { x: round(cx), y: round(cy) } : null);
+
+function click(b, p = padPos()) {
   send({ t: 'mb', b, d: 1, ...(p || {}) });
   send({ t: 'mb', b, d: 0, ...(p || {}) });
 }
@@ -649,6 +655,7 @@ function padMove(dx, dy) {
   const k = 1.3 * (1 + Math.min(1.6, v / 14)); // 빨리 밀면 더 멀리
   cx = clamp(cx + (dx * k) / r.w);
   cy = clamp(cy + (dy * k) / r.h);
+  padMoved = true;
   sendMove({ t: 'mv', x: round(cx), y: round(cy) });
   placeCursor();
   followCursor();
@@ -665,7 +672,7 @@ function spread(ts) { return Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].cli
 function endOne() {
   clearTimeout(G.longTimer);
   if (G.drag) {
-    const p = mode === 'touch' ? norm(G.lx, G.ly) : null;
+    const p = mode === 'touch' ? norm(G.lx, G.ly) : padPos();
     send({ t: 'mb', b: BTN_LEFT, d: 0, ...(p || {}) });
   }
   G.drag = false;
@@ -716,7 +723,7 @@ function onTouchMove(e) {
       clearTimeout(G.longTimer);
       if (G.second || (mode === 'touch' && !G.long)) {
         G.drag = true;
-        send({ t: 'mb', b: BTN_LEFT, d: 1, ...(mode === 'touch' ? norm(G.x0, G.y0) || {} : {}) });
+        send({ t: 'mb', b: BTN_LEFT, d: 1, ...((mode === 'touch' ? norm(G.x0, G.y0) : padPos()) || {}) });
       }
     }
     G.lx = t.clientX;
@@ -778,7 +785,7 @@ function onTouchEnd(e) {
       else if (!G.long && !G.moved) click(BTN_LEFT, norm(G.x0, G.y0));
     }
   } else if (G.maxN === 2 && G.two && !G.two.moved && now - G.two.t0 < 350) {
-    click(BTN_RIGHT, mode === 'touch' ? norm(G.two.c0.x, G.two.c0.y) : null);
+    click(BTN_RIGHT, mode === 'touch' ? norm(G.two.c0.x, G.two.c0.y) : padPos());
   } else if (G.maxN === 3 && now - G.t0 < 600) {
     toggleKbd();
   }
@@ -809,6 +816,7 @@ stage.addEventListener('pointermove', (e) => {
 stage.addEventListener('pointerdown', (e) => {
   if (e.pointerType !== 'mouse' || !live()) return;
   e.preventDefault();
+  try { stage.setPointerCapture(e.pointerId); } catch { /* */ }
   send({ t: 'mb', b: e.button, d: 1, ...(norm(e.clientX, e.clientY) || {}) });
 });
 stage.addEventListener('pointerup', (e) => {
@@ -944,15 +952,33 @@ if (window.visualViewport) {
 }
 
 // PC 브라우저: 실제 키보드 (입력 칸 밖에서)
+const hwKeys = Keys.tracker((m) => send(m));
+const inInput = (e) => !!(e.target && e.target.closest && e.target.closest('input,textarea'));
 window.addEventListener('keydown', (e) => {
-  if (!live() || e.target === kbd || !$('sheet').hidden || e.target.closest('input')) return;
+  if (Keys.isText(e)) return; // 글자는 아래 keypress에서
+  const rep = hwKeys.note(hwKeys.idOf(e), true, e.repeat);
+  if (!live() || !$('sheet').hidden || inInput(e)) return;
   e.preventDefault();
-  send({ t: 'k', c: e.code, d: 1 });
+  hwKeys.event(e, rep);
 });
 window.addEventListener('keyup', (e) => {
-  if (!live() || e.target === kbd || e.target.closest('input')) return;
-  send({ t: 'k', c: e.code, d: 0 });
+  if (Keys.isText(e)) return;
+  const id = hwKeys.idOf(e);
+  hwKeys.note(id, false);
+  if (!live()) return;
+  // 누른 뒤에 입력 칸으로 옮겨 갔어도 뗀 것은 보낸다
+  if (inInput(e) && !hwKeys.sent(id)) return;
+  hwKeys.event(e, false);
+  // Mac은 Command를 누르고 있는 동안 다른 키를 뗐다는 신호가 없다
+  if (/^Meta/.test(e.code)) hwKeys.release();
 });
+window.addEventListener('keypress', (e) => {
+  if (e.charCode < 32 || !live() || !$('sheet').hidden || inInput(e)) return;
+  e.preventDefault();
+  if (canTxt) send({ t: 'txt', s: String.fromCharCode(e.charCode) });
+});
+window.addEventListener('blur', () => hwKeys.reset());
+document.addEventListener('visibilitychange', () => { if (document.hidden) hwKeys.reset(); });
 
 // ───────── 메뉴 ─────────
 
