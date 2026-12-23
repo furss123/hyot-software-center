@@ -6,11 +6,11 @@ tagline_en: Pack your files onto a USB drive and wipe your traces before handing
 description_en: |-
   Jimssa (짐싸, "pack up") is for the day you hand your PC over to someone else, such as a teacher changing desks at the end of the school year. It copies or moves your files to a USB drive and removes what you leave behind.
 
-  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), unpair personal Bluetooth phones and earbuds, and clear recent-file lists, clipboard and notification history, unsaved Notepad tabs, Office autorecover files, document author details, temp files and startup entries.
+  It finds files on the Desktop, Documents (including KakaoTalk downloads), Downloads, Pictures, Videos, Music and folders you created on your drives, hidden files included, and sorts them by type. It can also log you out of every website and desktop app, clear CoolMessenger message history after backing it up, remove every program that is not needed for work without uninstall windows (forcing removal when a program has no silent uninstaller) while keeping work programs such as Hancom Office, Microsoft Office and Korean school security modules, back up and delete certificates (GPKI, NPKI), unpair personal Bluetooth phones and earbuds, and clear recent-file lists, clipboard and notification history, unsaved Notepad tabs, Office autorecover files, document author details, temp files and startup entries. Files that are locked or blocked by permissions are removed as well, and Jimssa searches again at the end to show whether anything is left. Free space can be overwritten so deleted files cannot be recovered.
 
   On the new PC, "Restore to this PC" copies the backup back to the same places (Desktop, Documents, drive folders, GPKI and NPKI certificate folders) without overwriting anything already there.
 
-  Only files that were copied successfully are deleted from the PC. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
+  Files are deleted from the PC only after the backup has been read back and compared with the original. Windows event logs and security software logs are not cleared. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
@@ -21,6 +21,42 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.2.0
+    date: 2026-12-24
+    channel: stable
+    tag: jimssa-v1.2.0
+    notes:
+      - "사용 중이거나 권한이 막힌 파일도 끝까지 지웁니다. 잡고 있는 프로그램을 끄고, 그래도 안 되면 PC를 다시 시작할 때 지웁니다."
+      - "정리가 끝나면 고른 항목을 처음부터 다시 찾아 남은 흔적이 있는지 확인하고, 남은 것이 있으면 어디에 있는지 보여 줍니다."
+      - "지우는 기록이 늘었습니다. 웹 캐시, 활동 기록, 검색 색인, 실행 기록, 오피스와 한글의 임시 사본, 여러 프로그램의 최근 파일 목록, 이미 지운 프로그램이 남긴 데이터 폴더까지 지웁니다."
+      - "'복구 방지'가 생겼습니다. 지운 파일을 복구 프로그램으로 되살리지 못하게 빈 공간을 덮어씁니다. 하드 디스크는 몇 시간 걸릴 수 있고, 중간에 멈출 수 있습니다."
+      - "일을 마치고 창을 닫으면 짐싸의 기록과 프로그램 파일도 지웁니다."
+      - "백업한 파일을 다시 읽어 원본과 비교한 뒤에만 PC에서 지웁니다. 즐겨찾기, 쪽지, 메일을 백업하지 못하면 지우지 않고 알려 줍니다."
+      - "일부 파일과 폴더를 알리지 않고 빠뜨리던 문제를 고쳤습니다. 이름이 기호로 시작하는 파일, 사용자 폴더와 드라이브 맨 위에 둔 파일을 함께 옮기고, 자동으로 넣지 않은 폴더는 확인 화면에 이유와 함께 보여 줍니다."
+      - "중간에 멈춘 백업은 다시 실행하면 같은 폴더에 이어서 합니다."
+    notes_en:
+      - "Files that are in use or blocked by permissions are now removed too. Jimssa closes the program holding the file, and if that is not enough, removes it at the next restart."
+      - "After cleaning, Jimssa searches again for everything you chose and shows where anything is left."
+      - "More records are cleared, including the web cache, activity history, search index, launch records, temporary copies from Microsoft Office and Hancom Office, recent-file lists of many programs, and data folders left by programs that were already removed."
+      - "New Recovery protection overwrites free space so deleted files cannot be brought back with recovery tools. It can take hours on a hard disk and can be stopped at any time."
+      - "When you close the window after finishing, Jimssa also removes its own records and program file."
+      - "Files are deleted from the PC only after the backup has been read back and compared with the original. Bookmarks, messages and mail that could not be backed up are kept, and you are told about them."
+      - "Fixed files and folders being skipped without notice. Files whose names start with a symbol and files placed directly in the user folder or at the top of a drive are now included, and folders left out automatically are listed with the reason before you start."
+      - "A backup that was interrupted now continues in the same folder."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.2.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.0/Jimssa-1.2.0-win-x64.zip
+        size: 43966933
+        sha256: 920d139199250de97ceadfc2a99f99fc731c30ebc93ecb507cbe2662613dfc5f
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.0/Jimssa_1.2.0_x64_ko.zip
+        size: 43966961
+        sha256: 07b618aa3bf08cf1da2ff11652aef510474a5c1c874cbe70c2db320fca64a4bd
+        arch: x64
   - version: 1.1.0
     date: 2026-12-23
     channel: stable
