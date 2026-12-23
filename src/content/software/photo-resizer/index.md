@@ -38,10 +38,10 @@ releases:
         arch: x64
       - type: portable
         lang: ko
-        filename: PhotoResizer_1.0.4_x64_ko.zip
-        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.4/PhotoResizer_1.0.4_x64_ko.zip
-        size: 4547601
-        sha256: cb70b5e51c8a019b2abb8f2b02a93429c49394dcce5c0a8eab7a10f050b676bf
+        filename: PhotoResizer_1.0.5_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.0.5/PhotoResizer_1.0.5_x64_ko.zip
+        size: 4541174
+        sha256: 02bd4a3104f34cbaf88ee74ef00e74efc04352783ce3eb27073dec56dea1cf53
         arch: x64
   - version: 1.0.4
     date: 2026-12-14

@@ -21,6 +21,32 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.7
+    date: 2026-12-23
+    channel: stable
+    tag: primetune-v1.0.7
+    notes:
+      - "자동 업데이트가 받아 둔 새 버전 파일을 바꾸기 직전에 한 번 더 확인합니다. 받아 둔 뒤 내용이 바뀌었으면 적용하지 않습니다."
+      - "프로그램을 닫지 않고 Windows를 끄면 업데이트가 계속 미뤄지던 문제를 고쳤습니다. 다음에 켰을 때 창이 닫혀 있으면 알림 없이 새 버전으로 바뀝니다."
+      - "자동 업데이트를 두 번 이어서 받지 못하면, 홈페이지에서 직접 받을 수 있게 새 버전을 알려 줍니다."
+    notes_en:
+      - "Auto-update checks the downloaded new version once more right before replacing the program. If it changed after downloading, it is not applied."
+      - "Fixed updates being put off forever when Windows is shut down without closing the app. Next time, if the window is hidden in the tray, the new version is applied quietly."
+      - "If a new version cannot be downloaded twice in a row, the app now tells you so you can get it from the website."
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.7_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.7/PrimeTune_1.0.7_x64.zip
+        size: 41675813
+        sha256: fbe51bdad075de281e5cb6bd47828f9730dc7a2515693e64d554025ef7f9cf0a
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrimeTune_1.0.7_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.7/PrimeTune_1.0.7_x64_ko.zip
+        size: 41677049
+        sha256: ab5a5e2d5f3003415b9cfda3bb804cad58692813ceb7c0d73cc7ed5bb6dc86d4
+        arch: x64
   - version: 1.0.6
     date: 2026-12-08
     channel: stable

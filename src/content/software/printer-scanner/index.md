@@ -21,6 +21,41 @@ requirements: [Windows 10·11 64비트, 프린터·복합기와 같은 네트워
 requirements_en: [Windows 10 or 11, 64-bit, Same network as the printers and copiers, Administrator rights]
 order: 6.5
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: printer-scanner-v1.3.0
+    notes:
+      - "모델 전용 드라이버가 없으면 제조사 범용 드라이버를 찾아 설치합니다. HP·삼성·교세라·리코·제록스·렉스마크의 PCL6 프린터에 씁니다."
+      - "Microsoft 다운로드 서버 한 곳에 연결되지 않는 인터넷에서도 같은 드라이버를 다른 Microsoft 서버에서 받습니다. 받은 파일은 SHA-256으로 확인합니다."
+      - "드라이버 검색 응답이 늦을 때 연결이 통째로 멈추던 문제를 고쳤습니다. 이제 다음 후보로 넘어갑니다."
+      - "자동 업데이트가 받아 둔 새 버전 파일을 바꾸기 직전에 한 번 더 확인합니다. 두 번 이어서 받지 못하면 홈페이지에서 받을 수 있게 알려 줍니다."
+    notes_en:
+      - "If there is no model-specific driver, the maker's universal driver is installed. This covers PCL6 printers from HP, Samsung, Kyocera, Ricoh, Xerox and Lexmark."
+      - "On networks that cannot reach one of Microsoft's download servers, the same driver is fetched from another Microsoft server and checked by SHA-256."
+      - "Fixed a slow driver search aborting the whole connection. It now moves on to the next candidate."
+      - "Auto-update checks the downloaded new version once more right before replacing the program, and tells you if it cannot be downloaded twice in a row."
+    downloads:
+      - type: portable
+        filename: PrinterScanner-1.3.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.3.0/PrinterScanner-1.3.0-win-x64.zip
+        size: 62369769
+        sha256: 40bd92cb2e25aab4a62f21482399f78441ca49e540f9448831d9a831f9307366
+        arch: x64
+      - type: portable
+        lang: en
+        filename: PrinterAutoConnect_1.3.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.3.0/PrinterAutoConnect_1.3.0_x64.zip
+        size: 62369777
+        sha256: 29ac1514aa7c5590cc529655d1b82773703e559d851d29ddb32b88b5691e8bb2
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrinterAutoConnect_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.3.0/PrinterAutoConnect_1.3.0_x64_ko.zip
+        size: 62369787
+        sha256: 83c8c626264b3b9a8304881e2e224d2a75d3d4aed5bf18fc38ef9d36be1a2ab5
+        arch: x64
   - version: 1.2.1
     date: 2026-12-18
     channel: stable

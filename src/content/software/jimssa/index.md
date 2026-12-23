@@ -21,6 +21,30 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.0.12
+    date: 2026-12-23
+    channel: stable
+    tag: jimssa-v1.0.12
+    notes:
+      - "기록 정리에서 '찾아'(파일 검색)의 연 파일 기록과 색인도 지웁니다."
+      - "자동 업데이트를 두 번 이어서 받지 못하면, 홈페이지에서 직접 받을 수 있게 새 버전을 알려 줍니다."
+    notes_en:
+      - "Clearing usage history also removes the recent-file list and index of Chaja, the file search app."
+      - "If a new version cannot be downloaded twice in a row, the app now tells you so you can get it from the website."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.0.12-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.12/Jimssa-1.0.12-win-x64.zip
+        size: 43938592
+        sha256: 976a0a93fc1da200e0bdb6676590b83aef2e84cb15da1dfdf2241bb5363a3000
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.0.12_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.0.12/Jimssa_1.0.12_x64_ko.zip
+        size: 43923907
+        sha256: aad1184052b60718540151b9267efa95a39d931e30e095dc46afedd3c93ecb4b
+        arch: x64
   - version: 1.0.11
     date: 2026-12-18
     channel: stable

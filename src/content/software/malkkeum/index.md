@@ -19,6 +19,36 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.2.0
+    date: 2026-12-23
+    channel: stable
+    tag: malkkeum-v1.2.0
+    notes:
+      - "'모두 지우기'에 항목 3개 추가: 블루투스 기기 연결 해제(키보드·마우스는 유지), 한글·Office에 저장된 작성자 이름과 연락처, 복원 지점"
+      - "Outlook 메일함, IE 모드 기록, Office 자동 복구본도 지웁니다. PC에만 있는 Outlook 메일 파일이 있으면 확인 화면에서 미리 알려 줍니다."
+      - "PC가 Microsoft 계정에 연결되어 있으면 결과 화면에서 연결을 끊는 방법을 알려 줍니다."
+      - "Windows 명령을 항상 Windows 폴더의 원본으로 실행합니다. 같은 이름의 다른 파일이 대신 실행될 수 없습니다."
+      - "자동 업데이트를 두 번 이어서 받지 못하면, 홈페이지에서 직접 받을 수 있게 새 버전을 알려 줍니다."
+    notes_en:
+      - "Three new items in Remove everything: disconnect Bluetooth devices (keyboards and mice stay), author name and contact details saved in Hangul and Office, and restore points"
+      - "Outlook mailboxes, IE mode data and Office autorecover files are removed too. If an Outlook mail file exists only on this PC, the review screen warns you first."
+      - "If the PC is linked to a Microsoft account, the result screen explains how to unlink it."
+      - "Windows commands always run from the Windows folder, so another file with the same name can never run instead."
+      - "If a new version cannot be downloaded twice in a row, the app now tells you so you can get it from the website."
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.2.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.2.0/Malkkeum-1.2.0-win-x64.zip
+        size: 44005073
+        sha256: c13595c36c8ce275d967a077cd0b178fd572f0e12b12725946af4f5bd62b06d6
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.2.0/Malkkeum_1.2.0_x64_ko.zip
+        size: 43990168
+        sha256: d45a9bf3adcad8ca27455f5b1a010359a7dffb446b1d922584a2a29540a3b12d
+        arch: x64
   - version: 1.1.3
     date: 2026-12-18
     channel: stable

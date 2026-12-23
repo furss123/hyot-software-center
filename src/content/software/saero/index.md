@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.2.2
+    date: 2026-12-23
+    channel: stable
+    tag: saero-v1.2.2
+    notes:
+      - "Microsoft 다운로드 서버 한 곳에 연결되지 않는 인터넷에서도 같은 드라이버를 다른 Microsoft 서버에서 받습니다. 받은 파일은 SHA-256과 서명으로 확인합니다."
+      - "Windows 명령을 항상 Windows 폴더의 원본으로 실행합니다. 같은 이름의 다른 파일이 대신 실행될 수 없습니다."
+      - "자동 업데이트를 두 번 이어서 받지 못하면, 홈페이지에서 직접 받을 수 있게 새 버전을 알려 줍니다."
+    notes_en:
+      - "On networks that cannot reach one of Microsoft's download servers, the same driver is fetched from another Microsoft server. Files are checked by SHA-256 and signature."
+      - "Windows commands always run from the Windows folder, so another file with the same name can never run instead."
+      - "If a new version cannot be downloaded twice in a row, the app now tells you so you can get it from the website."
+    downloads:
+      - type: portable
+        filename: Saero-1.2.2-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.2/Saero-1.2.2-win-x64.zip
+        size: 44974913
+        sha256: 3c98553d703f87e52ab7dff95ad6000eb90e1b65bf8221740fa02377304c5089
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.2.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.2.2/Saero_1.2.2_x64_ko.zip
+        size: 44959525
+        sha256: 275c23a5ed6ee8d6d27df852d530f32bd5d89fa78e48f9a7361f0c17714da4d3
+        arch: x64
   - version: 1.2.1
     date: 2026-12-18
     channel: stable
