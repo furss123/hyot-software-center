@@ -26,9 +26,9 @@ description_en: |-
 category: system
 platforms: [windows, android]
 icon: ./icon.png
-screenshots: [./connect.png, ./remote.png, ./web.png, ./host.png, ./settings.png]
-screenshot_titles: [연결, 원격 화면, 휴대폰·태블릿, 이 PC 공유, 설정]
-screenshot_titles_en: [Connect, Remote window, Phone and tablet, Share this PC, Settings]
+screenshots: [./connect.png, ./remote.png, ./web.png, ./host.png, ./settings.png, ./update.png]
+screenshot_titles: [연결, 원격 화면, 휴대폰·태블릿, 이 PC 공유, 공유 설정, 일반 설정과 업데이트]
+screenshot_titles_en: [Connect, Remote window, Phone and tablet, Share this PC, Sharing settings, General settings and updates]
 requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Android 10 이상, 최신 Android 시스템 WebView 권장]
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10

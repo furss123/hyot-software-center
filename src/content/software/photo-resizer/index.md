@@ -17,6 +17,9 @@ category: image
 platforms: [windows, web]
 web: photo
 icon: ./icon.png
+screenshots: [./main.png, ./adjust.png, ./start.png, ./dark.png]
+screenshot_titles: [용량을 줄인 증명사진, 얼굴 위치 맞추기, 처음 화면, 다크 모드]
+screenshot_titles_en: [ID photos under 200 KB, Adjusting the crop, Start screen, Dark theme]
 requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Safari 최신 버전]
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
