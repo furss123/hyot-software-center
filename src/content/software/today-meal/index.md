@@ -22,6 +22,51 @@ requirements: [Windows 10 이상 64비트, Android 6.0 이상]
 requirements_en: [Windows 10 or later (64-bit), Android 6.0 or later]
 order: 2
 releases:
+  - version: 2.1.5
+    date: 2026-12-23
+    channel: stable
+    tag: today-school-v2.1.5
+    notes:
+      - 'Windows 위젯: ZIP을 풀어 쓰는 경우에도 새 버전을 뒤에서 받아 두고, [다시 시작]을 누르거나 프로그램을 끌 때 자동으로 바꿔 줌'
+      - 2.1.4 이하 ZIP을 쓰고 있으면 이번 버전은 직접 받아야 하고, 다음 버전부터 자동으로 바뀜
+      - Android 앱은 바뀐 것 없음 (2.1.3 그대로)
+    notes_en:
+      - 'Windows widget: Copies unpacked from the ZIP now update themselves too. The new version downloads in the background and is applied when you click Restart or quit the app'
+      - If you use the ZIP of 2.1.4 or earlier, download this version yourself. Later versions update automatically
+      - The Android app is unchanged (still 2.1.3)
+    downloads:
+      - type: installer
+        label: Windows 위젯
+        label_en: Windows widget
+        filename: 오늘학교-위젯-2.1.5.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.5/today-school-widget-setup-2.1.5-x64.exe
+        size: 88012124
+        sha256: 44ec20fc789b7f53f11cd7c32867612c5b7243d3eb2d50810b19ec74378c06bc
+        arch: x64
+      - type: portable
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.1.5_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.5/SchoolToday_2.1.5_x64.zip
+        size: 122798710
+        sha256: 9f0c90f21bbdf13c5780748d1fc77807ed7292287680c39306fae08bd07389fe
+        arch: x64
+      - type: portable
+        lang: ko
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.1.5_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.5/SchoolToday_2.1.5_x64_ko.zip
+        size: 122798856
+        sha256: 2af10b5a4b9b42649c83a92553588b0a747454f7ca1463953d12def12a127784
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: 오늘학교-2.1.3.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.1.3/today-school-2.1.3.apk
+        size: 4821852
+        sha256: f68d9ed6ab23cab2b5b88e48fac41ef80f650c86f1c104bd4117fa18ebe2b8eb
   - version: 2.1.4
     date: 2026-12-08
     channel: stable
