@@ -1,5 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 import { getSoftware, sortedReleases, latestRelease, pageSlug, type Software } from '../../lib/software'
+import { MIRRORED, mirrorUrl } from '../../lib/update-mirror'
 
 // 설치된 프로그램의 자동 업데이트 확인용 매니페스트: /updates/<slug>.json
 // 이전 사이트와 같은 schemaVersion 1 형식으로 releases 정보에서 자동 생성된다.
@@ -30,7 +31,11 @@ export const GET: APIRoute = ({ props }) => {
       beta: latestRelease(s, 'beta')?.version ?? null,
     },
     releases: sortedReleases(s).map((r) => {
-      const assets = r.downloads.filter((a) => !a.lang).map(asset) // 언어별 다운로드용 ZIP은 자동 업데이트 대상이 아니다
+      const mirrored = MIRRORED.has(s.id) && r === latestRelease(s, 'stable')
+      const assets = r.downloads
+        .filter((a) => !a.lang) // 언어별 다운로드용 ZIP은 자동 업데이트 대상이 아니다
+        .map(asset)
+        .map((a) => (mirrored && (a.type === 'installer' || a.type === 'portable') ? { ...a, url: mirrorUrl(a.filename!) } : a))
       return {
         version: r.version,
         channel: r.channel,

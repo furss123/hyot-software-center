@@ -37,6 +37,8 @@ jobs:
         env:
           # 릴리스 다운로드 수를 읽을 때 요청 한도를 피하려고 쓴다. (contents: read 권한)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # 옛 너머가 GitHub에서 업데이트를 받지 못해 최신 파일을 사이트에도 넣는다. (src/lib/update-mirror.ts)
+      - run: node scripts/mirror-updates.mjs dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist

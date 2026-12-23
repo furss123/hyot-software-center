@@ -36,6 +36,9 @@ releases에 적어도 사이트에 나오지 않고, 자동 업데이트 확인 
 이 저장소의 GitHub Releases에 올리고 그 주소를 `url`에, 태그를 `tag`에 적습니다.
 설치 파일을 `public/` 아래에 넣지 마세요. 배포할 때마다 함께 올라가 사이트 용량 한도(1GB)를 채우고 저장소가 커집니다.
 
+너머는 1.10.1 이하가 GitHub에서 업데이트를 받지 못해, 배포할 때 `scripts/mirror-updates.mjs`가 최신 설치 파일과 ZIP을 받아
+`hyot.dev/updates/files/`에도 넣습니다(대상은 `src/lib/update-mirror.ts`). 릴리스를 먼저 올린 뒤 사이트를 푸시해야 합니다.
+
 ```bash
 gh release create <이름>-v1.2.3 파일.zip --title "<이름> 1.2.3" --notes-file notes.md --latest=false
 ```
