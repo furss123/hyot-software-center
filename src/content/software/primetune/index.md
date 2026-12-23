@@ -21,6 +21,28 @@ requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.0.8
+    date: 2026-12-23
+    channel: stable
+    tag: primetune-v1.0.8
+    notes:
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.0.8_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.8/PrimeTune_1.0.8_x64.zip
+        size: 41680135
+        sha256: 263758bce9edfd80607fdec9dde4c7978e1510814111e91eda5966d5a4701d88
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrimeTune_1.0.8_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.0.8/PrimeTune_1.0.8_x64_ko.zip
+        size: 41681371
+        sha256: f0462b4620b26d79366c2b4b35264d528369c67a8ebb495cea5157f380ff493b
+        arch: x64
   - version: 1.0.7
     date: 2026-12-23
     channel: stable

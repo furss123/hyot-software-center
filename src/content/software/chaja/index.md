@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: chaja-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+      - "테마를 바꾸면 프로그램을 다시 시작하지 않고 바로 적용됩니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+      - "Changing the theme applies at once, without restarting the app."
+    downloads:
+      - type: portable
+        filename: Chaja-1.3.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.3.0/Chaja-1.3.0-win-x64.zip
+        size: 307603
+        sha256: 6901f8e02a57f8147abcd71d953c960df02d9489095bd2f100d5585bf1a50b4c
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.3.0/Chaja_1.3.0_x64_ko.zip
+        size: 307605
+        sha256: f55292bbd65b453491e15c9034fe084e16629f32a6db311c822576f14cc0924a
+        arch: x64
   - version: 1.2.1
     date: 2026-12-23
     channel: stable

@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: malkkeum-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "왼쪽 아래에 설정이 생겼습니다. 테마를 자동·밝게·어둡게 중에 고를 수 있습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "New Settings at the bottom left, where you can choose the Auto, Light or Dark theme."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.3.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.3.0/Malkkeum-1.3.0-win-x64.zip
+        size: 43997303
+        sha256: 32f878d08cfcb313bae6dbf3cf5fea5f486ea8656f360a4767da42e15db3e6b6
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.3.0/Malkkeum_1.3.0_x64_ko.zip
+        size: 43997299
+        sha256: 3fba6fccb0c4231b584b6a630438e3f829f2b8d5690a297ced6f812f3c2b07fc
+        arch: x64
   - version: 1.2.0
     date: 2026-12-23
     channel: stable

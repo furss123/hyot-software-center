@@ -7,7 +7,7 @@
 const App = window.JkApp || null;
 if (App) {
   document.body.classList.add('app');
-  document.getElementById('step-scan').textContent = '아래 단추를 눌러 PC에 뜬 QR 코드를 찍어요.';
+  document.getElementById('step-scan').textContent = '아래 단추를 눌러 PC에 뜬 QR 코드를 찍습니다.';
 }
 
 const $ = (id) => document.getElementById(id);
@@ -36,11 +36,11 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 const CAM = {
-  none: ['PC에 연결된 카메라가 없어요', 'PC에 웹캠을 꽂으면 바로 보여요.'],
-  missing: ['고른 카메라가 빠져 있어요', 'PC에 카메라를 다시 꽂아 주세요.'],
-  blocked: ['PC에서 카메라를 막고 있어요', 'PC의 카메라 권한 설정을 확인해 주세요.'],
-  busy: ['다른 프로그램이 카메라를 쓰고 있어요', '그 프로그램이 끝나면 자동으로 보여요.'],
-  lost: ['카메라 연결이 끊겼어요', 'PC에 다시 꽂으면 자동으로 보여요.'],
+  none: ['PC에 연결된 카메라가 없습니다', 'PC에 웹캠을 꽂으면 바로 보입니다.'],
+  missing: ['고른 카메라가 빠져 있습니다', 'PC에 카메라를 다시 꽂아 주세요.'],
+  blocked: ['PC에서 카메라를 막고 있습니다', 'PC의 카메라 권한 설정을 확인해 주세요.'],
+  busy: ['다른 프로그램이 카메라를 쓰고 있습니다', '그 프로그램이 끝나면 자동으로 보입니다.'],
+  lost: ['카메라 연결이 끊겼습니다', 'PC에 다시 꽂으면 자동으로 보입니다.'],
 };
 
 let toastTimer = 0;
@@ -83,10 +83,10 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && answer) answer(fa
 function ago(t) {
   if (!t) return '';
   const m = Math.floor((Date.now() - t) / 60000);
-  if (m < 1) return '방금 봤어요';
-  if (m < 60) return `${m}분 전에 봤어요`;
-  if (dayStart(t) === dayStart(Date.now())) return `오늘 ${hms(t).slice(0, 5)}에 봤어요`;
-  return `${dayName(t)}에 봤어요`;
+  if (m < 1) return '방금 봤습니다';
+  if (m < 60) return `${m}분 전에 봤습니다`;
+  if (dayStart(t) === dayStart(Date.now())) return `오늘 ${hms(t).slice(0, 5)}에 봤습니다`;
+  return `${dayName(t)}에 봤습니다`;
 }
 
 // ───────── 처음 화면 ─────────
@@ -120,7 +120,7 @@ function showHome(err) {
   $('f-scan').hidden = !App || !!link;
   $('form-t').textContent = link ? '이 휴대폰을 연결할까요?' : 'PC 등록하기';
   $('form-s').hidden = !link;
-  if (link) $('form-s').textContent = `PC 번호 ${JK.fmtId(link.id)}의 카메라와 녹화된 영상을 이 휴대폰에서 볼 수 있게 돼요.`;
+  if (link) $('form-s').textContent = `PC 번호 ${JK.fmtId(link.id)}의 카메라와 녹화된 영상을 이 휴대폰에서 볼 수 있게 됩니다.`;
   $('f-cancel').hidden = !link && !list.length;
   $('get-app').hidden = !!App || !/Android/.test(navigator.userAgent);
   manual(!link && !$('fields').hidden);
@@ -141,8 +141,8 @@ $('f-cancel').onclick = () => { adding = false; link = null; manual(false); show
 $('f-scan').onclick = async () => {
   formError('');
   const r = await App.scan();
-  if (r.error === 'denied') { formError('카메라를 쓸 수 없어요. 휴대폰 설정에서 지켜의 카메라 권한을 허용하거나 번호로 등록해 주세요.'); return; }
-  if (r.text && !takeLink(r.text)) formError('지켜의 QR 코드가 아니에요. PC에서 지켜 > 휴대폰 > QR 코드 보기를 눌러 주세요.');
+  if (r.error === 'denied') { formError('카메라를 쓸 수 없습니다. 휴대폰 설정에서 지켜의 카메라 권한을 허용하거나 번호로 등록해 주세요.'); return; }
+  if (r.text && !takeLink(r.text)) formError('지켜의 QR 코드가 아닙니다. PC에서 지켜 > 휴대폰 > QR 코드 보기를 눌러 주세요.');
 };
 // QR 주소에서 PC 번호와 연결 코드를 꺼낸다
 function takeLink(text) {
@@ -160,8 +160,8 @@ $('f-code').oninput = (e) => { const v = JK.fmtCode(e.target.value); if (v !== e
 $('form').onsubmit = (e) => {
   e.preventDefault();
   const id = link ? link.id : JK.cleanId($('f-id').value), code = link ? link.code : JK.cleanCode($('f-code').value);
-  if (id.length !== 9) { formError('PC 번호는 숫자 9자리예요'); return; }
-  if (code.length !== 8) { formError('연결 코드는 8자리예요'); return; }
+  if (id.length !== 9) { formError('PC 번호는 숫자 9자리입니다'); return; }
+  if (code.length !== 8) { formError('연결 코드는 8자리입니다'); return; }
   if (document.activeElement) document.activeElement.blur();
   formError('');
   $('f-go').disabled = true;
@@ -234,15 +234,15 @@ function connect(p, again) {
   disconnect();
   target = p;
   if (!p.code) cover(again ? '다시 연결하는 중' : '연결하는 중');
-  if (navigator.onLine === false) { broken('인터넷에 연결되어 있지 않아요', 'Wi-Fi나 모바일 데이터를 켜 주세요'); return; }
+  if (navigator.onLine === false) { broken('인터넷에 연결되어 있지 않습니다', 'Wi-Fi나 모바일 데이터를 켜 주세요'); return; }
   let peer;
-  try { peer = new Peer(JK.peerOptions()); } catch { broken('이 브라우저에서는 볼 수 없어요', '크롬이나 사파리에서 열어 주세요', { stop: true }); return; }
+  try { peer = new Peer(JK.peerOptions()); } catch { broken('이 브라우저에서는 볼 수 없습니다', '크롬이나 사파리에서 열어 주세요', { stop: true }); return; }
   const l = { peer, conn: null, pc: null, bin: null, ok: false, timer: 0, beat: 0, said: '', ice: [] };
   link0 = l;
   l.timer = setTimeout(() => {
     if (l !== link0) return;
-    if (!l.conn || !l.conn.open) broken('PC와 직접 연결하지 못했어요', 'PC가 켜져 있는지 확인하고, Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요');
-    else broken('PC가 응답하지 않아요', '');
+    if (!l.conn || !l.conn.open) broken('PC와 직접 연결하지 못했습니다', 'PC가 켜져 있는지 확인하고, Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요');
+    else broken('PC가 응답하지 않습니다', '');
   }, 25000);
   peer.on('open', async () => {
     if (l !== link0) return;
@@ -251,19 +251,19 @@ function connect(p, again) {
     l.conn = conn;
     let chain = Promise.resolve();
     conn.on('data', (m) => { chain = chain.then(() => (l === link0 ? onMessage(l, m) : null)).catch((e) => { console.error(e); }); });
-    conn.on('close', () => { if (l === link0) broken('연결이 끊겼어요', '다시 연결하고 있어요'); });
+    conn.on('close', () => { if (l === link0) broken('연결이 끊겼습니다', '다시 연결하고 있습니다'); });
     conn.on('error', (e) => console.warn('conn', e));
   });
   peer.on('error', (e) => {
     if (l !== link0) return;
     const t = e && e.type;
-    if (t === 'peer-unavailable') broken('PC가 꺼져 있거나 지켜가 실행 중이 아니에요', p.code ? 'PC에서 지켜를 켜고 QR 코드를 다시 찍어 주세요' : '켜지면 자동으로 연결해요');
-    else if (!l.ok) broken('연결하지 못했어요', '인터넷 연결을 확인해 주세요');
+    if (t === 'peer-unavailable') broken('PC가 꺼져 있거나 지켜가 실행 중이 아닙니다', p.code ? 'PC에서 지켜를 켜고 QR 코드를 다시 찍어 주세요' : '켜지면 자동으로 연결합니다');
+    else if (!l.ok) broken('연결하지 못했습니다', '인터넷 연결을 확인해 주세요');
   });
 }
 
 const DENY = {
-  code: '연결 코드가 맞지 않아요', nocode: '연결 코드가 만료됐어요. PC에서 QR 코드를 새로 열어 주세요', busy: '이미 여러 휴대폰이 연결되어 있어요. 잠시 뒤에 다시 해 주세요',
+  code: '연결 코드가 맞지 않습니다', nocode: '연결 코드가 만료됐습니다. PC에서 QR 코드를 새로 열어 주세요', busy: '이미 여러 휴대폰이 연결되어 있습니다. 잠시 뒤에 다시 해 주세요',
 };
 
 async function onMessage(l, m) {
@@ -281,14 +281,14 @@ async function onMessage(l, m) {
       return;
     }
     if (m.t === 'deny') {
-      if (target.code) { link = null; broken(DENY[m.reason] || '연결하지 못했어요'); return; }
-      if (m.reason === 'unknown' || m.reason === 'key') { forget(target.id); showHome('PC에서 이 휴대폰의 연결을 해제했어요. 다시 보려면 QR 코드로 연결하세요.'); return; }
-      broken(DENY[m.reason] || '연결하지 못했어요', '');
+      if (target.code) { link = null; broken(DENY[m.reason] || '연결하지 못했습니다'); return; }
+      if (m.reason === 'unknown' || m.reason === 'key') { forget(target.id); showHome('PC에서 이 휴대폰의 연결을 해제했습니다. 다시 보려면 QR 코드로 연결하세요.'); return; }
+      broken(DENY[m.reason] || '연결하지 못했습니다', '');
       return;
     }
     if (m.t !== 'ok' || !l.parts) return;
     // PC도 열쇠를 알고 있는지 확인한다 (PC인 척하는 곳에 연결하지 않게)
-    if (!JK.same(await JK.mac(l.key, 'pc', l.parts), m.mac)) { broken('내 PC가 맞는지 확인하지 못했어요', '', { stop: true }); return; }
+    if (!JK.same(await JK.mac(l.key, 'pc', l.parts), m.mac)) { broken('내 PC가 맞는지 확인하지 못했습니다', '', { stop: true }); return; }
     if (l !== link0) return;
     l.ok = true;
     clearTimeout(l.timer);
@@ -302,7 +302,7 @@ async function onMessage(l, m) {
     l.ver = String(m.ver || '');
     target = p;
     store.set('jk-pcs', [p, ...pcs().filter((x) => x.id !== p.id)]);
-    if (first && !pcs().some((x) => x.id === p.id)) toast('이 브라우저는 연결을 저장하지 못해요. 사생활 보호 모드를 꺼 주세요.', 6000);
+    if (first && !pcs().some((x) => x.id === p.id)) toast('이 브라우저는 연결을 저장하지 못합니다. 사생활 보호 모드를 꺼 주세요.', 6000);
     if (first) { link = null; adding = false; manual(false); $('f-id').value = $('f-code').value = ''; items = []; host = null; setup = null; $('home').hidden = true; $('session').hidden = false; }
     $('t-name').textContent = name;
     document.title = `지켜 · ${name}`;
@@ -332,9 +332,9 @@ async function onMessage(l, m) {
     case 'would': if (l.would && m.q === l.wouldQ) l.would(Number(m.n) || 0); break;
     case 'gone': gone(String(m.id)); break;
     case 'bye':
-      if (m.reason === 'removed') { forget(target.id); showHome('PC에서 이 휴대폰의 연결을 해제했어요.'); } else if (m.reason === 'off') broken('PC에서 휴대폰 연결을 껐어요', '', { stop: true });
-      else if (m.reason === 'again') broken('다른 창에서 보고 있어요', '여기서 보려면 다시 연결하세요', { stop: true });
-      else if (m.reason === 'media') broken('영상을 직접 받지 못했어요', 'Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요');
+      if (m.reason === 'removed') { forget(target.id); showHome('PC에서 이 휴대폰의 연결을 해제했습니다.'); } else if (m.reason === 'off') broken('PC에서 휴대폰 연결을 껐습니다', '', { stop: true });
+      else if (m.reason === 'again') broken('다른 창에서 보고 있습니다', '여기서 보려면 다시 연결하세요', { stop: true });
+      else if (m.reason === 'media') broken('영상을 직접 받지 못했습니다', 'Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요');
       break;
     default:
   }
@@ -352,7 +352,7 @@ function ping(l) {
   if (l !== link0 || document.hidden) return;
   const at = Date.now();
   send({ t: 'ping' });
-  setTimeout(() => { if (l === link0 && !document.hidden && (l.pong || 0) < at) broken('연결이 끊겼어요', '다시 연결하고 있어요'); }, 6000);
+  setTimeout(() => { if (l === link0 && !document.hidden && (l.pong || 0) < at) broken('연결이 끊겼습니다', '다시 연결하고 있습니다'); }, 6000);
 }
 
 async function onOffer(l, sdp) {
@@ -361,7 +361,7 @@ async function onOffer(l, sdp) {
   pc.onicecandidate = (e) => { if (e.candidate) send({ t: 'ice', c: e.candidate.toJSON() }); };
   pc.ontrack = (e) => { $('live').srcObject = new MediaStream([e.track]); $('live').play().catch(() => {}); };
   pc.ondatachannel = (e) => { if (e.channel.label !== 'bin') return; l.bin = e.channel; l.bin.binaryType = 'arraybuffer'; l.bin.onmessage = (x) => onBin(x.data); };
-  pc.onconnectionstatechange = () => { if (l === link0 && pc.connectionState === 'failed') broken('영상을 직접 받지 못했어요', 'Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요'); };
+  pc.onconnectionstatechange = () => { if (l === link0 && pc.connectionState === 'failed') broken('영상을 직접 받지 못했습니다', 'Wi-Fi와 모바일 데이터를 바꿔 가며 다시 해 보세요'); };
   await pc.setRemoteDescription(sdp);
   for (const c of l.ice.splice(0)) await pc.addIceCandidate(c).catch(() => {});
   await pc.setLocalDescription(await pc.createAnswer());
@@ -433,7 +433,7 @@ async function full(on) {
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('stage').classList.remove('full'); });
 
 async function saveFile(blob, name) {
-  if (App) { toast(await App.save(blob, name) ? '갤러리에 저장했어요' : '저장하지 못했어요. 휴대폰의 빈 공간을 확인해 주세요.'); return; }
+  if (App) { toast(await App.save(blob, name) ? '갤러리에 저장했습니다' : '저장하지 못했습니다. 휴대폰의 빈 공간을 확인해 주세요.'); return; }
   const f = new File([blob], name, { type: blob.type });
   if (navigator.canShare && navigator.canShare({ files: [f] }) && navigator.maxTouchPoints > 0) {
     try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -466,8 +466,8 @@ function renderGuard() {
   if (!g) { box.dataset.state = 'off'; $('g-t').textContent = '확인하는 중'; $('g-s').textContent = ''; $('g-btn').disabled = true; $('g-btn').textContent = '지키기'; return; }
   const err = g.state === 'on' && !host.rec && host.cam && host.cam.state === 'error';
   box.dataset.state = err ? 'err' : g.state;
-  $('g-t').textContent = g.state === 'on' ? (host.rec ? '녹화 중' : err ? '지키지 못하는 중' : '지키는 중') : g.state === 'wait' ? '곧 시작해요' : '쉬는 중';
-  $('g-s').textContent = err ? '카메라가 다시 잡히면 이어서 지켜요' : g.state === 'on' ? `${hms(g.since).slice(0, 5)}부터 · 오늘 움직임 ${host.today}번` : g.state === 'wait' ? 'PC에서 자리를 비울 시간을 세고 있어요' : '움직임을 녹화하지 않아요';
+  $('g-t').textContent = g.state === 'on' ? (host.rec ? '녹화 중' : err ? '지키지 못하는 중' : '지키는 중') : g.state === 'wait' ? '곧 시작합니다' : '쉬는 중';
+  $('g-s').textContent = err ? '카메라가 다시 잡히면 이어서 지킵니다' : g.state === 'on' ? `${hms(g.since).slice(0, 5)}부터 · 오늘 움직임 ${host.today}번` : g.state === 'wait' ? 'PC에서 자리를 비울 시간을 세고 있습니다' : '움직임을 녹화하지 않습니다';
   $('g-btn').textContent = g.state === 'on' ? '그만' : g.state === 'wait' ? '취소' : '지키기';
   $('g-btn').disabled = Date.now() < guardWait;
 }
@@ -504,7 +504,7 @@ function onList(m) {
 
 // 알림을 눌렀는데 아직 녹화 중이면, 끝나는 대로 연다
 let waiting = '';
-function waitClip(id) { waiting = id; if (host && host.rec) toast('아직 녹화하고 있어요. 끝나면 바로 열어 드릴게요.', 5000); }
+function waitClip(id) { waiting = id; if (host && host.rec) toast('아직 녹화하고 있습니다. 끝나면 바로 열어 드립니다.', 5000); }
 
 function renderList() {
   $('none').hidden = !!items.length || !(link0 && link0.ok);
@@ -614,7 +614,7 @@ async function play(id) {
     $('p-load').hidden = true;
     $('p-save').disabled = false;
     v.play().catch(() => {});
-  } catch { if (cur === id) $('p-pct').textContent = '영상을 받지 못했어요. 닫고 다시 눌러 주세요.'; }
+  } catch { if (cur === id) $('p-pct').textContent = '영상을 받지 못했습니다. 닫고 다시 눌러 주세요.'; }
 }
 
 function closePlayer() {
@@ -634,20 +634,20 @@ function closePlayer() {
 }
 $('p-close').onclick = () => history.back();
 addEventListener('popstate', () => { if (answer) answer(false); closePlayer(); closePanel(); });
-$('p-star').onclick = () => { const c = items.find((x) => x.id === cur); c.star = c.star ? 0 : 1; send({ t: 'star', id: cur, on: !!c.star }); $('p-star').textContent = c.star ? '★ 보관 중' : '보관'; toast(c.star ? '자동으로 지우지 않아요' : '보관을 풀었어요'); };
+$('p-star').onclick = () => { const c = items.find((x) => x.id === cur); c.star = c.star ? 0 : 1; send({ t: 'star', id: cur, on: !!c.star }); $('p-star').textContent = c.star ? '★ 보관 중' : '보관'; toast(c.star ? '자동으로 지우지 않습니다' : '보관을 풀었습니다'); };
 $('p-del').onclick = async () => {
   const id = cur;
-  if (!(await askUser('이 영상을 지울까요?', 'PC의 휴지통으로 옮겨요.', '지우기', true)) || cur !== id) return;
+  if (!(await askUser('이 영상을 지울까요?', 'PC의 휴지통으로 옮깁니다.', '지우기', true)) || cur !== id) return;
   $('p-del').disabled = true;
   send({ t: 'del', id });
-  setTimeout(() => { if (cur === id && !$('player').hidden) { $('p-del').disabled = false; toast('지우지 못했어요. PC에서 확인해 주세요.'); } }, 8000);
+  setTimeout(() => { if (cur === id && !$('player').hidden) { $('p-del').disabled = false; toast('지우지 못했습니다. PC에서 확인해 주세요.'); } }, 8000);
 };
 // PC에서 지워진 영상
 function gone(id) {
   const was = cur === id && !$('player').hidden;
   items = items.filter((x) => x.id !== id);
   renderList();
-  if (was) { toast('지웠어요'); history.back(); }
+  if (was) { toast('지웠습니다'); history.back(); }
 }
 $('p-save').onclick = () => { const c = items.find((x) => x.id === cur); if (curBlob) saveFile(curBlob, `${stampName(c.at)}.mp4`); };
 
@@ -684,16 +684,16 @@ async function tellPush(sub) {
 }
 
 async function enablePush() {
-  if (!canPush()) { toast(isIOS && !standalone ? '공유 > 홈 화면에 추가로 만든 앱에서 켤 수 있어요' : '이 브라우저는 알림을 받을 수 없어요', 5000); return false; }
+  if (!canPush()) { toast(isIOS && !standalone ? '공유 > 홈 화면에 추가로 만든 앱에서 켤 수 있습니다' : '이 브라우저는 알림을 받을 수 없습니다', 5000); return false; }
   if (App) {
     const p = target, r = await App.push.enable(p.id, p.vapid);
-    if (r.error === 'denied') { toast('알림이 막혀 있어요. 휴대폰 설정에서 지켜의 알림을 허용해 주세요.', 5000); return false; }
-    if (r.error === 'nogms') { toast('이 휴대폰에는 Google Play 서비스가 없어서 알림을 받을 수 없어요.', 6000); return false; }
-    if (r.error || !(await tellPush(r.sub))) { toast('알림을 켜지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', 5000); return false; }
-    toast('움직임이 잡히면 알려 드릴게요');
+    if (r.error === 'denied') { toast('알림이 막혀 있습니다. 휴대폰 설정에서 지켜의 알림을 허용해 주세요.', 5000); return false; }
+    if (r.error === 'nogms') { toast('이 휴대폰에는 Google Play 서비스가 없어서 알림을 받을 수 없습니다.', 6000); return false; }
+    if (r.error || !(await tellPush(r.sub))) { toast('알림을 켜지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.', 5000); return false; }
+    toast('움직임이 잡히면 알려 드립니다');
     return true;
   }
-  if ((await Notification.requestPermission()) !== 'granted') { toast('알림이 막혀 있어요. 브라우저 설정에서 허용해 주세요.', 5000); return false; }
+  if ((await Notification.requestPermission()) !== 'granted') { toast('알림이 막혀 있습니다. 브라우저 설정에서 허용해 주세요.', 5000); return false; }
   try {
     const p = target;
     const r = await pushReg(p.id, true);
@@ -702,9 +702,9 @@ async function enablePush() {
     if (sub && JK.b64(sub.options.applicationServerKey) !== JK.b64(key)) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     if (!(await tellPush(sub.toJSON()))) throw new Error('PC가 받지 않음');
-    toast('움직임이 잡히면 알려 드릴게요');
+    toast('움직임이 잡히면 알려 드립니다');
     return true;
-  } catch (e) { console.error(e); toast('알림을 켜지 못했어요. 잠시 뒤에 다시 해 주세요.'); return false; }
+  } catch (e) { console.error(e); toast('알림을 켜지 못했습니다. 잠시 뒤에 다시 해 주세요.'); return false; }
 }
 
 async function dropPush(id) {
@@ -726,9 +726,9 @@ async function refreshPush() {
   const said = store.get('jk-tip', {})[target.id];
   const iosTip = isIOS && !standalone;
   if (said || (!canPush() && !iosTip) || (!App && canPush() && Notification.permission === 'denied')) { $('tip').hidden = true; return; }
-  $('tip-t').textContent = iosTip ? '아이폰은 홈 화면에 추가해야 알림을 받을 수 있어요. 사파리 아래쪽 공유 버튼에서 홈 화면에 추가를 고르고, 새로 생긴 앱에서 연결 코드를 한 번 더 넣어 주세요.' : '지키는 중에 움직임이 잡히면 이 휴대폰으로 알려 드릴까요?';
+  $('tip-t').textContent = iosTip ? '아이폰은 홈 화면에 추가해야 알림을 받을 수 있습니다. 사파리 아래쪽 공유 버튼에서 홈 화면에 추가를 고르고, 새로 생긴 앱에서 연결 코드를 한 번 더 넣어 주세요.' : '지키는 중에 움직임이 잡히면 이 휴대폰으로 알려 드릴까요?';
   $('tip-yes').hidden = iosTip;
-  $('tip-no').textContent = iosTip ? '알겠어요' : '나중에';
+  $('tip-no').textContent = iosTip ? '알겠습니다' : '나중에';
   $('tip').hidden = false;
 }
 const tipDone = () => { const s = store.get('jk-tip', {}); s[target.id] = 1; store.set('jk-tip', s); $('tip').hidden = true; };
@@ -751,7 +751,7 @@ async function openPanel(first) {
   $('s-name').value = await deviceName();
   if (App) { $('s-lock').checked = App.lock; $('s-ver').textContent = App.version; }
   $('s-push').checked = pc && await pushOn();
-  $('s-push-s').textContent = canPush() ? '지키는 중에 움직임이 잡히거나 카메라가 끊기면' : isIOS && !standalone ? '홈 화면에 추가하면 켤 수 있어요' : '이 브라우저는 알림을 받을 수 없어요';
+  $('s-push-s').textContent = canPush() ? '지키는 중에 움직임이 잡히거나 카메라가 끊기면' : isIOS && !standalone ? '홈 화면에 추가하면 켤 수 있습니다' : '이 브라우저는 알림을 받을 수 없습니다';
   $('s-push').disabled = !canPush();
   if (pc && link0 && link0.ver) send({ t: 'cfg' });
   renderCfg();
@@ -799,7 +799,7 @@ function would(p) {
 $('pn-cfg').addEventListener('change', async (ev) => {
   const e = ev.target, k = e.dataset.k;
   if (!k || !setup) return;
-  if (!link0 || !link0.ok) { toast('PC와 연결이 끊겨 바꾸지 못했어요'); renderCfg(); return; }
+  if (!link0 || !link0.ok) { toast('PC와 연결이 끊겨 바꾸지 못했습니다'); renderCfg(); return; }
   const v = setup.v;
   let x = e.type === 'checkbox' ? e.checked : typeof v[k] === 'number' ? Number(e.value) : e.value;
   if (k === 'pcName') { x = x.trim(); if (!x || x === v.pcName) { e.value = v.pcName; return; } }
@@ -807,7 +807,7 @@ $('pn-cfg').addEventListener('change', async (ev) => {
   if (k === 'cameraId') patch.cameraLabel = (setup.cams.find((c) => c.id === x) || {}).label || '';
   if (k === 'keepDays' || k === 'maxGB') {
     const n = await would({ keepDays: v.keepDays, maxGB: v.maxGB, [k]: x });
-    if (n && !(await askUser('오래된 영상을 지울까요?', `이렇게 바꾸면 영상 ${n}개가 바로 지워지고 되돌릴 수 없어요.`, '바꾸기', true))) { renderCfg(); return; }
+    if (n && !(await askUser('오래된 영상을 지울까요?', `이렇게 바꾸면 영상 ${n}개가 바로 지워지고 되돌릴 수 없습니다.`, '바꾸기', true))) { renderCfg(); return; }
   }
   v[k] = x;
   renderCfg();
@@ -835,7 +835,7 @@ $('s-push').onchange = async (e) => {
   tipDone(); // 여기서 정했으니 다시 권하지 않는다
 };
 $('s-forget').onclick = async () => {
-  if (!(await askUser('이 휴대폰에서 PC를 지울까요?', '다시 보려면 PC에서 QR 코드로 새로 연결해야 해요.', '지우기', true))) return;
+  if (!(await askUser('이 휴대폰에서 PC를 지울까요?', '다시 보려면 PC에서 QR 코드로 새로 연결해야 합니다.', '지우기', true))) return;
   await tellPush(null);
   forget(target.id);
   history.back();
@@ -848,7 +848,7 @@ $('t-back').onclick = () => { full(false); showHome(); };
 async function showUpdate(force) {
   const u = await App.update.check(force);
   if (u.version && (force || !u.snoozed)) {
-    $('up-t').textContent = `새 버전 ${u.version}이 나왔어요. 지금은 ${App.version}이에요.`;
+    $('up-t').textContent = `새 버전 ${u.version}이 나왔습니다. 지금은 ${App.version}입니다.`;
     $('up-week').checked = false;
     $('update').hidden = false;
   } else $('update').hidden = true;
@@ -860,7 +860,7 @@ async function runUpdate(b) {
   b.disabled = false;
   b.textContent = b === $('s-check') ? '업데이트 확인' : '업데이트';
   if (r.error === 'permission') toast('이 앱이 업데이트를 설치하도록 허용한 뒤 다시 눌러 주세요', 6000);
-  else if (r.error) toast('업데이트를 받지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', 5000);
+  else if (r.error) toast('업데이트를 받지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.', 5000);
 }
 if (App) {
   $('up-no').onclick = () => { if ($('up-week').checked) App.update.snooze(); $('update').hidden = true; };
@@ -870,9 +870,9 @@ if (App) {
     b.disabled = true;
     const u = await showUpdate(true);
     b.disabled = false;
-    if (u.error) { toast('확인하지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
-    if (!u.version) { toast('지금이 최신 버전이에요'); return; }
-    if (await askUser(`새 버전 ${u.version}`, '받아서 바로 설치해요. 등록한 PC와 설정은 그대로예요.', '업데이트')) runUpdate(b);
+    if (u.error) { toast('확인하지 못했습니다. 인터넷 연결을 확인해 주세요.'); return; }
+    if (!u.version) { toast('지금이 최신 버전입니다'); return; }
+    if (await askUser(`새 버전 ${u.version}`, '받아서 바로 설치합니다. 등록한 PC와 설정은 그대로입니다.', '업데이트')) runUpdate(b);
   };
   // 안드로이드 뒤로 버튼: 처리했으면 true, 앱을 나가도 되면 false
   window.jkBack = () => {

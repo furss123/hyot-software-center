@@ -20,6 +20,38 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: jeonggak-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.3.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.0/Jeonggak_1.3.0_x64-setup.exe
+        size: 5568550
+        sha256: 27e48aea9974bf46e98c7f4dc463aea848b315cb91560580a2efcf0eb13cb715
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.3.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.0/Jeonggak_1.3.0_x64.zip
+        size: 4065370
+        sha256: a58c0188c0eae7d8ba99af5f715b69f32c3f87a2254064e03c6ef4049ede5536
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jeonggak_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.0/Jeonggak_1.3.0_x64_ko.zip
+        size: 4065366
+        sha256: abaea247b46f8be2afad9cce85c72a0b00bba030088777e561925dae4ab1940f
+        arch: x64
   - version: 1.2.0
     date: 2026-12-23
     channel: stable

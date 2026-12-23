@@ -12,9 +12,9 @@ self.addEventListener('push', (e) => {
   const at = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   const name = String(m.name || '지켜').slice(0, 40);
   const text = {
-    motion: ['움직임이 잡혔어요', `${at} · ${name}${m.more ? ` · 그사이 ${m.more}번 더` : ''}`],
-    camera: ['카메라가 끊겼어요', `${at} · ${name} · 지키는 중에 카메라 연결이 끊겼어요`],
-    test: ['알림이 잘 와요', `${name}에서 보낸 시험 알림이에요`],
+    motion: ['움직임이 잡혔습니다', `${at} · ${name}${m.more ? ` · 그사이 ${m.more}번 더` : ''}`],
+    camera: ['카메라가 끊겼습니다', `${at} · ${name} · 지키는 중에 카메라 연결이 끊겼습니다`],
+    test: ['알림이 잘 옵니다', `${name}에서 보낸 시험 알림입니다`],
   }[m.kind] || ['지켜', name];
   e.waitUntil(self.registration.showNotification(text[0], {
     body: text[1], icon: `${BASE}icon-192.png`, badge: `${BASE}badge.png`, tag: `jikyeo-${m.pc || ''}-${m.kind || ''}`, renotify: true, timestamp: d.getTime(),

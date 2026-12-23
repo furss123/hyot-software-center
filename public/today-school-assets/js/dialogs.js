@@ -228,11 +228,11 @@ export function openPreferences(mount, preferences) {
   showDialog(mount, "설정", (body, close, signal) => {
     body.classList.add("settings-body");
     const themeOptions = h("fieldset", { class: "theme-options" }, [
-      h("legend", { text: "화면 테마" }),
+      h("legend", { text: "테마" }),
       h("div", { class: "theme-segments" }, [
-        ["system", hosted ? "홈페이지 설정" : "시스템 설정"],
-        ["light", "라이트"],
-        ["dark", "다크"],
+        ["system", hosted ? "홈페이지 설정" : "자동"],
+        ["light", "밝게"],
+        ["dark", "어둡게"],
       ].map(([value, label]) => h("label", {}, [
         h("input", {
           type: "radio", name: "theme", value, checked: theme === value,
@@ -272,7 +272,7 @@ export function openPreferences(mount, preferences) {
       for (const item of group.children) item.setAttribute("aria-pressed", "false");
       save();
     }, "선택 지우기", { class: "text-button" });
-    body.append(settingsSection("보기", [themeOptions, settingSwitch("시간표·급식 글자 크게", largeText, saveTextSize).row]));
+    body.append(settingsSection("화면", [themeOptions, settingSwitch("시간표·급식 글자 크게", largeText, saveTextSize).row]));
     if (widget) body.append(windowsSettings(widget, signal));
     body.append(settingsSection("학교", schoolActions), settingsSection("급식", [
       h("label", { class: "setting-row" }, [h("span", { text: "먼저 볼 급식" }), meal]),
@@ -291,5 +291,7 @@ export function openPreferences(mount, preferences) {
           ]));
       });
     }, "학교 등록 지우기", { class: "text-button remove-school" }));
+    // Windows 위젯에서만: 지금 버전과 [업데이트 확인] (widget/hyot-update-card.js)
+    if (widget && window.hyotUpdateRow) body.append(settingsSection("업데이트", [window.hyotUpdateRow().el]));
   });
 }

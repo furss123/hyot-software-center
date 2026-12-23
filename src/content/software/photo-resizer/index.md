@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.1.0
+    date: 2026-12-23
+    channel: stable
+    tag: photo-resizer-v1.1.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "오른쪽 아래에 설정이 생겼습니다. 테마를 자동·밝게·어둡게 중에 고를 수 있습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "New Settings at the bottom right, where you can choose the Auto, Light or Dark theme."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.1.0/PhotoResizer_1.1.0_x64.zip
+        size: 4549040
+        sha256: 55e161c1c7b7ab119e7f58d8fdf17f3f7e8b503c1a65ce75eb26a955b69dd982
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PhotoResizer_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.1.0/PhotoResizer_1.1.0_x64_ko.zip
+        size: 4549058
+        sha256: 349962ee87498f555ca606c36988bb30f4f5dfcb98a6361c275cebdb1da530c2
+        arch: x64
   - version: 1.0.5
     date: 2026-12-17
     channel: stable

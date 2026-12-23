@@ -23,6 +23,45 @@ requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이�
 requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: jikyeo-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다. 휴대폰 화면도 같이 바뀝니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps. The phone screens change too."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.3.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.3.0/Jikyeo_1.3.0_x64.zip
+        size: 95780436
+        sha256: a01db4300b9908559697cb6bbc6676e20dfb1c86eed97f351bff2d6116180624
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.3.0/Jikyeo_1.3.0_x64_ko.zip
+        size: 95780436
+        sha256: 03ee2dc331952e931dfc9ff1e8b43300893fa688b29284763d09fb5abc74bed6
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.3.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.3.0/Jikyeo_1.3.0_x64-setup.exe
+        size: 115177022
+        sha256: 8495cd009c7a512f51af444aac3d9a7f6c035da8dc18040fd9d226078450d53e
+        arch: x64
   - version: 1.2.1
     date: 2026-12-23
     channel: stable

@@ -59,7 +59,7 @@ function applyTheme() {
   const deviceTheme = systemTheme.matches ? "dark" : "light";
   const appearance = theme === "system" ? (host && html.dataset.theme) || deviceTheme : theme;
   (host || html).dataset.theme = appearance;
-  const color = appearance === "dark" ? "#111a15" : "#f6f5ef";
+  const color = appearance === "dark" ? "#141417" : "#f5f5f7";
   document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute("content", color);
   if (widget) widget.setTheme(theme).catch(() => {});
   const statusBar = window.Capacitor?.Plugins?.StatusBar;

@@ -21,6 +21,39 @@ requirements: [Windows 10·11 64비트, 프린터·복합기와 같은 네트워
 requirements_en: [Windows 10 or 11, 64-bit, Same network as the printers and copiers, Administrator rights]
 order: 6.5
 releases:
+  - version: 1.4.0
+    date: 2026-12-23
+    channel: stable
+    tag: printer-scanner-v1.4.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "오른쪽 위 '테마' 자리에 설정이 생겼습니다. 테마와 업데이트를 여기서 봅니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "Settings replaces the theme button at the top right and holds the theme and updates."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: PrinterScanner-1.4.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.4.0/PrinterScanner-1.4.0-win-x64.zip
+        size: 62372572
+        sha256: 29c47fad257c2976bdac965f6d582d2d3d78f4704783f55039db87aa649b1b61
+        arch: x64
+      - type: portable
+        lang: en
+        filename: PrinterAutoConnect_1.4.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.4.0/PrinterAutoConnect_1.4.0_x64.zip
+        size: 62372580
+        sha256: 10b74e5bbda59416544bb1cb95e9eb5617446a73c69fdfcbbcf5029de68f91fd
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrinterAutoConnect_1.4.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/printer-scanner-v1.4.0/PrinterAutoConnect_1.4.0_x64_ko.zip
+        size: 62372590
+        sha256: a8df2cf81c681e827ba5a3864935c449ff06809ea10dcefe9d1f3d437bb10d73
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable

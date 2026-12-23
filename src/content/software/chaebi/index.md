@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.9.2
+    date: 2026-12-23
+    channel: stable
+    tag: chaebi-v2.9.2
+    notes:
+      - "설정 맨 아래에 업데이트 항목이 생겼어요. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있어요"
+    notes_en:
+      - "Settings now ends with an Updates section. It shows your version, and Check for updates fetches a new one right away"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.9.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.9.2/Chaebi_2.9.2_x64.zip
+        size: 3706240
+        sha256: fce883ef82969b537f205d96cda67ad1043dd473bc2aa4c9c4a3d9d447ae623b
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.9.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.9.2/Chaebi_2.9.2_x64_ko.zip
+        size: 3706240
+        sha256: 3a1f46c2b2887adb9661532251f00526698edef9a5268d3d0c12002be63afa24
+        arch: x64
   - version: 2.9.1
     date: 2026-12-23
     channel: stable

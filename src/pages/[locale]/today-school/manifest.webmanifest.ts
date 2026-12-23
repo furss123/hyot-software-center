@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ params }) => {
     start_url: scope,
     scope,
     display: 'standalone',
-    background_color: '#f6f5ef',
+    background_color: '#f5f5f7',
     theme_color: '#19382a',
     icons: [
       { src: icons[192], sizes: '192x192', type: 'image/png', purpose: 'any' },

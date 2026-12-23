@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, 관리자 권한, 인터넷 연결]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights, Internet connection]
 order: 9
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: saero-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "설정이 생겼습니다. 테마를 자동·밝게·어둡게 중에 고를 수 있습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "New Settings window, where you can choose the Auto, Light or Dark theme."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: Saero-1.3.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.3.0/Saero-1.3.0-win-x64.zip
+        size: 44964804
+        sha256: 73d46221ed4fec391b59e94e50232942a2acfbd63161ecd54c11cbb31997c0bd
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Saero_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/saero-v1.3.0/Saero_1.3.0_x64_ko.zip
+        size: 44964806
+        sha256: 4f5c83f48a549c93224f227f862bebaf1680aa4070354d7fd26f9eabcc3c69fb
+        arch: x64
   - version: 1.2.2
     date: 2026-12-23
     channel: stable

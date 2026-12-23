@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; manifest-src 'self'; worker-src 'self'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f2f4f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141917" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141417" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="지켜">
@@ -26,7 +26,7 @@
     <img src="icon-192.png" alt="" width="56" height="56">
     <button id="h-set" class="icon" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <h1>지켜</h1>
-    <p id="hello-s">집이나 사무실 PC에 연결한 카메라를 여기서 봐요.</p>
+    <p id="hello-s">집이나 사무실 PC에 연결한 카메라를 여기서 봅니다.</p>
   </header>
 
   <div id="update" class="tip" hidden>
@@ -45,9 +45,9 @@
     <h2 id="form-t">PC 등록하기</h2>
     <p id="form-s" hidden></p>
     <ol id="steps">
-      <li>카메라를 연결한 PC에서 <b>지켜</b>를 켜요.<small>없으면 PC에서 hyot.dev에 들어가 받아요</small></li>
-      <li>위쪽 <b>휴대폰</b>을 누르고 <b>QR 코드 보기</b>를 눌러요.</li>
-      <li id="step-scan">PC에 뜬 QR 코드를 휴대폰 카메라로 찍어요.</li>
+      <li>카메라를 연결한 PC에서 <b>지켜</b>를 켭니다.<small>없으면 PC에서 hyot.dev에 들어가 받습니다</small></li>
+      <li>위쪽 <b>휴대폰</b>을 누르고 <b>QR 코드 보기</b>를 누릅니다.</li>
+      <li id="step-scan">PC에 뜬 QR 코드를 휴대폰 카메라로 찍습니다.</li>
     </ol>
     <button class="btn primary" type="button" id="f-scan" hidden>QR 코드 찍기</button>
     <button class="link" type="button" id="f-manual" aria-expanded="false" aria-controls="fields">QR 대신 번호로 등록</button>
@@ -59,7 +59,7 @@
     <button class="btn primary" type="submit" id="f-go" hidden>연결</button>
     <button class="btn" type="button" id="f-cancel" hidden>취소</button>
   </form>
-  <a id="get-app" class="card" href="/ko/software/jikyeo/" hidden><b>안드로이드 앱</b><span>QR 코드를 앱에서 바로 찍고, 앱 잠금도 걸 수 있어요.</span></a>
+  <a id="get-app" class="card" href="/ko/software/jikyeo/" hidden><b>안드로이드 앱</b><span>QR 코드를 앱에서 바로 찍고, 앱 잠금도 걸 수 있습니다.</span></a>
   <footer><a href="/ko/software/jikyeo/">hyot.dev</a></footer>
 </main>
 
@@ -99,7 +99,7 @@
 
     <h2 class="list-t">녹화된 움직임</h2>
     <div id="list"></div>
-    <p class="none" id="none" hidden>아직 없어요. 지키는 동안 움직임이 있으면 여기에 모여요.</p>
+    <p class="none" id="none" hidden>아직 없습니다. 지키는 동안 움직임이 있으면 여기에 모입니다.</p>
     <button class="btn more" id="more" hidden>더 보기</button>
   </div>
 </div>
@@ -115,30 +115,30 @@
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="pn-t" hidden>
   <header class="top"><button id="pn-back" class="icon" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button><strong id="pn-t">설정</strong><span class="icon"></span></header>
   <div class="pn-body">
-    <p id="pn-lead" hidden>연결됐어요. 몇 가지만 정하면 바로 쓸 수 있어요. 모두 나중에 설정에서 바꿀 수 있어요.</p>
+    <p id="pn-lead" hidden>연결됐습니다. 몇 가지만 정하면 바로 쓸 수 있습니다. 모두 나중에 설정에서 바꿀 수 있습니다.</p>
 
     <h2 id="pn-h-phone">이 휴대폰</h2>
     <div class="group">
       <label class="s-row pc-only setup"><span>움직임 알림<small><span id="s-push-s"></span></small></span><span class="switch"><input type="checkbox" id="s-push"><i></i></span></label>
-      <label class="s-row"><span>데이터 절약<small>화질을 낮춰 모바일 데이터를 아껴요</small></span><span class="switch"><input type="checkbox" id="s-save"><i></i></span></label>
-      <label class="s-row app-only"><span>앱 잠금<small>지문·얼굴이나 화면 잠금으로 열어요</small></span><span class="switch"><input type="checkbox" id="s-lock"><i></i></span></label>
+      <label class="s-row"><span>데이터 절약<small>화질을 낮춰 모바일 데이터를 아낍니다</small></span><span class="switch"><input type="checkbox" id="s-save"><i></i></span></label>
+      <label class="s-row app-only"><span>앱 잠금<small>지문·얼굴이나 화면 잠금으로 엽니다</small></span><span class="switch"><input type="checkbox" id="s-lock"><i></i></span></label>
       <label class="s-row pc-only"><span>휴대폰 이름<small>PC에 보이는 이름</small></span><input id="s-name" maxlength="40" spellcheck="false"></label>
     </div>
 
     <div id="pn-pc">
       <h2 id="pn-h-pc">PC</h2>
-      <p class="none" id="pn-old" hidden>PC의 지켜를 새 버전으로 업데이트하면 여기서 설정을 바꿀 수 있어요.</p>
+      <p class="none" id="pn-old" hidden>PC의 지켜를 새 버전으로 업데이트하면 여기서 설정을 바꿀 수 있습니다.</p>
       <div id="pn-cfg" hidden>
         <div class="group">
           <label class="s-row setup"><span>PC 이름</span><input data-k="pcName" maxlength="40" spellcheck="false"></label>
         </div>
         <h3>자동으로 지키기</h3>
         <div class="group">
-      <label class="s-row setup"><span>PC를 안 쓰면<small>키보드나 마우스를 다시 쓰면 멈춰요</small></span><span class="switch"><input type="checkbox" data-k="autoIdle"><i></i></span></label>
+      <label class="s-row setup"><span>PC를 안 쓰면<small>키보드나 마우스를 다시 쓰면 멈춥니다</small></span><span class="switch"><input type="checkbox" data-k="autoIdle"><i></i></span></label>
       <label class="s-row setup"><span>안 쓴 시간</span><select data-k="idleMin"><option value="1">1분</option><option value="3">3분</option><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option><option value="30">30분</option><option value="60">1시간</option></select></label>
-      <label class="s-row setup"><span>PC 화면을 잠그면<small>잠금을 풀 때까지 지켜요</small></span><span class="switch"><input type="checkbox" data-k="autoLock"><i></i></span></label>
+      <label class="s-row setup"><span>PC 화면을 잠그면<small>잠금을 풀 때까지 지킵니다</small></span><span class="switch"><input type="checkbox" data-k="autoLock"><i></i></span></label>
       <label class="s-row"><span>자리를 비울 시간<small>PC에서 지키기를 누르거나 잠근 뒤</small></span><select data-k="exitDelay"><option value="0">바로</option><option value="10">10초</option><option value="30">30초</option><option value="60">1분</option><option value="120">2분</option></select></label>
-      <label class="s-row"><span>PC 화면에 표시<small>지키는 동안 오른쪽 아래에 보여요</small></span><span class="switch"><input type="checkbox" data-k="badge"><i></i></span></label>
+      <label class="s-row"><span>PC 화면에 표시<small>지키는 동안 오른쪽 아래에 보입니다</small></span><span class="switch"><input type="checkbox" data-k="badge"><i></i></span></label>
         </div>
         <h3>움직임과 카메라</h3>
         <div class="group">
@@ -151,7 +151,7 @@
       <label class="s-row"><span>화질</span><select data-k="quality"><option value="mid">720p</option><option value="high">1080p</option></select></label>
       <label class="s-row"><span>움직이기 전부터</span><select data-k="pre"><option value="3">3초 전</option><option value="5">5초 전</option><option value="10">10초 전</option></select></label>
       <label class="s-row"><span>멈춘 뒤까지</span><select data-k="post"><option value="5">5초</option><option value="10">10초</option><option value="20">20초</option><option value="30">30초</option></select></label>
-      <label class="s-row"><span>보관 기간<small>보관 표시한 영상은 남겨요</small></span><select data-k="keepDays"><option value="3">3일</option><option value="7">7일</option><option value="14">14일</option><option value="30">30일</option><option value="90">90일</option><option value="0">계속</option></select></label>
+      <label class="s-row"><span>보관 기간<small>보관 표시한 영상은 남깁니다</small></span><select data-k="keepDays"><option value="3">3일</option><option value="7">7일</option><option value="14">14일</option><option value="30">30일</option><option value="90">90일</option><option value="0">계속</option></select></label>
       <label class="s-row"><span>최대 용량<small><span id="s-use"></span></small></span><select data-k="maxGB"><option value="2">2 GB</option><option value="5">5 GB</option><option value="10">10 GB</option><option value="20">20 GB</option><option value="50">50 GB</option><option value="100">100 GB</option></select></label>
         </div>
       </div>

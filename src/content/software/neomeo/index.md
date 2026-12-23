@@ -33,6 +33,43 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.4
+    date: 2026-12-23
+    channel: stable
+    tag: neomeo-v1.10.4
+    notes:
+      - "설정에 업데이트 항목이 생김. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있음"
+    notes_en:
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away"
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.4_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.4/Neomeo_1.10.4_x64-setup.exe
+        size: 116528844
+        sha256: ab4f95eedbf85029de2dc2cea6aaf749d21b226cb8e5b4a2d764d65b0c728c0d
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.4_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.4/Neomeo_1.10.4_x64.zip
+        size: 159271170
+        sha256: 4ab70c5013320e51dff0beae16d6484f9105c867174ea79e183c08e7d9795cbc
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.4_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.4/Neomeo_1.10.4_x64_ko.zip
+        size: 159271170
+        sha256: 1ccb151271ad63f4cab7e2ff744d697b88854d4db60ab59208b2ac57de15d8c7
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.10.3
     date: 2026-12-23
     channel: stable

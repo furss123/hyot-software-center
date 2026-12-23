@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.1.0
+    date: 2026-12-23
+    channel: stable
+    tag: jimssa-v1.1.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "왼쪽 아래 '테마' 자리에 설정이 생겼습니다. 테마(자동·밝게·어둡게)와 업데이트를 여기서 봅니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "Settings replaces the Theme link at the bottom left and holds the theme (Auto, Light, Dark) and updates."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.1.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.1.0/Jimssa-1.1.0-win-x64.zip
+        size: 43926391
+        sha256: e2331601e53c5c14fc13ac0b970ed74e701c4a5ddcd32ed429f62fb18b6c9900
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.1.0/Jimssa_1.1.0_x64_ko.zip
+        size: 43926419
+        sha256: 8973b0e3f75aeb83e4d1c9ab4be55e795b22adc488d339edcb441e95cd7060d9
+        arch: x64
   - version: 1.0.12
     date: 2026-12-23
     channel: stable
@@ -308,7 +334,7 @@ releases:
 
 새 PC에서는 첫 화면의 `새 PC로 가져오기`를 누르면 USB의 백업을 원래 자리(바탕화면·문서·D 드라이브 폴더·인증서 폴더)로 복사합니다. 새 PC에 있는 파일은 덮어쓰지 않습니다. 백업할 때 USB에 짐싸 실행 파일도 함께 넣어 두므로 USB만 챙기면 됩니다.
 
-화면 테마는 왼쪽 아래 `테마`에서 자동·라이트·다크 중에 고릅니다.
+화면 테마는 왼쪽 아래 `설정`에서 자동·밝게·어둡게 중에 고릅니다.
 
 ### 찾는 파일
 

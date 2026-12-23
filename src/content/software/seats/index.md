@@ -20,6 +20,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.3.0
+    date: 2026-12-23
+    channel: stable
+    tag: seats-v1.3.0
+    notes:
+      - "hyot.dev 프로그램들과 색, 단추, 글자 모양을 맞춰 화면을 새로 다듬었습니다."
+      - "왼쪽 아래에 설정이 생겼습니다. 테마를 자동·밝게·어둡게 중에 고를 수 있습니다."
+      - "설정에 업데이트 항목이 생겼습니다. 지금 버전을 보고, [업데이트 확인]을 눌러 새 버전을 바로 받을 수 있습니다. 받는 동안 진행률이 보입니다."
+    notes_en:
+      - "Refreshed look. Colors, buttons and text now match the other hyot.dev apps."
+      - "New Settings at the bottom left, where you can choose the Auto, Light or Dark theme."
+      - "Settings now has an Updates section. It shows your version, and Check for updates fetches a new one right away, with download progress."
+    downloads:
+      - type: portable
+        filename: SeatPicker_1.3.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.3.0/SeatPicker_1.3.0_x64.zip
+        size: 4083692
+        sha256: 967d2f826b39a7eccc1668e4d20dd505bc952ad360e4e399b974c4202415a2ae
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: SeatPicker_1.3.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.3.0/SeatPicker_1.3.0_x64_ko.zip
+        size: 4083698
+        sha256: 725e6a563fd2c29b31923cac9fa8095192e138dbdfd5eb76390a485a751c4897
+        arch: x64
   - version: 1.2.0
     date: 2026-12-18
     channel: stable

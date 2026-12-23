@@ -59,7 +59,7 @@ const JK = (() => {
   // { mine, theirs }: 이 연결에서 두 쪽이 실제로 쓰는 암호화 지문
   function prints(pc) {
     const mine = print(pc && pc.localDescription), theirs = print(pc && pc.remoteDescription);
-    if (!mine || !theirs) throw new Error('암호화 정보를 읽지 못했어요');
+    if (!mine || !theirs) throw new Error('암호화 정보를 읽지 못했습니다');
     return { mine, theirs };
   }
 
