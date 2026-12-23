@@ -45,6 +45,7 @@ releases:
       - "Alt+Tab으로 원격 창을 벗어날 때 상대 PC 프로그램의 메뉴가 열리거나, Shift가 눌린 채 남던 문제를 고침"
       - "글을 복사하고 바로 붙여넣으면 전에 복사한 글이 들어가던 문제를 고침"
       - "브라우저로 연결했을 때 한/영 키가 안 되던 문제와, 트랙패드 방식에서 가끔 다른 곳이 눌리던 문제를 고침"
+      - "Android 앱 1.8.4: 휴대폰에 연결한 키보드의 한/영·한자 키가 되고, 트랙패드 방식에서 가끔 다른 곳이 눌리던 문제를 고침. 새 APK를 받아 덮어 설치하면 됨"
       - "두 PC를 모두 업데이트해야 키 관련 수정이 다 적용됨"
     notes_en:
       - "The Korean/English key is now sent exactly as a real keyboard sends it. Holding it a little long no longer switches back and forth"
@@ -54,6 +55,7 @@ releases:
       - "Fixed a menu opening on the remote PC when you left the window with Alt+Tab, and Shift staying pressed"
       - "Fixed the previously copied text being pasted when you pasted right after copying"
       - "In a browser, fixed the Korean/English key not working and taps in trackpad mode sometimes landing in the wrong place"
+      - "Android app 1.8.4: the Korean/English and Hanja keys on a keyboard connected to the phone now work, and taps in trackpad mode no longer land in the wrong place. Install the new APK over the old one"
       - "Update both PCs to get all of the keyboard fixes"
     downloads:
       - type: installer
@@ -78,12 +80,12 @@ releases:
         sha256: 815c40085a4680a3cd83663ccefaa2582c3998d7ad67b46eabc1f48dc1af5f0a
         arch: x64
       - type: other
-        label: Android용 ZIP 다운로드 (APK 1.8.3)
-        label_en: Download Android ZIP (APK 1.8.3)
-        filename: Neomeo_1.8.3_Android.zip
-        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
-        size: 1810443
-        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
+        label: Android용 ZIP 다운로드 (APK 1.8.4)
+        label_en: Download Android ZIP (APK 1.8.4)
+        filename: Neomeo_1.8.4_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.4/Neomeo_1.8.4_Android.zip
+        size: 1736837
+        sha256: 7719530f9fa58573e2851c18f5c24b0c7bc18104b73b1cbcc27b44896ab77092
   - version: 1.10.4
     date: 2026-12-23
     channel: stable
