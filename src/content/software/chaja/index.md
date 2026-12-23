@@ -21,6 +21,30 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.2.1
+    date: 2026-12-23
+    channel: stable
+    tag: chaja-v1.2.1
+    notes:
+      - "드라이브를 통째로 읽는 것이 막힌 PC에서도 색인이 몇 초 안에 끝납니다. 전에는 폴더를 하나씩 훑어서 파일이 많으면 20초 넘게 걸렸습니다. (관리자 권한 + NTFS 드라이브)"
+      - "그런 PC에서도 저장해 둔 색인에서 이어 가므로, 켤 때마다 드라이브를 다시 훑지 않습니다."
+    notes_en:
+      - "Indexing finishes in seconds even on PCs that block reading the drive directly. Before, the app walked every folder, which took more than 20 seconds with many files (administrator, NTFS drives)."
+      - "Those PCs now also continue from the saved index, so the drive is no longer scanned again at every start."
+    downloads:
+      - type: portable
+        filename: Chaja-1.2.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.2.1/Chaja-1.2.1-win-x64.zip
+        size: 290581
+        sha256: ab30ddc096df4cd088d534eb6b6197b45f4253510cf25faa085cbe5b5bc2595a
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.2.1/Chaja_1.2.1_x64_ko.zip
+        size: 290583
+        sha256: b8415e5a7f2b6441f627f8bfe59b4d3d739b684c7e972cdadf887793f1bc2c5a
+        arch: x64
   - version: 1.2.0
     date: 2026-12-23
     channel: stable

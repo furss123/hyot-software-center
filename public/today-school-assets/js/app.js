@@ -64,7 +64,8 @@ function applyTheme() {
   if (widget) widget.setTheme(theme).catch(() => {});
   const statusBar = window.Capacitor?.Plugins?.StatusBar;
   if (statusBar) {
-    statusBar.setStyle({ style: appearance === "dark" ? "LIGHT" : "DARK" }).catch(() => {});
+    // Capacitor의 "DARK"는 어두운 바탕에 쓰는 밝은 글자라는 뜻이다
+    statusBar.setStyle({ style: appearance === "dark" ? "DARK" : "LIGHT" }).catch(() => {});
     statusBar.setBackgroundColor({ color }).catch(() => {});
   }
 }

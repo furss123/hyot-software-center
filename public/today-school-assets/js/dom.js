@@ -1,5 +1,18 @@
 import { icon } from "./icons.js";
 
+// Android WebView·브라우저가 Chrome 85 이하면 없는 것들 (없으면 화면이 통째로 비어 보인다)
+if (!Element.prototype.replaceChildren) {
+  Element.prototype.replaceChildren = function replaceChildren(...nodes) {
+    this.textContent = "";
+    this.append(...nodes);
+  };
+}
+if (!String.prototype.replaceAll) {
+  String.prototype.replaceAll = function replaceAll(from, to) {
+    return from instanceof RegExp ? this.replace(from, to) : this.split(from).join(to);
+  };
+}
+
 export function h(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {

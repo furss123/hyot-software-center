@@ -31,11 +31,13 @@ releases:
       - "학교·반·테마·알레르기 표시 같은 설정과 창 자리는 그대로 이어짐. 설치해 쓰는 2.1.4와 2.1.5는 자동으로 바뀌고, ZIP을 풀어 쓰는 경우에는 이번 버전만 직접 받아야 함"
       - "급식·시간표가 비어 있으면 30분마다, 내용이 있으면 3시간마다 다시 확인. 켜 둔 채로도 늦게 올라온 급식이 나타남"
       - "Android 앱: 늦게 올라온 급식·시간표 다시 확인 반영"
+      - "Android 앱 2.2.1: 맨 위 줄이 상태 표시줄에 가려지던 문제, 설정을 연 채 뒤로 단추를 누르면 앱이 꺼지던 문제, 오래된 휴대폰에서 빈 화면이 나오던 문제 수정. 쓰던 앱 위에 그대로 설치하면 됨"
     notes_en:
       - "Windows widget: The download shrinks from 117 MB to 3 MB, and the ZIP now contains a single program file"
       - "Your school, class, theme, allergen settings and window position carry over. Installed copies of 2.1.4 and 2.1.5 update themselves; if you use the ZIP, download this version yourself"
       - "Empty meals and timetables are checked again every 30 minutes, and filled ones every 3 hours, so late menus appear while the app stays open"
       - "Android app: Includes the same check for late meals and timetables"
+      - "Android app 2.2.1: Fixes the top row hidden behind the status bar, the Back button closing the app while Settings was open, and a blank screen on older phones. Install it over your current app"
     downloads:
       - type: installer
         label: Windows 위젯
@@ -65,10 +67,10 @@ releases:
       - type: apk
         label: Android 앱
         label_en: Android app
-        filename: 오늘학교-2.2.0.apk
-        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.0/today-school-2.2.0.apk
-        size: 4822232
-        sha256: 00b5f91e46c94eff1cc611c923455c177f6f7788a5915a7510d5ef7e16ed24ef
+        filename: 오늘학교-2.2.1.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.1/today-school-2.2.1.apk
+        size: 4825061
+        sha256: 58a7078066815a16340f29718dcaf7cc85a2df66eb57c40515f5eb7b3df9c70e
   - version: 2.1.5
     date: 2026-12-23
     channel: stable
