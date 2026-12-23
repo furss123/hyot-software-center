@@ -4,7 +4,7 @@ name_ko: 찾아
 tagline: 파일 이름을 입력하는 즉시 찾아 주는 한글 파일 검색 도구
 tagline_en: Find files by name as you type, built for Korean
 description_en: |-
-  Chaja (찾아, "find it") finds files and folders by name as you type. On NTFS drives it reads the drive's file table directly, so indexing takes only a few seconds and changes appear in real time.
+  Chaja (찾아, "find it") finds files and folders by name as you type. On NTFS drives it reads the drive's file table directly, so indexing takes only a few seconds and changes appear in real time. The index is saved, so search works right away the next time you open it.
 
   It is built for Korean. Search by initial consonants (ㅎㄱ finds 한글), get results while a syllable is still being composed, match decomposed (NFD) file names from a Mac or ZIP files, and recover from typing with the wrong keyboard layout (gksrmf finds 한글).
 
@@ -21,6 +21,36 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.2.0
+    date: 2026-12-23
+    channel: stable
+    tag: chaja-v1.2.0
+    notes:
+      - "켜자마자 검색됩니다. 색인을 저장해 두고, 다음에 켤 때는 꺼져 있던 동안 바뀐 파일만 반영합니다. (관리자 권한 + NTFS 드라이브)"
+      - "그 밖의 드라이브도 저장해 둔 색인으로 먼저 검색하고, 새 색인은 뒤에서 만듭니다."
+      - "보안 프로그램 등이 드라이브 목록 읽기를 막아도 저장해 둔 색인에서 이어 갑니다."
+      - "트레이에만 켜 두면 받아 둔 업데이트를 다음에 켤 때 알림 없이 적용합니다."
+      - "Windows 명령을 항상 Windows 폴더의 원본으로 실행합니다."
+    notes_en:
+      - "Search works as soon as the app opens. The index is saved, and only files that changed while the app was closed are read next time (administrator, NTFS drives)."
+      - "Other drives are searched with the saved index first while a new one is built in the background."
+      - "If security software blocks reading the drive's file table, the app continues from the saved index."
+      - "When the app stays in the tray, a downloaded update is applied quietly the next time it starts."
+      - "Windows commands always run from the Windows folder."
+    downloads:
+      - type: portable
+        filename: Chaja-1.2.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.2.0/Chaja-1.2.0-win-x64.zip
+        size: 288368
+        sha256: c6817737c24c393f7f7d76516f0e12dc7e03cce826569b580b6e05f4799a8249
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.2.0/Chaja_1.2.0_x64_ko.zip
+        size: 288370
+        sha256: fa2ceb662700011407f60c977a25eff2ac4ab564d1e569139dfc17329dfe66a2
+        arch: x64
   - version: 1.1.5
     date: 2026-12-18
     channel: stable
@@ -148,6 +178,7 @@ releases:
 ### 입력하는 순간 찾기
 
 - 관리자 권한으로 실행하면 NTFS 드라이브의 파일 목록을 직접 읽어 수십만 개를 몇 초 만에 색인합니다.
+- 색인을 저장해 두므로 다음부터는 켜자마자 검색됩니다. 꺼져 있던 동안 바뀐 파일만 읽어 반영합니다.
 - 파일을 만들거나 이름을 바꾸거나 지우면 1초 안에 결과에 반영됩니다.
 - 이름이 그대로 맞는 것, 앞부분이 맞는 것 순서로 보여 주고, 같으면 최근에 고친 파일이 위로 옵니다. 자주 연 파일도 위로 올라옵니다.
 - 검색어를 비우면 최근에 바뀐 파일을 보여 줍니다.
