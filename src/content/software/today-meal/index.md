@@ -22,6 +22,53 @@ requirements: [Windows 10 이상 64비트, Android 6.0 이상]
 requirements_en: [Windows 10 or later (64-bit), Android 6.0 or later]
 order: 2
 releases:
+  - version: 2.2.0
+    date: 2026-12-23
+    channel: stable
+    tag: today-school-v2.2.0
+    notes:
+      - "Windows 위젯: 프로그램 크기를 받을 때 기준 117MB에서 3MB로 줄임. ZIP에는 실행 파일 하나만 들어 있음"
+      - "학교·반·테마·알레르기 표시 같은 설정과 창 자리는 그대로 이어짐. 설치해 쓰는 2.1.4와 2.1.5는 자동으로 바뀌고, ZIP을 풀어 쓰는 경우에는 이번 버전만 직접 받아야 함"
+      - "급식·시간표가 비어 있으면 30분마다, 내용이 있으면 3시간마다 다시 확인. 켜 둔 채로도 늦게 올라온 급식이 나타남"
+      - "Android 앱: 늦게 올라온 급식·시간표 다시 확인 반영"
+    notes_en:
+      - "Windows widget: The download shrinks from 117 MB to 3 MB, and the ZIP now contains a single program file"
+      - "Your school, class, theme, allergen settings and window position carry over. Installed copies of 2.1.4 and 2.1.5 update themselves; if you use the ZIP, download this version yourself"
+      - "Empty meals and timetables are checked again every 30 minutes, and filled ones every 3 hours, so late menus appear while the app stays open"
+      - "Android app: Includes the same check for late meals and timetables"
+    downloads:
+      - type: installer
+        label: Windows 위젯
+        label_en: Windows widget
+        filename: 오늘학교-위젯-2.2.0.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.0/today-school-widget-setup-2.2.0-x64.exe
+        size: 4704522
+        sha256: 0e1dfc7c76758e92378e31cc7215b4a48a461df124febcb218bd98efff3cca23
+        arch: x64
+      - type: portable
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.0/SchoolToday_2.2.0_x64.zip
+        size: 3019251
+        sha256: a966deb656a20afd806034274e7a043225700f7c6f973aa81b3aae815cd1839a
+        arch: x86-64
+      - type: portable
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        lang: ko
+        filename: SchoolToday_2.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.0/SchoolToday_2.2.0_x64_ko.zip
+        size: 3019255
+        sha256: 7546ed78fd30f2167e10c049f23fcea437b82924666c41c13847f739edf0e60d
+        arch: x86-64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: 오늘학교-2.2.0.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.2.0/today-school-2.2.0.apk
+        size: 4822232
+        sha256: 00b5f91e46c94eff1cc611c923455c177f6f7788a5915a7510d5ef7e16ed24ef
   - version: 2.1.5
     date: 2026-12-23
     channel: stable
@@ -291,7 +338,7 @@ releases:
 ### 설치와 실행
 
 - **웹** · [오늘 학교 열기](/ko/today-school/)에서 학교와 학년·반을 선택합니다. 휴대폰 브라우저 메뉴의 **홈 화면에 추가**(iPhone은 공유 → 홈 화면에 추가)를 누르면 앱처럼 설치해 쓸 수 있습니다.
-- **Windows** · 다운로드한 ZIP의 압축을 풀고 **TodaySchool** 폴더 안의 **TodayMealWidget.exe**를 실행합니다. 따로 설치할 것은 없습니다. 앱 설정이나 트레이 메뉴에서 로그인 시 자동 시작과 항상 위에 표시를 켜고 끌 수 있습니다.
+- **Windows** · 다운로드한 ZIP의 압축을 풀고 **오늘 학교.exe**를 실행합니다. 화면을 그리는 데 Microsoft Edge WebView2를 씁니다. Windows 11과 대부분의 Windows 10에는 이미 들어 있고, 없으면 받을 수 있게 안내합니다. 앱 설정이나 트레이 메뉴에서 로그인 시 자동 시작과 항상 위에 표시를 켜고 끌 수 있습니다.
 - **Android** · 휴대폰에 APK를 내려받아 설치합니다. 앱 설치가 부담스러우면 위의 웹 버전을 홈 화면에 추가해도 됩니다.
 
 학교가 나이스에 공개한 정보가 표시됩니다.

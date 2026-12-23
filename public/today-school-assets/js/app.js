@@ -34,6 +34,9 @@ const panels = {
 };
 // A failed panel keeps retrying quietly, e.g. while the network comes up after Windows sign-in.
 const AUTO_RETRY_DELAYS = [10_000, 30_000, 60_000, 180_000, 300_000];
+// Schools often post a day's menu or timetable late, so today and later days are checked again while the app stays open.
+const RECHECK_EMPTY = 30 * 60_000;
+const RECHECK_FILLED = 3 * 3_600_000;
 
 let school = readSchool();
 let classInfo = readClass(school);
@@ -433,25 +436,32 @@ function selectDate(next) {
 }
 
 async function loadPanel(panel, paint, load, cached = null, save) {
+  const recheck = panel.recheck && load;
+  panel.recheck = false;
   panel.controller?.abort();
   clearTimeout(panel.retryTimer);
   if (!panel.autoRetry) panel.retries = 0;
   panel.autoRetry = false;
   const controller = new AbortController();
   panel.controller = controller;
-  panel.data = cached;
-  panel.status = load ? "loading" : "idle";
-  paint();
-  paintControls();
+  panel.checkedAt = Date.now();
+  if (!recheck) {
+    panel.data = cached;
+    panel.status = load ? "loading" : "idle";
+    paint();
+    paintControls();
+  }
   if (!load) return;
   try {
     const data = await load(controller.signal);
     if (controller.signal.aborted) return;
     save(data);
+    const same = recheck && JSON.stringify(data) === JSON.stringify(panel.data);
     panel.data = data;
     panel.status = "ready";
+    if (same) return;
   } catch (error) {
-    if (controller.signal.aborted) return;
+    if (controller.signal.aborted || recheck) return; // Keep showing what is there; the next check comes later.
     panel.status = "error";
     panel.error = error.message;
     const delay = AUTO_RETRY_DELAYS[Math.min(panel.retries, AUTO_RETRY_DELAYS.length - 1)];
@@ -470,6 +480,19 @@ function retryPanel(panel) {
 
 function retryFailedPanels() {
   for (const panel of Object.values(panels)) retryPanel(panel);
+}
+
+// Loads again without touching the screen unless something changed.
+function recheckPanels() {
+  if (document.hidden || date < today) return;
+  const weekend = ["토", "일"].includes(formatDate(date).week);
+  for (const panel of Object.values(panels)) {
+    if (panel.status !== "ready") continue;
+    const filled = panel.data?.some((item) => item && (item.period || item.dishes?.length));
+    if (Date.now() - panel.checkedAt < (filled || weekend ? RECHECK_FILLED : RECHECK_EMPTY)) continue;
+    panel.recheck = true;
+    panel.reload();
+  }
 }
 
 function loadTimetable() {
@@ -523,10 +546,12 @@ if (app && (location.protocol !== "file:" || widget)) {
   loadDay();
   window.addEventListener("online", () => { if (!updateToday()) loadDay(); });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && !updateToday()) retryFailedPanels();
+    if (document.hidden || updateToday()) return;
+    retryFailedPanels();
+    recheckPanels();
   });
   window.addEventListener("focus", retryFailedPanels);
-  setInterval(updateToday, 60_000);
+  setInterval(() => { if (!updateToday()) recheckPanels(); }, 60_000);
   const isNative = window.Capacitor?.isNativePlatform?.();
   if (!host && !widget && !isNative && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
