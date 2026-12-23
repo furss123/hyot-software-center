@@ -33,6 +33,49 @@ requirements: [조종받는 PC는 Windows 10·11 64비트, 휴대폰 앱은 Andr
 requirements_en: [Windows 10 or 11 (64-bit) on the remote PC, Android 10 or later for the app, Up-to-date Android System WebView recommended]
 order: 10
 releases:
+  - version: 1.10.3
+    date: 2026-12-23
+    channel: stable
+    tag: neomeo-v1.10.3
+    notes:
+      - "프로그램의 바탕인 Electron을 보안 지원이 끝난 37에서 45로 올림"
+      - "트레이로만 켜 둔 PC는 받아 둔 새 버전을 다음에 켤 때 알림 없이 적용. 원격으로 연결된 동안에는 하지 않음"
+      - "새 버전을 이어서 받지 못하면 홈페이지에서 받도록 안내"
+      - "휴대폰 앱은 바뀐 것 없음 (1.8.3 그대로)"
+    notes_en:
+      - "Moved the app from Electron 37, which no longer gets security fixes, to 45"
+      - "On PCs where Neomeo only runs in the tray, a downloaded update is applied quietly the next time it starts, never during a remote session"
+      - "If an update can't be downloaded repeatedly, the app points you to the website"
+      - "The phone app is unchanged (still 1.8.3)"
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Neomeo_1.10.3_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.3/Neomeo_1.10.3_x64-setup.exe
+        size: 116527653
+        sha256: b32e9a29e46f659a93218878af28c8db8038c994087c8b7770299cbc488cf696
+        arch: x64
+      - type: portable
+        filename: Neomeo_1.10.3_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.3/Neomeo_1.10.3_x64.zip
+        size: 159269528
+        sha256: a0b7baeeea6d1c84a15e00a8df46113f3fa4e9e2d7ec638ea0de0a0c91aa389e
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Neomeo_1.10.3_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-v1.10.3/Neomeo_1.10.3_x64_ko.zip
+        size: 159269528
+        sha256: 35dc6b7004979f1727a77185a7782f790cedc88b93b1c3da7a9389f6a631aff9
+        arch: x64
+      - type: other
+        label: Android용 ZIP 다운로드 (APK 1.8.3)
+        label_en: Download Android ZIP (APK 1.8.3)
+        filename: Neomeo_1.8.3_Android.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/neomeo-android-v1.8.3/Neomeo_1.8.3_Android.zip
+        size: 1810443
+        sha256: e7c15d4e9fe767e97c288605b49b57ccd71ae0b8b26a70997f5e081ab63c3538
   - version: 1.10.2
     date: 2026-12-23
     channel: stable

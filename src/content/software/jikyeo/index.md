@@ -23,6 +23,49 @@ requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이�
 requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.2.1
+    date: 2026-12-23
+    channel: stable
+    tag: jikyeo-v1.2.1
+    notes:
+      - "프로그램의 바탕인 Electron을 보안 지원이 끝난 37에서 45로 올림"
+      - "트레이로만 켜 둔 PC는 받아 둔 새 버전을 다음에 켤 때 알림 없이 적용. 지키는 중이거나 휴대폰으로 보는 중에는 하지 않음"
+      - "새 버전을 이어서 받지 못하면 홈페이지에서 받도록 안내"
+      - "휴대폰 앱은 1.1.0 그대로 쓰면 됨"
+    notes_en:
+      - "Moved the app from Electron 37, which no longer gets security fixes, to 45"
+      - "On PCs where Jikyeo only runs in the tray, a downloaded update is applied quietly the next time it starts, never while guarding or being watched from a phone"
+      - "If an update can't be downloaded repeatedly, the app points you to the website"
+      - "The phone app stays at 1.1.0"
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.2.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.1/Jikyeo_1.2.1_x64.zip
+        size: 95778537
+        sha256: 6fe3471a517acd193f18607e035d7f0ddf1b9e8840676a9832ff6fbaf03397f6
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.1/Jikyeo_1.2.1_x64_ko.zip
+        size: 95778537
+        sha256: dda14316380982b911662bd19ec06a6a4e6298e8144aa605868a4a0db25931c3
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.2.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.2.1/Jikyeo_1.2.1_x64-setup.exe
+        size: 115175503
+        sha256: f49d76178e292e492f22e4f4242189a50b8461c64f6a96487507510e5d11c0a4
+        arch: x64
   - version: 1.2.0
     date: 2026-12-21
     channel: stable
