@@ -23,6 +23,53 @@ requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이�
 requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.4.0
+    date: 2026-12-23
+    channel: stable
+    tag: jikyeo-v1.4.0
+    notes:
+      - "첫 화면에 소리 녹음 스위치를 넣고, 설정에도 소리 항목을 따로 만들었습니다. 처음에는 꺼져 있으니 소리가 필요하면 켜세요."
+      - "마이크를 못 열거나 도중에 빠지면 녹화가 끝날 때까지 다시 연결합니다. 고른 마이크가 안 되면 다른 마이크로 녹음합니다."
+      - "녹화하는 도중에 소리 녹음을 켜도 그때부터 소리가 들어갑니다."
+      - "블루투스처럼 음질이 낮은 마이크로 녹음한 영상도 다른 재생 프로그램에서 소리가 나오도록 저장 형식을 AAC로 맞췄습니다."
+      - "설정에서 마이크를 시험할 수 있습니다. 마이크가 막혔거나 음소거로 보이면 첫 화면에 알려 줍니다."
+      - "휴대폰 앱은 1.1.0을 그대로 쓰면 됩니다."
+    notes_en:
+      - "Added a sound recording switch to the main screen and a separate Sound section in Settings. It is off at first, so turn it on if you want sound."
+      - "If the microphone can't be opened or is unplugged, Jikyeo keeps trying until the recording ends. If the chosen microphone doesn't work, it uses another one."
+      - "Turning on sound during a recording now adds sound from that point."
+      - "Recordings from low-rate microphones, such as Bluetooth ones, are now saved as AAC so other players can play the sound."
+      - "You can test the microphone in Settings. The main screen tells you if the microphone is blocked or seems muted."
+      - "The phone app stays at 1.1.0."
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.4.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.0/Jikyeo_1.4.0_x64.zip
+        size: 95783980
+        sha256: a31840845ae1cfdeb0334e7c815197dfc012ab1d70dbe9d801a995650dd81afd
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.4.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.0/Jikyeo_1.4.0_x64_ko.zip
+        size: 95783980
+        sha256: 6f82f2af6d0546673a1a0594ebdbb0d1f4d04fbaf22feb54d5dcf474a8e482d7
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.4.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.0/Jikyeo_1.4.0_x64-setup.exe
+        size: 115179013
+        sha256: d8645110c07b333a2560c3dabec6f10c8ca358d2cde917f5a6e47def8e7cad2d
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable
@@ -198,7 +245,7 @@ releases:
 - 화면이 잠겨 있어도 녹화와 휴대폰 실시간 보기가 끊기지 않습니다.
 - 창밖이나 TV처럼 늘 움직이는 곳은 **보지 않을 곳**으로 정해 뺄 수 있습니다.
 - 지키는 동안에는 화면 구석에 표시가 뜹니다.
-- 소리는 녹음하지 않는 것이 기본입니다. **설정 → 녹화 → 소리도 녹음**을 켜면 움직임이 잡힌 뒤부터 녹화가 끝날 때까지만 마이크를 켭니다. 휴대폰 실시간 보기에는 소리가 나오지 않습니다.
+- 소리는 녹음하지 않는 것이 기본입니다. 첫 화면이나 **설정 → 소리**에서 **소리 녹음**을 켜면 움직임이 잡힌 뒤부터 녹화가 끝날 때까지만 마이크를 켜고, 영상에 소리가 같이 들어갑니다. 움직이기 전 몇 초는 소리 없이 남습니다. 마이크가 잘 되는지는 옆의 **시험**으로 확인합니다. 휴대폰 실시간 보기에는 소리가 나오지 않습니다.
 
 ### 녹화 영상
 
