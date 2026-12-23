@@ -61,6 +61,9 @@ const software = defineCollection({
       screenshot_titles_en: z.array(z.string()).optional(),
       requirements: z.array(z.string()).default([]),
       requirements_en: z.array(z.string()).optional(),
+      // 다른 프로그램에 합쳐진 것: 그 프로그램의 폴더 이름. 목록과 소개 페이지에는 나오지 않고 /updates/<폴더>.json만 남아
+      // 이미 쓰는 PC가 합쳐진 프로그램으로 자동 업데이트된다. 옛 소개 주소는 astro.config.mjs의 moved에 적는다.
+      merged_into: z.string().optional(),
       repo: z.url().optional(),
       order: z.number().default(100),
       draft: z.boolean().default(false),

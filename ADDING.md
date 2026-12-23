@@ -27,8 +27,9 @@ src/content/software/
 `type: portable` ZIP(압축을 풀면 바로 실행되는 exe)만 다운로드 버튼으로 보입니다. `type: installer`·`msi` 항목은
 releases에 적어도 사이트에 나오지 않고, 자동 업데이트 확인 파일(`/updates/<폴더이름>.json`)에만 들어갑니다.
 
-- Tauri 앱(채비, 정각, 학교 시험용 시계, 자리 뽑기)과 .NET·Python 앱은 ZIP으로 자동 업데이트하므로 ZIP만 올리면 됩니다.
-- Electron 앱(너머, 오늘 학교 위젯)은 이미 설치해 쓰는 PC가 **설치 파일**로 자동 업데이트하므로, 새 버전에도
+- Tauri 앱(채비, 정각, 자리 뽑기, 오늘 학교 위젯)과 .NET·Python 앱은 ZIP으로 자동 업데이트하므로 ZIP만 올리면 됩니다.
+  오늘 학교 위젯은 2.1.5 이하(Electron)로 설치한 PC가 설치 파일로 넘어오므로 설치 파일도 계속 같이 올립니다.
+- Electron 앱(너머, 지켜)은 이미 설치해 쓰는 PC가 **설치 파일**로 자동 업데이트하므로, 새 버전에도
   설치 파일(`type: installer`)과 ZIP(`type: portable`, `win-unpacked` 폴더를 폴더째 압축)을 둘 다 올립니다.
 
 ## 설치 파일은 어디에?
@@ -47,6 +48,13 @@ gh release create <이름>-v1.2.3 파일.zip --title "<이름> 1.2.3" --notes-fi
 
 홈 카드와 상세 페이지의 다운로드 수는 `releases:`에 적은 태그(`tag`, 다운로드 주소)의 GitHub Releases 다운로드 수를 더한 값입니다.
 빌드할 때 받아 오며, 배포 워크플로가 6시간마다 다시 빌드해 숫자를 새로 고칩니다.
+
+## 다른 프로그램에 합칠 때
+
+없어지는 쪽 `index.md`에 `merged_into: <합쳐진 프로그램 폴더>`를 적으면 목록과 소개 페이지에서 빠지고 `/updates/<폴더>.json`만 남습니다.
+맨 위에 합쳐진 프로그램의 새 버전(ZIP 주소·크기·sha256 그대로)을 한 번 적어 두면 이미 쓰는 PC가 그 프로그램으로 자동 업데이트됩니다.
+그 뒤 버전은 적지 않아도 됩니다(바뀐 프로그램은 자기 업데이트 주소를 봅니다). 옛 소개 주소는 `astro.config.mjs`의 `moved`에 적습니다.
+예: 학교 시험용 시계(`school-exam-clock`) → 정각(`jeonggak`) 1.2.0.
 
 ## 로컬에서 미리 보기
 

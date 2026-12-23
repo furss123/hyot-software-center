@@ -1,25 +1,61 @@
 ---
 name: Jeonggak
 name_ko: 정각
-tagline: 한국 표준시를 초 단위로 크게 띄우는 시험장 시계
-tagline_en: A full-screen exam-room clock showing Korea Standard Time to the second
+tagline: 표준시 시계와 시험 교시·남은 시간을 크게 띄우는 시험장 시계
+tagline_en: A full-screen exam-room clock with Korea Standard Time, the current period and time left
 description_en: |-
-  Jeonggak (정각) shows Korea Standard Time to the second in large digits for exam rooms and classrooms. Every minute it sets itself by the NTP servers of KRISS, the institute that keeps Korea's national time standard, to within a few milliseconds; where UDP is blocked it falls back to NICT over HTTPS. It shows how far the PC clock is off and keeps the screen awake while it runs.
+  Jeonggak (정각) has two screens for exam rooms and classrooms. Clock shows Korea Standard Time to the second in large digits. Exam puts the current period, subject and exam time next to the clock, with a countdown to the end. Switch between them from the toolbar.
 
-  Go full screen with F11 or a double-click; the toolbar and the mouse pointer stay hidden until you move the mouse. Size the clock from 10% up to filling the screen, show the date, use 24-hour or AM/PM time, hide the seconds, choose a light or dark look and keep the window on top.
+  It sets itself by the NTP servers of KRISS, the institute that keeps Korea's national time standard, to within a few milliseconds; where UDP is blocked it falls back to NICT over HTTPS. If the network drops, it keeps going on the PC clock and says so. The screen stays awake while it runs.
 
-  If the network drops, it keeps going on the PC clock and says so, then resets to standard time as soon as it is back. The same clock runs in the browser without installing. The app interface is in Korean.
+  For exams, fill in the yellow cells of an Excel template, paste a table copied from Excel or type the timetable in. During breaks it counts down to the next period, the last minutes turn red, and after the last exam of the day it shows the next exam day's timetable. The clock also runs in the browser without installing. The app interface is in Korean.
 category: classroom
 platforms: [windows, web]
 web: clock
 icon: ./icon.png
-screenshots: [./main.png, ./fullscreen.png, ./settings.png]
-screenshot_titles: [기본 화면, 전체 화면, 설정]
-screenshot_titles_en: [Main window, Full screen, Settings]
+screenshots: [./main.png, ./exam.png, ./exam-warn.png, ./exam-tomorrow.png, ./timetable.png, ./fullscreen.png, ./settings.png]
+screenshot_titles: [시계, 시험 중, 끝나기 전 빨간색, 시험 끝 · 내일 시간표, 시간표 넣기, 시계 전체 화면, 설정]
+screenshot_titles_en: [Clock, During an exam, Last minutes in red, After the exams · tomorrow's timetable, Entering the timetable, Clock in full screen, Settings]
 requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.2.0
+    date: 2026-12-23
+    channel: stable
+    tag: jeonggak-v1.2.0
+    notes:
+      - "학교 시험용 시계를 정각에 합침. 아래 막대의 '시계 | 시험'(Ctrl+1, Ctrl+2)으로 화면을 바꿈"
+      - "쓰던 학교 시험용 시계는 자동 업데이트로 정각이 되고, 넣어 둔 시간표와 설정을 이어받아 시험 화면으로 열림"
+      - "마지막에 쓰던 화면으로 열림. 화면을 바꿔도 전체 화면과 맞춰 둔 표준시는 그대로 이어짐"
+      - "프로그램을 켜 둔 채 PC를 꺼도, 받아 둔 새 버전을 다음에 켤 때 먼저 바꾸고 엶"
+    notes_en:
+      - "School Exam Clock is now part of Jeonggak. Switch between Clock and Exam from the toolbar (Ctrl+1, Ctrl+2)"
+      - "Existing copies of School Exam Clock update into Jeonggak, keep the timetable and settings, and open on the exam screen"
+      - "Opens on the screen you used last. Full screen and the synchronized time carry over when you switch"
+      - "If you shut down the PC with the app still open, the downloaded update is applied the next time it starts"
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.2.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.2.0/Jeonggak_1.2.0_x64-setup.exe
+        size: 5567662
+        sha256: 50ebcf7f78dfc64325b006b06074240b98e51a01645589a3c15e2910ba972952
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.2.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.2.0/Jeonggak_1.2.0_x64.zip
+        size: 4061566
+        sha256: b9168117f7672d5c8270c6f0603f5b0f8de2892c9e7bb58339c17c781becba70
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jeonggak_1.2.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.2.0/Jeonggak_1.2.0_x64_ko.zip
+        size: 4061562
+        sha256: 55aea0c462a10f768089159844ef59ea6e6b3c874dd70fc4930b315be211af22
+        arch: x64
   - version: 1.1.2
     date: 2026-12-08
     channel: stable
@@ -139,34 +175,54 @@ releases:
         arch: x64
 ---
 
-시험장과 교실 화면에 한국 표준시를 초 단위로 크게 띄웁니다. 대한민국 표준시를 만드는 한국표준과학연구원(KRISS)의 시간 서버에 1분마다 맞추고(오차 몇 ms), 이 PC 시계가 얼마나 빠르거나 느린지 설정에서 보여 줍니다. 학교·기관 망에서 KRISS 서버(UDP)가 막혀 있으면 NICT 표준시(HTTPS)로 맞춥니다. [웹 버전](/ko/clock/)은 NICT 표준시를 씁니다.
+시험장과 교실 화면에 쓰는 시계입니다. 화면은 두 가지이고, 아래 막대의 **시계 | 시험**으로 바꿉니다.
+
+- **시계**: 날짜와 한국 표준시를 초 단위로 크게 띄웁니다. 설치 없이 쓰는 [웹 버전](/ko/clock/)도 있습니다.
+- **시험**: 왼쪽에는 날짜와 표준시, 오른쪽에는 지금 교시·과목·시험 시각과 종료까지 남은 시간을 띄웁니다.
+
+대한민국 표준시를 만드는 한국표준과학연구원(KRISS)의 시간 서버에 맞추고(오차 몇 ms), 이 PC 시계가 얼마나 빠르거나 느린지 설정에서 보여 줍니다. 학교·기관 망에서 KRISS 서버(UDP)가 막혀 있으면 NICT 표준시(HTTPS)로 맞춥니다.
 
 ### 시험 중에
 
+- 시험 화면은 시험 중에 '종료까지', 쉬는 시간에는 다음 교시 '시작까지' 남은 시간을 보여 줍니다.
+- 끝나기 몇 분 전부터 남은 시간이 빨간색으로 바뀝니다(끔·3분·5분·10분).
+- 그날 시험이 끝나면 다음 시험 날의 시간표를 보여 줍니다.
 - 전체 화면(F11 또는 두 번 클릭)에서는 아래 막대와 마우스 커서가 숨습니다. 마우스를 움직이면 잠깐 보입니다.
 - 켜 두는 동안 모니터 절전으로 화면이 꺼지지 않게 막습니다.
 - 인터넷이 끊기면 PC 시간으로 계속 가고 아래 막대에 그렇게 표시합니다. 다시 연결되면 바로 표준시에 맞춥니다.
-- 절전에서 깨어나거나 PC 시각이 바뀌면 곧바로 다시 맞춥니다.
+
+### 시간표 넣기
+
+1. 시험 화면 아래 막대의 **시간표** → **양식 받기**를 누르면 엑셀 양식이 열립니다.
+2. 노란 칸만 채웁니다. 맨 윗줄에 날짜(`12/7`), 그 아래에 과목. 시험이 없는 칸은 비워 둡니다.
+3. 저장(Ctrl+S)하고 프로그램으로 돌아와 **이 파일 불러오기**를 누릅니다.
+
+엑셀에서 시간표 표를 복사해 붙여 넣거나, 엑셀 파일을 창에 끌어 놓아도 됩니다. 학교에서 쓰는 고사 시간표처럼 '1교시(08:40~09:30)'로 적힌 표도 읽습니다. 시간표 창에서 바로 적거나 고칠 수도 있습니다.
 
 ### 크기와 설정
 
-- 크기는 10%부터 화면에 꽉 차는 크기까지. 아래 − + 단추, Ctrl+휠, 설정의 막대로 바꿉니다.
+- 시계 크기는 10%부터 화면에 꽉 차는 크기까지. 아래 − + 단추, Ctrl+휠, 설정의 막대로 바꿉니다.
 - 초 표시, 24시간 또는 오전·오후, 날짜 표시, 밝게·어둡게
 - 항상 위에 표시, 시작할 때 전체 화면
 
 | 키 | 동작 |
 |---|---|
+| Ctrl 1 / Ctrl 2 | 시계 / 시험 |
 | F11, 두 번 클릭 | 전체 화면 |
 | Esc | 전체 화면 닫기 |
-| Ctrl + / Ctrl − | 크게 / 작게 |
-| Ctrl 0 | 100%로 |
+| Ctrl E | 시간표 (시험) |
+| Ctrl + / Ctrl − / Ctrl 0 | 크게 / 작게 / 100%로 (시계) |
 | Ctrl , | 설정 |
+
+### 학교 시험용 시계를 쓰던 경우
+
+학교 시험용 시계는 정각에 합쳐졌습니다. 쓰던 프로그램은 자동 업데이트로 바뀌고, 넣어 둔 시간표와 설정을 이어받아 시험 화면으로 열립니다. 정각을 새로 받아도 같은 PC에 있는 시간표를 가져옵니다.
 
 ### 설치와 실행
 
-1. 다운로드한 ZIP의 압축을 풀고 **Jeonggak.exe**를 실행합니다. 따로 설치할 것은 없습니다.
+1. 다운로드한 ZIP의 압축을 풀고 **정각.exe**를 실행합니다. 따로 설치할 것은 없습니다.
 2. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
 
-설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.jeonggak\`
+시간표와 설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.jeonggak\`
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.

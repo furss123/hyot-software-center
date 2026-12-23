@@ -7,9 +7,12 @@ export type Release = Software['data']['releases'][number]
 const byDateDesc = (a: Release, b: Release) => b.date.getTime() - a.date.getTime()
 
 export async function getSoftware(): Promise<Software[]> {
-  const all = await getCollection('software', ({ data }) => !data.draft)
+  const all = await getCollection('software', ({ data }) => !data.draft && !data.merged_into)
   return all.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
 }
+
+/** 자동 업데이트 매니페스트를 만들 프로그램. 다른 프로그램에 합쳐진 것(merged_into)도 들어 있다. */
+export const getUpdatable = (): Promise<Software[]> => getCollection('software', ({ data }) => !data.draft)
 
 export const sortedReleases = (s: Software): Release[] => [...s.data.releases].sort(byDateDesc)
 
