@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.4.1
+    date: 2026-12-24
+    channel: stable
+    tag: malkkeum-v1.4.1
+    notes:
+      - "'모두 지우기'에서 Office가 비정상 종료되면 남는 잠금 파일(~$성적.xlsx 등)을 찾아 지웁니다. 문서 이름과 사용자 이름이 남던 파일입니다. 지금 열어 둔 문서와 꺼 둔 위치는 그대로 둡니다."
+      - "사용 기록을 지울 때 문서 이름이 남는 Office 알림 기록도 지웁니다. 관리자 권한이 필요하며, 보안·시스템 같은 다른 Windows 기록은 그대로 둡니다."
+      - "이름이 ~$로 시작하는 일반 문서가 지울 목록에 나오지 않고 남던 문제를 고쳤습니다."
+    notes_en:
+      - "Erase everything now finds and deletes lock files that Office leaves behind after a crash (such as ~$grades.xlsx). They contain the document name and your user name. Documents that are open and locations you turned off are left alone."
+      - "Clearing usage history now includes the Office alert log, which keeps document names. This needs administrator rights. Other Windows logs such as Security and System are left as they are."
+      - "Fixed ordinary documents whose names start with ~$ not being listed for deletion and staying on the PC."
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.4.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.4.1/Malkkeum-1.4.1-win-x64.zip
+        size: 44033297
+        sha256: 1aee950a79a979a0eda2e9d91210445eee4f4931da1608fb5394f331cbf8c777
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.4.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.4.1/Malkkeum_1.4.1_x64_ko.zip
+        size: 44033293
+        sha256: e68aacac6f5fba584f693c05afa7bb7bf8ecefb4b343095561c2aad72bccac71
+        arch: x64
   - version: 1.4.0
     date: 2026-12-24
     channel: stable
@@ -252,7 +278,7 @@ releases:
 | 사용자 폴더와 C 드라이브에 직접 만든 폴더 | 남길 프로그램, 설치 폴더와 설정 |
 | 웹 브라우저 데이터, 최근 문서, 임시 파일, 휴지통 | 남길 프로그램을 가리키는 바로 가기 |
 | 남길 프로그램의 로그인, 쿨메신저 쪽지, 카카오톡 대화 | 오피스 서식, 한글 상용구, 사용자 사전 |
-| 파일 검색 색인, 프로그램 실행 기록, 웹 캐시, 메일 서명, 계정 사진 | 저장된 비밀번호, Wi-Fi, 인증서, 스티커 메모 |
+| 파일 검색 색인, 프로그램 실행 기록, 웹 캐시, Office 알림 기록과 잠금 파일, 메일 서명, 계정 사진 | 저장된 비밀번호, Wi-Fi, 인증서, 스티커 메모 |
 | 지운 프로그램의 자동 실행, 깨진 바로 가기 | D 드라이브 같은 다른 드라이브, OneDrive (기본 꺼짐) |
 
 한컴오피스, Microsoft Office, 프린터, 브라우저, 학교 보안 모듈(알약, Genian, Wizvera 등)은 처음부터 남기도록 체크되어 있습니다.
@@ -271,6 +297,7 @@ releases:
 - 열려 있는 문서가 있으면 저장하고 닫으라고 먼저 알려 줍니다.
 - 같은 회사 프로그램 하나만 지울 때도 남길 프로그램이 함께 쓰는 데이터 폴더는 남깁니다.
 - 프로그램을 강제로 지울 때도 드라이버, 공용 폴더, 브라우저 사용자 데이터는 건드리지 않습니다.
+- Office 알림 기록을 뺀 Windows 이벤트 기록과 백신의 검사 기록은 지우지 않습니다. 여기에 문서 이름이 남아 있을 수 있습니다.
 - 처리한 내용은 `%LOCALAPPDATA%\Malkkeum\기록` 폴더에 남습니다.
 
 ### 설치와 실행
