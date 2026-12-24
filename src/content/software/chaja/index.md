@@ -21,6 +21,40 @@ requirements: [Windows 10·11 64비트, .NET 10 데스크톱 런타임]
 requirements_en: [Windows 10 or 11, 64-bit, .NET 10 Desktop Runtime]
 order: 5
 releases:
+  - version: 1.3.1
+    date: 2026-12-24
+    channel: stable
+    tag: chaja-v1.3.1
+    notes:
+      - "목록을 내린 뒤 파일을 한 번 클릭하면 맨 위로 돌아가던 문제를 고쳤습니다. 한글 검색어의 마지막 글자가 아직 입력 중일 때 생기던 문제입니다."
+      - "검색 중에 파일이 바뀌거나 드라이브를 다시 색인해도 보던 자리와 고른 파일이 그대로 남습니다."
+      - "검색 결과가 더 빨리 나오고, 목록을 내릴 때 덜 끊깁니다."
+      - "고른 파일이 사라졌을 때 다른 파일이 대신 열릴 수 있던 문제를 고쳤습니다."
+      - "ㄳ, ㅄ처럼 묶여 입력된 초성으로도 검색됩니다."
+      - "파일을 한꺼번에 많이 복사할 때 드라이브를 처음부터 다시 색인하는 일을 줄였습니다."
+      - "최대화한 창을 최소화했다가 다시 열면 크기가 풀리던 문제를 고쳤습니다."
+    notes_en:
+      - "Fixed the list jumping back to the top when you scrolled down and clicked a file once. It happened while the last Korean syllable of the search was still being composed."
+      - "Your place in the list and your selection now stay put when files change or a drive is indexed again."
+      - "Results appear sooner and scrolling is smoother."
+      - "Fixed a case where a different file could open if the selected file had disappeared."
+      - "Initial-consonant search now works when consonants are typed as a combined letter, such as ㄳ or ㅄ."
+      - "Copying many files at once triggers a full re-index of the drive less often."
+      - "A maximized window now stays maximized after you minimize and reopen it."
+    downloads:
+      - type: portable
+        filename: Chaja-1.3.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.3.1/Chaja-1.3.1-win-x64.zip
+        size: 315625
+        sha256: 08d3834ff78549dfb494cc3fa39937ff4b7ff832ee8db3de7f33ffdc6c9cbe3b
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaja_1.3.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaja-v1.3.1/Chaja_1.3.1_x64_ko.zip
+        size: 315627
+        sha256: d708c6fc0c6601c3010d3f0097088bdbfa9357c0e90843d3eeb520aa0ac4e692
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable
