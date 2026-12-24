@@ -20,6 +20,38 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.3.1
+    date: 2026-12-24
+    channel: stable
+    tag: jeonggak-v1.3.1
+    notes:
+      - "화면 아래 가운데에 [시계 | 시험 모드] 단추를 두어, 시험 화면을 바로 찾을 수 있게 했습니다."
+      - "최대화한 상태에서 화면을 바꾸면 최대화가 풀리고 창이 옮겨지던 문제를 고쳤습니다. 최대화한 채 닫았다 켜도 그대로 열립니다."
+    notes_en:
+      - "A clear Clock | Exam mode switch now sits at the bottom center, so the exam screen is easy to find."
+      - "Fixed the window leaving its maximized state and moving when you switched screens. It also stays maximized after closing and reopening."
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.3.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.1/Jeonggak_1.3.1_x64-setup.exe
+        size: 5568946
+        sha256: 499b859edeba859c8228c3da6bd6ab8ab55cc9822702c07c16b5ae0d7f58acc1
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.3.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.1/Jeonggak_1.3.1_x64.zip
+        size: 4065634
+        sha256: 0d988b2ffc7e6abb4c8d98a8ded9f17202e003ddab3a132b5135f7cc65cd4b47
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jeonggak_1.3.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.1/Jeonggak_1.3.1_x64_ko.zip
+        size: 4065630
+        sha256: e207a845ed5522817f6a7df2b944da1221952fea24cee1b091c8b238ae35e856
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable
@@ -207,7 +239,7 @@ releases:
         arch: x64
 ---
 
-시험장과 교실 화면에 쓰는 시계입니다. 화면은 두 가지이고, 아래 막대의 **시계 | 시험**으로 바꿉니다.
+시험장과 교실 화면에 쓰는 시계입니다. 화면은 두 가지이고, 아래 막대 가운데의 **시계 | 시험 모드**로 바꿉니다.
 
 - **시계**: 날짜와 한국 표준시를 초 단위로 크게 띄웁니다. 설치 없이 쓰는 [웹 버전](/ko/clock/)도 있습니다.
 - **시험**: 왼쪽에는 날짜와 표준시, 오른쪽에는 지금 교시·과목·시험 시각과 종료까지 남은 시간을 띄웁니다.
