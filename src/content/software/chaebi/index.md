@@ -4,11 +4,11 @@ name_ko: 채비
 tagline: 일정·할 일·D-Day·메모를 한 화면에 모은 바탕화면 달력
 tagline_en: A desktop calendar with events, to-dos, D-Days and notes in one window
 description_en: |-
-  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can repeat weekly, monthly or yearly, and you can change or delete a single occurrence or the whole series. Events with a time bring up a small reminder in the corner of the screen, from the start time up to one hour before, and each event can have its own setting. Reminders appear while Chaebi is open or in the tray. Press Ctrl+F to search events and to-dos and jump to the date.
+  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can have an end time and a short note, and can repeat every weekday (skipping public holidays), weekly, every two weeks, monthly or yearly. You can change or delete a single occurrence or the whole series. Events with a time bring up a small reminder in the corner of the screen, from the start time up to one hour before, and each event can have its own setting. A reminder can be put off for five minutes, and reminders wait while another program is in full screen. Reminders appear while Chaebi is open or in the tray. Press Ctrl+F to search events and to-dos and jump to the date.
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, a text size from 80% to 150%, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, three event styles (bar, dot or fill), and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, a text size from 80% to 150%, a clock style (standard, one line, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, two event styles (bar or dot), and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,40 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.12.0
+    date: 2026-12-24
+    channel: stable
+    tag: chaebi-v2.12.0
+    notes:
+      - "발표나 동영상이 전체 화면인 동안에는 일정 알림을 미뤘다가 끝난 뒤에 알려 줘요. 설정 › 알림에서 끌 수 있어요"
+      - "알림에서 [5분 뒤 다시]를 누르면 5분쯤 뒤에 한 번 더 알려 줘요"
+      - "일정에 끝나는 시각과 짧은 메모(장소·준비물)를 적을 수 있어요. 메모 내용으로도 검색돼요"
+      - "평일 반복과 격주 반복이 생겼어요. 평일 반복은 공휴일을 건너뛰어요"
+      - "시계 숫자 굵기, '날짜 크게' 시계, '채움' 일정 모양을 없앴어요. 쓰고 있었다면 기본 모양으로 바뀌어요"
+      - "작은 창에서 글자를 크게 하면 카드가 창 아래로 잘리던 것을 고쳤어요"
+      - "깨진 이모지가 섞이면 내용이 저장되지 않을 수 있던 것을 고쳤어요"
+    notes_en:
+      - "Reminders now wait while a presentation or video is in full screen, then appear when it ends. You can turn this off in Settings"
+      - "A reminder can be put off for about five minutes"
+      - "Events can have an end time and a short note, such as a place or things to bring. Search also looks in the notes"
+      - "Events can repeat every weekday or every two weeks. Weekday events skip public holidays"
+      - "Removed the clock weight setting, the big date clock and the fill event style. If you used one, it changes to the default"
+      - "Fixed panels being cut off at the bottom of a small window with large text"
+      - "Fixed a broken emoji being able to stop your data from being saved"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.12.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.0/Chaebi_2.12.0_x64.zip
+        size: 3726941
+        sha256: a5a9d93d11d0eeb7afd1e0764d157a30bcdfa1ac5ff8a015b64b45b893d5f7e3
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.12.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.0/Chaebi_2.12.0_x64_ko.zip
+        size: 3726941
+        sha256: 2e703d63702ed2b301476af978a2d554404237d6af3b3fd96986d299d5aefc03
+        arch: x64
   - version: 2.11.0
     date: 2026-12-24
     channel: stable
@@ -769,10 +803,11 @@ releases:
 ### 달력과 일정
 
 - 한국 공휴일과 대체공휴일을 자동으로 표시합니다.
-- 날짜를 두 번 클릭하거나 ＋ 버튼으로 일정을 추가합니다. 색은 6가지, 시간은 선택입니다.
-- 여러 날에 걸친 일정은 이어진 막대로 표시합니다. 달력에 보이는 일정 모양은 막대·점·채움 중에서 고릅니다.
-- 매주·매월·매년 반복하는 일정을 만들고 끝나는 날을 정할 수 있습니다. 고치거나 지울 때 그 날만 바꿀지 모두 바꿀지 고릅니다.
+- 날짜를 두 번 클릭하거나 ＋ 버튼으로 일정을 추가합니다. 색은 6가지입니다. 시작·끝나는 시각과 장소·준비물 같은 짧은 메모를 적을 수 있습니다.
+- 여러 날에 걸친 일정은 이어진 막대로 표시합니다. 달력에 보이는 일정 모양은 막대와 점 중에서 고릅니다.
+- 평일·매주·격주·매월·매년 반복하는 일정을 만들고 끝나는 날을 정할 수 있습니다. 평일 반복은 공휴일을 건너뜁니다. 고치거나 지울 때 그 날만 바꿀지 모두 바꿀지 고릅니다.
 - 시간을 정한 일정은 시작 전에 화면 오른쪽 아래 작은 창으로 알려 줍니다. 정시부터 1시간 전까지 고를 수 있고, 일정마다 따로 정하거나 끌 수 있습니다. 채비가 켜져 있거나 트레이에 있을 때 알립니다.
+- 알림은 5분 뒤로 미룰 수 있습니다. 발표나 동영상이 전체 화면이면 끝난 뒤에 알립니다. 설정에서 끌 수 있습니다.
 - 위쪽 돋보기나 Ctrl+F로 일정과 할 일을 찾고, 누르면 그 날짜로 이동합니다.
 
 ### 할 일과 D-Day
