@@ -19,6 +19,36 @@ requirements: [Windows 10·11 64비트, 관리자 권한]
 requirements_en: [Windows 10 or 11, 64-bit, Administrator rights]
 order: 8
 releases:
+  - version: 1.4.0
+    date: 2026-12-24
+    channel: stable
+    tag: malkkeum-v1.4.0
+    notes:
+      - "사용 중이거나 권한이 막혀 지워지지 않던 파일도 지웁니다. 파일을 쓰고 있는 프로그램을 끄고, 그래도 안 되면 PC를 다시 시작할 때 지웁니다."
+      - "정리가 끝나면 지운 항목을 다시 찾아 남은 흔적이 있는지 확인합니다. 남은 것이 있으면 완료 화면에 보여 줍니다."
+      - "지우는 기록이 늘었습니다. 파일 검색 색인, 프로그램 실행 기록, 웹 캐시, 오류 보고서, 여러 프로그램의 최근 파일 목록, 메일 서명, 계정 사진까지 지웁니다."
+      - "카카오톡을 제거해도 대화와 계정 정보가 PC에 남던 문제를 고쳤습니다. 카카오톡을 남길 때도 로그아웃하고 대화를 지우며, 시작하기 전에 알려 줍니다."
+      - "사용 기록을 지우는 동안 작업 표시줄이 잠시 사라졌다가 다시 나타납니다."
+    notes_en:
+      - "Files that are in use or blocked by permissions are now removed too. Malkkeum closes the program using the file, and if that is not enough, removes it at the next restart."
+      - "After cleaning, Malkkeum searches again for everything it removed and shows anything that is left on the final screen."
+      - "More records are cleared, including the file search index, program launch records, web cache, error reports, recent-file lists of many programs, mail signatures and the account picture."
+      - "Fixed KakaoTalk chats and account details staying on the PC after KakaoTalk was removed. If you keep KakaoTalk, it is signed out and its chats are deleted, and you are told before you start."
+      - "The taskbar disappears for a moment while usage history is being cleared, then comes back."
+    downloads:
+      - type: portable
+        filename: Malkkeum-1.4.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.4.0/Malkkeum-1.4.0-win-x64.zip
+        size: 44031172
+        sha256: 4b7485e49c0a3220b1440f4520aff31336a0cff3bef767badbe97b38bfd967eb
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Malkkeum_1.4.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/malkkeum-v1.4.0/Malkkeum_1.4.0_x64_ko.zip
+        size: 44031168
+        sha256: 29eec6e8d1cda5c65d643963c0caf96af0d245130902968958c74edc46ee6aef
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable
@@ -221,15 +251,24 @@ releases:
 | 바탕화면, 문서, 다운로드, 사진, 동영상, 음악의 파일 | .NET, Visual C++, Java, Edge 같은 Windows 구성 요소 |
 | 사용자 폴더와 C 드라이브에 직접 만든 폴더 | 남길 프로그램, 설치 폴더와 설정 |
 | 웹 브라우저 데이터, 최근 문서, 임시 파일, 휴지통 | 남길 프로그램을 가리키는 바로 가기 |
+| 남길 프로그램의 로그인, 쿨메신저 쪽지, 카카오톡 대화 | 오피스 서식, 한글 상용구, 사용자 사전 |
+| 파일 검색 색인, 프로그램 실행 기록, 웹 캐시, 메일 서명, 계정 사진 | 저장된 비밀번호, Wi-Fi, 인증서, 스티커 메모 |
 | 지운 프로그램의 자동 실행, 깨진 바로 가기 | D 드라이브 같은 다른 드라이브, OneDrive (기본 꺼짐) |
 
 한컴오피스, Microsoft Office, 프린터, 브라우저, 학교 보안 모듈(알약, Genian, Wizvera 등)은 처음부터 남기도록 체크되어 있습니다.
+
+### 끝까지 지우고 다시 확인
+
+- 사용 중이거나 권한이 막힌 파일은 그 파일을 쓰고 있는 프로그램을 끄고 지웁니다. 그래도 안 되면 PC를 다시 시작할 때 지웁니다.
+- 정리가 끝나면 지운 항목을 처음부터 다시 찾아봅니다. 남은 것이 있으면 완료 화면에 보여 줍니다.
+- 사용 기록을 지우는 동안 작업 표시줄이 잠시 사라졌다가 다시 나타납니다.
 
 ### 안전하게
 
 - 드라이버와 Windows 구성 요소는 목록에서 고를 수도 없습니다. `보기`로 확인만 할 수 있습니다.
 - 보안·네트워크 프로그램의 체크를 풀면 학교 인터넷이나 업무 사이트를 쓰지 못할 수 있다고 알려 줍니다.
-- 남길 프로그램이 설치된 폴더, 숨김 파일, 백신의 랜섬웨어 감시용 파일은 지우지 않습니다.
+- 남길 프로그램이 설치된 폴더, Windows 시스템 파일, 백신의 랜섬웨어 감시용 파일은 지우지 않습니다.
+- 열려 있는 문서가 있으면 저장하고 닫으라고 먼저 알려 줍니다.
 - 같은 회사 프로그램 하나만 지울 때도 남길 프로그램이 함께 쓰는 데이터 폴더는 남깁니다.
 - 프로그램을 강제로 지울 때도 드라이버, 공용 폴더, 브라우저 사용자 데이터는 건드리지 않습니다.
 - 처리한 내용은 `%LOCALAPPDATA%\Malkkeum\기록` 폴더에 남습니다.
