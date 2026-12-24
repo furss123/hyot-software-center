@@ -4,11 +4,11 @@ name_ko: 채비
 tagline: 일정·할 일·D-Day·메모를 한 화면에 모은 바탕화면 달력
 tagline_en: A desktop calendar with events, to-dos, D-Days and notes in one window
 description_en: |-
-  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can repeat weekly, monthly or yearly, and you can change or delete a single occurrence or the whole series.
+  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can repeat weekly, monthly or yearly, and you can change or delete a single occurrence or the whole series. Events with a time bring up a small reminder in the corner of the screen, from the start time up to one hour before, and each event can have its own setting. Reminders appear while Chaebi is open or in the tray. Press Ctrl+F to search events and to-dos and jump to the date.
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, a text size from 80% to 150%, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, a text size from 80% to 150%, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, three event styles (bar, dot or fill), and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,40 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.11.0
+    date: 2026-12-24
+    channel: stable
+    tag: chaebi-v2.11.0
+    notes:
+      - "시간을 정한 일정을 시작 전에 화면 오른쪽 아래 작은 창으로 알려 줘요. 처음에는 10분 전이고, 설정 › 알림에서 바꾸거나 끌 수 있어요. 일정마다 따로 정할 수도 있어요"
+      - "위쪽 돋보기나 Ctrl+F로 일정과 할 일을 찾아요. 누르면 그 날짜로 가요"
+      - "달력의 일정 모양을 막대·점·채움 중에서 골라요. 기본인 막대는 왼쪽 색 띠를 곧게 다듬었어요"
+      - "창이 작거나 글자가 커서 '+N개'만 보이던 날에도 일정 제목이 하나는 보여요"
+      - "글자 크기를 조절하는 동안 설정 창이 움직이지 않아요"
+      - "다크·블루 테마의 일정 창에서 날짜·시간 고르기 아이콘이 거의 안 보이던 것을 고쳤어요"
+      - "백업을 불러온 뒤 메모 칸에 예전 글이 남아 있던 것을 고쳤어요"
+    notes_en:
+      - "Events with a time now bring up a small reminder in the bottom-right corner before they start. The default is 10 minutes before; change it or turn it off in Settings, or set it for each event"
+      - "Search events and to-dos with the magnifier at the top or Ctrl+F, and click a result to jump to its date"
+      - "Choose how events look on the calendar: bar, dot or fill. The default bar now has a straight colored edge"
+      - "Days that only showed a \"+N\" count on a small window or with large text now show at least one event title"
+      - "The settings window no longer moves while you change the text size"
+      - "Fixed the date and time picker icons being almost invisible in the event window in the dark and blue themes"
+      - "Fixed the notes panel still showing the old text after loading a backup"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.11.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.11.0/Chaebi_2.11.0_x64.zip
+        size: 3720922
+        sha256: ce2259293231e15a8798f97e0e3b48e60a889c34f33543638fedbabe248048f6
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.11.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.11.0/Chaebi_2.11.0_x64_ko.zip
+        size: 3720922
+        sha256: d2cf82079ea0816a3bb82a26fefc78a03ca1b98e201b9150f7acefe630d28791
+        arch: x64
   - version: 2.10.0
     date: 2026-12-24
     channel: stable
@@ -736,8 +770,10 @@ releases:
 
 - 한국 공휴일과 대체공휴일을 자동으로 표시합니다.
 - 날짜를 두 번 클릭하거나 ＋ 버튼으로 일정을 추가합니다. 색은 6가지, 시간은 선택입니다.
-- 여러 날에 걸친 일정은 이어진 막대로 표시합니다.
+- 여러 날에 걸친 일정은 이어진 막대로 표시합니다. 달력에 보이는 일정 모양은 막대·점·채움 중에서 고릅니다.
 - 매주·매월·매년 반복하는 일정을 만들고 끝나는 날을 정할 수 있습니다. 고치거나 지울 때 그 날만 바꿀지 모두 바꿀지 고릅니다.
+- 시간을 정한 일정은 시작 전에 화면 오른쪽 아래 작은 창으로 알려 줍니다. 정시부터 1시간 전까지 고를 수 있고, 일정마다 따로 정하거나 끌 수 있습니다. 채비가 켜져 있거나 트레이에 있을 때 알립니다.
+- 위쪽 돋보기나 Ctrl+F로 일정과 할 일을 찾고, 누르면 그 날짜로 이동합니다.
 
 ### 할 일과 D-Day
 
