@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro'
+import ToolHeading from '../../components/ToolHeading.astro'
+import { localeStaticPaths, t, type Locale } from '../../lib/i18n'
+import { qrCopy } from '../../lib/qr/qr-copy'
+import { qrMarkup } from '../../lib/qr/qr-markup'
+import { webApplication } from '../../lib/seo'
+import '../../lib/qr/qr.css'
+
+// 화면과 동작은 src/lib/qr에 있고 Windows 앱(QR코드 만들기/src/qr)과 같은 파일이다.
+export const getStaticPaths = localeStaticPaths
+
+const locale = Astro.params.locale as Locale
+const copy = qrCopy[locale]
+const jsonLd = webApplication({
+  name: copy.title,
+  description: copy.description,
+  path: Astro.url.pathname,
+  category: 'image',
+})
+---
+
+<Base
+  locale={locale}
+  title={`${copy.title} – ${t(locale, 'seo.qr')}`}
+  description={copy.description}
+  jsonLd={jsonLd}
+  ads={false}
+>
+  <section class="wrap qr-page" aria-labelledby="qr-title">
+    <ToolHeading id="qr-title" title={copy.title} description={copy.description} />
+    <noscript><p>{copy.requiresJs}</p></noscript>
+    <div data-qr-mount hidden set:html={qrMarkup(copy)} />
+    <p class="footnote" data-qr-footnote>
+      {copy.privacy} <a href="/qr-licenses.txt">{locale === 'ko' ? '오픈소스 라이선스' : 'Open-source licenses'}</a>
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { qrCopy } from '../../lib/qr/qr-copy'
+  import { startQr } from '../../lib/qr/qr-page'
+  import { webHost } from '../../lib/qr/qr-web'
+
+  const copy = qrCopy[document.documentElement.lang === 'en' ? 'en' : 'ko']
+  const mount = document.querySelector<HTMLElement>('[data-qr-mount]')!
+  startQr(mount.querySelector<HTMLElement>('[data-qr]')!, copy, webHost(copy.zipName))
+  mount.hidden = false
+</script>
+
+<style>
+  .qr-page { padding-top: clamp(1.25rem, 3vw, 2.25rem); padding-bottom: 3rem; }
+  .footnote { margin-top: 1rem; color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.55; }
+</style>

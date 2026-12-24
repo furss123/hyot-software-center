@@ -190,7 +190,7 @@ const jsonLd = [
 </script>
 
 <style>
-  /* 첫 화면에 모든 도구가 들어오게: 머리는 한 줄, 목록은 넓은 화면에서 3열(세로로 5개씩), 중간 화면에서 2열. */
+  /* 첫 화면에 모든 도구가 들어오게: 머리는 한 줄, 목록은 넓은 화면에서 3열(세로로 6개씩), 중간 화면에서 2열. */
   .hero {
     display: flex;
     flex-wrap: wrap;
@@ -238,7 +238,7 @@ const jsonLd = [
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(5, auto);
+    grid-template-rows: repeat(6, auto);
     grid-auto-flow: column;
     column-gap: clamp(1.5rem, 3vw, 3rem);
   }

@@ -1,0 +1,206 @@
+/* QR코드 만들기 (웹·앱 공통). 색과 .btn, .sr-only, .num은 사이트 global.css / 앱 app.css의 것을 쓴다. */
+.q-work {
+  --q-ok: #15803d;
+  --q-warn: #b45309;
+  --q-strong: color-mix(in srgb, var(--ink) 24%, var(--surface));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 25rem);
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.25rem);
+  min-width: 0;
+}
+:root[data-theme='dark'] .q-work { --q-ok: #4ade80; --q-warn: #fbbf24; }
+.q-work [hidden] { display: none !important; }
+.q-side { display: grid; gap: clamp(.85rem, 2vw, 1.25rem); min-width: 0; }
+.q-panel {
+  min-width: 0;
+  padding: clamp(.9rem, 2.2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.q-work h2 { font-size: 1.12rem; font-weight: 740; letter-spacing: -.03em; line-height: 1.3; }
+.q-panel > h2:not(.sr-only) { margin-bottom: .8rem; }
+.q-count { color: var(--ink-soft); font-size: var(--t-sm); font-weight: 600; letter-spacing: 0; }
+.q-count:empty { display: none; }
+
+/* 입력 */
+.q-form { display: grid; gap: .85rem; }
+.q-form-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-field { display: grid; align-content: start; gap: .3rem; min-width: 0; }
+.q-label { color: var(--ink-soft); font-size: var(--t-xs); font-weight: 680; line-height: 1.4; }
+.q-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.65rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--q-strong);
+  border-radius: .5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+select.q-input { font-size: var(--t-sm); }
+textarea.q-input { resize: vertical; }
+.q-list { font-size: var(--t-sm); tab-size: 14; white-space: pre; overflow: auto; }
+.q-input::placeholder { color: var(--ink-soft); opacity: .75; }
+.q-input:disabled { opacity: .55; }
+.q-work :is(.q-input, .btn, .q-plain, .q-swatch, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.q-hint { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; white-space: pre-line; }
+.q-hint[data-tone='bad'] { color: var(--q-warn); }
+.q-message { margin-top: .6rem; color: var(--q-warn); font-size: var(--t-sm); line-height: 1.5; }
+.q-field .q-message { margin-top: 0; }
+.q-check { display: inline-flex; align-items: center; gap: .5rem; min-height: 1.9rem; font-size: var(--t-sm); cursor: pointer; }
+.q-check input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.q-plain {
+  min-height: 2.4rem;
+  padding: .3rem .55rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: var(--link);
+  font-size: var(--t-sm);
+  font-weight: 640;
+  cursor: pointer;
+}
+.q-plain:hover { background: var(--surface-toned); }
+.q-reset { justify-self: start; margin-left: -.55rem; }
+.q-work .btn { cursor: pointer; }
+.q-work .btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+/* 나누기 단추 */
+.q-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: .5rem; background: var(--surface-toned); }
+.q-seg label, .q-chips label { position: relative; min-width: 0; cursor: pointer; }
+.q-seg span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.15rem;
+  padding: .2rem .4rem;
+  border-radius: .38rem;
+  color: var(--ink-soft);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.q-seg label:hover span { color: var(--ink); }
+.q-seg input:checked + span { background: var(--surface); color: var(--ink); font-weight: 680; box-shadow: 0 1px 2px rgb(0 0 0 / .14); }
+:root[data-theme='dark'] .q-seg input:checked + span { background: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
+.q-seg input:focus-visible + span, .q-chips input:focus-visible + span, .q-color input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.q-seg svg { flex: none; width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.q-mode { margin-bottom: .9rem; }
+.q-mode span { min-height: 2.4rem; }
+.q-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.q-chips span {
+  display: block;
+  padding: .42rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-size: var(--t-sm);
+  font-weight: 620;
+  line-height: 1.35;
+}
+.q-chips label:hover span { background: var(--surface-toned); }
+.q-chips input:checked + span { border-color: var(--action); background: var(--action); color: var(--on-action); }
+
+/* 모양 */
+.q-colors { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .55rem; min-height: 2.2rem; }
+.q-swatch { width: 1.9rem; height: 1.9rem; padding: 0; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 50%; background: var(--c); cursor: pointer; }
+.q-swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.q-color { display: inline-flex; align-items: center; gap: .4rem; margin-left: .3rem; font-size: var(--t-sm); cursor: pointer; }
+.q-color input { width: 2.2rem; height: 1.9rem; padding: 2px; border: 1px solid var(--q-strong); border-radius: .45rem; background: var(--surface); cursor: pointer; }
+.q-color:has(input:disabled) { opacity: .45; }
+.q-logo { display: flex; align-items: center; gap: .55rem; }
+.q-logo img { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; object-fit: contain; }
+.q-more { border-top: 1px solid var(--line); }
+.q-more summary { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: var(--t-sm); font-weight: 660; list-style: none; cursor: pointer; }
+.q-more summary::-webkit-details-marker { display: none; }
+.q-more summary::before { content: ''; width: .42rem; height: .42rem; border-right: 1.8px solid; border-bottom: 1.8px solid; transform: rotate(-45deg); transition: transform .14s ease; }
+.q-more[open] summary::before { transform: rotate(45deg); }
+.q-more > .q-form { padding-block: .35rem .1rem; }
+
+/* 완성된 QR코드 */
+.q-result { position: sticky; top: 1rem; }
+.q-stage { display: grid; min-height: 15rem; }
+.q-stage > canvas {
+  justify-self: center;
+  align-self: center;
+  max-width: 100%;
+  max-height: min(24rem, 52vh);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  /* 투명 배경은 바둑무늬로 보여 준다. */
+  background: repeating-conic-gradient(#e2e2e6 0 25%, #fff 0 50%) 0 0 / 18px 18px;
+}
+.q-empty { display: grid; place-items: center; align-content: center; gap: .8rem; padding: 2rem 1rem; border: 1.5px dashed var(--q-strong); border-radius: .75rem; color: var(--ink-soft); font-size: var(--t-sm); text-align: center; }
+.q-empty svg { width: 3.4rem; fill: currentColor; opacity: .32; }
+.q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); align-content: start; gap: .55rem; max-height: min(30rem, 56vh); margin: 0; padding: 0 .15rem 0 0; overflow: auto; list-style: none; }
+.q-grid li { display: grid; align-content: start; min-width: 0; padding: .4rem; border: 1px solid var(--line); border-radius: .5rem; }
+.q-grid canvas { width: 100%; height: auto; border-radius: .25rem; background: repeating-conic-gradient(#e2e2e6 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
+.q-grid b, .q-grid small { overflow: hidden; font-size: var(--t-xs); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.q-grid b { margin-top: .3rem; font-weight: 680; }
+.q-grid small { color: var(--ink-soft); font-size: .72rem; }
+.q-grid li[data-state] { border-color: var(--q-warn); }
+.q-grid li[data-state='error'] small { color: var(--q-warn); white-space: normal; }
+.q-status { display: flex; align-items: center; gap: .45rem; min-height: 1.5rem; margin-top: .7rem; font-size: var(--t-sm); font-weight: 620; line-height: 1.45; }
+.q-status::before { content: ''; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
+.q-status[data-tone='']::before { display: none; }
+.q-status[data-tone='busy'], .q-status[data-tone='unknown'] { color: var(--ink-soft); font-weight: 500; }
+.q-status[data-tone='ok'] { color: var(--q-ok); }
+.q-status[data-tone='bad'] { color: var(--q-warn); }
+.q-notes { display: grid; gap: .2rem; margin: .3rem 0 0; padding: 0; color: var(--q-warn); font-size: var(--t-xs); line-height: 1.5; list-style: none; }
+.q-notes:empty { display: none; }
+.q-notes [data-tone='info'] { color: var(--ink-soft); }
+.q-contents { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; margin-top: .5rem; color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; }
+.q-contents > span:first-child { font-weight: 680; }
+.q-contents > span:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; white-space: pre-line; overflow-wrap: anywhere; user-select: text; }
+.q-out { display: grid; gap: .75rem; margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.q-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .55rem; }
+.q-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.q-actions .btn { flex: 1 1 5rem; padding-inline: .6rem; white-space: nowrap; }
+.q-actions .btn-primary { flex-grow: 2; }
+.q-report { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; overflow-wrap: anywhere; }
+.q-report:empty { display: none; }
+.q-report[data-tone='bad'] { color: var(--q-warn); }
+
+/* 인쇄 창 */
+.q-dialog { width: min(42rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); color: var(--ink); box-shadow: 0 16px 48px rgb(0 0 0 / .22); }
+.q-dialog::backdrop { background: rgb(0 0 0 / .4); }
+.q-dialog-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
+.q-print-form { display: flex; flex-direction: column; gap: .85rem; }
+.q-print-form .q-plain { margin: .2rem 0 0 -.55rem; }
+.q-print-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: .45rem; margin-top: auto; }
+/* 210×297mm 종이를 줄여서 보여 준다. */
+.q-paper { width: 84mm; height: 118.8mm; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.q-paper .qp-sheet { transform: scale(.4); transform-origin: 0 0; }
+.qp-sheet { box-sizing: border-box; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--cols), minmax(0, 1fr)); width: 210mm; height: 296mm; padding: 10mm; overflow: hidden; background: #fff; }
+.qp-sheet > div { display: grid; min-width: 0; min-height: 0; padding: 4mm; }
+.qp-sheet svg { display: block; width: 100%; height: 100%; min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.qp-sheet[data-lines] > [data-right] { border-right: .2mm dashed #999; }
+.qp-sheet[data-lines] > [data-bottom] { border-bottom: .2mm dashed #999; }
+.qr-print { display: none; }
+@media print {
+  html.qr-printing, html.qr-printing body { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+  html.qr-printing body > :not(.qr-print) { display: none !important; }
+  html.qr-printing .qr-print { display: block; }
+  .qr-print .qp-sheet { break-after: page; break-inside: avoid; }
+  .qr-print .qp-sheet:last-child { break-after: auto; }
+}
+
+@media (max-width: 760px) {
+  .q-work { grid-template-columns: minmax(0, 1fr); }
+  /* 내용 → 완성된 QR → 모양 순서 */
+  .q-side { display: contents; }
+  .q-side > .q-panel + .q-panel { order: 2; }
+  .q-result { position: static; order: 1; }
+}
+@media (max-width: 560px) {
+  .q-dialog-in { grid-template-columns: minmax(0, 1fr); }
+  .q-paper { display: none; }
+  .q-form-contact { grid-template-columns: minmax(0, 1fr); }
+}
