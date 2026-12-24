@@ -8,7 +8,7 @@ description_en: |-
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
-  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, one of three text sizes, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
+  Data is saved to a file on your PC and backed up automatically once a day. You can also save a backup file and load it on another PC. Choose a light, dark or blue theme, a text size from 80% to 150%, a clock style (standard, one line, big date, analog or hidden) with 24-hour or AM/PM time, Sunday or Monday as the first day of the week, and optional lunar dates. You can also make the window see-through so your wallpaper shows behind it. Drag the gaps between panels to resize the sidebar and the D-Day, to-do and notes panels, and drag a panel header to reorder them. You can choose which panels to show and place them on the left or right of the calendar, or hide them all and keep only the calendar. The app interface is in Korean.
 category: classroom
 platforms: [windows]
 icon: ./icon.png
@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.10.0
+    date: 2026-12-24
+    channel: stable
+    tag: chaebi-v2.10.0
+    notes:
+      - "설정의 글자 크기를 투명도처럼 막대를 끌어 80~150% 사이에서 조절해요. 창이 작으면 화면이 넘치지 않는 만큼만 커져요"
+      - "남에게 받은 백업 파일의 메모에 스크립트가 섞여 있어도 실행되지 않게 했어요"
+      - "채비를 닫거나 PC가 갑자기 꺼질 때 마지막 저장이 빠지거나 저장 파일이 깨지지 않게 했어요"
+    notes_en:
+      - "Text size is now a slider from 80% to 150%, like transparency. On a small window it grows only as far as the layout fits"
+      - "Scripts hidden in notes inside a backup file from someone else can no longer run"
+      - "Closing Chaebi or losing power is much less likely to drop the last change or damage the data file"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.10.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.10.0/Chaebi_2.10.0_x64.zip
+        size: 3706989
+        sha256: 39da2471216ddc8dcaf4afc2e52f12523aebe4c641c023ba70d2d82ce769615f
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.10.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.10.0/Chaebi_2.10.0_x64_ko.zip
+        size: 3706989
+        sha256: ff2f136f79c3d316b1b1efc56866abfced47ddefb79a287d18c1c5503015f2cb
+        arch: x64
   - version: 2.9.2
     date: 2026-12-23
     channel: stable
@@ -730,7 +756,7 @@ releases:
 - 설정 › 카드에서 보일 카드만 고르고, 카드 칸을 달력 왼쪽이나 오른쪽에 둘 수 있습니다. 카드를 모두 끄면 달력만 보입니다.
 - 오른쪽 위 X를 누르면 앱이 끝나지 않고 트레이 아이콘으로 내려갑니다. 트레이 아이콘을 왼쪽 클릭하면 다시 열리고, 오른쪽 클릭 메뉴에서 끝낼 수 있습니다.
 - 창 위치와 크기를 모니터 구성마다 기억해, 다시 켜거나 Windows를 시작할 때 같은 자리에 같은 크기로 뜹니다.
-- 라이트·다크·블루 테마와 글자 크기 3단계를 고를 수 있습니다.
+- 라이트·다크·블루 테마를 고르고, 글자 크기를 80~150% 사이에서 조절할 수 있습니다.
 - 투명도를 올리면 창 바탕과 칸만 옅어져 바탕화면이 비쳐 보입니다. 글자와 일정은 그대로입니다.
 - 맨 위에는 큰 시각과 그 옆에 날짜·요일이 두 줄로 놓입니다. 토요일은 파랑, 일요일과 공휴일은 빨강으로 요일을 표시합니다.
 - 시계는 24시간·오전/오후 표기와 초 표시를, 달력은 한 주의 시작 요일(일요일·월요일)과 음력 날짜 표시를 설정에서 고릅니다.
