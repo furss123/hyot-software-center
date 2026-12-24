@@ -106,12 +106,12 @@ const links = {
         </p>
         <h3>QR코드 만들기</h3>
         <p>
-          입력한 주소, 와이파이 비밀번호, 연락처와 고른 로고 그림은 이용자의 브라우저 안에서만 QR코드로 바꾸며, 운영자나 다른
-          서버로 보내지 않습니다.
+          입력한 주소, 와이파이 비밀번호, 연락처, 불러온 엑셀 파일과 고른 로고 그림은 이용자의 브라우저 안에서만 QR코드로
+          바꾸고, ‘QR 읽기’에 넣은 그림도 브라우저 안에서만 읽습니다. 운영자나 다른 서버로 보내지 않습니다.
         </p>
 
         <h2>5. 기기에 저장하는 정보</h2>
-        <p>아래 설정은 이용자 기기의 브라우저 저장소(localStorage)에만 저장되며 서버로 보내지 않습니다.</p>
+        <p>아래 설정은 이용자 기기의 브라우저 저장소(localStorage, IndexedDB)에만 저장되며 서버로 보내지 않습니다.</p>
         <ul>
           <li>모든 페이지: 밝은 화면·어두운 화면 설정</li>
           <li>시험용 시계: 시계 크기</li>
@@ -124,7 +124,11 @@ const links = {
             사진 용량 줄이기: 목표 용량, 저장 형식, 모양, 최대 크기, 파일 이름 방식(시작 번호, 앞에 붙일 글자 포함).
             사진은 저장하지 않습니다.
           </li>
-          <li>QR코드 만들기: 색, 무늬, 여백 같은 모양과 파일 형식, 크기. 입력한 내용과 로고는 저장하지 않습니다.</li>
+          <li>
+            QR코드 만들기: 색, 무늬, 여백 같은 모양과 파일 형식, 크기, 인쇄할 라벨지 치수. ‘지금 모양 저장’을 누르면 그
+            모양과 로고도 저장합니다. ‘이 기기에 기억하기’를 켠 경우에만 저장·복사·인쇄한 QR코드의 내용과 로고를 최근 20개까지
+            저장하며, 끄면 바로 지웁니다. 와이파이 비밀번호와 읽은 그림은 저장하지 않습니다.
+          </li>
         </ul>
         <p>브라우저 설정에서 hyot.dev의 사이트 데이터를 삭제하면 모두 지워집니다.</p>
 
@@ -237,12 +241,13 @@ const links = {
         </p>
         <h3>QR code maker</h3>
         <p>
-          The links, Wi-Fi passwords and contact details you type, and the logo you choose, are turned into QR codes
-          inside your browser only. They are never sent to us or to any other server.
+          The links, Wi-Fi passwords and contact details you type, the spreadsheets you open and the logo you choose are
+          turned into QR codes inside your browser only, and images you add to “Read a code” are read there too. They
+          are never sent to us or to any other server.
         </p>
 
         <h2>5. Information stored on your device</h2>
-        <p>These settings are kept only in your browser’s local storage and are never sent to a server.</p>
+        <p>These settings are kept only in your browser’s storage (localStorage and IndexedDB) and are never sent to a server.</p>
         <ul>
           <li>All pages: light or dark theme</li>
           <li>Exam clock: clock size</li>
@@ -259,7 +264,12 @@ const links = {
             Photo resizer: target size, format, shape, maximum size and file naming (including the start number and
             text before it). Photos are not stored.
           </li>
-          <li>QR code maker: design (colors, pattern, margin), file type and size. What you type and your logo are not stored.</li>
+          <li>
+            QR code maker: design (colors, pattern, margin), file type, size and label sheet measurements. Saving a design
+            also keeps its logo. Only when “Remember on this device” is on, it also keeps the contents and logo of up to 20 codes you
+            saved, copied or printed. Turning it off deletes them right away. Wi-Fi passwords and the images you read are
+            not stored.
+          </li>
         </ul>
         <p>Clearing site data for hyot.dev in your browser settings removes all of them.</p>
 

@@ -1,11 +1,11 @@
 // 만든 그림을 다시 읽어 내용이 같은지 확인한다(jsQR).
 import type { Qr } from './qr-core.ts'
-import { drawCanvas, layout, type Layout, type Style } from './qr-draw.ts'
+import { defaultStyle, drawCanvas, layout, type Layout, type Style } from './qr-draw.ts'
 
 /** ok 같은 내용으로 읽힘 · bad 읽히지 않음 · unknown 꾸미지 않은 그림도 읽지 못해 판단할 수 없음 */
 export type Check = 'ok' | 'bad' | 'unknown'
 
-const plain: Style = { dark: '#000000', eye: null, light: '#ffffff', transparent: false, shape: 'square', eyeShape: 'square', margin: 4 }
+const plain: Style = { ...defaultStyle, dark: '#000000' }
 let canvas: HTMLCanvasElement | undefined
 
 export async function checkQr(qr: Qr, drawn: Layout): Promise<Check> {

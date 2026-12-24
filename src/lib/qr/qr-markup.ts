@@ -1,7 +1,8 @@
 // QR코드 만들기 화면. 웹은 빌드할 때 HTML로 넣고(set:html), 앱은 innerHTML로 넣는다. 동작은 qr-page.ts.
-import { kinds, levels, type Kind } from './qr-core.ts'
+import { contactKeys, kinds, levels, type Kind } from './qr-core.ts'
 import type { QrCopy } from './qr-copy.ts'
-import { eyeShapes, moduleShapes } from './qr-draw.ts'
+import { eyeShapes, frames, gradients, moduleShapes, samples, type Sample } from './qr-draw.ts'
+import { boxes, labels } from './qr-print.ts'
 
 export const presets = ['#111111', '#1b2a5c', '#1d4ed8', '#166534', '#6b21a8', '#b91c1c']
 export const perPage = [1, 2, 4, 6, 9, 12, 20, 30]
@@ -17,6 +18,9 @@ const input = (field: string, label: string, attrs = '') =>
   `<label class="q-field"><span class="q-label">${label}</span><input class="q-input" type="text" autocomplete="off" spellcheck="false" data-field="${field}" ${attrs}></label>`
 const area = (field: string, label: string, rows: number) =>
   `<label class="q-field"><span class="q-label">${label}</span><textarea class="q-input" rows="${rows}" spellcheck="false" data-field="${field}"></textarea></label>`
+const typed = (type: 'date' | 'time', field: string, label: string) =>
+  `<label class="q-field"><span class="q-label">${label}</span><input class="q-input" type="${type}"${type === 'date' ? ' max="9999-12-31"' : ''} data-field="${field}"></label>`
+const option = (value: string, label: string, on = false) => `<option value="${value}"${on ? ' selected' : ''}>${label}</option>`
 const check = (attr: string, label: string) => `<label class="q-check"><input type="checkbox" ${attr}><span>${label}</span></label>`
 
 const shapeIcon: Record<string, string> = {
@@ -46,15 +50,26 @@ export function qrMarkup(c: QrCopy): string {
       input('phone.number', c.phone.number, 'inputmode="tel"') +
       `<div class="q-field"><span class="q-label" id="q-action">${c.phone.action}</span>${radios('action', [['call', c.phone.call], ['sms', c.phone.sms]], 'call')}</div>` +
       `<div data-sms hidden>${area('phone.message', c.phone.message, 3)}</div>`,
+    event:
+      `<div class="q-wide">${input('event.title', c.event.title)}</div>` +
+      `<div class="q-wide">${check('data-field="event.allDay"', c.event.allDay)}</div>` +
+      typed('date', 'event.date', c.event.fromDate) + `<div data-event-time>${typed('time', 'event.time', c.event.fromTime)}</div>` +
+      typed('date', 'event.endDate', c.event.toDate) + `<div data-event-time>${typed('time', 'event.endTime', c.event.toTime)}</div>` +
+      `<div class="q-wide">${input('event.place', c.event.place, `placeholder="${esc(c.event.placeHint)}"`)}</div>` +
+      `<div class="q-wide">${area('event.note', c.event.note, 2)}</div><p class="q-hint q-wide">${c.event.hint}</p>`,
+    place:
+      input('place.query', c.place.query, `placeholder="${esc(c.place.queryHint)}"`) +
+      `<div class="q-field"><span class="q-label" id="q-app">${c.place.app}</span>${radios('app', Object.entries(c.place.apps), 'kakao')}</div><p class="q-hint">${c.place.hint}</p>`,
     email: input('email.address', c.email.address, 'inputmode="email"') + input('email.subject', c.email.subject) + area('email.body', c.email.body, 3),
   }
   const p = c.printing
+  const b = c.bulk
   return `
 <div class="q-work" data-qr>
   <div class="q-side">
     <section class="q-panel">
       <h2 class="sr-only" id="q-mode">${c.mode}</h2>
-      ${radios('mode', [['one', c.one], ['many', c.many]], 'one', 'q-seg q-mode')}
+      ${radios('mode', [['one', c.one], ['many', c.many], ['read', c.readTab]], 'one', 'q-seg q-mode')}
       <div data-one>
         <h3 class="sr-only" id="q-kind">${c.kind}</h3>
         ${radios('kind', kinds.map((k) => [k, c.kinds[k]]), 'link', 'q-chips')}
@@ -62,21 +77,66 @@ export function qrMarkup(c: QrCopy): string {
         <p class="q-message" role="status" data-problem hidden></p>
       </div>
       <div data-many hidden>
+        <h3 class="sr-only" id="q-bulk">${b.kind}</h3>
+        ${radios('bulk', Object.entries(b.kinds), 'list', 'q-chips')}
         <div class="q-form">
-          <label class="q-field"><span class="q-label">${c.bulk.label}</span><textarea class="q-input q-list" rows="9" wrap="off" spellcheck="false" placeholder="${esc(c.bulk.placeholder)}" data-list></textarea></label>
-          <p class="q-hint">${c.bulk.hint}</p>
-          ${check('data-names checked', c.bulk.names)}
+          <div class="q-open" data-bulk-text>
+            <button class="btn btn-sm" type="button" data-sheet-open>${b.open}</button><span class="q-hint">${b.openHint}</span>
+            <input type="file" accept=".xlsx,.xls,.xlsm,.xlsb,.ods,.csv,.tsv,.txt" data-sheet-file hidden>
+          </div>
+          <p class="q-hint" role="status" data-sheet-status hidden></p>
+          <label class="q-field" data-sheet-box hidden><span class="q-label">${b.sheet}</span><select class="q-input" data-sheet></select></label>
+          <div data-bulk="list" class="q-form">
+            <label class="q-field"><span class="q-label">${b.label}</span><textarea class="q-input q-list" rows="9" wrap="off" spellcheck="false" placeholder="${esc(b.placeholder)}" data-list></textarea></label>
+            <p class="q-hint">${b.hint}</p>
+          </div>
+          <div data-bulk="contacts" class="q-form" hidden>
+            <label class="q-field"><span class="q-label">${b.contactsLabel}</span><textarea class="q-input q-list" rows="9" wrap="off" spellcheck="false" placeholder="${esc(b.contactsPlaceholder)}" data-contacts></textarea></label>
+            <p class="q-hint">${b.contactsHint}</p>
+          </div>
+          <div data-bulk="numbers" class="q-form q-form-two" hidden>
+            <label class="q-field"><span class="q-label">${b.prefix}</span><input class="q-input" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="${esc(b.prefixHint)}" data-number="prefix"></label>
+            <label class="q-field"><span class="q-label">${b.start}</span><input class="q-input num" type="number" min="0" max="99999999" step="1" value="1" inputmode="numeric" data-number="start"></label>
+            <label class="q-field"><span class="q-label">${b.amount}</span><input class="q-input num" type="number" min="1" max="300" step="1" value="30" inputmode="numeric" data-number="count"></label>
+            <label class="q-field"><span class="q-label">${b.digits}</span><select class="q-input" data-number="digits">${[1, 2, 3, 4, 5, 6].map((n) => option(String(n), b.digit(n), n === 3)).join('')}</select></label>
+            <label class="q-field q-wide"><span class="q-label">${b.content}</span><input class="q-input" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(b.contentHint)}" data-number="content"></label>
+            <p class="q-hint q-wide">${b.numbersHint}</p>
+          </div>
+          ${check('data-names checked', b.names)}
         </div>
       </div>
+      <div data-read hidden>
+        <h2 class="sr-only">${c.read.title}</h2>
+        <div class="q-drop" data-read-drop>
+          <button class="btn btn-primary" type="button" data-read-pick>${c.read.pick}</button>
+          <p class="q-hint">${c.read.hint}</p>
+          <input type="file" accept="image/*" data-read-file hidden>
+        </div>
+        <p class="q-status" role="status" data-read-status data-tone=""></p>
+        <div class="q-read"><canvas role="img" aria-label="${c.read.title}" data-read-view hidden></canvas><ul class="q-found" role="list" data-read-results></ul></div>
+      </div>
     </section>
-    <section class="q-panel" aria-labelledby="q-design">
+    <section class="q-panel" aria-labelledby="q-design" data-make>
       <h2 id="q-design">${c.design}</h2>
       <div class="q-form">
+        <div class="q-field"><span class="q-label" id="q-sample">${c.sample}</span>
+          <div class="q-samples" role="group" aria-labelledby="q-sample">${(Object.keys(samples) as Sample[]).map((k) => `<button type="button" data-sample="${k}" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>${c.samples[k]}</span></button>`).join('')}</div>
+        </div>
+        <div class="q-field"><span class="q-label" id="q-designs">${c.designs.title}</span>
+          <div class="q-samples q-designs" role="group" aria-labelledby="q-designs" data-designs hidden></div>
+          <div class="q-open" data-design-start><button class="btn btn-sm" type="button" data-design-add>${c.designs.add}</button><span class="q-hint">${c.designs.hint}</span></div>
+          <form class="q-design-form" data-design-form hidden><input class="q-input" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="${c.designs.name}" placeholder="${esc(c.designs.nameHint)}" data-design-name><button class="btn btn-primary" type="submit">${c.designs.ok}</button><button class="btn" type="button" data-design-cancel>${c.designs.cancel}</button></form>
+          <p class="q-message" role="status" data-design-message hidden></p>
+        </div>
         <div class="q-field"><span class="q-label" id="q-color">${c.color}</span>
           <div class="q-colors">
             ${presets.map((hex, i) => `<button class="q-swatch" type="button" style="--c:${hex}" data-preset="${hex}" aria-label="${c.presets[i]}" title="${c.presets[i]}"></button>`).join('')}
             <label class="q-color"><input type="color" value="#111111" data-dark><span>${c.dark}</span></label>
             <label class="q-color"><input type="color" value="#ffffff" data-light><span>${c.light}</span></label>
+          </div>
+          <div class="q-colors">${check('data-gradient', c.gradient)}
+            <span class="q-colors" data-gradient-box hidden><label class="q-color"><input type="color" value="#1d4ed8" data-dark2><span>${c.dark2}</span></label>
+            <select class="q-input q-short" aria-label="${c.gradientWay}" data-gradient-way>${gradients.map((g) => option(g, c.gradients[g])).join('')}</select></span>
           </div>
         </div>
         <div class="q-field"><span class="q-label" id="q-shape">${c.shape}</span>${radios('shape', moduleShapes.map((s) => [s, withIcon(`shape-${s}`, c.shapes[s])]), 'square', 'q-seg q-icons')}</div>
@@ -88,6 +148,9 @@ export function qrMarkup(c: QrCopy): string {
         </div>
         <div class="q-field" data-logo-size hidden><span class="q-label" id="q-logoSize">${c.logoSize}</span>${radios('logoSize', [['0.18', c.small], ['0.22', c.normal], ['0.26', c.large]], '0.22')}</div>
         <div data-one>${input('caption', c.caption, `maxlength="80" placeholder="${esc(c.captionHint)}"`)}</div>
+        <div class="q-field"><span class="q-label" id="q-frame">${c.frame}</span>${radios('frame', frames.map((f) => [f, c.frames[f]]), 'none')}
+          <div class="q-frame" data-frame-box hidden><input class="q-input" type="text" maxlength="30" autocomplete="off" spellcheck="false" aria-label="${c.frameText}" placeholder="${esc(c.frameDefault)}" data-frame-text><label class="q-color"><input type="color" value="#111111" data-frame-color><span>${c.frameColor}</span></label></div>
+        </div>
         <details class="q-more"><summary>${c.more}</summary><div class="q-form">
           ${check('data-transparent', c.transparent)}
           <div class="q-field"><span class="q-label">${c.eye}</span><div class="q-colors">${check('data-eye-same checked', c.eyeSame)}<label class="q-color" data-eye-box hidden><input type="color" value="#111111" data-eye aria-label="${c.eye}"></label></div></div>
@@ -99,6 +162,7 @@ export function qrMarkup(c: QrCopy): string {
       </div>
     </section>
   </div>
+  <div class="q-side q-right" data-make>
   <section class="q-panel q-result" aria-labelledby="q-result">
     <h2 id="q-result">${c.result} <span class="q-count num" data-count></span></h2>
     <div class="q-stage" data-stage>
@@ -122,19 +186,48 @@ export function qrMarkup(c: QrCopy): string {
       <p class="q-report" role="status" data-report></p>
     </div>
   </section>
+  <section class="q-panel q-recent" aria-labelledby="q-recent" data-recent-panel>
+    <div class="q-recent-head"><h2 id="q-recent">${c.recent.title}</h2>${check('data-remember', c.recent.remember)}</div>
+    <p class="q-hint">${c.recent.hint}</p>
+    <ul role="list" data-recent hidden></ul>
+    <button class="q-plain" type="button" data-recent-clear hidden>${c.recent.clear}</button>
+  </section>
+  </div>
   <dialog class="q-dialog" aria-labelledby="q-print-title" data-print-dialog>
     <div class="q-dialog-in">
       <div class="q-paper" aria-hidden="true" data-paper></div>
       <div class="q-print-form">
         <h2 id="q-print-title">${p.title}</h2>
-        <label class="q-field"><span class="q-label">${p.per}</span><select class="q-input" data-per>${perPage.map((n) => `<option value="${n}"${n === 6 ? ' selected' : ''}>${p.each(n)}</option>`).join('')}</select></label>
+        <label class="q-field"><span class="q-label">${p.per}</span><select class="q-input" data-per><optgroup label="${esc(p.plain)}">${perPage.map((n) => option(String(n), p.each(n), n === 6)).join('')}</optgroup><optgroup label="${esc(p.labels)}">${Object.entries(labels).map(([k, l]) => option(k, p.label(l.cols * l.rows, l.w, l.h))).join('')}${option('custom', p.custom)}</optgroup></select></label>
+        <div data-custom-box hidden><div class="q-boxes">${boxes.map((k) => `<label class="q-field"><span class="q-label">${p.box[k]}</span><input class="q-input num" type="number" min="0" step="${k === 'cols' || k === 'rows' ? 1 : 0.1}" value="${labels.L21[k]}" inputmode="decimal" data-box="${k}"></label>`).join('')}</div><p class="q-hint">${p.boxHint}</p></div>
         <div data-copies-box><label class="q-field"><span class="q-label">${p.copies}</span><input class="q-input num" type="number" min="1" max="600" step="1" value="1" inputmode="numeric" data-copies></label>
         <button class="q-plain" type="button" data-fill>${p.fill}</button></div>
-        ${check('data-lines checked', p.lines)}
+        <label class="q-field"><span class="q-label">${p.heading}</span><input class="q-input" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="${esc(p.headingHint)}" data-print-heading></label>
+        <p class="q-hint" data-name-hint hidden>${p.nameHint}</p>
+        <label class="q-field"><span class="q-label">${p.text}</span><textarea class="q-input" rows="2" maxlength="200" spellcheck="false" placeholder="${esc(p.textHint)}" data-print-text></textarea></label>
+        <div data-lines-box>${check('data-lines checked', p.lines)}</div>
+        <div data-first-box hidden><label class="q-field"><span class="q-label">${p.first}</span><input class="q-input num" type="number" min="1" step="1" value="1" inputmode="numeric" data-first></label><p class="q-hint">${p.firstHint}</p></div>
+        <details class="q-more" data-shift-box hidden><summary>${p.shift}</summary><div class="q-boxes">${(['dx', 'dy'] as const).map((k) => `<label class="q-field"><span class="q-label">${p[k]}</span><input class="q-input num" type="number" min="-20" max="20" step="0.5" value="0" data-shift="${k}"></label>`).join('')}</div></details>
         <p class="q-hint" role="status" data-print-info></p>
         <div class="q-print-actions"><button class="btn" type="button" data-print-close>${p.close}</button><button class="btn btn-primary" type="button" data-print-go>${p.go}</button></div>
       </div>
     </div>
+  </dialog>
+  <dialog class="q-dialog q-item" aria-labelledby="q-item-title" data-item-dialog>
+    <form class="q-dialog-in" method="dialog" data-item-form>
+      <div class="q-item-view"><canvas role="img" aria-label="${c.result}" data-item-canvas></canvas></div>
+      <div class="q-print-form">
+        <h2 id="q-item-title">${c.item.title}</h2>
+        <div class="q-form" data-item-fields="entry">
+          <label class="q-field"><span class="q-label">${c.item.name}</span><input class="q-input" type="text" autocomplete="off" spellcheck="false" data-item="name"></label>
+          <label class="q-field"><span class="q-label">${c.item.value}</span><textarea class="q-input" rows="4" spellcheck="false" data-item="value"></textarea></label>
+        </div>
+        <div class="q-form q-form-two" data-item-fields="card" hidden>${contactKeys.map((k) => `<label class="q-field"><span class="q-label">${c.contact[k]}</span><input class="q-input" type="text" autocomplete="off" spellcheck="false" data-item="${k}-card"></label>`).join('')}</div>
+        <p class="q-message" role="status" data-item-message></p>
+        <div class="q-item-actions"><button class="q-plain" type="button" data-item-remove>${c.item.remove}</button><button class="q-plain" type="button" data-item-save>${c.item.save}</button></div>
+        <div class="q-print-actions"><button class="btn" type="button" data-item-close>${c.item.close}</button><button class="btn btn-primary" type="submit" data-item-apply>${c.item.apply}</button></div>
+      </div>
+    </form>
   </dialog>
 </div>`
 }

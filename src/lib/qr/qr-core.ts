@@ -2,7 +2,7 @@
 // 화면과 상관없는 계산만 둔다. 웹판(홈페이지/src/lib/qr)과 앱(QR코드 만들기/src/qr)은 폴더째 같은 파일이다.
 import { encode } from 'uqr'
 
-export const kinds = ['link', 'text', 'wifi', 'contact', 'phone', 'email'] as const
+export const kinds = ['link', 'text', 'wifi', 'contact', 'phone', 'email', 'event', 'place'] as const
 export type Kind = (typeof kinds)[number]
 export const levels = ['auto', 'L', 'M', 'Q', 'H'] as const
 export type Level = (typeof levels)[number]
@@ -15,11 +15,28 @@ export type Fields = {
   contact: { name: string; mobile: string; work: string; email: string; org: string; title: string; url: string; address: string }
   phone: { number: string; action: 'call' | 'sms'; message: string }
   email: { address: string; subject: string; body: string }
+  event: { title: string; allDay: boolean; date: string; time: string; endDate: string; endTime: string; place: string; note: string }
+  place: { query: string; app: MapApp }
 }
+export type MapApp = 'kakao' | 'naver' | 'google'
+export type Contact = Fields['contact']
+export const contactKeys = ['name', 'mobile', 'work', 'email', 'org', 'title', 'url', 'address'] as const
+
+export const emptyFields = (): Fields => ({
+  link: { url: '' },
+  text: { text: '' },
+  wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
+  contact: { name: '', mobile: '', work: '', email: '', org: '', title: '', url: '', address: '' },
+  phone: { number: '', action: 'call', message: '' },
+  email: { address: '', subject: '', body: '' },
+  event: { title: '', allDay: false, date: '', time: '', endDate: '', endTime: '', place: '', note: '' },
+  place: { query: '', app: 'kakao' },
+})
 
 /** 만들 수 없는 까닭 */
 export type Problem =
   | 'link' | 'wifi-password' | 'contact-name' | 'phone' | 'email' | 'too-long' | 'too-long-logo' | 'no-value'
+  | 'event-title' | 'event-date' | 'event-time' | 'event-order'
 /** 만들 수는 있지만 알려 줄 것 */
 export type Note = 'wifi-short' | 'edge-space'
 export type Payload = { text: string; problem?: Problem; note?: Note }
@@ -81,7 +98,7 @@ export const autoPayload = (raw: string): Payload => (isLink(raw) ? linkPayload(
 
 /** WIFI: 형식의 특수 문자 */
 const wifiText = (s: string) => s.replace(/[\\;,":]/g, '\\$&')
-/** vCard의 특수 문자 */
+/** vCard·iCalendar의 특수 문자 */
 const cardText = (s: string) => s.trim().replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n')
 
 export function phoneNumber(raw: string): string | null {
@@ -91,6 +108,58 @@ export function phoneNumber(raw: string): string | null {
 
 const isEmail = (s: string) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s)
 const query = (s: string) => encodeURIComponent(s.replace(/\n/g, '\r\n'))
+
+/** '2026-03-02', '09:00' → 20260302T090000. 몇 시간 뒤(plus)로도 만든다. */
+function stamp(date: string, time: string, plusHours = 0): string {
+  const d = new Date(`${date}T${time || '00:00'}:00Z`)
+  d.setUTCHours(d.getUTCHours() + plusHours)
+  const text = d.toISOString().replace(/[-:]|\.\d+Z/g, '')
+  return time ? text : text.slice(0, 8)
+}
+
+function eventPayload(raw: Fields['event']): Payload {
+  const f = { ...raw, title: clean(raw.title).trim(), place: clean(raw.place).trim(), note: clean(raw.note).trim() }
+  const day = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s))
+  const clock = (s: string) => /^\d\d:\d\d$/.test(s)
+  if (![f.title, f.date, f.time, f.endDate, f.endTime, f.place, f.note].some(Boolean)) return empty
+  if (!f.title) return { text: '', problem: 'event-title' }
+  if (!day(f.date) || (f.endDate && !day(f.endDate))) return { text: '', problem: 'event-date' }
+  const last = f.endDate || f.date
+  let from: string
+  let to: string
+  if (f.allDay) {
+    if (last < f.date) return { text: '', problem: 'event-order' }
+    from = `;VALUE=DATE:${stamp(f.date, '')}`
+    // 끝나는 날은 다음 날로 적는 것이 표준이다.
+    to = `;VALUE=DATE:${stamp(last, '', 24)}`
+  } else {
+    if (!clock(f.time)) return { text: '', problem: 'event-time' }
+    // 끝나는 시각이 없으면 한 시간 뒤(다른 날이면 같은 시각)
+    const end = f.endTime ? stamp(last, f.endTime) : last === f.date ? stamp(f.date, f.time, 1) : stamp(last, f.time)
+    from = `:${stamp(f.date, f.time)}`
+    to = `:${end}`
+    if (to <= from) return { text: '', problem: 'event-order' }
+  }
+  return {
+    text: [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+      `SUMMARY:${cardText(f.title)}`, `DTSTART${from}`, `DTEND${to}`,
+      f.place && `LOCATION:${cardText(f.place)}`, f.note && `DESCRIPTION:${cardText(f.note)}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].filter(Boolean).join('\n'),
+  }
+}
+
+function placePayload(f: Fields['place']): Payload {
+  const query = clean(f.query).replace(/\s+/g, ' ').trim()
+  if (!query) return empty
+  // 지도 앱에서 복사한 링크는 그대로 담는다.
+  if (/^https?:\/\//i.test(query)) return linkPayload(query)
+  const q = encodeURIComponent(query)
+  if (f.app === 'naver') return { text: `https://map.naver.com/p/search/${q}` }
+  if (f.app === 'google') return { text: `https://www.google.com/maps/search/?api=1&query=${q}` }
+  return { text: `https://map.kakao.com/link/search/${q}` }
+}
 
 export function payload<K extends Kind>(kind: K, fields: Fields[K]): Payload {
   switch (kind) {
@@ -147,6 +216,10 @@ export function payload<K extends Kind>(kind: K, fields: Fields[K]): Payload {
       const message = clean(f.message)
       return { text: `SMSTO:${number}${message.trim() ? `:${message}` : ''}` }
     }
+    case 'event':
+      return eventPayload(fields as Fields['event'])
+    case 'place':
+      return placePayload(fields as Fields['place'])
     default: {
       const f = fields as Fields['email']
       const address = f.address.trim()
@@ -195,8 +268,23 @@ export const levelRank = (level: Ecc) => order.indexOf(level)
 // ───────────────────────── 여러 개 ─────────────────────────
 
 export const maxRows = 300
-export type Row = { name: string; value: string; text: string; problem?: Problem }
-export type Rows = { rows: Row[]; header: boolean; cut: number }
+export type BulkKind = 'list' | 'contacts' | 'numbers'
+export type Entry = { name: string; value: string; card?: Contact }
+export type Row = Entry & Payload
+export type Rows = { rows: Row[]; /** 300개를 넘은 것까지 모두 */ all: Entry[]; header: boolean; cut: number }
+
+const rowOf = (e: Entry): Row => {
+  if (e.card) return { ...e, ...cardRow(e.card) }
+  return e.value ? { ...e, ...autoPayload(e.value) } : { ...e, text: '', problem: 'no-value' }
+}
+const cardRow = (card: Contact): Payload => {
+  const made = payload('contact', card)
+  return made.text || made.problem ? made : { text: '', problem: 'no-value' }
+}
+export const rowsOf = (all: Entry[], header = false): Rows => ({
+  rows: all.slice(0, maxRows).map(rowOf), all, header, cut: Math.max(0, all.length - maxRows),
+})
+export const cardEntry = (card: Contact): Entry => ({ name: card.name, value: card.mobile || card.work || card.email, card })
 
 /** 엑셀에서 복사한 글(탭·줄바꿈, 따옴표로 싼 칸)을 표로 나눈다. */
 export function parseCells(input: string): string[][] {
@@ -249,14 +337,202 @@ export function parseRows(input: string): Rows {
   const first = table[0]?.[column] ?? ''
   const header = table.length > 1 && first.length <= 14 && !isLink(first) && /^(?:.*(?:주소|링크|url|link).*|내용|글|qr|qr\s?코드|text|content)$/i.test(first)
   if (header) table = table.slice(1)
-  const cut = Math.max(0, table.length - maxRows)
-  const rows = table.slice(0, maxRows).map((cells): Row => {
-    const value = cells[column] ?? ''
-    const name = used.filter((c) => c !== column).map((c) => cells[c]).filter(Boolean).join(' ').replace(/\s+/g, ' ')
-    if (!value) return { name, value, text: '', problem: 'no-value' }
-    return { name, value, ...autoPayload(value) }
+  return rowsOf(
+    table.map((cells) => ({
+      name: used.filter((c) => c !== column).map((c) => cells[c]).filter(Boolean).join(' ').replace(/\s+/g, ' '),
+      value: cells[column] ?? '',
+    })),
+    header,
+  )
+}
+
+/** 표 제목 → 연락처 항목. 앞에 있는 것부터 본다('이메일 주소'는 이메일, '직장 전화'는 직장 전화). */
+const cardLabels: [keyof Contact, RegExp][] = [
+  ['work', /(?:직장|회사|학교|사무실|업무|대표|교무실)\s*(?:전화|번호|연락처)|내선|work\s*phone|office/i],
+  ['mobile', /휴대|핸드폰|모바일|전화|연락처|mobile|cell|phone/i],
+  ['email', /메일|e-?mail/i],
+  ['url', /홈페이지|웹|url|website|site/i],
+  ['address', /주소|address/i],
+  ['org', /소속|학교|회사|기관|부서|단체|organi[sz]ation|company|school/i],
+  ['title', /직책|직위|직급|담당|업무|title|position|role/i],
+  ['name', /이름|성명|성함|name/i],
+]
+const cardLabel = (text: string) => (text.length <= 16 ? cardLabels.find(([, re]) => re.test(text))?.[0] : undefined)
+
+/** 연락처 명단. 제목 줄이 있으면 제목대로, 없으면 칸의 생김새로 나눈다. */
+export function parseContacts(input: string): Rows {
+  let table = parseCells(input)
+  const labels = (table[0] ?? []).map(cardLabel)
+  const header = labels.includes('name') || (table.length > 1 && labels.filter(Boolean).length > 1 && !table[0].some((c) => isPhone(c) || isEmail(c)))
+  let columns: (keyof Contact | undefined)[] = labels
+  if (header) table = table.slice(1)
+  else {
+    const width = Math.max(0, ...table.map((cells) => cells.length))
+    const most = (c: number, test: (s: string) => boolean) => {
+      const filled = table.map((cells) => cells[c]).filter(Boolean)
+      return filled.length > 0 && filled.filter(test).length * 2 > filled.length
+    }
+    const rest: (keyof Contact)[] = ['name', 'org', 'title', 'address']
+    const phones: (keyof Contact)[] = ['mobile', 'work']
+    columns = [...Array(width).keys()].map((c) => {
+      if (most(c, isPhone)) return phones.shift()
+      if (most(c, isEmail)) return 'email'
+      if (most(c, isLink)) return 'url'
+      // 순번은 담지 않는다.
+      if (most(c, (s) => /^\d{1,4}$/.test(s)) || !most(c, Boolean)) return undefined
+      return rest.shift()
+    })
+  }
+  return rowsOf(
+    table.map((cells) => {
+      const card = emptyFields().contact
+      columns.forEach((key, c) => {
+        let value = cells[c]
+        if (!key || !value) return
+        // 엑셀이 숫자로 바꾸며 지운 휴대전화 맨 앞의 0을 되돌린다.
+        if ((key === 'mobile' || key === 'work') && /^10\d{8}$/.test(value)) value = `0${value}`
+        // '학교'와 '부서'처럼 같은 항목이 두 칸이면 이어 붙이고, 나머지는 앞의 것을 쓴다.
+        if (!card[key]) card[key] = value
+        else if (key === 'org' || key === 'title') card[key] += ` ${value}`
+      })
+      return cardEntry(card)
+    }),
+    header,
+  )
+}
+const isPhone = (s: string) => /^\+?[\d*#]{7,20}$/.test(phoneNumber(s) ?? '') && !/^\d{4}-\d\d-\d\d$/.test(s)
+
+const cell = (s: string) => (/[\t\n]|^"/.test(s) ? `"${s.replace(/"/g, '""')}"` : s)
+/** 고친 목록을 다시 붙여 넣기 칸에 적을 글로 */
+export function listText(all: Entry[], labels: Record<keyof Contact, string>): string {
+  if (!all.some((e) => e.card)) return all.map((e) => `${cell(e.name)}\t${cell(e.value)}`).join('\n')
+  const keys = contactKeys.filter((k) => k === 'name' || all.some((e) => e.card?.[k]))
+  return [keys.map((k) => labels[k]), ...all.map((e) => keys.map((k) => cell(e.card?.[k] ?? '')))].map((line) => line.join('\t')).join('\n')
+}
+
+export type Numbers = { prefix: string; start: string; count: string; digits: number; content: string }
+export const defaultNumbers = (): Numbers => ({ prefix: '', start: '1', count: '30', digits: 3, content: '' })
+const whole = (s: string, least: number, most: number, fallback: number) => {
+  const n = Math.floor(Number(s))
+  return s.trim() && Number.isFinite(n) ? Math.min(most, Math.max(least, n)) : fallback
+}
+/** 번호표: '물품-' + 001. 내용이 없으면 번호표 글자를, 있으면 {번호} 자리(없으면 끝)에 번호를 넣어 담는다. */
+export function numberEntries(n: Numbers): Entry[] {
+  const start = whole(n.start, 0, 99_999_999, 1)
+  const count = whole(n.count, 1, maxRows, 1)
+  const content = clean(n.content).trim()
+  const slot = /\{\s*(?:번호|number|n)\s*\}/gi
+  return Array.from({ length: count }, (_, i) => {
+    const number = String(start + i).padStart(n.digits, '0')
+    const name = `${clean(n.prefix).replace(/\s+/g, ' ').trimStart()}${number}`
+    const value = !content ? name : content.search(slot) < 0 ? content + number : content.replace(slot, () => number)
+    return { name, value }
   })
-  return { rows, header, cut }
+}
+
+// ───────────────────────── 읽은 내용 → 입력 칸 ─────────────────────────
+
+const plainText = (s: string) => s.replace(/\\(.)/g, (_, ch: string) => (/n/i.test(ch) ? '\n' : ch))
+/** 'A;B:값' 줄들. 접힌 줄(빈칸으로 시작)은 앞줄에 잇는다. */
+const cardLines = (text: string) =>
+  clean(text).replace(/\n[ \t]/g, '').split('\n').flatMap((line) => {
+    const m = /^(?:[\w-]+\.)?([\w-]+)((?:;[^:]*)?):(.*)$/s.exec(line)
+    return m ? [{ key: m[1].toUpperCase(), type: m[2].toUpperCase(), value: m[3] }] : []
+  })
+const pieces = (s: string) => s.split(/(?<!\\);/).map((p) => plainText(p).trim()).filter(Boolean)
+
+export type Parsed = { [K in Kind]: { kind: K; fields: Fields[K] } }[Kind]
+/** QR코드에 담긴 글을 종류와 입력 칸으로 나눈다. 모르는 모양이면 글자로 둔다. */
+export function parsePayload(raw: string): Parsed {
+  const text = clean(raw)
+  const base = emptyFields()
+  const plain: Parsed = { kind: 'text', fields: { text } }
+  if (/^https?:\/\/\S+$/i.test(text)) return { kind: 'link', fields: { url: text } }
+  if (/^WIFI:/i.test(text)) {
+    const got: Record<string, string> = {}
+    for (const m of text.slice(5).matchAll(/([A-Z]+\d?):((?:\\.|[^;\\])*);/gis)) got[m[1].toUpperCase()] ??= m[2].replace(/\\(.)/gs, '$1')
+    // 학교·회사의 계정 방식(EAP)은 이 화면으로 만들 수 없다.
+    if (!got.S || got.E || /EAP/i.test(got.T ?? '')) return plain
+    const security = !got.T || /^nopass$/i.test(got.T) ? 'nopass' : /^WEP$/i.test(got.T) ? 'WEP' : 'WPA'
+    return { kind: 'wifi', fields: { ssid: got.S, password: got.P ?? '', security, hidden: /^true$/i.test(got.H ?? '') } }
+  }
+  if (/^BEGIN:VCARD/i.test(text)) {
+    const f = base.contact
+    for (const { key, type, value } of cardLines(text)) {
+      const one = pieces(value).join(' ')
+      if (key === 'FN') f.name = one
+      else if (key === 'N') f.name ||= one
+      else if (key === 'ORG') f.org ||= one
+      else if (key === 'TITLE') f.title ||= one
+      else if (key === 'EMAIL') f.email ||= one
+      else if (key === 'URL') f.url ||= plainText(value).trim()
+      else if (key === 'ADR') f.address ||= one
+      else if (key === 'TEL') {
+        const number = value.replace(/^tel:/i, '').trim()
+        if (/WORK/.test(type) && !/CELL/.test(type) && !f.work) f.work = number
+        else if (!f.mobile) f.mobile = number
+        else f.work ||= number
+      }
+    }
+    return { kind: 'contact', fields: f }
+  }
+  if (/^MECARD:/i.test(text)) {
+    const f = base.contact
+    for (const m of text.slice(7).matchAll(/([A-Z-]+):((?:\\.|[^;\\])*);/gis)) {
+      const value = m[2].replace(/\\(.)/gs, '$1').trim()
+      const key = ({ N: 'name', ORG: 'org', EMAIL: 'email', URL: 'url', ADR: 'address', TEL: f.mobile ? 'work' : 'mobile' } as Record<string, keyof Contact>)[m[1].toUpperCase()]
+      if (key && !f[key]) f[key] = key === 'name' ? value.replace(',', ' ') : value
+    }
+    return { kind: 'contact', fields: f }
+  }
+  if (/BEGIN:VEVENT/i.test(text)) {
+    const f = base.event
+    const when = (value: string) => {
+      const m = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)?(Z?))?$/.exec(value.trim())
+      if (!m) return null
+      if (!m[4]) return { date: `${m[1]}-${m[2]}-${m[3]}`, time: '' }
+      if (!m[7]) return { date: `${m[1]}-${m[2]}-${m[3]}`, time: `${m[4]}:${m[5]}` }
+      // 세계 표준시로 적힌 것은 이 기기의 시각으로 바꾼다.
+      const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]))
+      const two = (n: number) => String(n).padStart(2, '0')
+      return { date: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, time: `${two(d.getHours())}:${two(d.getMinutes())}` }
+    }
+    let to: ReturnType<typeof when> = null
+    for (const { key, value } of cardLines(text.slice(text.search(/BEGIN:VEVENT/i)))) {
+      if (key === 'SUMMARY') f.title ||= plainText(value).trim()
+      else if (key === 'LOCATION') f.place ||= plainText(value).trim()
+      else if (key === 'DESCRIPTION') f.note ||= plainText(value).trim()
+      else if (key === 'DTSTART' && !f.date) {
+        const from = when(value)
+        if (from) Object.assign(f, from, { allDay: !from.time })
+      } else if (key === 'DTEND') to ??= when(value)
+    }
+    if (!f.date) return plain
+    if (to && f.allDay) {
+      const last = stamp(to.date, '', -24)
+      f.endDate = `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}`
+      if (f.endDate < f.date) f.endDate = f.date
+    } else if (to?.time) [f.endDate, f.endTime] = [to.date, to.time]
+    return { kind: 'event', fields: f }
+  }
+  let m = /^tel:(.+)$/is.exec(text)
+  const decode = (s: string) => {
+    try {
+      return decodeURIComponent(s)
+    } catch {
+      return s
+    }
+  }
+  if (m && phoneNumber(decode(m[1]))) return { kind: 'phone', fields: { number: decode(m[1]).trim(), action: 'call', message: '' } }
+  m = /^(?:smsto|sms|mmsto):([^:?]+)(?::(.*)|\?(?:.*&)?body=([^&]*).*)?$/is.exec(text)
+  if (m && phoneNumber(m[1])) return { kind: 'phone', fields: { number: m[1].trim(), action: 'sms', message: m[2] ?? decode(m[3] ?? '') } }
+  m = /^mailto:([^?]+)(?:\?(.*))?$/is.exec(text)
+  if (m && isEmail(decode(m[1]))) {
+    const got = Object.fromEntries((m[2] ?? '').split('&').map((p) => [p.split('=')[0].toLowerCase(), clean(decode(p.slice(p.indexOf('=') + 1)))]))
+    return { kind: 'email', fields: { address: decode(m[1]), subject: got.subject ?? '', body: got.body ?? '' } }
+  }
+  if (/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(text) || /^geo:\S+$/i.test(text)) return { kind: 'link', fields: { url: text } }
+  return plain
 }
 
 // ───────────────────────── 파일 이름 ─────────────────────────
@@ -287,6 +563,6 @@ export function defaultName<K extends Kind>(kind: K, fields: Fields[K]): string 
       base = new URL(linkPayload(String(f.url)).text).hostname.replace(/^www\./, '')
     } catch {}
   } else if (kind === 'text') base = [...String(f.text).trim().split('\n')[0]].slice(0, 20).join('')
-  else base = String(kind === 'wifi' ? f.ssid : kind === 'contact' ? f.name : kind === 'phone' ? f.number : f.address)
+  else base = String(kind === 'wifi' ? f.ssid : kind === 'contact' ? f.name : kind === 'phone' ? f.number : kind === 'event' ? f.title : kind === 'place' ? f.query : f.address)
   return fileName(base ? `QR ${base}` : 'QR')
 }

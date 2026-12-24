@@ -1,29 +1,65 @@
 ---
 name: QR Maker
 name_ko: QR코드 만들기
-tagline: 링크·와이파이·연락처 QR코드를 하나씩 또는 한꺼번에 만드는 도구
-tagline_en: Make QR codes for links, Wi-Fi and contacts, one at a time or in bulk
+tagline: QR코드를 하나씩 또는 엑셀 명단으로 한꺼번에 만들고, 라벨지에 인쇄하고, 읽기까지 하는 도구
+tagline_en: Make QR codes one at a time or from a spreadsheet, print them on labels, and read them
 description_en: |-
-  QR Maker turns links, text, Wi-Fi details, contacts, phone numbers, text messages and emails into QR codes. Type the address as you would say it, such as hyot.dev, and https:// is added for you. Scanning a Wi-Fi code connects a phone without typing the password.
+  QR Maker turns links, text, Wi-Fi details, contacts, phone numbers, text messages, emails, calendar events and map places into QR codes. Type the address as you would say it, such as hyot.dev, and https:// is added for you. Scanning a Wi-Fi code connects a phone without typing the password.
 
-  To make many at once, copy a name column and a link column from your spreadsheet and paste them. Up to 300 codes are made, each with its name underneath, and saved together under those names.
+  To make many at once, open an Excel or CSV file or paste from your spreadsheet. It makes up to 300 links, contact cards or numbered tags, each saved under its own name. Select any code to edit or remove just that one.
 
-  Choose the colors, the pattern and the corner style, put a logo in the middle, or add a line of text below. Every code is read back after it is drawn, and you are told if it may not scan, for example because the color is too faint.
+  Start from a ready-made design or choose the colors, gradient, pattern and corners yourself. Add a logo, a line of text or a “Scan me” frame, and save the design to use again. Every code is read back after it is drawn, and you are told if it may not scan.
 
-  Save as PNG, JPG or SVG, copy the image into a document, or print on A4 with 1 to 30 codes per page and cutting lines. The codes hold the contents themselves, so they never expire. What you type stays on your device.
+  Save as PNG, JPG or SVG, copy the image into a document, or print. Print 1 to 30 codes per A4 page, or on label sheets with 8 to 65 labels, with a title and a note beside each code. The codes hold the contents themselves, so they never expire.
 
-  Use it in the browser, or download the Windows program as a ZIP: unzip it and run QrMaker.exe, with nothing to install. The program works without an internet connection and saves straight into a folder. The web version is in Korean and English; the program is in Korean.
+  It also reads QR codes from photos and screenshots, several in one picture if needed. What you type and the pictures you read stay on your device.
+
+  Use it in the browser, or download the Windows program as a ZIP: unzip it and run QrMaker.exe, with nothing to install. The program works without an internet connection and saves straight into a folder. Both are in English and Korean.
 category: image
 platforms: [windows, web]
 web: qr
 icon: ./icon.png
-screenshots: [./main.png, ./many.png, ./print.png, ./wifi.png, ./dark.png]
-screenshot_titles: [로고와 글자를 넣은 QR코드, 여러 개 한꺼번에, A4에 나누어 인쇄, 와이파이 QR코드, 다크 모드]
-screenshot_titles_en: [A code with a logo and text, Many codes at once, Printing on A4, A Wi-Fi code, Dark theme]
+screenshots: [./main.png, ./many.png, ./print.png, ./read.png, ./wifi.png, ./dark.png]
+screenshot_titles: [로고와 글자를 넣은 QR코드, 엑셀 명단으로 한꺼번에, 라벨지에 인쇄, 사진 속 QR코드 읽기, 테두리를 두른 와이파이 QR코드, 다크 모드]
+screenshot_titles_en: [A code with a logo and text, Many codes from a spreadsheet, Printing on label sheets, Reading codes in a photo, A Wi-Fi code with a frame, Dark theme]
 requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Safari 최신 버전]
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.7
 releases:
+  - version: 1.1.0
+    date: 2026-12-24
+    channel: stable
+    tag: qr-maker-v1.1.0
+    notes:
+      - "엑셀·CSV 파일을 바로 열고, 명단으로 연락처 QR코드를, 시작 번호로 번호표를 한꺼번에 만듭니다. 만든 것은 하나씩 고치거나 뺄 수 있습니다."
+      - "일정과 지도 위치 QR코드를 만듭니다."
+      - "견본 9가지, 그라데이션, \"찍어 보세요\" 테두리를 넣었습니다. 고른 모양은 로고까지 이름을 붙여 저장합니다."
+      - "라벨지(8~65칸)에 맞춰 인쇄하고, 제목과 안내 글을 함께 넣습니다."
+      - "사진이나 화면 캡처 속 QR코드를 읽습니다."
+      - "최근에 만든 20개를 다시 불러옵니다. 와이파이 비밀번호는 기억하지 않습니다."
+      - "Windows 프로그램에 영어 화면이 생겼습니다. 설정에서 바꿉니다."
+    notes_en:
+      - "Open Excel and CSV files directly, turn a list into contact codes, and make numbered tags. Edit or remove any single code."
+      - "New code types: calendar events and map places."
+      - "Nine ready-made designs, gradients and a “Scan me” frame. Save a design with its logo to use again."
+      - "Print on label sheets with 8 to 65 labels, with a title and a note."
+      - "Read QR codes from photos and screenshots."
+      - "Reload the last 20 codes you made. Wi-Fi passwords are never kept."
+      - "The Windows program is now in English too. Change the language in Settings."
+    downloads:
+      - type: portable
+        filename: QrMaker_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/qr-maker-v1.1.0/QrMaker_1.1.0_x64.zip
+        size: 4453348
+        sha256: 1d799097c957ef0f581dc14cdabfa7acd9aba59ccaeb1c61bfa6bfa52db450d4
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: QrMaker_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/qr-maker-v1.1.0/QrMaker_1.1.0_x64_ko.zip
+        size: 4453370
+        sha256: 105a3386d8ca1020a9045de5316f3b1d7c1be992b7a03b213d368fe22721e13d
+        arch: x64
   - version: 1.0.0
     date: 2026-12-24
     channel: stable
@@ -54,31 +90,41 @@ releases:
         arch: x64
 ---
 
-링크, 글자, 와이파이, 연락처, 전화·문자, 이메일을 QR코드로 만듭니다. 브라우저에서 [바로 쓰거나](/ko/qr/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다. 주소는 `hyot.dev`처럼 적어도 `https://`를 붙여 줍니다. 와이파이 QR코드를 휴대폰으로 읽으면 비밀번호를 치지 않고 연결됩니다.
+링크, 글자, 와이파이, 연락처, 전화·문자, 이메일, 일정, 지도 위치를 QR코드로 만듭니다. 브라우저에서 [바로 쓰거나](/ko/qr/), 같은 기능의 Windows 프로그램을 받아 인터넷 없이 씁니다. 주소는 `hyot.dev`처럼 적어도 `https://`를 붙여 줍니다. 와이파이 QR코드를 휴대폰으로 읽으면 비밀번호를 치지 않고 연결됩니다.
 
 ### 여러 개 한꺼번에
 
-엑셀에서 이름 칸과 주소 칸을 함께 복사해 붙여 넣으면 300개까지 한 번에 만듭니다. QR코드 아래에 이름을 넣을 수 있고, 파일도 그 이름으로 저장합니다. 모둠별 패들렛, 학생별 설문지, 물품 번호표를 만들 때 편합니다.
+- **링크·글자**: 엑셀·CSV 파일을 열거나, 이름 칸과 주소 칸을 함께 복사해 붙여 넣으면 300개까지 한 번에 만듭니다.
+- **연락처**: 이름·전화·이메일이 적힌 명단으로 사람마다 연락처 QR코드를 만듭니다.
+- **번호표**: 앞 글자와 시작 번호, 개수를 넣으면 `물품-001`부터 차례로 만듭니다. 주소 끝에 번호를 붙일 수도 있습니다.
+
+만든 QR코드를 누르면 그것만 고치거나 뺍니다. 파일은 각각의 이름으로 저장합니다.
 
 ### 모양
 
-- QR 색과 배경색을 고르고, 배경을 투명하게 할 수 있습니다.
-- 무늬는 네모·둥글게·점, 모서리 무늬는 네모·둥글게·원 가운데 고릅니다.
-- 가운데에 학교 마크 같은 로고를 넣고, 아래에 한두 줄 글자를 넣습니다.
+- 견본 9가지에서 고르거나 색, 그라데이션, 무늬, 모서리를 직접 고릅니다. 배경을 투명하게 할 수도 있습니다.
+- 가운데 로고, 아래 글자, "찍어 보세요" 테두리를 넣습니다.
+- 마음에 드는 모양은 로고까지 이름을 붙여 저장해 두고 다시 씁니다.
 - 만든 그림을 바로 다시 읽어 보고, 색이 연하거나 해서 읽히지 않을 것 같으면 알려 줍니다.
 
 ### 저장과 인쇄
 
 - PNG, JPG, SVG로 저장하거나 그림을 복사해 한글 문서에 바로 붙여 넣습니다.
-- A4 한 장에 1개부터 30개까지 나누어 인쇄하고, 자르는 선을 넣을 수 있습니다. 같은 QR코드를 한 장 가득 뽑을 수도 있습니다.
+- A4 한 장에 1개부터 30개까지 나누어 인쇄하고, 자르는 선을 넣을 수 있습니다.
+- 8~65칸 라벨지 규격에 맞춰 인쇄합니다. 없는 규격은 치수를 직접 넣고, 쓰다 남은 라벨지는 시작 칸을 정합니다.
+- 제목과 안내 글을 함께 넣을 수 있습니다.
 
-내용이 QR코드 안에 그대로 들어 있어 사용 기한이 없습니다. 입력한 내용은 기기 밖으로 나가지 않습니다.
+### QR코드 읽기
+
+사진이나 화면 캡처를 붙여 넣으면 안에 든 QR코드를 모두 읽습니다. 읽은 내용은 복사하거나, 새 모양의 QR코드로 다시 만듭니다.
+
+내용이 QR코드 안에 그대로 들어 있어 사용 기한이 없습니다. 입력한 내용과 읽은 그림은 기기 밖으로 나가지 않습니다.
 
 ### 설치와 실행 (Windows 프로그램)
 
 1. 다운로드한 ZIP의 압축을 풀고 **QR코드 만들기.exe**를 실행합니다. 따로 설치할 것은 없습니다.
 2. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
 
-모양 설정은 이 PC에만 저장합니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.qr\`
+저장한 모양과 최근에 만든 20개는 이 PC에만 저장합니다. 와이파이 비밀번호는 저장하지 않으며, 최근 목록은 '이 기기에 기억하기'를 끄면 지워집니다. 데이터 위치: `%LOCALAPPDATA%\dev.hyot.qr\`
 
 Windows에서 "PC 보호" 창이 뜨면 **추가 정보** → **실행**을 누릅니다.

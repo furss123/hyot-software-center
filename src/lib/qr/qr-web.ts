@@ -28,4 +28,8 @@ export const webHost = (zipName: string): QrHost => ({
     download(name, await zipFiles(files))
     return name
   },
+  open(url) {
+    window.open(url, '_blank', 'noopener,noreferrer')
+  },
+  remember: false,
 })

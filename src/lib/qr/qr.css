@@ -26,7 +26,9 @@
 
 /* 입력 */
 .q-form { display: grid; gap: .85rem; }
-.q-form-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-form-contact, .q-form-event, .q-form-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.q-wide { grid-column: 1 / -1; }
+.q-work input[type='date'], .q-work input[type='time'] { min-height: 2.65rem; font-variant-numeric: tabular-nums; }
 .q-field { display: grid; align-content: start; gap: .3rem; min-width: 0; }
 .q-label { color: var(--ink-soft); font-size: var(--t-xs); font-weight: 680; line-height: 1.4; }
 .q-input {
@@ -51,6 +53,7 @@ textarea.q-input { resize: vertical; }
 .q-work :is(.q-input, .btn, .q-plain, .q-swatch, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .q-hint { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.5; white-space: pre-line; }
 .q-hint[data-tone='bad'] { color: var(--q-warn); }
+.q-open { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; }
 .q-message { margin-top: .6rem; color: var(--q-warn); font-size: var(--t-sm); line-height: 1.5; }
 .q-field .q-message { margin-top: 0; }
 .q-check { display: inline-flex; align-items: center; gap: .5rem; min-height: 1.9rem; font-size: var(--t-sm); cursor: pointer; }
@@ -124,8 +127,26 @@ textarea.q-input { resize: vertical; }
 .q-more[open] summary::before { transform: rotate(45deg); }
 .q-more > .q-form { padding-block: .35rem .1rem; }
 
+/* 견본·저장한 모양 */
+.q-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: .4rem; }
+.q-samples button { min-width: 0; }
+.q-samples button:not(.q-remove) { display: grid; justify-items: center; align-content: start; gap: .25rem; width: 100%; padding: .4rem .25rem .35rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; color: var(--ink-soft); font: inherit; font-size: .75rem; font-weight: 600; line-height: 1.3; cursor: pointer; }
+.q-samples button:not(.q-remove):hover { background: var(--surface-toned); color: var(--ink); }
+.q-samples button[aria-pressed='true'] { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.q-samples canvas { height: 3.4rem; width: auto; max-width: 100%; border-radius: .2rem; }
+.q-samples span { overflow: hidden; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; }
+.q-designs > div { position: relative; min-width: 0; }
+.q-remove { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: .4rem; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.q-remove:hover { background: var(--surface-toned); color: var(--ink); }
+.q-designs .q-remove { position: absolute; top: .15rem; right: .15rem; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line); background: var(--surface); }
+.q-design-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .4rem; }
+.q-short { width: auto; min-height: 2.2rem; padding-block: .3rem; }
+.q-frame { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .2rem; }
+.q-frame .q-input { flex: 1 1 10rem; width: auto; }
+.q-work :is(.q-samples button, .q-remove, .q-grid button, .q-recent li > button):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
 /* 완성된 QR코드 */
-.q-result { position: sticky; top: 1rem; }
+.q-right { position: sticky; top: 1rem; }
 .q-stage { display: grid; min-height: 15rem; }
 .q-stage > canvas {
   justify-self: center;
@@ -140,12 +161,14 @@ textarea.q-input { resize: vertical; }
 .q-empty { display: grid; place-items: center; align-content: center; gap: .8rem; padding: 2rem 1rem; border: 1.5px dashed var(--q-strong); border-radius: .75rem; color: var(--ink-soft); font-size: var(--t-sm); text-align: center; }
 .q-empty svg { width: 3.4rem; fill: currentColor; opacity: .32; }
 .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); align-content: start; gap: .55rem; max-height: min(30rem, 56vh); margin: 0; padding: 0 .15rem 0 0; overflow: auto; list-style: none; }
-.q-grid li { display: grid; align-content: start; min-width: 0; padding: .4rem; border: 1px solid var(--line); border-radius: .5rem; }
+.q-grid li { min-width: 0; }
+.q-grid button { display: grid; align-content: start; width: 100%; height: 100%; min-width: 0; padding: .4rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.q-grid button:hover { border-color: var(--q-strong); background: var(--surface-toned); }
 .q-grid canvas { width: 100%; height: auto; border-radius: .25rem; background: repeating-conic-gradient(#e2e2e6 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
 .q-grid b, .q-grid small { overflow: hidden; font-size: var(--t-xs); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
 .q-grid b { margin-top: .3rem; font-weight: 680; }
 .q-grid small { color: var(--ink-soft); font-size: .72rem; }
-.q-grid li[data-state] { border-color: var(--q-warn); }
+.q-grid li[data-state] button { border-color: var(--q-warn); }
 .q-grid li[data-state='error'] small { color: var(--q-warn); white-space: normal; }
 .q-status { display: flex; align-items: center; gap: .45rem; min-height: 1.5rem; margin-top: .7rem; font-size: var(--t-sm); font-weight: 620; line-height: 1.45; }
 .q-status::before { content: ''; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; }
@@ -168,21 +191,68 @@ textarea.q-input { resize: vertical; }
 .q-report:empty { display: none; }
 .q-report[data-tone='bad'] { color: var(--q-warn); }
 
+/* 최근 만든 것 */
+.q-recent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; }
+.q-recent ul { display: grid; max-height: 15rem; margin: .5rem 0 0; padding: 0; overflow: auto; list-style: none; }
+.q-recent li { display: flex; align-items: center; min-width: 0; border-top: 1px solid var(--line); }
+.q-recent li > button:first-child { display: grid; flex: 1; min-width: 0; padding: .45rem .4rem; border: 0; border-radius: .4rem; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.q-recent li > button:first-child:hover { background: var(--surface-toned); }
+.q-recent li b, .q-recent li small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-recent li b { font-size: var(--t-sm); font-weight: 650; line-height: 1.4; }
+.q-recent li small { color: var(--ink-soft); font-size: .75rem; line-height: 1.45; }
+.q-recent > .q-plain { margin: .3rem 0 0 -.55rem; }
+
+/* QR 읽기 */
+.q-work[data-mode='read'] { grid-template-columns: minmax(0, 1fr); }
+.q-drop { display: grid; justify-items: center; gap: .7rem; padding: 2rem 1.25rem; border: 1.5px dashed var(--q-strong); border-radius: .75rem; text-align: center; }
+.q-drop[data-over] { border-color: var(--ink); background: var(--surface-toned); }
+.q-drop .q-hint { max-width: 34rem; }
+.q-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; gap: 1rem; margin-top: .4rem; }
+.q-read > canvas { justify-self: center; max-width: 100%; max-height: 32rem; border: 1px solid var(--line); border-radius: .5rem; }
+.q-found { display: grid; gap: .6rem; max-height: 32rem; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.q-found:empty { display: none; }
+.q-found li { display: grid; gap: .45rem; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .6rem; }
+.q-work .q-found h3 { font-size: var(--t-sm); font-weight: 700; letter-spacing: 0; line-height: 1.4; }
+.q-found p, .q-found dd { margin: 0; font-size: var(--t-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.q-found p { max-height: 14rem; overflow: auto; }
+.q-found dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .9rem; margin: 0; }
+.q-found dt { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.75; }
+.q-read-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* 하나 고치기 */
+.q-item .q-dialog-in { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+.q-item-view { min-height: 8rem; }
+.q-item-view canvas { width: 100%; height: auto; border: 1px solid var(--line); border-radius: .5rem; }
+.q-item .q-message { margin: 0; }
+.q-item .q-message:empty { display: none; }
+.q-item-actions { display: flex; gap: .3rem; }
+
 /* 인쇄 창 */
+.q-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); gap: .5rem; margin-bottom: .35rem; }
+.q-boxes .q-input { padding-inline: .5rem; }
 .q-dialog { width: min(42rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); color: var(--ink); box-shadow: 0 16px 48px rgb(0 0 0 / .22); }
 .q-dialog::backdrop { background: rgb(0 0 0 / .4); }
 .q-dialog-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
-.q-print-form { display: flex; flex-direction: column; gap: .85rem; }
+.q-print-form { min-width: 0; display: flex; flex-direction: column; gap: .85rem; }
 .q-print-form .q-plain { margin: .2rem 0 0 -.55rem; }
 .q-print-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: .45rem; margin-top: auto; }
 /* 210×297mm 종이를 줄여서 보여 준다. */
 .q-paper { width: 84mm; height: 118.8mm; overflow: hidden; border: 1px solid var(--line); background: #fff; }
 .q-paper .qp-sheet { transform: scale(.4); transform-origin: 0 0; }
-.qp-sheet { box-sizing: border-box; display: grid; grid-template: repeat(var(--rows), minmax(0, 1fr)) / repeat(var(--cols), minmax(0, 1fr)); width: 210mm; height: 296mm; padding: 10mm; overflow: hidden; background: #fff; }
-.qp-sheet > div { display: grid; min-width: 0; min-height: 0; padding: 4mm; }
-.qp-sheet svg { display: block; width: 100%; height: 100%; min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-.qp-sheet[data-lines] > [data-right] { border-right: .2mm dashed #999; }
-.qp-sheet[data-lines] > [data-bottom] { border-bottom: .2mm dashed #999; }
+.qp-sheet { position: relative; box-sizing: border-box; width: 210mm; height: 296mm; overflow: hidden; background: #fff; color: #111; }
+.qp-cell { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+.qp-cell[data-side] { flex-direction: row; }
+.qp-cell[data-right] { border-right: .2mm dashed #999; }
+.qp-cell[data-bottom] { border-bottom: .2mm dashed #999; }
+.qp-qr { flex: none; }
+.qp-qr svg { display: block; width: 100%; height: 100%; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.qp-cell p { margin: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; line-height: 1.35; letter-spacing: 0; text-align: center; }
+.qp-cell p span { display: block; white-space: pre; }
+.qp-cell .qp-title { font-weight: 700; }
+.qp-cell .qp-text { color: #333; font-weight: 400; }
+.qp-words { display: grid; gap: .8mm; }
+.qp-words p { text-align: left; }
+.q-paper .qp-sheet[data-label] .qp-cell { outline: .4mm solid #d4d4da; border-radius: 1mm; }
 .qr-print { display: none; }
 @media print {
   html.qr-printing, html.qr-printing body { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
@@ -197,10 +267,13 @@ textarea.q-input { resize: vertical; }
   /* 내용 → 완성된 QR → 모양 순서 */
   .q-side { display: contents; }
   .q-side > .q-panel + .q-panel { order: 2; }
-  .q-result { position: static; order: 1; }
+  .q-side > .q-result { order: 1; }
+  .q-side > .q-recent { order: 3; }
 }
 @media (max-width: 560px) {
-  .q-dialog-in { grid-template-columns: minmax(0, 1fr); }
+  .q-dialog-in, .q-item .q-dialog-in { grid-template-columns: minmax(0, 1fr); }
+  .q-item-view { justify-self: center; width: min(100%, 12rem); min-height: 0; }
   .q-paper { display: none; }
   .q-form-contact { grid-template-columns: minmax(0, 1fr); }
+  .q-mode span { padding-inline: .2rem; }
 }

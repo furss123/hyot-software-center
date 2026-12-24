@@ -6,10 +6,17 @@ export const moduleShapes = ['square', 'round', 'dot'] as const
 export type ModuleShape = (typeof moduleShapes)[number]
 export const eyeShapes = ['square', 'round', 'circle'] as const
 export type EyeShape = (typeof eyeShapes)[number]
+export const gradients = ['diagonal', 'down', 'right', 'center'] as const
+export type Gradient = (typeof gradients)[number]
+export const frames = ['none', 'line', 'band', 'bubble'] as const
+export type Frame = (typeof frames)[number]
 
 export type Style = {
   dark: string
-  /** 모서리 눈 색. 없으면 dark와 같다. */
+  /** 그라데이션의 끝 색. 없으면 한 가지 색 */
+  dark2: string | null
+  gradient: Gradient
+  /** 모서리 눈 색. 없으면 무늬와 같다. */
   eye: string | null
   light: string
   transparent: boolean
@@ -17,17 +24,58 @@ export type Style = {
   eyeShape: EyeShape
   /** 바깥 여백(칸). 표준은 4 */
   margin: number
+  frame: Frame
+  /** 띠·말풍선에 넣을 글 */
+  frameText: string
+  /** 테두리 색. 없으면 dark와 같다. */
+  frameColor: string | null
 }
+export const defaultStyle: Style = {
+  dark: '#111111', dark2: null, gradient: 'diagonal', eye: null, light: '#ffffff', transparent: false,
+  shape: 'square', eyeShape: 'square', margin: 4, frame: 'none', frameText: '', frameColor: null,
+}
+/** 저장해 둔 모양을 읽는다. 모르는 값은 기본값으로 둔다. */
+export function cleanStyle(raw: unknown): Style {
+  const s = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
+  const hex = (v: unknown) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null)
+  const one = <T,>(list: readonly T[], v: unknown, or: T) => (list.includes(v as T) ? (v as T) : or)
+  const d = defaultStyle
+  return {
+    dark: hex(s.dark) ?? d.dark, dark2: hex(s.dark2), gradient: one(gradients, s.gradient, d.gradient), eye: hex(s.eye),
+    light: hex(s.light) ?? d.light, transparent: s.transparent === true,
+    shape: one(moduleShapes, s.shape, d.shape), eyeShape: one(eyeShapes, s.eyeShape, d.eyeShape), margin: one([2, 4, 6], s.margin, d.margin),
+    frame: one(frames, s.frame, d.frame), frameText: typeof s.frameText === 'string' ? s.frameText.slice(0, 30) : '', frameColor: hex(s.frameColor),
+  }
+}
+
+/** 바로 고르는 모양 */
+export const samples = {
+  plain: {},
+  navy: { dark: '#1b2a5c', shape: 'round', eyeShape: 'round' },
+  sea: { dark: '#1d4ed8', dark2: '#0f766e', shape: 'round', eyeShape: 'round' },
+  forest: { dark: '#14532d', dark2: '#4d7c0f', gradient: 'down', shape: 'dot', eyeShape: 'round' },
+  sunset: { dark: '#b91c1c', dark2: '#7e22ce', shape: 'round', eyeShape: 'circle' },
+  plum: { dark: '#6b21a8', dark2: '#be185d', gradient: 'center', shape: 'dot', eyeShape: 'circle' },
+  coffee: { dark: '#4a2c1a', light: '#fbf3e4', eyeShape: 'round' },
+  band: { frame: 'band' },
+  bubble: { dark: '#134e4a', shape: 'round', eyeShape: 'round', frame: 'bubble' },
+} as const satisfies Record<string, Partial<Style>>
+export type Sample = keyof typeof samples
 export type Logo = { image: CanvasImageSource; url: string; width: number; height: number; scale: number }
 
 export type Layout = {
   width: number
   height: number
   style: Style
+  /** 무늬(여백 안쪽)의 왼쪽 위 */
+  x: number
+  y: number
+  size: number
   modules: string
   eyes: string
   logo: { x: number; y: number; w: number; h: number; source: Logo } | null
   caption: { size: number; x: number; lines: { text: string; y: number }[] } | null
+  frame: { path: string; color: string; text: { value: string; size: number; x: number; y: number; color: string } | null } | null
 }
 
 export const captionFont = "'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"
@@ -108,6 +156,41 @@ function box(x: number, y: number, s: number, r: number, hole = false): string {
     : `M${n3(x + r)} ${y}h${k}a${r} ${r} 0 0 1 ${r} ${r}v${k}a${r} ${r} 0 0 1 ${-r} ${r}h-${k}a${r} ${r} 0 0 1 ${-r} ${-r}v-${k}a${r} ${r} 0 0 1 ${r} ${-r}Z`
 }
 
+/** 모서리가 둥근 긴 네모(시계 방향, hole이면 반대로) */
+function panel(x: number, y: number, w: number, h: number, r: number, hole = false): string {
+  const a = `a${n3(r)} ${n3(r)} 0 0 ${hole ? 0 : 1} `
+  const [k, j, q] = [n3(w - 2 * r), n3(h - 2 * r), n3(r)]
+  return hole
+    ? `M${n3(x + r)} ${n3(y)}${a}-${q} ${q}v${j}${a}${q} ${q}h${k}${a}${q} -${q}v-${j}${a}-${q} -${q}Z`
+    : `M${n3(x + r)} ${n3(y)}h${k}${a}${q} ${q}v${j}${a}-${q} ${q}h-${k}${a}-${q} -${q}v-${j}${a}${q} -${q}Z`
+}
+
+/** 테두리: 안쪽(w×h)이 놓일 자리와 바깥 크기, 도형 */
+function frameOf(style: Style, w: number, h: number, measure: Measure) {
+  if (style.frame === 'none') return { t: 0, width: w, height: h, frame: null }
+  const color = style.frameColor ?? style.dark
+  const value = style.frameText.replace(/\s+/g, ' ').trim()
+  const bar = w * 0.19
+  const words = (y: number) =>
+    value ? { value, size: Math.min(bar * 0.52, (w * 0.84) / measure(value)), x: 0, y, color: luminance(color) > 0.4 ? '#111111' : '#ffffff' } : null
+  // 글자의 기준선은 띠 한가운데보다 글자 크기의 0.35배 아래
+  const put = (t: ReturnType<typeof words>, x: number) => t && { ...t, x, y: t.y + t.size * 0.35 }
+  if (style.frame === 'bubble') {
+    const side = Math.max(1, w * 0.04)
+    const tip = w * 0.05
+    const top = h + tip
+    const path = `${panel(side, top, w - 2 * side, bar, bar * 0.28)}M${n3(w / 2 - tip * 1.1)} ${n3(top + 0.05)}L${n3(w / 2)} ${n3(h)}L${n3(w / 2 + tip * 1.1)} ${n3(top + 0.05)}Z`
+    return { t: 0, width: w, height: top + bar + side, frame: { path, color, text: put(words(top + bar / 2), w / 2) } }
+  }
+  const t = 1
+  const foot = style.frame === 'band' && value ? bar : t
+  const width = w + 2 * t
+  const height = t + h + foot
+  const r = w * 0.07
+  const path = panel(0, 0, width, height, r) + panel(t, t, w, h, Math.max(0.5, r - t), true)
+  return { t, width, height, frame: { path, color, text: foot > t ? put(words(t + h + (foot - t * 0.4) / 2), width / 2) : null } }
+}
+
 function eye(x: number, y: number, shape: EyeShape): string {
   // 완전한 원이면 기준점이 어긋나게 잡히는 판독기가 있어 아주 둥근 네모로 그린다.
   if (shape === 'circle') return box(x, y, 7, 2.9) + box(x + 1, y + 1, 5, 2, true) + circle(x + 3.5, y + 3.5, 1.5)
@@ -160,6 +243,47 @@ export function captionLines(text: string, width: number, measure: Measure): { s
   return { size: small, lines: [first, second] }
 }
 
+/** 너비 안에 글을 나눠 담는다. 큰 글자부터 줄여 보고(가능하면 낱말을 끊지 않게), 가장 작게 해도 넘치면 …으로 줄인다. */
+export function fitLines(text: string, width: number, most: number, large: number, small: number, measure: Measure): { size: number; lines: string[] } | null {
+  const paragraphs = text.split('\n').map((p) => p.replace(/\s+/g, ' ').trim())
+  while (paragraphs.length && !paragraphs[0]) paragraphs.shift()
+  while (paragraphs.length && !paragraphs[paragraphs.length - 1]) paragraphs.pop()
+  if (!paragraphs.length) return null
+  const wrap = (limit: number) =>
+    paragraphs.flatMap((p) => {
+      const lines: string[] = []
+      let line = ''
+      for (const word of p.split(' ')) {
+        const next = line ? `${line} ${word}` : word
+        if (measure(next) <= limit) {
+          line = next
+          continue
+        }
+        if (line) lines.push(line)
+        line = ''
+        // 한 줄보다 긴 낱말은 글자에서 자른다.
+        for (const ch of word) {
+          if (line && measure(line + ch) > limit) {
+            lines.push(line)
+            line = ''
+          }
+          line += ch
+        }
+      }
+      return [...lines, line]
+    })
+  // 낱말을 끊지 않고 들어가는 크기가 있으면 그것을, 없으면 글자에서 끊는다.
+  const longest = Math.max(...paragraphs.flatMap((p) => p.split(' ')).map(measure))
+  for (let size = longest * small <= width ? Math.min(large, width / longest) : large; ; size = Math.max(small, size * 0.92)) {
+    const lines = wrap(width / size)
+    if (lines.length <= most && lines.every((l) => measure(l) <= width / size)) return { size, lines }
+    if (size > small) continue
+    const kept = lines.slice(0, most)
+    if (lines.length > most) kept[most - 1] = `${[...kept[most - 1]].slice(0, -1).join('').trim()}…`
+    return { size, lines: kept }
+  }
+}
+
 // ───────────────────────── 도형 하나로 ─────────────────────────
 
 export function layout(qr: Qr, style: Style, logo: Logo | null, caption: string, measure: Measure): Layout {
@@ -191,17 +315,23 @@ export function layout(qr: Qr, style: Style, logo: Logo | null, caption: string,
   const gap = Math.max(1.2, Math.min(m, 2.2))
   const base = m + size + gap
   const height = words ? base + words.size * 1.32 * words.lines.length + Math.max(1, width * 0.035) : width
+  const f = frameOf(style, width, height, measure)
+  if (placed) [placed.x, placed.y] = [placed.x + f.t, placed.y + f.t]
   return {
-    width,
-    height,
+    width: f.width,
+    height: f.height,
     style,
+    frame: f.frame,
+    x: f.t + m,
+    y: f.t + m,
+    size,
     modules,
     eyes,
     logo: placed,
     caption: words && {
       size: words.size,
-      x: width / 2,
-      lines: words.lines.map((text, i) => ({ text, y: base + words.size * (1.32 * i + 1) })),
+      x: f.width / 2,
+      lines: words.lines.map((text, i) => ({ text, y: f.t + base + words.size * (1.32 * i + 1) })),
     },
   }
 }
@@ -217,6 +347,20 @@ export function pixels(l: Pick<Layout, 'width' | 'height'>, target: number, leas
   return { scale, width, height: Math.ceil(l.height * scale) + extra, offset }
 }
 
+/** 그라데이션의 두 점(무늬 자리 기준). center는 가운데에서 바깥으로 */
+const span = (g: Gradient, size: number) =>
+  g === 'right' ? [0, 0, size, 0] : g === 'down' ? [0, 0, 0, size] : [0, 0, size, size]
+
+function ink(c: CanvasRenderingContext2D, { style: s, size }: Layout): string | CanvasGradient {
+  if (!s.dark2) return s.dark
+  const half = size / 2
+  const [x1, y1, x2, y2] = span(s.gradient, size)
+  const g = s.gradient === 'center' ? c.createRadialGradient(half, half, 0, half, half, size * 0.7) : c.createLinearGradient(x1, y1, x2, y2)
+  g.addColorStop(0, s.dark)
+  g.addColorStop(1, s.dark2)
+  return g
+}
+
 export function drawCanvas(canvas: HTMLCanvasElement, l: Layout, target: number, solid = false, least = 3): void {
   const p = pixels(l, target, least)
   canvas.width = p.width
@@ -228,25 +372,33 @@ export function drawCanvas(canvas: HTMLCanvasElement, l: Layout, target: number,
   }
   c.translate(p.offset, p.offset)
   c.scale(p.scale, p.scale)
+  if (l.frame) {
+    c.fillStyle = l.frame.color
+    c.fill(new Path2D(l.frame.path))
+  }
   c.save()
-  c.translate(l.style.margin, l.style.margin)
-  c.fillStyle = l.style.dark
+  c.translate(l.x, l.y)
+  const color = ink(c, l)
+  c.fillStyle = color
   c.fill(new Path2D(l.modules))
-  c.fillStyle = l.style.eye ?? l.style.dark
+  c.fillStyle = l.style.eye ?? color
   c.fill(new Path2D(l.eyes))
   c.restore()
   if (l.logo) {
     c.imageSmoothingQuality = 'high'
     c.drawImage(l.logo.source.image, l.logo.x, l.logo.y, l.logo.w, l.logo.h)
   }
-  if (l.caption) {
-    // 아주 작은 글자 크기(칸 단위)는 브라우저가 최소 크기로 바꿀 수 있어 px 단위로 되돌려 그린다.
-    c.setTransform(1, 0, 0, 1, p.offset, p.offset)
-    c.fillStyle = l.style.dark
-    c.font = `600 ${l.caption.size * p.scale}px ${captionFont}`
-    c.textAlign = 'center'
-    for (const line of l.caption.lines) c.fillText(line.text, l.caption.x * p.scale, line.y * p.scale)
+  // 아주 작은 글자 크기(칸 단위)는 브라우저가 최소 크기로 바꿀 수 있어 px 단위로 되돌려 그린다.
+  c.setTransform(1, 0, 0, 1, p.offset, p.offset)
+  c.textAlign = 'center'
+  const write = (text: string, size: number, x: number, y: number, color: string) => {
+    c.fillStyle = color
+    c.font = `600 ${size * p.scale}px ${captionFont}`
+    c.fillText(text, x * p.scale, y * p.scale)
   }
+  if (l.caption) for (const line of l.caption.lines) write(line.text, l.caption.size, l.caption.x, line.y, l.style.dark)
+  const label = l.frame?.text
+  if (label) write(label.value, label.size, label.x, label.y, label.color)
 }
 
 export function canvasMeasure(): Measure {
@@ -260,20 +412,35 @@ export function canvasMeasure(): Measure {
 const xml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
 
-export function toSvg(l: Layout, target = 1000): string {
+/** id는 한 문서에 여러 개를 넣을 때 그라데이션 이름이 겹치지 않게 한다. */
+export function toSvg(l: Layout, target = 1000, id = 'g'): string {
   const { style: s } = l
   const crisp = s.shape === 'square' ? ' shape-rendering="crispEdges"' : ''
   const height = n3((target * l.height) / l.width)
+  const fill = s.dark2 ? `url(#${id})` : xml(s.dark)
+  const half = n3(l.size / 2)
+  const [x1, y1, x2, y2] = span(s.gradient, l.size)
+  const stops = s.dark2 ? `<stop stop-color="${xml(s.dark)}"/><stop offset="1" stop-color="${xml(s.dark2)}"/>` : ''
+  const defs = !s.dark2
+    ? ''
+    : s.gradient === 'center'
+      ? `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${half}" cy="${half}" r="${n3(l.size * 0.7)}">${stops}</radialGradient></defs>`
+      : `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops}</linearGradient></defs>`
+  const words = (text: string, size: number, x: number, y: number, color: string) =>
+    `<text x="${n3(x)}" y="${n3(y)}" font-size="${n3(size)}" fill="${xml(color)}">${xml(text)}</text>`
+  const label = l.frame?.text
+  const lines = [
+    ...(l.caption?.lines.map((line) => words(line.text, l.caption!.size, l.caption!.x, line.y, s.dark)) ?? []),
+    ...(label ? [words(label.value, label.size, label.x, label.y, label.color)] : []),
+  ]
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${l.width} ${n3(l.height)}" width="${target}" height="${height}">` +
     (s.transparent ? '' : `<rect width="100%" height="100%" fill="${xml(s.light)}"/>`) +
-    `<g transform="translate(${s.margin} ${s.margin})"><path fill="${xml(s.dark)}"${crisp} d="${l.modules}"/><path fill="${xml(s.eye ?? s.dark)}" d="${l.eyes}"/></g>` +
+    defs +
+    (l.frame ? `<path fill="${xml(l.frame.color)}" d="${l.frame.path}"/>` : '') +
+    `<g transform="translate(${l.x} ${l.y})"><path fill="${fill}"${crisp} d="${l.modules}"/><path fill="${s.eye ? xml(s.eye) : fill}" d="${l.eyes}"/></g>` +
     (l.logo ? `<image x="${n3(l.logo.x)}" y="${n3(l.logo.y)}" width="${n3(l.logo.w)}" height="${n3(l.logo.h)}" href="${xml(l.logo.source.url)}"/>` : '') +
-    (l.caption
-      ? `<g fill="${xml(s.dark)}" font-family="${xml(captionFont)}" font-weight="600" font-size="${n3(l.caption.size)}" text-anchor="middle">` +
-        l.caption.lines.map((line) => `<text x="${n3(l.caption!.x)}" y="${n3(line.y)}">${xml(line.text)}</text>`).join('') +
-        '</g>'
-      : '') +
+    (lines.length ? `<g font-family="${xml(captionFont)}" font-weight="600" text-anchor="middle">${lines.join('')}</g>` : '') +
     '</svg>'
   )
 }
@@ -296,7 +463,7 @@ export type ColorProblem = 'inverted' | 'faint'
 /** 칸이 배경보다 밝거나, 밝기 차이가 작으면 못 읽는 휴대폰이 있다. */
 export function colorProblem(s: Style): ColorProblem | null {
   const light = s.transparent ? '#ffffff' : s.light
-  const inks = [s.dark, s.eye ?? s.dark]
+  const inks = [s.dark, s.dark2 ?? s.dark, s.eye ?? s.dark]
   if (inks.some((c) => luminance(c) > luminance(light))) return 'inverted'
   return inks.some((c) => contrast(c, light) < 3) ? 'faint' : null
 }
