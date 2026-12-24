@@ -107,7 +107,8 @@ const links = {
         <h3>QR코드 만들기</h3>
         <p>
           입력한 주소, 와이파이 비밀번호, 연락처, 불러온 엑셀 파일과 고른 로고 그림은 이용자의 브라우저 안에서만 QR코드로
-          바꾸고, ‘QR 읽기’에 넣은 그림도 브라우저 안에서만 읽습니다. 운영자나 다른 서버로 보내지 않습니다.
+          바꾸고, ‘읽기’에 넣은 그림과 PDF, 카메라 화면도 브라우저 안에서만 읽습니다. 운영자나 다른 서버로 보내지 않습니다.
+          카메라는 ‘카메라로 읽기’를 누르고 허용한 때에만 켜지며, 찍힌 화면은 저장하지 않습니다.
         </p>
 
         <h2>5. 기기에 저장하는 정보</h2>
@@ -126,8 +127,9 @@ const links = {
           </li>
           <li>
             QR코드 만들기: 색, 무늬, 여백 같은 모양과 파일 형식, 크기, 인쇄할 라벨지 치수. ‘지금 모양 저장’을 누르면 그
-            모양과 로고도 저장합니다. ‘이 기기에 기억하기’를 켠 경우에만 저장·복사·인쇄한 QR코드의 내용과 로고를 최근 20개까지
-            저장하며, 끄면 바로 지웁니다. 와이파이 비밀번호와 읽은 그림은 저장하지 않습니다.
+            모양과 로고도 저장합니다. ‘이 기기에 기억하기’를 켠 경우에만 저장·복사·인쇄한 QR코드의 내용과 로고(줄마다 넣은 로고
+            포함)를 최근 20개까지, 인쇄할 때 쓴 제목과 안내 글을 함께 저장하며, 끄면 바로 지웁니다. 와이파이 비밀번호와 읽은
+            그림·PDF·카메라 화면은 저장하지 않습니다.
           </li>
         </ul>
         <p>브라우저 설정에서 hyot.dev의 사이트 데이터를 삭제하면 모두 지워집니다.</p>
@@ -242,8 +244,9 @@ const links = {
         <h3>QR code maker</h3>
         <p>
           The links, Wi-Fi passwords and contact details you type, the spreadsheets you open and the logo you choose are
-          turned into QR codes inside your browser only, and images you add to “Read a code” are read there too. They
-          are never sent to us or to any other server.
+          turned into QR codes inside your browser only. Images, PDFs and the camera picture you use in “Read” are read
+          there too. They are never sent to us or to any other server. The camera turns on only after you choose to read
+          with it and allow it, and its picture is not saved.
         </p>
 
         <h2>5. Information stored on your device</h2>
@@ -266,9 +269,10 @@ const links = {
           </li>
           <li>
             QR code maker: design (colors, pattern, margin), file type, size and label sheet measurements. Saving a design
-            also keeps its logo. Only when “Remember on this device” is on, it also keeps the contents and logo of up to 20 codes you
-            saved, copied or printed. Turning it off deletes them right away. Wi-Fi passwords and the images you read are
-            not stored.
+            also keeps its logo. Only when “Remember on this device” is on, it also keeps the contents and logos (including logos
+            set for single rows) of up to 20 codes you saved, copied or printed, and the title and note you last printed.
+            Turning it off deletes them right away. Wi-Fi passwords and the images, PDFs and camera pictures you read are not
+            stored.
           </li>
         </ul>
         <p>Clearing site data for hyot.dev in your browser settings removes all of them.</p>

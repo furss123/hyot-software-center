@@ -1,6 +1,6 @@
 // 저장한 모양과 최근 만든 것. 로고 그림이 커서 localStorage 대신 IndexedDB에 둔다.
 // 저장소를 쓸 수 없으면(시크릿 창 등) 창을 닫을 때까지만 기억한다.
-import type { BulkKind, Entry, Fields, Kind, Numbers } from './qr-core.ts'
+import type { BulkKind, Entry, Fields, Kind, Make, Numbers } from './qr-core.ts'
 import type { Style } from './qr-draw.ts'
 
 export type SavedLogo = { url: string; width: number; height: number }
@@ -13,6 +13,9 @@ export type Recent = Look & {
   count: number
   caption: string
   names: boolean
+  /** 1.2.0부터: 코드 종류와 줄마다 넣은 로고 */
+  make?: Make
+  logos?: [string, SavedLogo][]
 } & (
   | { mode: 'one'; kind: Kind; fields: Fields[Kind] }
   | { mode: 'many'; bulk: Exclude<BulkKind, 'numbers'>; list: string }

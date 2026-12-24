@@ -1,8 +1,9 @@
 // QR코드 만들기: 담을 글(내용) 만들기, 칸 배열 만들기, 여러 줄 읽기, 파일 이름.
 // 화면과 상관없는 계산만 둔다. 웹판(홈페이지/src/lib/qr)과 앱(QR코드 만들기/src/qr)은 폴더째 같은 파일이다.
 import { encode } from 'uqr'
+import { makeBars, type Bars, type BarType } from './qr-bars.ts'
 
-export const kinds = ['link', 'text', 'wifi', 'contact', 'phone', 'email', 'event', 'place'] as const
+export const kinds = ['link', 'text', 'wifi', 'contact', 'phone', 'email', 'event', 'place', 'barcode'] as const
 export type Kind = (typeof kinds)[number]
 export const levels = ['auto', 'L', 'M', 'Q', 'H'] as const
 export type Level = (typeof levels)[number]
@@ -11,12 +12,13 @@ type Ecc = Exclude<Level, 'auto'>
 export type Fields = {
   link: { url: string }
   text: { text: string }
-  wifi: { ssid: string; password: string; security: 'WPA' | 'WEP' | 'nopass'; hidden: boolean }
+  wifi: { ssid: string; password: string; security: 'WPA' | 'nopass'; hidden: boolean }
   contact: { name: string; mobile: string; work: string; email: string; org: string; title: string; url: string; address: string }
   phone: { number: string; action: 'call' | 'sms'; message: string }
   email: { address: string; subject: string; body: string }
   event: { title: string; allDay: boolean; date: string; time: string; endDate: string; endTime: string; place: string; note: string }
   place: { query: string; app: MapApp }
+  barcode: { text: string; type: BarType }
 }
 export type MapApp = 'kakao' | 'naver' | 'google'
 export type Contact = Fields['contact']
@@ -31,11 +33,13 @@ export const emptyFields = (): Fields => ({
   email: { address: '', subject: '', body: '' },
   event: { title: '', allDay: false, date: '', time: '', endDate: '', endTime: '', place: '', note: '' },
   place: { query: '', app: 'kakao' },
+  barcode: { text: '', type: 'code128' },
 })
 
 /** 만들 수 없는 까닭 */
 export type Problem =
   | 'link' | 'wifi-password' | 'contact-name' | 'phone' | 'email' | 'too-long' | 'too-long-logo' | 'no-value'
+  | 'bar-text' | 'bar-39' | 'bar-digits' | 'bar-check' | 'bar-long'
   | 'event-title' | 'event-date' | 'event-time' | 'event-order'
 /** 만들 수는 있지만 알려 줄 것 */
 export type Note = 'wifi-short' | 'edge-space'
@@ -178,7 +182,7 @@ export function payload<K extends Kind>(kind: K, fields: Fields[K]): Payload {
       if (!open && !password) return { text: '', problem: 'wifi-password' }
       const text = `WIFI:T:${f.security};S:${wifiText(ssid)};${open ? '' : `P:${wifiText(password)};`}${f.hidden ? 'H:true;' : ''};`
       if (ssid !== ssid.trim() || (!open && password !== password.trim())) return { text, note: 'edge-space' }
-      if (f.security === 'WPA' && password.length < 8) return { text, note: 'wifi-short' }
+      if (!open && password.length < 8) return { text, note: 'wifi-short' }
       return { text }
     }
     case 'contact': {
@@ -220,6 +224,10 @@ export function payload<K extends Kind>(kind: K, fields: Fields[K]): Payload {
       return eventPayload(fields as Fields['event'])
     case 'place':
       return placePayload(fields as Fields['place'])
+    case 'barcode': {
+      const f = fields as Fields['barcode']
+      return f.text.trim() ? barPayload(f.text, f.type) : empty
+    }
     default: {
       const f = fields as Fields['email']
       const address = f.address.trim()
@@ -233,9 +241,18 @@ export function payload<K extends Kind>(kind: K, fields: Fields[K]): Payload {
   }
 }
 
+export const barPayload = (raw: string, type: BarType): Payload => {
+  const made = makeBars(raw, type)
+  return typeof made === 'string' ? { text: '', problem: made } : { text: made.text }
+}
+
 // ───────────────────────── 칸 배열 ─────────────────────────
 
 export type Qr = { text: string; size: number; version: number; level: Ecc; on: boolean[][]; /** 위치를 잡는 작은 네모(정렬 무늬)의 칸인지 */ align: (x: number, y: number) => boolean }
+
+/** QR코드이거나 막대 바코드 */
+export type Code = Qr | Bars
+export const isBars = (code: Code): code is Bars => 'runs' in code
 
 /** 바이트로 담을 때의 최대 크기(버전 40) */
 export const maxBytes: Record<Ecc, number> = { L: 2953, M: 2331, Q: 1663, H: 1273 }
@@ -267,22 +284,25 @@ export const levelRank = (level: Ecc) => order.indexOf(level)
 
 // ───────────────────────── 여러 개 ─────────────────────────
 
-export const maxRows = 300
+export const maxRows = 1000
 export type BulkKind = 'list' | 'contacts' | 'numbers'
-export type Entry = { name: string; value: string; card?: Contact }
+/** 줄마다 만들 것: QR코드 또는 바코드 종류 */
+export type Make = 'qr' | BarType
+export type Entry = { name: string; value: string; card?: Contact; /** 표의 '색' 칸에 적힌 글 */ color?: string }
 export type Row = Entry & Payload
-export type Rows = { rows: Row[]; /** 300개를 넘은 것까지 모두 */ all: Entry[]; header: boolean; cut: number }
+export type Rows = { rows: Row[]; /** 한도를 넘은 것까지 모두 */ all: Entry[]; header: boolean; cut: number }
 
-const rowOf = (e: Entry): Row => {
+const rowOf = (e: Entry, make: Make): Row => {
   if (e.card) return { ...e, ...cardRow(e.card) }
+  if (make !== 'qr' && e.value) return { ...e, ...barPayload(e.value, make) }
   return e.value ? { ...e, ...autoPayload(e.value) } : { ...e, text: '', problem: 'no-value' }
 }
 const cardRow = (card: Contact): Payload => {
   const made = payload('contact', card)
   return made.text || made.problem ? made : { text: '', problem: 'no-value' }
 }
-export const rowsOf = (all: Entry[], header = false): Rows => ({
-  rows: all.slice(0, maxRows).map(rowOf), all, header, cut: Math.max(0, all.length - maxRows),
+export const rowsOf = (all: Entry[], header = false, make: Make = 'qr'): Rows => ({
+  rows: all.slice(0, maxRows).map((e) => rowOf(e, make)), all, header, cut: Math.max(0, all.length - maxRows),
 })
 export const cardEntry = (card: Contact): Entry => ({ name: card.name, value: card.mobile || card.work || card.email, card })
 
@@ -319,30 +339,38 @@ export function parseCells(input: string): string[][] {
   return table.filter((cells) => cells.some(Boolean))
 }
 
+const colorColumn = (titles: string[] = []) => titles.findIndex((c) => /^(?:(?:qr|큐알)\s*)?(?:색|색상|색깔|colou?r)$/i.test(c))
+
 /** 붙여 넣은 글 → 이름과 내용. 주소가 많은 칸을 내용으로 보고, 나머지 칸을 이름으로 쓴다. */
-export function parseRows(input: string): Rows {
+export function parseRows(input: string, make: Make = 'qr'): Rows {
   let table = parseCells(input)
   // '홍길동, https://…'처럼 쉼표로 적은 것
   if (table.length && table.every((cells) => cells.length === 1 && /^[^,]+,\s*https?:\/\/\S+$/i.test(cells[0]))) {
     table = table.map(([line]) => [line.slice(0, line.indexOf(',')).trim(), line.slice(line.indexOf(',') + 1).trim()])
   }
   const width = Math.max(0, ...table.map((cells) => cells.length))
-  const used = [...Array(width).keys()].filter((c) => table.some((cells) => cells[c]))
+  // 제목이 '색'인 칸은 그 줄의 QR 색으로 쓴다.
+  const colors = table.length > 1 ? colorColumn(table[0]) : -1
+  const used = [...Array(width).keys()].filter((c) => c !== colors && table.some((cells) => cells[c]))
   let column = used[used.length - 1] ?? 0
   let best = 0
   for (const c of used) {
-    const links = table.filter((cells) => cells[c] && isLink(cells[c])).length
-    if (links > best) [best, column] = [links, c]
+    // 바코드는 그 종류로 만들 수 있는 줄이 가장 많은 칸(같으면 뒤의 칸)을 내용으로 쓴다.
+    const fits = table.filter((cells) => cells[c] && (make === 'qr' ? isLink(cells[c]) : !barPayload(cells[c], make).problem)).length
+    if (fits > best || (make !== 'qr' && fits && fits === best)) [best, column] = [fits, c]
   }
   const first = table[0]?.[column] ?? ''
-  const header = table.length > 1 && first.length <= 14 && !isLink(first) && /^(?:.*(?:주소|링크|url|link).*|내용|글|qr|qr\s?코드|text|content)$/i.test(first)
+  const titles = make === 'qr' ? /^(?:.*(?:주소|링크|url|link).*|내용|글|qr|qr\s?코드|text|contents?)$/i : /^(?:.*(?:바코드|번호|코드|barcode|code|number|isbn).*|내용|contents?)$/i
+  const header = colors >= 0 || (table.length > 1 && first.length <= 14 && !isLink(first) && !(make !== 'qr' && /\d/.test(first)) && titles.test(first))
   if (header) table = table.slice(1)
   return rowsOf(
     table.map((cells) => ({
       name: used.filter((c) => c !== column).map((c) => cells[c]).filter(Boolean).join(' ').replace(/\s+/g, ' '),
       value: cells[column] ?? '',
+      ...(colors >= 0 && cells[colors] ? { color: cells[colors] } : {}),
     })),
     header,
+    make,
   )
 }
 
@@ -365,6 +393,7 @@ export function parseContacts(input: string): Rows {
   const labels = (table[0] ?? []).map(cardLabel)
   const header = labels.includes('name') || (table.length > 1 && labels.filter(Boolean).length > 1 && !table[0].some((c) => isPhone(c) || isEmail(c)))
   let columns: (keyof Contact | undefined)[] = labels
+  const colors = header ? colorColumn(table[0]) : -1
   if (header) table = table.slice(1)
   else {
     const width = Math.max(0, ...table.map((cells) => cells.length))
@@ -395,7 +424,7 @@ export function parseContacts(input: string): Rows {
         if (!card[key]) card[key] = value
         else if (key === 'org' || key === 'title') card[key] += ` ${value}`
       })
-      return cardEntry(card)
+      return { ...cardEntry(card), ...(colors >= 0 && cells[colors] ? { color: cells[colors] } : {}) }
     }),
     header,
   )
@@ -404,14 +433,35 @@ const isPhone = (s: string) => /^\+?[\d*#]{7,20}$/.test(phoneNumber(s) ?? '') &&
 
 const cell = (s: string) => (/[\t\n]|^"/.test(s) ? `"${s.replace(/"/g, '""')}"` : s)
 /** 고친 목록을 다시 붙여 넣기 칸에 적을 글로 */
-export function listText(all: Entry[], labels: Record<keyof Contact, string>): string {
-  if (!all.some((e) => e.card)) return all.map((e) => `${cell(e.name)}\t${cell(e.value)}`).join('\n')
+export function listText(all: Entry[], labels: Record<keyof Contact, string>, titles = ['이름', '내용', '색']): string {
+  const colored = all.some((e) => e.color)
+  const text = (lines: string[][]) => lines.map((line) => line.map(cell).join('\t')).join('\n')
+  if (!all.some((e) => e.card)) return text(colored ? [titles, ...all.map((e) => [e.name, e.value, e.color ?? ''])] : all.map((e) => [e.name, e.value]))
   const keys = contactKeys.filter((k) => k === 'name' || all.some((e) => e.card?.[k]))
-  return [keys.map((k) => labels[k]), ...all.map((e) => keys.map((k) => cell(e.card?.[k] ?? '')))].map((line) => line.join('\t')).join('\n')
+  return text([
+    [...keys.map((k) => labels[k]), ...(colored ? [titles[2]] : [])],
+    ...all.map((e) => [...keys.map((k) => e.card?.[k] ?? ''), ...(colored ? [e.color ?? ''] : [])]),
+  ])
 }
 
 export type Numbers = { prefix: string; start: string; count: string; digits: number; content: string }
 export const defaultNumbers = (): Numbers => ({ prefix: '', start: '1', count: '30', digits: 3, content: '' })
+/** 색 이름이나 #rrggbb → #rrggbb. 모르면 null */
+export function colorOf(raw = ''): string | null {
+  const s = raw.replace(/\s+/g, '').replace(/색$/, '').toLowerCase()
+  const hex = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/.exec(s)?.[1]
+  // '333'처럼 # 없이 적은 세 자리 숫자는 색으로 보지 않는다.
+  if (hex && (s[0] === '#' || hex.length === 6)) return `#${hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex}`
+  return colorNames.get(s) ?? null
+}
+const colorNames = new Map(
+  Object.entries({
+    '#111111': '검정 검은 까만 black', '#b91c1c': '빨강 빨간 적 red', '#c2410c': '주황 orange', '#a16207': '노랑 노란 황 yellow', '#4d7c0f': '연두 lime',
+    '#166534': '초록 녹 green', '#0f766e': '청록 teal', '#0369a1': '하늘 sky', '#1d4ed8': '파랑 파란 청 blue', '#1b2a5c': '남 남색 곤 navy',
+    '#6b21a8': '보라 자주 purple violet', '#be185d': '분홍 핑크 pink', '#6b3f1d': '갈 밤 brown', '#4b5563': '회 회색 gray grey',
+  }).flatMap(([value, names]) => names.split(' ').map((name): [string, string] => [name, value])),
+)
+
 const whole = (s: string, least: number, most: number, fallback: number) => {
   const n = Math.floor(Number(s))
   return s.trim() && Number.isFinite(n) ? Math.min(most, Math.max(least, n)) : fallback
@@ -451,10 +501,10 @@ export function parsePayload(raw: string): Parsed {
   if (/^WIFI:/i.test(text)) {
     const got: Record<string, string> = {}
     for (const m of text.slice(5).matchAll(/([A-Z]+\d?):((?:\\.|[^;\\])*);/gis)) got[m[1].toUpperCase()] ??= m[2].replace(/\\(.)/gs, '$1')
-    // 학교·회사의 계정 방식(EAP)은 이 화면으로 만들 수 없다.
-    if (!got.S || got.E || /EAP/i.test(got.T ?? '')) return plain
-    const security = !got.T || /^nopass$/i.test(got.T) ? 'nopass' : /^WEP$/i.test(got.T) ? 'WEP' : 'WPA'
-    return { kind: 'wifi', fields: { ssid: got.S, password: got.P ?? '', security, hidden: /^true$/i.test(got.H ?? '') } }
+    const wifi = { ...base.wifi, ssid: got.S, password: got.P ?? '', hidden: /^true$/i.test(got.H ?? '') }
+    // 아이디로 로그인하는 것과 WEP처럼 이 화면으로 만들 수 없는 것은 글자로 둔다.
+    if (!got.S || got.E || /EAP|^WEP$/i.test(got.T ?? '')) return plain
+    return { kind: 'wifi', fields: { ...wifi, security: !got.T || /^nopass$/i.test(got.T) ? 'nopass' : 'WPA' } }
   }
   if (/^BEGIN:VCARD/i.test(text)) {
     const f = base.contact
@@ -563,6 +613,6 @@ export function defaultName<K extends Kind>(kind: K, fields: Fields[K]): string 
       base = new URL(linkPayload(String(f.url)).text).hostname.replace(/^www\./, '')
     } catch {}
   } else if (kind === 'text') base = [...String(f.text).trim().split('\n')[0]].slice(0, 20).join('')
-  else base = String(kind === 'wifi' ? f.ssid : kind === 'contact' ? f.name : kind === 'phone' ? f.number : kind === 'event' ? f.title : kind === 'place' ? f.query : f.address)
+  else base = String(kind === 'wifi' ? f.ssid : kind === 'contact' ? f.name : kind === 'phone' ? f.number : kind === 'event' ? f.title : kind === 'place' ? f.query : kind === 'barcode' ? f.text : f.address)
   return fileName(base ? `QR ${base}` : 'QR')
 }

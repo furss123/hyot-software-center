@@ -1,6 +1,7 @@
 // QR코드 그리기. 칸 배열 → 도형(Layout) 하나를 만들고, 캔버스(PNG·JPG·미리보기)와 SVG가 같은 도형을 쓴다.
 // 단위는 모두 QR 한 칸.
-import type { Qr } from './qr-core.ts'
+import type { Bars } from './qr-bars.ts'
+import { isBars, type Code } from './qr-core.ts'
 
 export const moduleShapes = ['square', 'round', 'dot'] as const
 export type ModuleShape = (typeof moduleShapes)[number]
@@ -286,7 +287,33 @@ export function fitLines(text: string, width: number, most: number, large: numbe
 
 // ───────────────────────── 도형 하나로 ─────────────────────────
 
-export function layout(qr: Qr, style: Style, logo: Logo | null, caption: string, measure: Measure): Layout {
+/** 막대 바코드: 양옆에 10칸을 비우고 아래에 담긴 글자를 적는다. 색 말고 다른 꾸미기는 쓰지 않는다. */
+function barLayout(bars: Bars, own: Style, caption: string, measure: Measure): Layout {
+  const style: Style = { ...own, dark2: null, eye: null, shape: 'square', frame: 'none' }
+  const quiet = 10
+  const width = bars.size + 2 * quiet
+  const tall = Math.round(Math.min(70, Math.max(26, width * 0.3)))
+  const top = 5
+  const name = caption.replace(/\s+/g, ' ').trim()
+  const room = width * 0.92
+  const lines = [bars.text.trim(), ...(name && name !== bars.text ? [name] : [])]
+  const size = Math.min(tall * 0.24, ...lines.map((l) => Math.max(tall * 0.13, room / measure(l))))
+  const fit = (line: string) => {
+    let chars = [...line]
+    if (measure(line) * size <= room + 0.01) return line
+    while (chars.length > 1 && measure(`${chars.join('')}…`) * size > room) chars = chars.slice(0, -1)
+    return `${chars.join('').trim()}…`
+  }
+  const base = top + tall + size * 0.25
+  return {
+    width, height: base + size * 1.32 * lines.length + 3, style, frame: null, x: quiet, y: top, size: bars.size, eyes: '', logo: null,
+    modules: bars.runs.map(([x, w]) => `M${x} 0h${w}v${tall}h${-w}Z`).join(''),
+    caption: { size, x: width / 2, lines: lines.map((text, i) => ({ text: fit(text), y: base + size * (1.32 * i + 1) })) },
+  }
+}
+
+export function layout(qr: Code, style: Style, logo: Logo | null, caption: string, measure: Measure): Layout {
+  if (isBars(qr)) return barLayout(qr, style, caption, measure)
   const { size, on } = qr
   const m = style.margin
   const width = size + 2 * m
@@ -459,11 +486,16 @@ export function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
   return (hi + 0.05) / (lo + 0.05)
 }
-export type ColorProblem = 'inverted' | 'faint'
+export type ColorProblem = 'inverted' | 'faint' | 'red'
 /** 칸이 배경보다 밝거나, 밝기 차이가 작으면 못 읽는 휴대폰이 있다. */
 export function colorProblem(s: Style): ColorProblem | null {
   const light = s.transparent ? '#ffffff' : s.light
   const inks = [s.dark, s.dark2 ?? s.dark, s.eye ?? s.dark]
   if (inks.some((c) => luminance(c) > luminance(light))) return 'inverted'
   return inks.some((c) => contrast(c, light) < 3) ? 'faint' : null
+}
+/** 바코드 스캐너는 빨간빛을 쓰므로 붉은 막대는 바탕처럼 보인다. */
+export function barColorProblem(s: Style): ColorProblem | null {
+  const plain = colorProblem({ ...s, dark2: null, eye: null })
+  return plain ?? (parseInt(s.dark.slice(1, 3), 16) > 120 ? 'red' : null)
 }

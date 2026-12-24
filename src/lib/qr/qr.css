@@ -191,6 +191,10 @@ textarea.q-input { resize: vertical; }
 .q-report:empty { display: none; }
 .q-report[data-tone='bad'] { color: var(--q-warn); }
 
+/* 목록에서 찾기 */
+.q-find { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-bottom: .6rem; }
+.q-find .q-input { flex: 1 1 8rem; width: auto; min-height: 2.2rem; padding-block: .3rem; font-size: var(--t-sm); }
+
 /* 최근 만든 것 */
 .q-recent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; }
 .q-recent ul { display: grid; max-height: 15rem; margin: .5rem 0 0; padding: 0; overflow: auto; list-style: none; }
@@ -202,18 +206,26 @@ textarea.q-input { resize: vertical; }
 .q-recent li small { color: var(--ink-soft); font-size: .75rem; line-height: 1.45; }
 .q-recent > .q-plain { margin: .3rem 0 0 -.55rem; }
 
-/* QR 읽기 */
+/* 읽기 */
 .q-work[data-mode='read'] { grid-template-columns: minmax(0, 1fr); }
 .q-drop { display: grid; justify-items: center; gap: .7rem; padding: 2rem 1.25rem; border: 1.5px dashed var(--q-strong); border-radius: .75rem; text-align: center; }
 .q-drop[data-over] { border-color: var(--ink); background: var(--surface-toned); }
 .q-drop .q-hint { max-width: 34rem; }
 .q-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; gap: 1rem; margin-top: .4rem; }
-.q-read > canvas { justify-self: center; max-width: 100%; max-height: 32rem; border: 1px solid var(--line); border-radius: .5rem; }
+.q-read:has(.q-read-view[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.q-read-view { display: grid; gap: .6rem; min-width: 0; }
+.q-read-view > :is(canvas, video) { justify-self: center; max-width: 100%; max-height: 32rem; border: 1px solid var(--line); border-radius: .5rem; }
+.q-read-view > video { width: 100%; background: #000; transition: outline-color .3s ease; outline: 3px solid transparent; outline-offset: -1px; }
+.q-read-view > video[data-hit] { outline-color: #16a34a; transition: none; }
+.q-read-start, .q-read-all { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.q-read-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; min-height: 2.9rem; margin-top: .4rem; }
+.q-read-bar .q-status { margin-top: 0; }
 .q-found { display: grid; gap: .6rem; max-height: 32rem; margin: 0; padding: 0; overflow: auto; list-style: none; }
 .q-found:empty { display: none; }
 .q-found li { display: grid; gap: .45rem; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .6rem; }
 .q-work .q-found h3 { font-size: var(--t-sm); font-weight: 700; letter-spacing: 0; line-height: 1.4; }
 .q-found p, .q-found dd { margin: 0; font-size: var(--t-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.q-found small { color: var(--ink-soft); font-size: var(--t-xs); font-weight: 500; }
 .q-found p { max-height: 14rem; overflow: auto; }
 .q-found dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .9rem; margin: 0; }
 .q-found dt { color: var(--ink-soft); font-size: var(--t-xs); line-height: 1.75; }
@@ -236,6 +248,11 @@ textarea.q-input { resize: vertical; }
 .q-print-form { min-width: 0; display: flex; flex-direction: column; gap: .85rem; }
 .q-print-form .q-plain { margin: .2rem 0 0 -.55rem; }
 .q-print-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: .45rem; margin-top: auto; }
+.q-print-three { grid-template-columns: auto 1fr 1.2fr; }
+.q-print-three .btn { padding-inline: .7rem; white-space: nowrap; }
+.q-mine { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .5rem; }
+.q-mine .q-input { flex: 1 1 9rem; width: auto; min-height: 2.2rem; padding-block: .3rem; font-size: var(--t-sm); }
+.q-mine .q-plain { margin: 0; }
 /* 210×297mm 종이를 줄여서 보여 준다. */
 .q-paper { width: 84mm; height: 118.8mm; overflow: hidden; border: 1px solid var(--line); background: #fff; }
 .q-paper .qp-sheet { transform: scale(.4); transform-origin: 0 0; }
