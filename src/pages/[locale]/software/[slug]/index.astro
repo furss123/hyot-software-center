@@ -17,7 +17,7 @@ import {
   type Locale,
 } from '../../../../lib/i18n'
 import {
-  getSoftware,
+  getPages,
   displayName,
   tagline,
   latestRelease,
@@ -30,7 +30,7 @@ import {
 import { ogImageFor, categoryType, absolute, free, publisher } from '../../../../lib/seo'
 
 export async function getStaticPaths() {
-  const items = await getSoftware()
+  const items = await getPages()
   return locales.flatMap((locale) =>
     items.map((software) => ({ params: { locale, slug: pageSlug(software) }, props: { software } })),
   )
@@ -102,7 +102,7 @@ const jsonLd = {
 }
 ---
 
-<Base locale={locale} title={`${name} – ${description}`} description={description} image={ogImage} jsonLd={jsonLd}>
+<Base locale={locale} title={`${name} – ${description}`} description={description} image={ogImage} jsonLd={data.unlisted ? undefined : jsonLd} noindex={data.unlisted}>
   <div class="wrap detail">
     <a class="back" href={`${path(locale)}#utilities`}>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>

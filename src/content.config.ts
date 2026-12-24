@@ -67,6 +67,8 @@ const software = defineCollection({
       repo: z.url().optional(),
       order: z.number().default(100),
       draft: z.boolean().default(false),
+      // 주소를 아는 사람만 보는 프로그램: 소개 페이지와 /updates/<폴더>.json은 만들지만 홈 목록·사이트맵·검색에는 나오지 않는다.
+      unlisted: z.boolean().default(false),
       releases: z.array(release).default([]),
     }),
 })

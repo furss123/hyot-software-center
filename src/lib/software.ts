@@ -6,8 +6,13 @@ export type Release = Software['data']['releases'][number]
 
 const byDateDesc = (a: Release, b: Release) => b.date.getTime() - a.date.getTime()
 
+/** 소개 페이지를 만들 프로그램. 목록에 없는 것(unlisted)도 들어 있다. */
+export const getPages = (): Promise<Software[]> =>
+  getCollection('software', ({ data }) => !data.draft && !data.merged_into)
+
+/** 홈 목록에 보일 프로그램. */
 export async function getSoftware(): Promise<Software[]> {
-  const all = await getCollection('software', ({ data }) => !data.draft && !data.merged_into)
+  const all = (await getPages()).filter(({ data }) => !data.unlisted)
   return all.sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
 }
 

@@ -12,6 +12,8 @@ interface Props {
   image?: string
   presentation?: boolean
   ads?: boolean
+  // 검색에 나오지 않게 할 페이지 (목록에 없는 프로그램)
+  noindex?: boolean
   // 검색엔진용 구조화 데이터(schema.org). 페이지마다 SoftwareApplication 등을 넘긴다.
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   // 홈 화면에 설치할 수 있는 웹 앱 페이지의 매니페스트 주소와 iOS 홈 화면 아이콘
@@ -26,6 +28,7 @@ const {
   image,
   presentation = false,
   ads = true,
+  noindex = false,
   jsonLd,
   manifest,
   appleTouchIcon = '/apple-touch-icon.png',
@@ -56,7 +59,7 @@ const structuredData = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c')
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {Astro.url.pathname === path('ko') && <meta name="naver-site-verification" content={naverSiteVerification} />}
-    {localized ? (
+    {localized && !noindex ? (
       <>
         <link rel="alternate" hreflang={locale} href={canonical} />
         <link rel="alternate" hreflang={alternateLocale} href={new URL(altPath, Astro.site)} />
