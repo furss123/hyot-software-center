@@ -6,6 +6,8 @@ tagline_en: Optimize your work or gaming PC in one click
 description_en: |-
   PrimeTune tunes Windows settings, cleans junk files and manages startup programs. Choose one-click Work optimization for office and administrative PCs, or Game optimization for gaming PCs.
 
+  Game Boost starts by itself when a game opens. It moves background programs out of the game's way and puts everything back when the game ends. It also records FPS, and a built-in test compares FPS with the boost off and on in your own game. The gain depends on how much runs in the background: with nothing else running there is no difference.
+
   Work optimization speeds up File Explorer and Office, turns on clipboard history and blocks update restarts during work hours. It keeps search, printing, notifications, security features and internal network DNS unchanged.
 
   Every change is backed up first. Revert one item, only the risky items, or everything with one click. PrimeTune can also create a system restore point before it applies changes.
@@ -14,13 +16,47 @@ description_en: |-
 category: system
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./dashboard.png, ./optimize.png, ./clean.png, ./prefs.png]
-screenshot_titles: [대시보드, 윈도우 최적화 74가지, 파일 청소, 환경 설정]
-screenshot_titles_en: [Dashboard, 74 Windows optimizations, File cleanup, Quick settings]
+screenshots: [./dashboard.png, ./boost.png, ./optimize.png, ./clean.png, ./prefs.png]
+screenshot_titles: [대시보드, 게임 부스트, 윈도우 최적화 50가지, 파일 청소, 환경 설정]
+screenshot_titles_en: [Dashboard, Game Boost, 50 Windows optimizations, File cleanup, Quick settings]
 requirements: [Windows 10(1903 이상)·11, 64비트, 관리자 권한]
 requirements_en: [Windows 10 (1903 or later) or 11, 64-bit, Administrator rights]
 order: 4
 releases:
+  - version: 1.1.0
+    date: 2026-12-24
+    channel: stable
+    tag: primetune-v1.1.0
+    notes:
+      - "게임 부스트가 생겼습니다. 게임이 켜지면 배경 프로그램의 CPU·그래픽·디스크 순위를 낮추고, 게임이 끝나면 모두 원래대로 돌려놓습니다."
+      - "게임마다 평균 FPS와 1% 하위 FPS를 기록합니다. [효과 측정]을 누르면 하고 있는 게임에서 부스트를 껐을 때와 켰을 때의 FPS를 비교해 줍니다."
+      - "윈도우 최적화를 74가지에서 50가지로 정리했습니다. 효과가 없거나 손해인 25가지를 빼고 1가지를 더했습니다. 전에 적용한 항목은 원클릭 최적화를 누르거나 [원래 값으로]를 누르면 되돌아갑니다."
+      - "최적화 항목마다 효과가 얼마나 큰지 표시합니다."
+      - "시스템 검사가 모니터 연결 위치, 발열 제한, 그래픽카드 슬롯처럼 게임 성능을 막는 원인을 찾아 줍니다. 검사 시간도 줄었습니다."
+      - "리포트 메일, 고급 최적화 설정, 메모리 자동 정리를 없앴습니다. 저장돼 있던 메일 비밀번호는 지웁니다. 메모리 정리는 게임 중에 메모리가 모자랄 때만 합니다."
+      - "정기 자동 실행은 설정 화면의 [예약 실행]으로 옮겼습니다."
+    notes_en:
+      - "New Game Boost. When a game opens, background programs get lower CPU, graphics and disk priority. Everything goes back to normal when the game ends."
+      - "Average FPS and 1% low FPS are recorded for each game. A built-in test compares FPS with the boost off and on in the game you are playing."
+      - "Windows optimizations are trimmed from 74 to 50: 25 that did nothing or made things worse are gone, and 1 is new. If you applied the old ones, one-click optimization or the restore button puts them back."
+      - "Each optimization now shows how much difference it makes."
+      - "System check finds what holds games back, such as the monitor being plugged into the wrong port, heat limits or a slow graphics card slot. It also finishes sooner."
+      - "Removed email reports, advanced settings and automatic memory cleaning. A saved email password is deleted. Memory is now cleaned only when it runs short during a game."
+      - "Scheduled runs moved to the Settings page."
+    downloads:
+      - type: portable
+        filename: PrimeTune_1.1.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.1.0/PrimeTune_1.1.0_x64.zip
+        size: 41745157
+        sha256: 915e504a8419333d06ad1297d459ada3a7624b3da63194539f3f36f3290356a8
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PrimeTune_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/primetune-v1.1.0/PrimeTune_1.1.0_x64_ko.zip
+        size: 41746399
+        sha256: 573321e71c32273af473da12c869efb25afe2a82e04fdda38cdb34c38b3bfd3a
+        arch: x64
   - version: 1.0.8
     date: 2026-12-23
     channel: stable
@@ -187,14 +223,21 @@ releases:
 
 - **업무 최적화**는 문서·한글·엑셀·브라우저·행정 시스템을 쓰는 PC에 맞춥니다. 탐색기와 Office 실행을 빠르게 하고, 클립보드 기록(Win+V)을 켜고, 업무 시간(08~18시)에는 업데이트 자동 재시작을 막습니다.
 - 업무 최적화는 파일·메일 검색, 인쇄, 알림, 보안 기능, 기관 내부망 DNS를 바꾸지 않습니다. 이전에 꺼 둔 검색·인쇄 같은 항목은 원래대로 되돌립니다.
-- **게임 최적화**는 게임 모드, 작업 스케줄링, 전원 계획, 네트워크 지연, 입력 버퍼를 조정합니다.
+- **게임 최적화**는 게임 모드, 전원 계획, 백그라운드 앱, 녹화, 온라인 게임 응답 설정을 바꿉니다.
 
-### 윈도우 최적화 74가지
+### 게임 부스트
 
-- 항목마다 **안전**, **주의**, **위험**을 표시하고 어떤 설정을 바꾸는지 설명합니다.
+- 게임이 켜지면 자동으로 동작합니다. 배경 프로그램의 CPU·그래픽·디스크 순위를 낮추고 일부 코어에서만 돌게 해서 게임이 쓸 자리를 비웁니다. 음성 채팅, 녹화, 소리를 내는 프로그램은 그대로 둡니다.
+- 게임 중에는 검색 색인과 업데이트 내려받기를 멈추고 고성능 전원을 씁니다. 게임이 끝나면 모두 원래대로 돌려놓습니다.
+- 게임마다 평균 FPS와 1% 하위 FPS를 기록합니다. **효과 측정**을 누르면 지금 하는 게임에서 부스트를 껐다 켰다 하며 FPS를 비교해 줍니다.
+- 효과는 뒤에서 도는 프로그램이 많을수록 큽니다. 게임만 켜져 있는 PC에서는 차이가 거의 없습니다.
+
+### 윈도우 최적화 50가지
+
+- 항목마다 효과가 얼마나 큰지와 위험한 정도를 표시하고, 어떤 설정을 바꾸는지 설명합니다.
 - 바꾸기 전에 원래 값을 자동으로 백업합니다. 항목별 **되돌리기**, **위험 항목 되돌리기**, **기본값 복원**으로 언제든 되돌릴 수 있습니다.
 - 최적화 전에 시스템 복원 지점을 만들 수 있습니다.
-- **고급 최적화 설정**에서 CPU 스케줄링, 입력 버퍼, 네트워크 스로틀링, DNS 등 6가지 값을 직접 조정합니다.
+- 이전 버전에서 적용한 항목 중 효과가 없거나 손해인 25가지는 원래 값으로 되돌릴 수 있습니다.
 
 ### 파일 청소·중복 파일 찾기
 
@@ -203,14 +246,13 @@ releases:
 
 ### 시스템 검사·시작 프로그램·앱 제거
 
-- 15개 영역 65가지 항목으로 PC 상태를 점검하고, 안전한 항목은 자동으로 복구합니다. 결과는 HTML 리포트로 저장할 수 있습니다.
+- 15개 영역 67가지 항목으로 PC 상태를 점검하고, 안전한 항목은 자동으로 복구합니다. 모니터 주사율, 메모리 속도, 발열 제한처럼 게임 성능을 막는 원인도 따로 모아 보여 줍니다. 결과는 HTML 리포트로 저장할 수 있습니다.
 - 시작 프로그램의 영향도를 보고 끄거나, 로그인 후 몇 초 뒤에 실행되도록 미룹니다.
 - 설치된 앱과 Windows 기본 앱을 확인하고 필요 없는 앱을 제거합니다. 시스템 필수 앱은 보호됩니다.
 
-### 자동화
+### 예약 실행
 
-- 정해 둔 주기마다 최적화 상태를 점검하고 파일을 청소합니다. 결과 리포트를 메일로 받을 수 있습니다.
-- 여유 메모리가 부족하면 대기 메모리를 자동으로 비웁니다.
+- 정해 둔 주기마다 최적화 상태를 점검하고 파일을 청소합니다. 설정 화면에서 켭니다.
 
 ### 설치와 실행
 
