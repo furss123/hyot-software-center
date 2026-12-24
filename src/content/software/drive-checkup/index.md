@@ -8,19 +8,47 @@ description_en: |-
 
   It looks at the drive's own diagnostics (S.M.A.R.T.), bad sectors, remaining life, temperature, file system damage, disk errors recorded by Windows in the last 30 days, and whether a slow cable or port is holding the drive back. The one-minute checkup also reads 400 spots across each drive. Many external SSDs show their temperature and life too, depending on the USB chip inside.
 
-  The speed test measures large and small files. Three deeper tests are available: read the whole drive to find unreadable or slow areas, check the file system, and fill the free space to catch USB drives that lie about their capacity. Results can be saved as a report, and the history shows how each drive has changed.
+  The speed test measures large and small files, tells you whether each result is fast, normal or slow for that kind of drive, and places the drive on a scale from USB 2.0 to fifth-generation NVMe. If a slow port is holding it back, it says so. A long write test shows how much you can write before the drive slows down. Three deeper tests are available: read the whole drive to find unreadable or slow areas, check the file system, and fill the free space to catch USB drives that lie about their capacity. Results can be saved as a report, and the history shows how each drive has changed.
 
-  The checkup, full read test and file system check only read; they never repair or delete anything. The speed and capacity tests write temporary files and remove them, and are not run on a drive whose file system is damaged. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
+  The checkup, full read test and file system check only read; they never repair or delete anything. The speed, long write and capacity tests write temporary files and remove them, and are not run on a drive whose file system is damaged. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
-screenshots: [./main.png, ./result.png, ./speed.png, ./deep.png, ./info.png, ./history.png, ./dark.png]
-screenshot_titles: [한눈에 보기, 검진 결과, 속도, 정밀 검사, 상세 정보, 지난 기록, 다크 모드]
-screenshot_titles_en: [Overview, Checkup result, Speed, Full read test, Details, History, Dark theme]
+screenshots: [./main.png, ./result.png, ./speed.png, ./sustain.png, ./deep.png, ./info.png, ./history.png, ./dark.png]
+screenshot_titles: [한눈에 보기, 검진 결과, 속도, 오래 쓰기, 정밀 검사, 상세 정보, 지난 기록, 다크 모드]
+screenshot_titles_en: [Overview, Checkup result, Speed, Long write test, Full read test, Details, History, Dark theme]
 requirements: [Windows 10·11 64비트, 관리자 권한(거절하면 볼 수 있는 것만)]
 requirements_en: ['Windows 10 or 11, 64-bit', Administrator rights (limited view without them)]
 order: 9.5
 releases:
+  - version: 1.1.0
+    date: 2026-12-24
+    channel: stable
+    tag: drive-checkup-v1.1.0
+    notes:
+      - "속도 화면을 새로 만들었습니다. 같은 종류의 드라이브보다 빠른지 느린지, USB 2.0부터 NVMe 5세대 가운데 어디쯤인지 바로 보입니다."
+      - "느린 단자 때문에 제 속도를 못 내는 드라이브를 알려 주고, 지난 측정보다 크게 느려졌는지도 비교합니다."
+      - "큰 파일을 계속 쓸 때 언제 느려지는지 보는 오래 쓰기 측정과, 온도·수명·속도가 바뀐 그래프를 더했습니다."
+      - "고친 것: C:에서 잰 속도가 D:에도 보이던 문제, 10Gbps SSD를 5Gbps 단자에 꽂아도 정상이라고 하던 문제, NVMe의 자료 손상 오류가 늘어도 백업하라고 하지 않던 문제, 도중에 멈춘 읽기 검사를 전체를 읽었다고 적던 문제"
+    notes_en:
+      - "New speed screen: see at once whether the drive is fast or slow for its kind, and where it stands from USB 2.0 to fifth-generation NVMe."
+      - "Points out drives held back by a slow port, and compares each result with earlier ones."
+      - "Adds a long write test that shows when a drive slows down, and charts of temperature, life and speed over time."
+      - "Fixed: a speed measured on C: was also shown for D:, a 10Gbps SSD on a 5Gbps port was called normal, growing NVMe data errors did not lead to a backup warning, and a stopped read test was described as a full one."
+    downloads:
+      - type: portable
+        filename: DriveCheckup-1.1.0-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/drive-checkup-v1.1.0/DriveCheckup-1.1.0-win-x64.zip
+        size: 43973288
+        sha256: e0e0305179e3051931b036c997b1df516cd2cecaa8ea34d6087cd2e4d69838ea
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: DriveCheckup_1.1.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/drive-checkup-v1.1.0/DriveCheckup_1.1.0_x64_ko.zip
+        size: 43973302
+        sha256: fbef07bd8f947d7d5e52cf4326a37402627262d14c7e9efcbc882fa210f76f57
+        arch: x64
   - version: 1.0.0
     date: 2026-12-24
     channel: stable
@@ -67,7 +95,15 @@ releases:
 
 ### 속도
 
-큰 파일과 작은 파일을 읽고 쓰는 속도를 재고, 그 종류의 드라이브다운 속도인지 알려 줍니다. 시험 파일(최대 1GB)은 끝나면 지웁니다.
+큰 파일과 작은 파일을 읽고 쓰는 속도를 재고, 결과를 바로 알아볼 수 있게 보여 줍니다.
+
+- **빠름·보통·느림**: 같은 종류의 드라이브와 견준 결과를 숫자 옆에 보여 줍니다.
+- **내 드라이브의 위치**: USB 2.0, 하드디스크, SATA SSD부터 NVMe 5세대까지 일곱 단계 가운데 어디쯤인지 막대로 보여 줍니다.
+- **느린 까닭**: 드라이브보다 느린 단자에 꽂혀 있으면 어디에 꽂아야 하는지 알려 줍니다.
+- **지난 측정과 비교**: 같은 단자에서 잰 지난 기록보다 크게 느려졌으면 알려 줍니다.
+- **오래 쓰기**: 20·50·100GB를 계속 써서, 어느 만큼 쓰면 느려지는지 그래프로 보여 줍니다.
+
+시험 파일은 끝나면 지웁니다. 속도 측정은 최대 6GB, 오래 쓰기는 고른 만큼 씁니다. 빠르고 느린 기준은 널리 쓰는 제품의 공개된 속도로 잡은 어림값입니다.
 
 ### 정밀 검사
 
@@ -77,12 +113,12 @@ releases:
 
 ### 상세 정보와 기록
 
-모델, 일련번호, 펌웨어, 연결 방식, 파티션, S.M.A.R.T. 값을 모두 볼 수 있고 한 번에 복사할 수 있습니다. 드라이브마다 상태가 어떻게 바뀌었는지 기록이 쌓입니다. `결과서 저장`을 누르면 인쇄하거나 보낼 수 있는 문서로 저장합니다. 결과서에는 PC 이름과 드라이브 일련번호가 들어가니, 남에게 보낼 때 확인하세요.
+모델, 일련번호, 펌웨어, 연결 방식, 파티션, S.M.A.R.T. 값을 모두 볼 수 있고 한 번에 복사할 수 있습니다. 드라이브마다 기록이 쌓여 온도, 남은 수명, 불량 섹터, 쓴 양, 속도가 어떻게 바뀌었는지 그래프로 볼 수 있습니다. `결과서 저장`을 누르면 인쇄하거나 보낼 수 있는 문서로 저장합니다. 결과서에는 PC 이름과 드라이브 일련번호가 들어가니, 남에게 보낼 때 확인하세요.
 
 ### 안전하게
 
 - 종합 검진, 읽기 검사, 파일 시스템 검사는 **읽기만** 합니다. 고치거나 지우지 않습니다.
-- 파일 시스템이 손상된 드라이브에는 속도 측정과 용량 검사도 쓰지 않습니다.
+- 파일 시스템이 손상된 드라이브에는 속도 측정, 오래 쓰기, 용량 검사도 하지 않거나 읽기만 합니다.
 - 용량을 속인 USB는 검사하는 동안 들어 있던 파일이 망가질 수 있습니다. 실제 용량 검사 전에 중요한 파일을 옮기세요.
 - 기록은 이 PC의 `%LOCALAPPDATA%\DriveCheckup`에만 저장합니다.
 
