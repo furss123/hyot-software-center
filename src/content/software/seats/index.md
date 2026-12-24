@@ -4,22 +4,52 @@ name_ko: 자리 뽑기
 tagline: 명렬표로 교실 자리를 뽑고 한 명씩 공개하는 도구
 tagline_en: Seat a class from its list and reveal the seats one by one
 description_en: |-
-  Seat Picker (자리 뽑기) draws a classroom seating chart from an Excel or CSV class list, pasted names or just a number of students. Download the simple class list template, fill in numbers and names, upload it, and each seat shows "No. Name" (or the name or number alone, your choice). Rules cover boy–girl partners, front-row students, students kept apart and last time's partners.
+  Seat Picker (자리 뽑기) draws a classroom seating chart. It starts with student numbers right away; add an Excel or CSV class list, or paste names, and each seat shows "No. Name" (or the name or number alone, your choice). Rules cover boy–girl partners, front-row students, students kept apart and last time's partners.
 
   Reveal the chart all at once, or one seat at a time: a spotlight sweeps the room and stops on a seat, the names spin and slow down, and partners are announced on their own, with sound and confetti for the classroom display.
 
-  Swap or keep seats, switch between the students' and the teacher's view, go full screen, save an image or print on A4. The same tool runs in the browser without installing. The app interface is in Korean.
+  Drag seats to swap them, keep seats in place, mark empty seats with X, switch between the students' and the teacher's view, go full screen or save an image. Print on A4 in one of 20 designs, with the class list to the left or right of the chart. The same tool runs in the browser without installing. The app interface is in Korean.
 category: classroom
 platforms: [windows, web]
 web: seats
 icon: ./icon.png
-screenshots: [./start.png, ./main.png, ./show.png, ./fullscreen.png]
-screenshot_titles: [처음 화면, 자리 배치, 한 명씩 공개, 전체 화면]
-screenshot_titles_en: [Start screen, Seating chart, One-by-one reveal, Full screen]
+screenshots: [./main.png, ./print.png, ./designs.png, ./show.png, ./start.png, ./fullscreen.png]
+screenshot_titles: [자리 배치, 명렬표와 함께 인쇄, 인쇄 디자인, 한 명씩 공개, 처음 화면, 전체 화면]
+screenshot_titles_en: [Seating chart, Printing with the class list, Print designs, One-by-one reveal, Start screen, Full screen]
 requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.4.0
+    date: 2026-12-24
+    channel: stable
+    tag: seats-v1.4.0
+    notes:
+      - "처음 켜면 학생 번호로 바로 시작합니다. 명단을 넣으면 자리에 '번호 이름'으로 바뀌고, 이미 뽑아 둔 자리는 그대로 남습니다."
+      - "앉지 않을 자리 X 표시가 쉬워졌습니다. 뽑기 전에는 자리를 누르거나 끌어서 여러 칸을 표시하고, 다시 누르면 취소됩니다. 뽑은 뒤에는 자리 모서리의 ×나 오른쪽 클릭으로 표시합니다."
+      - "인쇄할 때 학번과 이름이 적힌 명렬표를 배치도 왼쪽이나 오른쪽에 함께 넣을 수 있습니다."
+      - "인쇄 디자인 20가지가 생겼습니다. 깔끔·세련·교실·재미 네 묶음에서 미리 보고 고릅니다. 학생 시점과 교사 시점을 2장으로 한 번에 뽑을 수도 있습니다."
+      - "자리를 끌어서 서로 바꾸고, 되돌리기(Ctrl+Z)와 다시 하기(Ctrl+Y)를 쓸 수 있습니다. 명단에서 이름을 바로 고치거나 학생을 추가할 수 있습니다."
+    notes_en:
+      - "Starts with student numbers right away. Add a class list and seats change to 'No. Name', keeping the seats you already drew."
+      - "Marking empty seats with X is easier. Before drawing, click a seat or drag across several, and click again to undo. After drawing, use the × in the corner of a seat or right-click it."
+      - "Prints can include the class list, with student IDs and names, to the left or right of the chart."
+      - "20 print designs in four groups (Clean, Modern, Classroom and Fun), with a live preview. You can also print the students' and teacher's views together on two pages."
+      - "Drag seats to swap them, with undo (Ctrl+Z) and redo (Ctrl+Y). Edit names or add students right in the class list."
+    downloads:
+      - type: portable
+        filename: SeatPicker_1.4.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.4.0/SeatPicker_1.4.0_x64.zip
+        size: 6727407
+        sha256: 9b028bc166eb747a477e96f66694664b35e61f88fa0b0359ad8f075b5ea751d1
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: SeatPicker_1.4.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.4.0/SeatPicker_1.4.0_x64_ko.zip
+        size: 6727413
+        sha256: 52128669548178839524242443becc335eb35449a38d54cc640e51b247750183
+        arch: x64
   - version: 1.3.0
     date: 2026-12-23
     channel: stable
@@ -185,7 +215,7 @@ releases:
         arch: x64
 ---
 
-조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 명렬표 양식을 받아 번호와 이름을 적어 올리면 됩니다. 이름을 붙여넣거나 학생 수만 정해 번호로 바로 뽑아도 됩니다. 자리에는 ‘번호 이름’, 이름, 번호 가운데 보이는 방식을 고를 수 있습니다. 교실 모양과 조건은 왼쪽 단계를 따라 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
+조건에 맞춰 교실 자리를 뽑습니다. 처음 열면 학생 번호로 바로 뽑을 수 있습니다. 명렬표를 올리거나 이름을 붙여넣으면 자리에 번호와 이름이 같이 나옵니다. 자리에는 ‘번호 이름’, 이름, 번호 가운데 보이는 방식을 고를 수 있습니다. 교실 모양과 조건은 왼쪽 단계를 따라 정합니다. [웹 버전](/ko/seats/)과 같은 기능을 인터넷 없이 씁니다.
 
 ### 한 명씩 공개
 
@@ -194,8 +224,14 @@ releases:
 ### 조건
 
 - 남녀 짝, 앞자리, 떨어뜨리기, 지난 짝 피하기
-- 자리 고정, 두 자리 바꾸기
-- 앉지 않을 자리에 X 표시: 홀수 반이나 반마다 다른 교실 모양에 맞춰 빈자리를 직접 정합니다
+- 자리 고정, 끌어서 두 자리 바꾸기, 되돌리기
+- 앉지 않을 자리에 X 표시: 자리를 누르거나 여러 칸을 끌어서 표시하고, 다시 누르면 취소됩니다
+
+### 인쇄
+
+- 학번과 이름이 적힌 명렬표를 배치도 왼쪽이나 오른쪽에 함께 넣을 수 있습니다.
+- 디자인 20가지를 깔끔·세련·교실·재미 묶음에서 미리 보고 고릅니다.
+- 학생 시점, 교사 시점, 또는 둘 다 2장으로 인쇄합니다.
 
 ### 명단
 

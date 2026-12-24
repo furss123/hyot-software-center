@@ -40,13 +40,38 @@ const reveals = ['all', 'one'] as const
               <span class="step-value" data-roster-count></span>
             </div>
             <div class="step-body">
-              <p class="empty-note" data-roster-empty>{copy.emptyRoster}</p>
-              <div class="roster" data-roster hidden>
+              <div class="numbers" data-numbers>
+                <div class="number-row">
+                  <span class="label" id="count-label">{copy.last}</span>
+                  <div class="stepper" role="group" aria-labelledby="count-label">
+                    <button type="button" aria-label={copy.less(copy.last)} data-count-step="-1">−</button>
+                    <input class="num" type="number" min="1" max="120" inputmode="numeric" aria-label={copy.last} data-count />
+                    <button type="button" aria-label={copy.more(copy.last)} data-count-step="1">+</button>
+                  </div>
+                </div>
+                <div class="number-row">
+                  <label class="label" for="missing">{copy.missing}</label>
+                  <input class="field num" id="missing" placeholder={copy.missingExample} autocomplete="off" spellcheck="false" data-missing />
+                </div>
+              </div>
+              <div class="roster" data-roster>
                 <p class="roster-meta" data-roster-meta></p>
                 <details class="roster-details">
                   <summary><Fragment set:html={icons.edit} />{copy.viewList}</summary>
                   <ol class="roster-list" role="list" data-roster-list></ol>
+                  <div class="add-form" data-add-form hidden>
+                    <input class="field" maxlength="40" placeholder={copy.addStudentHint} aria-label={copy.addStudentAria} autocomplete="off" spellcheck="false" data-add-name />
+                    <button class="btn btn-sm" type="button" data-add-student>{copy.addStudent}</button>
+                  </div>
                 </details>
+              </div>
+              <div class="name-tip" data-name-tip>
+                <div class="tip-seats" aria-hidden="true">
+                  <span class="tip-seat"><b>7</b></span>
+                  <svg viewBox="0 0 16 10" width="16" height="10"><path d="M1 5h13M10 1l4 4-4 4" /></svg>
+                  <span class="tip-seat"><i>7</i><b>{copy.tipName}</b></span>
+                </div>
+                <p>{copy.nameTip[0]}<b>{copy.nameTip[1]}</b>{copy.nameTip[2]}</p>
               </div>
               <button class="btn btn-sm wide" type="button" data-open-start><span data-start-label>{copy.addRoster}</span></button>
               <a class="link side-link" href={copy.templateHref} download={copy.templateFile}><Fragment set:html={icons.download} />{copy.sideTemplate}</a>
@@ -87,6 +112,7 @@ const reveals = ['all', 'one'] as const
               <button class="btn btn-sm wide mark-btn" type="button" aria-pressed="false" data-mark>
                 <Fragment set:html={icons.noSeat} /><span data-mark-label>{copy.mark}</span><span class="mark-count num" data-mark-count hidden></span>
               </button>
+              <p class="side-note mouse-only">{copy.offNote}</p>
             </div>
           </section>
 
@@ -104,6 +130,7 @@ const reveals = ['all', 'one'] as const
                     <button type="button" data-pair={rule} aria-pressed={rule === 'any' ? 'true' : 'false'}>{copy.pairRules[rule]}</button>
                   ))}
                 </div>
+                <p class="side-note" data-pair-note hidden>{copy.pairNote}</p>
               </div>
               <div class="rule row" data-front-box hidden>
                 <span class="label" id="front-label">{copy.frontRows}</span>
@@ -159,7 +186,10 @@ const reveals = ['all', 'one'] as const
                   ))}
                 </div>
               </div>
+              <button class="link add-names" type="button" data-open-start data-add-names>{copy.addNames}</button>
               <div class="chart-actions">
+                <button class="icon-btn" type="button" data-undo title={`${copy.undo} (Ctrl+Z)`} aria-label={copy.undo} disabled><Fragment set:html={icons.undo} /></button>
+                <button class="icon-btn" type="button" data-redo title={`${copy.redo} (Ctrl+Y)`} aria-label={copy.redo} disabled><Fragment set:html={icons.redo} /></button>
                 <button class="icon-btn" type="button" data-sound></button>
                 <button class="icon-btn" type="button" data-fullscreen title={copy.fullscreen} aria-label={copy.fullscreen} hidden>
                   <Fragment set:html={icons.fullscreen} />
@@ -171,7 +201,6 @@ const reveals = ['all', 'one'] as const
           </div>
 
           <div class="stage" data-stage data-view="student">
-            <p class="print-title" data-print-title></p>
             <div class="front" data-front>{copy.board}</div>
             <div class="room" data-room></div>
 
@@ -181,6 +210,7 @@ const reveals = ['all', 'one'] as const
                   <Fragment set:html={rosterArt} />
                   <h2 class="start-title">{copy.start.title}</h2>
                   <p class="start-sub">{copy.start.sub}</p>
+                  <p class="keep-note" data-keep-note hidden>{copy.start.keep}</p>
                   <ol class="flow">
                     <li class="flow-step">
                       <span class="flow-no" aria-hidden="true">1</span>
@@ -199,9 +229,9 @@ const reveals = ['all', 'one'] as const
                       <span class="choice-icon"><Fragment set:html={icons.paste} /></span>
                       <span><b>{copy.start.paste}</b><small>{copy.start.pasteSub}</small></span>
                     </button>
-                    <button class="choice" type="button" data-start-go="count">
+                    <button class="choice" type="button" data-use-numbers>
                       <span class="choice-icon"><Fragment set:html={icons.hash} /></span>
-                      <span><b>{copy.start.countStart}</b><small>{copy.start.countSub}</small></span>
+                      <span><b>{copy.start.numbers}</b><small>{copy.start.numbersSub}</small></span>
                     </button>
                   </div>
                 </div>
@@ -217,22 +247,8 @@ const reveals = ['all', 'one'] as const
                   </div>
                 </div>
 
-                <div class="start-view" data-start-view="count" hidden>
-                  <h2 class="start-title">{copy.start.count}</h2>
-                  <p class="start-sub">{copy.start.countHelp}</p>
-                  <div class="big-stepper" role="group" aria-label={copy.start.countAria}>
-                    <button type="button" aria-label="−" data-count-step="-1">−</button>
-                    <label><input class="num" type="number" min="1" max="120" value="28" inputmode="numeric" aria-label={copy.start.countAria} data-count />{copy.start.countUnit && <span>{copy.start.countUnit}</span>}</label>
-                    <button type="button" aria-label="+" data-count-step="1">+</button>
-                  </div>
-                  <div class="start-actions">
-                    <button class="btn btn-sm quiet" type="button" data-start-go="choose"><Fragment set:html={icons.back} />{copy.start.back}</button>
-                    <button class="btn btn-primary" type="button" data-count-load>{copy.start.countStart}</button>
-                  </div>
-                </div>
-
                 <p class="report" role="status" data-roster-report></p>
-                <button class="link cancel" type="button" data-start-cancel hidden>{copy.start.cancel}</button>
+                <button class="link cancel" type="button" data-start-cancel>{copy.start.cancel}</button>
                 <input type="file" accept=".xlsx,.xls,.xlsm,.csv,.ods" data-file hidden />
               </div>
             </div>
@@ -241,7 +257,7 @@ const reveals = ['all', 'one'] as const
           <div class="chart-foot">
             <div class="foot-left">
               <p class="summary" data-summary></p>
-              <p class="hint" data-hint hidden>{copy.hint}</p>
+              <p class="hint" data-hint hidden></p>
               <div class="selection" data-selection hidden>
                 <strong data-selection-name></strong>
                 <span class="selection-tip" data-selection-tip>{copy.selectTip}</span>
@@ -260,7 +276,10 @@ const reveals = ['all', 'one'] as const
                 <button class="btn btn-sm toggle" type="button" data-auto aria-pressed="false"><Fragment set:html={icons.auto} />{copy.auto}</button>
                 <button class="btn btn-sm quiet" type="button" data-reveal-all><Fragment set:html={icons.skip} />{copy.revealAll}</button>
               </div>
-              <p class="report foot-report" role="status" data-chart-report></p>
+              <div class="report-row">
+                <p class="report foot-report" role="status" data-chart-report></p>
+                <button class="link" type="button" data-add-row hidden>{copy.addRow}</button>
+              </div>
             </div>
             <div class="foot-right">
               <div class="segmented reveal-mode" role="group" aria-label={copy.revealMode} data-reveal-mode>
@@ -458,12 +477,9 @@ const reveals = ['all', 'one'] as const
   }
   .step-body {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
     padding-left: 2.05rem;
-  }
-  .empty-note {
-    color: var(--ink-faint);
-    font-size: var(--t-sm);
   }
   .label {
     color: var(--ink-soft);
@@ -605,7 +621,16 @@ const reveals = ['all', 'one'] as const
     color: var(--ink);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
   }
-  .segmented button[aria-pressed='false']:hover {
+  .step .segmented button {
+    flex: 1 1 auto;
+    padding-inline: 0.4rem;
+    white-space: nowrap;
+  }
+  .segmented button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .segmented button[aria-pressed='false']:hover:not(:disabled) {
     color: var(--ink);
   }
 
@@ -775,6 +800,9 @@ const reveals = ['all', 'one'] as const
     gap: 0.55rem;
   }
 
+  .start-choices:has(> [hidden]) {
+    grid-template-columns: 1fr;
+  }
   .choice {
     display: flex;
     align-items: center;
@@ -860,56 +888,6 @@ const reveals = ['all', 'one'] as const
     flex: 1;
   }
 
-  .big-stepper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .big-stepper button {
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--surface);
-    font-size: 1.4rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .big-stepper button:hover {
-    background: var(--surface-toned);
-  }
-
-  .big-stepper label {
-    display: flex;
-    align-items: baseline;
-    gap: 0.3rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-
-  .big-stepper input {
-    width: 4.5rem;
-    border: 0;
-    border-bottom: 2px solid var(--line);
-    background: transparent;
-    font-size: 2.6rem;
-    font-weight: 800;
-    text-align: center;
-    -moz-appearance: textfield;
-  }
-
-  .big-stepper input::-webkit-inner-spin-button {
-    display: none;
-  }
-
-  .big-stepper input:focus-visible {
-    outline: none;
-    border-color: var(--focus);
-  }
-
   .start .report {
     margin-top: 0.7rem;
   }
@@ -962,6 +940,118 @@ const reveals = ['all', 'one'] as const
     width: 0.95rem;
     height: 0.95rem;
   }
+  /* 번호로 시작: 끝 번호, 빠진 번호 */
+  .numbers {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .number-row {
+    display: grid;
+    grid-template-columns: 1fr 9.5rem;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .stepper input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-weight: 750;
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .stepper input::-webkit-inner-spin-button {
+    display: none;
+  }
+
+  .stepper input:focus-visible {
+    outline: none;
+  }
+
+  .stepper:focus-within {
+    border-color: var(--focus);
+  }
+
+  /* 명단을 넣으면 달라지는 모습: 7 → 7 김민준 */
+  .name-tip {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.75rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    font-size: var(--t-xs);
+    line-height: 1.45;
+  }
+
+  .name-tip p b {
+    font-weight: 760;
+  }
+
+  .tip-seats {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+  }
+
+  .tip-seats svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tip-seat {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.35em;
+    min-width: 2.6rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.375rem;
+    background: var(--desk);
+    box-shadow: 0 0 0 1px var(--desk-edge), 0 2px 0 var(--desk-edge);
+    color: var(--ink);
+    font-size: var(--t-sm);
+  }
+
+  .tip-seat b {
+    font-weight: 750;
+  }
+
+  .tip-seat i {
+    color: var(--ink-faint);
+    font-size: 0.75em;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .side-note {
+    color: var(--ink-faint);
+    font-size: var(--t-xs);
+  }
+
+  .add-form {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+  }
+
+  .add-form .btn {
+    flex: none;
+  }
+
+  .keep-note {
+    color: var(--link);
+    font-size: var(--t-sm);
+    font-weight: 650;
+  }
+
   .roster-list {
     display: grid;
     max-height: 16rem;
@@ -990,11 +1080,29 @@ const reveals = ['all', 'one'] as const
   }
   .roster-list :global(.r-name) {
     flex: 1;
+    width: 0;
     min-width: 0;
-    overflow: hidden;
+    min-height: 1.9rem;
+    padding: 0 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     font-weight: 640;
     text-overflow: ellipsis;
-    white-space: nowrap;
+  }
+  .roster-list :global(.r-name::placeholder) {
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+  .roster-list :global(.r-name:hover) {
+    border-color: var(--line);
+  }
+  .roster-list :global(.r-name:focus-visible) {
+    outline: none;
+    border-color: var(--focus);
+    background: var(--paper);
   }
   .roster-list :global(.chip) {
     min-width: 2.1rem;
@@ -1067,7 +1175,10 @@ const reveals = ['all', 'one'] as const
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.3rem;
+  }
+  .step .desks button {
+    padding-inline: 0.3rem;
   }
   .desk-ico {
     fill: none;
@@ -1239,7 +1350,7 @@ const reveals = ['all', 'one'] as const
     border-top: 1px solid var(--line);
   }
   .view {
-    width: 9rem;
+    min-width: 9rem;
     flex: none;
   }
   /* 학급 이름: 막대 가운데에서 바로 쓴다. 평소에는 글자처럼 보이고, 누르면 입력 칸이 된다. */
@@ -1338,9 +1449,6 @@ const reveals = ['all', 'one'] as const
     container-type: inline-size;
     padding: clamp(1rem, 3vw, 1.8rem) clamp(0.75rem, 2.6vw, 2rem) clamp(1.2rem, 3vw, 2rem);
     background: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 16px 16px, var(--stage);
-  }
-  .print-title {
-    display: none;
   }
   .front {
     align-self: center;
@@ -1443,9 +1551,9 @@ const reveals = ['all', 'one'] as const
   .room :global(.seat[data-off]) {
     background: var(--surface-toned);
   }
-  /* 앉지 않는 자리: 가운데 X. 'X 표시' 중에는 마우스를 올린 자리에 옅게 미리 보인다. */
+  /* 앉지 않는 자리: 가운데 X. 누르면 X가 되는 때(뽑기 전, 'X 표시' 중)에는 마우스를 올린 자리에 옅게 미리 보인다. */
   .room :global(.seat[data-off]::after),
-  .stage[data-marking] .room :global(.seat:not([data-off]):hover::after) {
+  .stage[data-painting] .room :global(.seat:not([data-off]):hover::after) {
     content: '';
     position: absolute;
     inset: 0;
@@ -1459,7 +1567,7 @@ const reveals = ['all', 'one'] as const
     mask: var(--off-mark) center / contain no-repeat;
     pointer-events: none;
   }
-  .stage[data-marking] .room :global(.seat:not([data-off]):hover::after) {
+  .stage[data-painting] .room :global(.seat:not([data-off]):hover::after) {
     opacity: 0.3;
   }
   .stage[data-marking] .room :global(.seat:not([data-off]) > *) {
@@ -1467,6 +1575,88 @@ const reveals = ['all', 'one'] as const
   }
   .stage[data-marking] .room :global(.seat[data-off]) {
     background: color-mix(in srgb, var(--off-ink) 10%, var(--surface-toned));
+  }
+  /* 자리 모서리의 ×: 올렸을 때만 보이고, 누르면 X 자리가 된다 */
+  .room :global(.seat-x) {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    z-index: 1;
+    display: none;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 0.375rem;
+    background: var(--surface-toned);
+    color: var(--ink-soft);
+  }
+  .room :global(.seat-x .ico) {
+    width: 1rem;
+    height: 1rem;
+    stroke-width: 2.2;
+  }
+  .room :global(.seat-x:hover) {
+    background: var(--off-ink);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .stage:not([data-moving]) .room :global(.seat:hover .seat-x) {
+      display: grid;
+    }
+  }
+  .room :global(.seat[data-off]:hover) {
+    background: color-mix(in srgb, var(--off-ink) 14%, var(--surface-toned));
+  }
+  /* 끌어서 자리 바꾸기. 휴대폰에서는 'X 표시' 중이거나 전체 화면일 때만 끌기를 가로챈다. */
+  .stage[data-marking] .room,
+  .chart:fullscreen .room {
+    touch-action: none;
+  }
+  .stage[data-moving],
+  .stage[data-moving] .room :global(.seat) {
+    cursor: grabbing;
+  }
+  .room :global(.seat[data-dragging] > *) {
+    opacity: 0.25;
+  }
+  .room :global(.seat[data-over]) {
+    background: color-mix(in srgb, var(--focus) 18%, var(--desk));
+    box-shadow: inset 0 0 0 3px var(--focus);
+  }
+  .stage :global(.seat-ghost) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    padding: 0.35em 0.8em;
+    border-radius: 0.5rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line), 0 10px 24px -8px rgb(0 0 0 / 0.4);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    transform: translate(-50%, -115%);
+    pointer-events: none;
+  }
+  .stage[data-file] {
+    box-shadow: inset 0 0 0 3px var(--focus);
+  }
+  @media (hover: none) {
+    .mouse-only {
+      display: none;
+    }
+  }
+  .report-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .report-row .link {
+    padding-block: 0.1rem;
+  }
+  .add-names {
+    flex: none;
+    white-space: nowrap;
   }
   .room :global(.seat-name) {
     display: block;
@@ -1509,10 +1699,18 @@ const reveals = ['all', 'one'] as const
     gap: 0;
     line-height: 1.05;
   }
+  /* 휴대폰: 이름이 잘리지 않게 번호를 이름 위에 둔다 */
+  @media (max-width: 600px) {
+    .stage[data-label='both'] .room :global(.seat-label) {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1em;
+    }
+  }
   .room :global(.seat-lock) {
     position: absolute;
     top: 0.34em;
-    right: 0.42em;
+    left: 0.42em;
     width: 0.7em;
     height: 0.7em;
     color: var(--wood-deep);
@@ -1757,7 +1955,8 @@ const reveals = ['all', 'one'] as const
     content: ' / ';
   }
   .reveal-mode {
-    width: 10.5rem;
+    flex: none;
+    min-width: 10.5rem;
   }
   .draw {
     min-width: 9.5rem;
@@ -1878,77 +2077,6 @@ const reveals = ['all', 'one'] as const
     }
     .room :global(.seat[data-flip] > *) {
       animation-duration: 520ms !important;
-    }
-  }
-
-  @media print {
-    /* 여백을 0으로 두면 브라우저가 날짜·주소 머리글과 바닥글을 넣지 않는다. 여백은 안쪽 padding으로 준다. */
-    @page {
-      size: A4 landscape;
-      margin: 0;
-    }
-    :global(.site-header), :global(.site-footer), :global(.skip), :global(.tool-heading),
-    .setup, .chart-bar, .chart-foot, .stage :global(.show-layer) {
-      display: none !important;
-    }
-    .seats-page {
-      width: 100%;
-      padding: 12mm 14mm;
-    }
-    .workspace {
-      display: block;
-    }
-    .chart-col {
-      position: static;
-    }
-    .chart {
-      border: 0;
-      border-radius: 0;
-      background: none;
-    }
-    .stage {
-      --surface: #fff;
-      --desk: #fff;
-      --desk-edge: #999;
-      --desk-line: #999;
-      --ink: #111;
-      --ink-soft: #444;
-      --ink-faint: #666;
-      --board: #222;
-      --board-ink: #fff;
-      --tray: #999;
-      --seat-font: clamp(0.7rem, calc(100cqi / var(--cols, 6) * 0.15), 1.35rem);
-      padding: 0;
-      background: none;
-      color: var(--ink);
-      print-color-adjust: exact;
-      -webkit-print-color-adjust: exact;
-    }
-    .room :global(.desk) {
-      box-shadow: 0 0 0 1px #888;
-    }
-    .print-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 1.3rem;
-      font-weight: 780;
-    }
-    .print-title :global(small) {
-      color: var(--ink-soft);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .room :global(.seat[data-selected]), .room :global(.seat[data-locked]) {
-      background: transparent;
-      box-shadow: none;
-    }
-    .room :global(.seat-lock) {
-      display: none;
-    }
-    .room :global(.seat[data-off]) {
-      --off-ink: #888;
-      background: #f1f1f1;
     }
   }
 </style>

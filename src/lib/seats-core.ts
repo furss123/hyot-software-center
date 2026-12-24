@@ -138,7 +138,8 @@ function guessBlock(rows: string[][]): Columns | undefined {
   return undefined
 }
 
-export type RosterResult = { students: Student[]; skipped: number }
+/** prefix: 번호 칸이 학번(1401)이었으면 번호를 뺀 앞부분(14) */
+export type RosterResult = { students: Student[]; skipped: number; prefix: string }
 
 /** 엑셀·붙여 넣은 글의 표(2차원 배열)에서 학생 명단을 만든다. */
 export function rosterFromRows(input: unknown[][]): RosterResult {
@@ -157,6 +158,7 @@ export function rosterFromRows(input: unknown[][]): RosterResult {
 
   const found: Omit<Student, 'id'>[] = []
   let skipped = 0
+  const prefixes = new Set<string>()
   for (const block of blocks) {
     const loose = headerIndex >= 0
     for (const row of body) {
@@ -168,6 +170,7 @@ export function rosterFromRows(input: unknown[][]): RosterResult {
         continue
       }
       const noCell = block.no === undefined ? '' : row[block.no] ?? ''
+      prefixes.add(noCell.match(/^(\d{2,4})\d{2}(?!\d)/)?.[1] ?? '')
       found.push({
         no: block.name === block.no ? parseNumber(name) : parseNumber(noCell),
         name: block.name === block.no ? String(parseNumber(name) ?? name) : name,
@@ -179,7 +182,7 @@ export function rosterFromRows(input: unknown[][]): RosterResult {
   if (found.length && found.every((student) => student.no !== null)) {
     found.sort((a, b) => a.no! - b.no!)
   }
-  return { students: withIds(found), skipped }
+  return { students: withIds(found), skipped, prefix: prefixes.size === 1 ? [...prefixes][0] : '' }
 }
 
 export function withIds(list: Omit<Student, 'id'>[]): Student[] {
@@ -221,9 +224,78 @@ export function seatText(s: Student, mode: LabelMode): string {
   return no ? `${no} ${name}` : name
 }
 
-/** 번호만으로 명단 만들기 */
-export const numberedRoster = (count: number): Student[] =>
-  withIds(Array.from({ length: count }, (_, i) => ({ no: i + 1, name: String(i + 1), gender: '' as Gender, front: false })))
+/** 번호만으로 명단 만들기. missing은 전출 등으로 비어 있는 번호 */
+export const numberedRoster = (last: number, missing: readonly number[] = []): Student[] =>
+  withIds(
+    Array.from({ length: last }, (_, i) => i + 1)
+      .filter((no) => !missing.includes(no))
+      .map((no) => ({ no, name: String(no), gender: '' as Gender, front: false })),
+  )
+
+/** 명단의 끝 번호와 중간에 빠진 번호 */
+export function numbersOf(students: Student[]): { last: number; missing: number[] } {
+  const used = new Set(students.flatMap((s) => (s.no === null ? [] : [s.no])))
+  const last = used.size ? Math.max(...used) : students.length
+  const missing: number[] = []
+  if (used.size) for (let no = 1; no < last; no++) if (!used.has(no)) missing.push(no)
+  return { last, missing }
+}
+
+/** "7, 15 20-22" → [7, 15, 20, 21, 22] */
+export function parseNumberList(text: string, max: number): number[] {
+  const found = new Set<number>()
+  for (const [, from, to] of text.matchAll(/(\d+)(?:\s*[-~～]\s*(\d+))?/g)) {
+    const end = Math.min(Number(to ?? from), max)
+    for (let no = Math.max(1, Number(from)); no <= end; no++) found.add(no)
+  }
+  return [...found].sort((a, b) => a - b)
+}
+
+/** 이름만 적은 명단에 번호를 차례로 붙인다. 쓰던 번호와 사람 수가 같으면 그 번호(빠진 번호 포함)를 그대로 쓴다. */
+export function numberNames(students: Student[], numbers: readonly number[] = []): Student[] {
+  const use = numbers.length === students.length ? [...numbers].sort((a, b) => a - b) : students.map((_, i) => i + 1)
+  return withIds(students.map(({ id: _, ...student }, i) => ({ ...student, no: use[i] })))
+}
+
+/**
+ * 명단을 바꿔 넣을 때 뽑아 둔 자리를 이어 쓰기 위한 짝 맞추기(옛 id → 새 id).
+ * 번호만 있던 명단에 이름을 넣거나 그 반대면 번호로, 같은 반 명단을 고쳐 넣었으면 학생으로 맞춘다.
+ * 다른 반 명단이면 null.
+ */
+export function carryRoster(before: Student[], after: Student[]): Map<string, string> | null {
+  const map = new Map<string, string>()
+  const used = new Set<string>()
+  const link = (from: Student, to: Student | undefined) => {
+    if (!to || map.has(from.id) || used.has(to.id)) return
+    map.set(from.id, to.id)
+    used.add(to.id)
+  }
+  const byNo = () => {
+    const found = new Map<number, Student>()
+    for (const s of after) if (s.no !== null && !found.has(s.no)) found.set(s.no, s)
+    for (const s of before) if (s.no !== null) link(s, found.get(s.no))
+  }
+  if (before.some(numbersOnly) || after.some(numbersOnly)) {
+    byNo()
+    return map.size ? map : null
+  }
+  const found = new Map(after.map((s) => [s.id, s]))
+  for (const s of before) link(s, found.get(s.id))
+  if (!map.size || map.size * 2 < before.length) return null
+  byNo()
+  return map
+}
+
+/** 자리가 없는 학생을 빈자리에 앞쪽부터 앉힌다. 못 앉은 학생 수를 돌려준다. */
+export function fillEmpty(layout: Layout, students: Student[], assignment: Map<string, string>): number {
+  const seated = new Set(assignment.values())
+  const waiting = students.filter((s) => !seated.has(s.id)).sort((a, b) => Number(b.front) - Number(a.front))
+  for (const seat of seatsOf(layout)) {
+    if (!waiting.length) break
+    if (!assignment.has(seat.key)) assignment.set(seat.key, waiting.shift()!.id)
+  }
+  return waiting.length
+}
 
 /** 직접 입력한 글을 표로 바꾼다. 엑셀에서 복사한 글(탭 구분)도, "1 김민준 남 O" 같은 한 줄 입력도 받는다. */
 export function rowsFromText(text: string): string[][] {
