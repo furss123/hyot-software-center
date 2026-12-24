@@ -21,6 +21,36 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.2.1
+    date: 2026-12-24
+    channel: stable
+    tag: jimssa-v1.2.1
+    notes:
+      - "PC에 남겨 두는 업무 프로그램의 서식 위치, 저장 폴더 설정까지 지울 수 있던 문제를 고쳤습니다."
+      - "학교 업무용 보고서 프로그램과 보안 프로그램의 데이터 폴더를 주인 없는 데이터로 보고 지울 수 있던 문제를 고쳤습니다."
+      - "검색 색인을 지운 뒤 Windows가 색인을 새로 만들게 합니다. 다음 사람이 시작 메뉴와 파일 검색을 쓰지 못할 수 있던 문제를 막습니다."
+      - "알림과 클립보드 기록이 덜 지워질 수 있던 문제를 고쳤습니다."
+      - "복구 방지 중에 PC가 꺼지면 남던 임시 폴더를 다음 실행 때 지웁니다."
+    notes_en:
+      - "Fixed template and save-folder settings of the work programs you keep possibly being deleted."
+      - "Fixed data folders of school report and security programs possibly being treated as leftovers and deleted."
+      - "Windows now rebuilds the search index after it is cleared, so the next person does not lose Start menu and file search."
+      - "Fixed notifications and clipboard history sometimes not being fully cleared."
+      - "A temporary folder left behind when the PC loses power during Recovery protection is now removed the next time Jimssa runs."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.2.1-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.1/Jimssa-1.2.1-win-x64.zip
+        size: 43968580
+        sha256: 2d4350eb41e1e0319f6af6d785381306394c91548acc523b41ec3a4d169a5449
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.1/Jimssa_1.2.1_x64_ko.zip
+        size: 43968608
+        sha256: b265bde7b89d91fbc182839ddd05107bee2f41716c620429940ada1c03d731ee
+        arch: x64
   - version: 1.2.0
     date: 2026-12-24
     channel: stable
@@ -395,6 +425,7 @@ releases:
 - OneDrive·Dropbox·Google Drive 같은 클라우드 동기화 폴더는 기본으로 제외합니다.
 - Microsoft 계정·학교 계정 연결처럼 직접 끊어야 하는 것은 완료 화면에서 방법을 알려 줍니다.
 - 처리한 내용은 백업 폴더의 기록 파일에 남습니다.
+- Windows 이벤트 기록과 백신의 검사 기록은 지우지 않습니다. 여기에 문서 이름이 남아 있을 수 있습니다. 공용 폴더(`C:\Users\Public`)와 예전 Windows 폴더(`C:\Windows.old`)는 검색하지 않으니, 둔 파일이 있으면 직접 확인하세요.
 
 ### 설치와 실행
 
