@@ -10,7 +10,7 @@ description_en: |-
 
   On the new PC, "Restore to this PC" copies the backup back to the same places (Desktop, Documents, drive folders, GPKI and NPKI certificate folders) without overwriting anything already there.
 
-  Files are deleted from the PC only after the backup has been read back and compared with the original. Windows event logs and security software logs are not cleared. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
+  Files are deleted from the PC only after the backup has been read back and compared with the original. Apart from the Office alert log, Windows event logs and security software logs are not cleared. The ZIP contains a single self-contained executable, so no .NET installation is needed. The app interface is in Korean.
 category: system
 platforms: [windows]
 icon: ./icon.png
@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트, USB 메모리 또는 외장 하드]
 requirements_en: [Windows 10 or 11, 64-bit, USB drive or external disk]
 order: 6
 releases:
+  - version: 1.2.2
+    date: 2026-12-24
+    channel: stable
+    tag: jimssa-v1.2.2
+    notes:
+      - "Office가 비정상 종료되면 남는 잠금 파일(~$성적.xlsx 등)을 찾아 지웁니다. 문서 이름과 사용자 이름이 남던 파일입니다. 지금 열어 둔 문서와 제외한 폴더는 그대로 둡니다."
+      - "문서 이름이 남는 Office 알림 기록을 지웁니다. 관리자 권한이 필요하며, 보안·시스템 같은 다른 Windows 기록은 그대로 둡니다."
+      - "이름이 ~$로 시작하는 일반 문서가 백업 목록에서 빠지고 폴더를 정리할 때 함께 지워질 수 있던 문제를 고쳤습니다."
+    notes_en:
+      - "Lock files that Office leaves behind after a crash (such as ~$grades.xlsx) are now found and deleted. They contain the document name and your user name. Documents that are open and folders you excluded are left alone."
+      - "The Office alert log, which keeps document names, is now cleared. This needs administrator rights. Other Windows logs such as Security and System are left as they are."
+      - "Fixed ordinary documents whose names start with ~$ being left out of the backup and possibly deleted when their folder was cleaned up."
+    downloads:
+      - type: portable
+        filename: Jimssa-1.2.2-win-x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.2/Jimssa-1.2.2-win-x64.zip
+        size: 43970441
+        sha256: 603d212c33c564eee337c29a53ce4545cc20592d6ad57adedc5da7e2b22e8482
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jimssa_1.2.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jimssa-v1.2.2/Jimssa_1.2.2_x64_ko.zip
+        size: 43970469
+        sha256: d7b28536729e99d2af001dfa014f39d3a1735e34b4d46af1e03520739d0a34bf
+        arch: x64
   - version: 1.2.1
     date: 2026-12-24
     channel: stable
@@ -413,7 +439,7 @@ releases:
 | 계정 | 모든 웹사이트 로그인·방문 기록·저장된 비밀번호(IE 모드 포함, 즐겨찾기는 백업), 쿨메신저 쪽지 기록과 로그인, Claude·ChatGPT·Microsoft 365·Outlook·OneDrive 등 프로그램 로그인, 카카오톡 PC, Windows 저장 비밀번호, Wi-Fi, 블루투스로 연결한 휴대폰·이어폰 |
 | 프로그램 | 업무용이 아닌 프로그램을 제거 창 없이 제거하고 남은 데이터 삭제. 자동 제거가 안 되면 직접 삭제(강제 제거). 한컴오피스, Microsoft Office, 학교 보안 모듈, K-에듀파인, 쿨메신저, 전자칠판, 프린터·드라이버는 유지 |
 | 인증서와 메모 | GPKI·NPKI 인증서와 스티커 메모를 백업한 뒤 삭제 |
-| 사용 기록 | 최근 문서와 열어 본 폴더, 탐색기 검색, 원격 데스크톱 접속 기록, 클립보드, 알림 기록, 메모장의 저장하지 않은 탭, 임시 파일과 오피스 자동 복구본, 휴지통 |
+| 사용 기록 | 최근 문서와 열어 본 폴더, 탐색기 검색, 원격 데스크톱 접속 기록, 클립보드, 알림 기록, Office 알림 기록과 잠금 파일, 메모장의 저장하지 않은 탭, 임시 파일과 오피스 자동 복구본, 휴지통 |
 | 시스템 | 배경 화면, 시작 프로그램·예약 작업·작업 표시줄 아이콘, 개발 도구 설정, 문서 작성자 정보, 복원 지점 |
 
 ### 안전하게
@@ -425,7 +451,7 @@ releases:
 - OneDrive·Dropbox·Google Drive 같은 클라우드 동기화 폴더는 기본으로 제외합니다.
 - Microsoft 계정·학교 계정 연결처럼 직접 끊어야 하는 것은 완료 화면에서 방법을 알려 줍니다.
 - 처리한 내용은 백업 폴더의 기록 파일에 남습니다.
-- Windows 이벤트 기록과 백신의 검사 기록은 지우지 않습니다. 여기에 문서 이름이 남아 있을 수 있습니다. 공용 폴더(`C:\Users\Public`)와 예전 Windows 폴더(`C:\Windows.old`)는 검색하지 않으니, 둔 파일이 있으면 직접 확인하세요.
+- Office 알림 기록을 뺀 Windows 이벤트 기록과 백신의 검사 기록은 지우지 않습니다. 여기에 문서 이름이 남아 있을 수 있습니다. 공용 폴더(`C:\Users\Public`)와 예전 Windows 폴더(`C:\Windows.old`)는 검색하지 않으니, 둔 파일이 있으면 직접 확인하세요.
 
 ### 설치와 실행
 
