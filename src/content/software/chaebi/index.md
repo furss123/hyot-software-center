@@ -19,6 +19,28 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.12.1
+    date: 2026-12-29
+    channel: stable
+    tag: chaebi-v2.12.1
+    notes:
+      - "모니터 두 대를 쓸 때, 최대화한 창을 다른 모니터로 옮기면 다음에 켤 때 원래 모니터에 뜨던 것을 고쳤어요 (메모 분리 창도 같이)"
+    notes_en:
+      - "Fixed: with two monitors, a maximized window moved to the other monitor reopened on the old one (detached memo windows too)"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.12.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.1/Chaebi_2.12.1_x64.zip
+        size: 3727587
+        sha256: 6f01b0be6b98e51fac41d96d0ef471cb14b4c27bcd2f69f4340aca867d563a8e
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.12.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.1/Chaebi_2.12.1_x64_ko.zip
+        size: 3727587
+        sha256: 3ff4d1fb0d0c056a6b63b4b1e68b081b0fb712f54c139d144226d4cecd38a731
+        arch: x64
   - version: 2.12.0
     date: 2026-12-24
     channel: stable
