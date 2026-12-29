@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.12.2
+    date: 2026-12-29
+    channel: stable
+    tag: chaebi-v2.12.2
+    notes:
+      - "모니터가 꺼졌다 켜지거나 컴퓨터를 켤 때 늦게 잡혀도, 창이 마지막에 있던 모니터로 돌아가요 (최대화한 창, 트레이에 숨긴 창 포함)"
+      - "보조 모니터 없이 켜면 예전 크기로 뜨던 것을 고쳤어요. 마지막 크기와 최대화 상태를 그대로 써요"
+      - "창을 옮기자마자 트레이로 보내면 자리가 남지 않던 것을 고쳤어요"
+    notes_en:
+      - "The window now returns to its last monitor even when a monitor wakes up or is detected late at startup (maximized and tray-hidden windows too)"
+      - "Fixed: starting without the second monitor used an old size; the latest size and maximized state are now kept"
+      - "Fixed: moving the window and sending it to the tray right away did not save its place"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.12.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.2/Chaebi_2.12.2_x64.zip
+        size: 3726768
+        sha256: 74d0dc991db913d774c0b17cc2808ac97a515051fb30a427ab081e6fa5bcb4e1
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.12.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.2/Chaebi_2.12.2_x64_ko.zip
+        size: 3726768
+        sha256: cb0e1a6f71d4f9bc930131093115e20a74096bbec81eeb8f5af47695fee5c56b
+        arch: x64
   - version: 2.12.1
     date: 2026-12-29
     channel: stable
