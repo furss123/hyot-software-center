@@ -16,6 +16,7 @@ const mail = `mailto:${contact.email}`
 const proxyHost = 'hyot-today-class-api.reliableplover2.chatgpt.site'
 const links = {
   githubPrivacy: 'https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement',
+  cloudflarePrivacy: 'https://www.cloudflare.com/privacypolicy/',
   googlePartners: `https://policies.google.com/technologies/partner-sites?hl=${locale}`,
   adsSettings: 'https://adssettings.google.com/',
   aboutAds: 'https://optout.aboutads.info/',
@@ -46,11 +47,20 @@ const links = {
           적용됩니다. 내려받아 설치하는 프로그램은 이 방침에 포함되지 않으며, 필요한 내용은 이 페이지에 추가하겠습니다.
         </p>
 
-        <h2>2. 사이트 접속 기록</h2>
+        <h2>2. 접속 기록과 방문 통계</h2>
         <p>
           hyot.dev는 GitHub Pages에서 제공됩니다. 사이트에 접속하면 GitHub가 보안을 위해 접속한 기기의 IP 주소를
-          기록할 수 있습니다. 운영자는 이 기록을 받아 보거나 이용하지 않으며, 방문 통계 도구도 쓰지 않습니다.
+          기록할 수 있습니다. 운영자는 이 기록을 받아 보거나 이용하지 않습니다.
           자세한 내용은 <a href={links.githubPrivacy}>GitHub 개인정보 보호정책</a>을 참고하세요.
+        </p>
+        <p>
+          어떤 페이지를 많이 보는지 알기 위해 홈, 프로그램 소개, 웹 도구 페이지 등에서 Cloudflare Web Analytics를
+          씁니다. 휴대폰에서 너머와 지켜에 연결하는 화면에는 넣지 않습니다. 이 통계는 쿠키를 쓰지 않고 이용자의 기기에
+          아무것도 저장하지 않습니다. 방문한 페이지 주소, 이전 페이지 주소,
+          국가, 브라우저·운영체제·기기 종류, 페이지를 여는 데 걸린 시간이 Cloudflare로 전달되며, 운영자는 이를 합친
+          숫자만 봅니다. 웹 도구에 넣은 파일이나 입력한 내용은 보내지 않습니다. Cloudflare는 통신 과정에서 접속한
+          기기의 IP 주소를 알 수 있습니다. 자세한 내용은 <a href={links.cloudflarePrivacy}>Cloudflare 개인정보
+          처리방침</a>을 참고하세요.
         </p>
 
         <h2>3. 광고와 쿠키</h2>
@@ -179,11 +189,19 @@ const links = {
           we will add them to this page.
         </p>
 
-        <h2>2. Access logs</h2>
+        <h2>2. Access logs and visit statistics</h2>
         <p>
           hyot.dev is served by GitHub Pages. When you visit, GitHub may log your IP address for security
-          purposes. We do not receive or use these logs, and we do not use any visitor analytics. See the <a
+          purposes. We do not receive or use these logs. See the <a
           href={links.githubPrivacy}>GitHub General Privacy Statement</a> for details.
+        </p>
+        <p>
+          To learn which pages people visit, the home page, program pages, web tools and similar pages use Cloudflare
+          Web Analytics. The screens that connect a phone to Neomeo or Jikyeo do not. It uses no cookies and stores nothing on your device. The page address, the previous page address, country,
+          browser, operating system, device type and page load time are sent to Cloudflare, and we only see combined
+          numbers. Files you add and text you enter in the web tools are not sent. Cloudflare can see your IP address
+          while handling the request. See the <a href={links.cloudflarePrivacy}>Cloudflare Privacy Policy</a> for
+          details.
         </p>
 
         <h2>3. Advertising and cookies</h2>
