@@ -8,7 +8,7 @@ description_en: |-
 
   Homeroom, subject and club teachers each get their own lists. Drop in the Excel file you downloaded from NEIS, or fill in the blank form. Sentences repeated across students, classes or areas are pointed out, and one click gathers everything written about a student.
 
-  Pick your school and it fills in the class list, subjects and school calendar from public NEIS data, so event dates can be checked. When a comment is ready, copy it and move to the next student, or save the whole class with the check results to Excel.
+  Pick your school and it fills in the class list, subjects and school calendar from public NEIS data, so event dates can be checked. When a comment is ready, copy it and move to the next student, or save the whole class with the check results to Excel. Moving to another desk? Take your records along in a password-protected file and erase them from the old PC.
 
   Student names and comments stay on your PC. You can set a password to encrypt them. The app interface is in Korean.
 category: classroom
@@ -21,6 +21,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: ["Windows 10 or 11, 64-bit"]
 order: 3.7
 releases:
+  - version: 1.5.0
+    date: 2026-12-30
+    channel: stable
+    tag: school-record-v1.5.0
+    notes:
+      - "설정에 [다른 PC로 옮기기]를 넣었습니다. 자료를 비밀번호가 걸린 파일로 저장해 새 PC에서 열고, 이 PC의 자료는 지웁니다."
+      - "첫 화면의 [쓰던 자료 가져오기]로 옮긴 파일을 엽니다. 새 PC에서도 같은 비밀번호로 바로 잠글 수 있습니다."
+      - "칸에 적은 학생 이름과 글 일부가 이 PC의 자동 완성 기록(WebView2)에 암호화되지 않고 남던 문제를 고쳤습니다. 남아 있던 기록은 새 버전을 켤 때 지웁니다."
+    notes_en:
+      - "Added Move to another PC in Settings. Save your records to a password-protected file, open it on the new PC, then erase them from this one."
+      - "Open the moved file from the first screen, and lock the new PC with the same password right away."
+      - "Fixed student names and some text typed into fields being kept unencrypted in the WebView2 autofill history on the PC. The new version clears what was left when it starts."
+    downloads:
+      - type: portable
+        filename: SchoolRecord_1.5.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-record-v1.5.0/SchoolRecord_1.5.0_x64.zip
+        size: 4055611
+        sha256: 2046aac3bc8f162a9ba007e50729c241bdbc89a9485e27f7eba086657153cb20
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: SchoolRecord_1.5.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/school-record-v1.5.0/SchoolRecord_1.5.0_x64_ko.zip
+        size: 4055631
+        sha256: 9de6c63c14977b8201c6ad7e352f2e9d2bd82f0161c221870802d29e9976f57d
+        arch: x64
   - version: 1.4.0
     date: 2026-12-30
     channel: stable
@@ -81,6 +107,12 @@ releases:
 - 한 학생의 담임·교과·동아리 글을 한 창에 모아 봅니다.
 - 반 전체를 엑셀로 저장하면 점검 결과와 기재요령 쪽수가 함께 들어갑니다.
 - 새 학년이 되면 지난 글을 파일로 보관하고 새로 시작합니다.
+
+### 자리를 옮길 때
+
+1. 설정 › 비밀번호·백업의 **다른 PC로 옮기기**에서 비밀번호를 정해 파일로 저장합니다.
+2. 새 PC에서 프로그램을 받아 켜고, 첫 화면의 **쓰던 자료 가져오기**로 파일을 엽니다.
+3. 글이 모두 보이면 옛 PC에서 **이 PC에서 지우기**를 누릅니다. 명단, 글, 자동 백업을 모두 지웁니다.
 
 ### 설치와 실행
 
