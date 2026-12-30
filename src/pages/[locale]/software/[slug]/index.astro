@@ -16,6 +16,7 @@ import {
   assetNames,
   type Locale,
 } from '../../../../lib/i18n'
+import { sponsorUrl } from '../../../../lib/site'
 import {
   getPages,
   displayName,
@@ -149,6 +150,11 @@ const jsonLd = {
       {
         beta && stable && beta.date > stable.date && betaDownload && (
           <a class="beta" href={betaDownload.url}>{t(locale, 'software.beta')} v{beta.version}</a>
+        )
+      }
+      {
+        sponsorUrl && !data.unlisted && (
+          <p class="sponsor">{t(locale, 'sponsor.note')} <a href={sponsorUrl}>{t(locale, 'sponsor.link')}</a></p>
         )
       }
     </header>
@@ -323,6 +329,7 @@ const jsonLd = {
     color: var(--ink-soft);
     font-size: var(--t-sm);
   }
+  .sponsor { margin-top: .6rem; color: var(--ink-soft); font-size: var(--t-sm); }
   .beta { display: inline-block; margin-top: .6rem; font-size: var(--t-sm); }
   .stage :global(.cover) {
     border-radius: var(--radius-lg);

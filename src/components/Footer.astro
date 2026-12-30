@@ -1,7 +1,7 @@
 ---
 import Brand from './Brand.astro'
 import { path, t, type Locale } from '../lib/i18n'
-import { contact } from '../lib/site'
+import { contact, sponsorUrl } from '../lib/site'
 
 interface Props { locale: Locale }
 const { locale } = Astro.props
@@ -15,6 +15,7 @@ const year = new Date().getUTCFullYear()
       <a href={`mailto:${contact.email}`}>{contact.email}</a>
       <a href={contact.issues}>{locale === 'ko' ? '의견 보내기' : 'Feedback'}</a>
       <a href={contact.repo}>GitHub</a>
+      {sponsorUrl && <a href={sponsorUrl}>{t(locale, 'sponsor.link')}</a>}
       <a href={path(locale, 'privacy')}>{t(locale, 'footer.privacy')}</a>
     </nav>
     <p class="year num">© {year}</p>

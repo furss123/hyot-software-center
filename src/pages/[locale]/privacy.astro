@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import { localeStaticPaths, t, path, formatDate, type Locale } from '../../lib/i18n'
-import { contact, privacyEffective } from '../../lib/site'
+import { contact, privacyEffective, sponsorUrl } from '../../lib/site'
 
 export const getStaticPaths = localeStaticPaths
 
@@ -147,8 +147,14 @@ const links = {
         <h2>6. 제3자 제공과 처리 위탁</h2>
         <p>
           운영자는 이용자의 개인정보를 제3자에게 제공하거나 처리를 위탁하지 않습니다. 위에서 설명한 GitHub,
-          Google, 나이스, NICT는 각자의 방침에 따라 정보를 처리합니다.
+          Cloudflare, Google, 나이스, NICT는 각자의 방침에 따라 정보를 처리합니다.
         </p>
+        {sponsorUrl && (
+          <p>
+            ‘후원하기’를 누르면 GitHub Sponsors로 이동합니다. 결제는 GitHub가 처리하며 운영자는 카드 번호 같은 결제
+            정보를 받지 않습니다. 운영자는 후원한 GitHub 계정과 금액 같은 후원 내역을 볼 수 있습니다.
+          </p>
+        )}
 
         <h2>7. 문의와 신고</h2>
         <p>개인정보에 관한 문의나 요청은 아래로 보내 주세요.</p>
@@ -298,8 +304,14 @@ const links = {
         <h2>6. Sharing and processors</h2>
         <p>
           We do not share your personal information with third parties or entrust its processing to anyone.
-          GitHub, Google, NEIS and NICT, described above, handle information under their own policies.
+          GitHub, Cloudflare, Google, NEIS and NICT, described above, handle information under their own policies.
         </p>
+        {sponsorUrl && (
+          <p>
+            “Sponsor” takes you to GitHub Sponsors. GitHub handles the payment, and we never receive payment details
+            such as card numbers. We can see sponsorship records such as the sponsoring GitHub account and the amount.
+          </p>
+        )}
 
         <h2>7. Contact</h2>
         <p>Send questions or requests about personal information to:</p>
