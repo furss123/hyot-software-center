@@ -1,8 +1,8 @@
 ---
 name: Jikyeo
 name_ko: 지켜
-tagline: 자리를 비운 사이 움직임을 녹화하고 휴대폰으로 실시간 확인
-tagline_en: Records movement while you are away and shows your camera live on your phone
+tagline: 자리를 비운 사이 움직임을 녹화하고 휴대폰이나 다른 PC로 실시간 확인
+tagline_en: Records movement while you are away and shows your camera live on your phone or another PC
 description_en: |-
   Jikyeo (지켜, "guard") turns a PC with a webcam into a small security camera. While it is guarding, it records only when something moves, starting a few seconds before the movement. When you are out, open the camera on your phone and see the room live.
 
@@ -12,17 +12,64 @@ description_en: |-
 
   On Android 10 or later, install the Jikyeo app, scan the QR code shown on the PC and the PC is registered. In the app you can watch live, start and stop guarding, play recordings, save them to your gallery, get a notification when something moves, change the PC's settings and lock the app with your fingerprint or screen lock. Several PCs can be registered. On an iPhone or any other phone, scan the same QR code and use it in the browser.
 
-  Video goes straight from your PC to your phone, encrypted, and is not stored on any server. A public signaling server only introduces the two devices. There is no relay server, so some networks cannot connect. The app interface is in Korean.
+  You can also watch from another PC running Jikyeo. Make a connection code on the PC with the camera, enter it once on the other PC, and you can watch live, start and stop guarding, and play or save recordings there. The viewing PC doesn't need a webcam.
+
+  Video goes straight from your PC to your phone or other PC, encrypted, and is not stored on any server. A public signaling server only introduces the two devices. There is no relay server, so some networks cannot connect. The app interface is in Korean.
 category: system
 platforms: [windows, android]
 icon: ./icon.png
-screenshots: [./live.png, ./app.png, ./clips.png, ./phone.png, ./settings.png]
-screenshot_titles: [지키는 중, 휴대폰 앱, 녹화된 움직임, 휴대폰 연결, 설정]
-screenshot_titles_en: [Guarding, Phone app, Recordings, Connecting a phone, Settings]
-requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이상, 아이폰은 iOS 16.4 이상 사파리]
-requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
+screenshots: [./live.png, ./pc.png, ./app.png, ./clips.png, ./phone.png, ./settings.png]
+screenshot_titles: [지키는 중, 다른 PC에서 보기, 휴대폰 앱, 녹화된 움직임, 휴대폰 연결, 설정]
+screenshot_titles_en: [Guarding, Watching from another PC, Phone app, Recordings, Connecting a phone, Settings]
+requirements: [Windows 10·11 64비트, 웹캠(보기만 하는 PC는 없어도 됨), 휴대폰 앱은 Android 10 이상, 아이폰은 iOS 16.4 이상 사파리]
+requirements_en: [Windows 10 or 11 (64-bit), A webcam (not needed on a PC used only for viewing), Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.5.0
+    date: 2026-12-30
+    channel: stable
+    tag: jikyeo-v1.5.0
+    notes:
+      - "다른 PC의 카메라를 PC에서 볼 수 있습니다. 새로 생긴 [다른 PC] 화면에서 PC 번호와 연결 코드로 한 번 등록하면 실시간 보기, 크게 보기, 사진 찍기, 지키기 켜고 끄기, 녹화 영상 보기·저장·지우기를 할 수 있습니다. 두 PC 모두 1.5.0으로 업데이트하면 됩니다."
+      - "카메라가 연결된 적 없는 PC에서는 화면을 잠그거나 PC를 안 쓴다고 해서 저절로 지키기를 시작하지 않습니다. 보기만 하는 PC에 '지키지 못하는 중'이 뜨지 않게 했습니다."
+      - "위아래 뒤집기를 켜 두면 PC에서 녹화 영상을 볼 때 거꾸로 나오던 문제를 고쳤습니다."
+      - "가끔 연결이 25초쯤 멈췄다가 다시 이어지던 문제를 고쳤습니다. 브라우저로 보는 휴대폰 화면에도 적용됩니다."
+      - "휴대폰 앱은 1.1.0을 그대로 쓰면 됩니다."
+    notes_en:
+      - "You can now watch another PC's camera from a PC. On the new Other PC (다른 PC) screen, register once with a PC number and a connection code, then watch live, go full screen, take photos, start and stop guarding, and play, save or delete recordings. Update both PCs to 1.5.0."
+      - "A PC that has never had a camera no longer starts guarding by itself when it is locked or idle, so viewing-only PCs don't show a camera error."
+      - "Fixed recordings playing upside down on the PC when Flip was turned on."
+      - "Fixed connections occasionally hanging for about 25 seconds before retrying. This also applies to the phone view in a browser."
+      - "The phone app stays at 1.1.0."
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.5.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.5.0/Jikyeo_1.5.0_x64.zip
+        size: 96159101
+        sha256: 4c35230843815df21de4aa03b5c9af983517f6853fa08b70ef2ec424ff0cd78f
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.5.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.5.0/Jikyeo_1.5.0_x64_ko.zip
+        size: 96159101
+        sha256: 6a53eef4f356e3b0bb34e96fe67404351f6bb3d185097a4fca5dfb0c31465367
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.5.0_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.5.0/Jikyeo_1.5.0_x64-setup.exe
+        size: 115528167
+        sha256: 92c5d70b969bec3e6676c318e6cc6e005980371c4777609bac588085c46d142d
+        arch: x64
   - version: 1.4.1
     date: 2026-12-30
     channel: stable
@@ -279,7 +326,7 @@ releases:
         arch: x64
 ---
 
-웹캠이 달린 PC를 집이나 사무실을 지키는 카메라로 씁니다. 자리를 비운 사이 움직임이 잡히면 그때만 녹화하고, 밖에서는 휴대폰으로 지금 모습을 실시간으로 볼 수 있습니다.
+웹캠이 달린 PC를 집이나 사무실을 지키는 카메라로 씁니다. 자리를 비운 사이 움직임이 잡히면 그때만 녹화하고, 밖에서는 휴대폰이나 다른 PC로 지금 모습을 실시간으로 볼 수 있습니다.
 
 ### 움직일 때만 녹화
 
@@ -306,12 +353,22 @@ releases:
 - PC 이름, 자동으로 지키기, 민감도, 화질, 보관 기간 같은 PC 설정을 휴대폰에서도 바꿀 수 있습니다.
 - 앱에서는 지문이나 화면 잠금으로 여는 **앱 잠금**을 걸 수 있고, PC를 여러 대 등록할 수 있습니다.
 
+### 다른 PC에서 보기
+
+1. 두 PC에 지켜 1.5.0 이상을 켭니다. 보는 쪽 PC에는 웹캠이 없어도 됩니다.
+2. 카메라가 있는 PC에서 **다른 PC → 연결 코드 만들기**를 누릅니다.
+3. 볼 PC에서 **다른 PC**를 열고 PC 번호와 연결 코드를 넣습니다. **복사**한 글을 PC 번호 칸에 붙여 넣으면 두 칸이 한 번에 채워집니다.
+
+- 한 번 등록하면 다음부터는 목록에서 **보기**만 누르면 됩니다. PC를 여러 대 등록해 두고 한 대씩 골라 봅니다.
+- 실시간으로 보면서 크게 보기, 사진 찍기, 지키기 켜고 끄기를 할 수 있습니다. 녹화 영상도 바로 보고, 이 PC에 저장하고, 지울 수 있습니다.
+- 다른 화면으로 옮기거나 창을 닫으면 영상 받기를 멈춥니다. 소리는 실시간 보기에 나오지 않고, 소리 녹음을 켜고 녹화한 영상에는 들어 있습니다.
+
 ### 알아 둘 점
 
-- 영상은 PC에서 휴대폰으로 바로 가고(암호화) 다른 서버에 저장되지 않습니다. 두 기기를 이어 주는 신호만 공개 PeerJS 서버를 거칩니다.
-- 연결 코드는 10분 동안 한 번만 쓸 수 있습니다. 등록한 휴대폰은 PC에서 언제든 연결을 해제할 수 있습니다.
+- 영상은 PC에서 휴대폰이나 다른 PC로 바로 가고(암호화) 다른 서버에 저장되지 않습니다. 두 기기를 이어 주는 신호만 공개 PeerJS 서버를 거칩니다.
+- 연결 코드는 10분 동안 한 번만 쓸 수 있습니다. 등록한 휴대폰과 다른 PC는 카메라가 있는 PC에서 언제든 연결을 해제할 수 있습니다.
 - PC가 켜져 있어야 합니다. 지키는 동안에는 절전 모드로 들어가지 않습니다. 노트북은 덮개를 닫거나 배터리만으로 오래 두면 Windows가 절전으로 넣으므로, 충전기를 꽂고 덮개를 열어 두세요.
-- 중계 서버가 없어서 회사·학교 Wi-Fi처럼 직접 연결이 막힌 곳에서는 연결되지 않을 수 있습니다. 이때는 모바일 데이터로 바꿔 보세요.
+- 중계 서버가 없어서 회사·학교 Wi-Fi처럼 직접 연결이 막힌 곳에서는 연결되지 않을 수 있습니다. 이때는 휴대폰은 모바일 데이터로, PC는 휴대폰 핫스팟으로 바꿔 보세요.
 - 다른 사람이 드나드는 곳에 카메라를 두려면 찍는다는 것을 미리 알리고 동의를 받아야 합니다. 내가 없는 자리에서 다른 사람들이 나눈 대화를 녹음하면 통신비밀보호법에 어긋날 수 있으니, 소리 녹음은 혼자 쓰는 공간에서만 켜세요.
 
 ### 설치와 실행

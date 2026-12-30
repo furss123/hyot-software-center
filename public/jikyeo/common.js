@@ -62,6 +62,11 @@ const JK = (() => {
     if (!mine || !theirs) throw new Error('암호화 정보를 읽지 못했습니다');
     return { mine, theirs };
   }
+  // 연결이 아주 빨리 되면 상대의 첫 말이 remoteDescription보다 먼저 올 때가 있다 (100번에 한 번쯤). 채워질 때까지 잠깐 기다린다
+  async function printsReady(pc) {
+    for (let i = 0; i < 100 && !(print(pc && pc.localDescription) && print(pc && pc.remoteDescription)); i++) await new Promise((r) => setTimeout(r, 30));
+    return prints(pc);
+  }
 
   function iceServers() {
     return [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
@@ -80,7 +85,7 @@ const JK = (() => {
     try { tr.setCodecPreferences(caps.codecs.slice().sort((a, b) => rank(a) - rank(b))); } catch (e) { console.warn('codec', e); }
   }
 
-  return { PREFIX, b64, unb64, randomB64, newCode, cleanCode, fmtCode, cleanId, fmtId, peerId, codeKey, mac, same, prints, iceServers, peerOptions, preferCodecs };
+  return { PREFIX, b64, unb64, randomB64, newCode, cleanCode, fmtCode, cleanId, fmtId, peerId, codeKey, mac, same, prints, printsReady, iceServers, peerOptions, preferCodecs };
 })();
 
 if (typeof window !== 'undefined') window.JK = JK;

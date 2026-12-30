@@ -272,7 +272,8 @@ async function onMessage(l, m) {
     if (m.t === 'hello' && !l.said) {
       const p = target;
       l.said = JK.randomB64(24);
-      const fp = JK.prints(l.conn.peerConnection);
+      // 브라우저에 예전 common.js가 남아 있을 수 있다
+      const fp = await (JK.printsReady || JK.prints)(l.conn.peerConnection);
       l.key = p.code ? await JK.codeKey(p.code, p.id) : p.key;
       l.parts = [String(m.n || ''), l.said, fp.theirs, fp.mine, p.id];
       const mac = await JK.mac(l.key, 'phone', l.parts);
