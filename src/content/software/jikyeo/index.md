@@ -23,6 +23,49 @@ requirements: [Windows 10·11 64비트, 웹캠, 휴대폰 앱은 Android 10 이�
 requirements_en: [Windows 10 or 11 (64-bit), A webcam, Android 10 or later for the app, iOS 16.4 or later (Safari) on iPhone]
 order: 11
 releases:
+  - version: 1.4.1
+    date: 2026-12-30
+    channel: stable
+    tag: jikyeo-v1.4.1
+    notes:
+      - "화면을 잠그면 휴대폰으로 볼 수 없고 '다른 프로그램이 카메라를 쓰고 있습니다'가 뜨던 문제를 고쳤습니다. 잠긴 동안에도 녹화와 휴대폰 실시간 보기가 이어집니다."
+      - "휴대폰에서 실시간 화면을 빠르게 껐다 켜면 영상이 나오지 않을 수 있던 문제를 고쳤습니다."
+      - "카메라를 여는 중에 카메라나 화질을 바꾸면 적용되지 않던 문제를 고쳤습니다."
+      - "휴대폰 앱은 1.1.0을 그대로 쓰면 됩니다."
+    notes_en:
+      - "Fixed the phone view not working while Windows was locked, with a message that another program was using the camera. Recording and the live view now continue while the PC is locked."
+      - "Fixed the live picture possibly not appearing after turning it off and on quickly on the phone."
+      - "Fixed a camera or quality change not being applied if made while the camera was opening."
+      - "The phone app stays at 1.1.0."
+    downloads:
+      - type: portable
+        filename: Jikyeo_1.4.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.1/Jikyeo_1.4.1_x64.zip
+        size: 96146958
+        sha256: ff1c617678b0b345a3d333b83ec1503819b6bb7747656ea7458be469bbb37172
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jikyeo_1.4.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.1/Jikyeo_1.4.1_x64_ko.zip
+        size: 96146958
+        sha256: edbaa33d429c8606c93c5163da6dc46a3cf06107c380707bf74a20d677404fb5
+        arch: x64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: Jikyeo_1.1.0_Android.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.1.0/Jikyeo_1.1.0_Android.apk
+        size: 5395696
+        sha256: 989fe94e912c431d42fa60e330b00a019ebfed97620ba290c970866b675717c9
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jikyeo_1.4.1_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jikyeo-v1.4.1/Jikyeo_1.4.1_x64-setup.exe
+        size: 115516967
+        sha256: 9a483fc84f08805f9aa263d2cf76d6b2a68e650ffc08cd6c4a68a2a2c892df3a
+        arch: x64
   - version: 1.4.0
     date: 2026-12-23
     channel: stable
