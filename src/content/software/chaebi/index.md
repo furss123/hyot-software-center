@@ -4,7 +4,7 @@ name_ko: 채비
 tagline: 일정·할 일·D-Day·메모를 한 화면에 모은 바탕화면 달력
 tagline_en: A desktop calendar with events, to-dos, D-Days and notes in one window
 description_en: |-
-  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can have an end time and a short note, and can repeat every weekday (skipping public holidays), weekly, every two weeks, monthly or yearly. You can change or delete a single occurrence or the whole series. Events with a time bring up a small reminder in the corner of the screen, from the start time up to one hour before, and each event can have its own setting. A reminder can be put off for five minutes, and reminders wait while another program is in full screen. Reminders appear while Chaebi is open or in the tray. Press Ctrl+F to search events and to-dos and jump to the date.
+  Chaebi (채비, "getting ready") is a monthly calendar you keep open on your Windows desktop. Korean public holidays and substitute holidays are shown automatically, and events that span several days appear as one continuous bar. Events can have an end time and a short note, and can repeat every weekday (skipping public holidays), weekly, every two weeks, monthly or yearly. You can change or delete a single occurrence or the whole series. Events with a time bring up a small reminder in the corner of the screen, from the start time up to one hour before, and each event can have its own setting. A reminder can be put off for five minutes, and reminders wait while another program is in full screen. Reminders appear while Chaebi is open or in the tray. Press Ctrl+F to search events and to-dos and jump to the date. If you work at a school, you can connect it at the top of Settings to see its academic calendar from NEIS, Korea's education open data, in gray next to your own events. Only then are the school name, school codes and dates sent out.
 
   Each day has its own to-do list. Unfinished to-dos from earlier days can be moved to today with one click. D-Days are sorted by how soon they come, and those within seven days are highlighted. Notes support multiple tabs and pasted screenshots, and dragging a tab out of the notes panel opens it in its own window that can stay on top.
 
@@ -19,6 +19,32 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.13.0
+    date: 2026-12-31
+    channel: stable
+    tag: chaebi-v2.13.0
+    notes:
+      - "학교 학사일정을 연결할 수 있어요. 설정 맨 위 [연결]에서 학교를 고르면 나이스 학사일정이 달력에 회색으로 보여요 (읽기만, 주 1회 새로 받기)"
+      - "새로 설치해 처음 켜면 짧은 사용법 안내가 나와요. 이미 쓰고 있다면 설정의 [사용법 다시 보기]로 볼 수 있어요"
+      - "일정, 할 일, 메모와 설정은 그대로예요"
+    notes_en:
+      - "You can connect your school: pick it with [연결] at the top of Settings and its academic calendar from NEIS appears in gray (read-only, refreshed weekly)"
+      - "A short walkthrough appears the first time on a new install. If you already use Chaebi, open it with [사용법 다시 보기] in Settings"
+      - "Your events, to-dos, memos and settings stay as they are"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.13.0_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.13.0/Chaebi_2.13.0_x64.zip
+        size: 3741617
+        sha256: 982caf777999038179d16860eac832f5227304a6923585b72e2017baaf2338a8
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.13.0_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.13.0/Chaebi_2.13.0_x64_ko.zip
+        size: 3741617
+        sha256: 68fd30617f0ea5e723833e66cecf9057d6d682b9914155f23e0e1efe59ea0702
+        arch: x64
   - version: 2.12.3
     date: 2026-12-31
     channel: stable
@@ -881,6 +907,7 @@ releases:
 - 시간을 정한 일정은 시작 전에 화면 오른쪽 아래 작은 창으로 알려 줍니다. 정시부터 1시간 전까지 고를 수 있고, 일정마다 따로 정하거나 끌 수 있습니다. 채비가 켜져 있거나 트레이에 있을 때 알립니다.
 - 알림은 5분 뒤로 미룰 수 있습니다. 발표나 동영상이 전체 화면이면 끝난 뒤에 알립니다. 설정에서 끌 수 있습니다.
 - 위쪽 돋보기나 Ctrl+F로 일정과 할 일을 찾고, 누르면 그 날짜로 이동합니다.
+- 학교에 계시면 설정 맨 위에서 학교를 연결해, 나이스에 올라온 학사일정을 달력에 함께 볼 수 있습니다. 직접 넣은 일정과 구분되게 회색으로 보이고, 읽기만 하며 일주일에 한 번 새로 받습니다.
 
 ### 할 일과 D-Day
 
@@ -909,11 +936,12 @@ releases:
 - 내용은 PC의 파일에 저장하고, 하루에 한 번 자동으로 백업합니다.
 - 설정에서 백업 파일을 저장해 다른 PC에서 불러올 수 있습니다.
 - 데이터 위치: `%APPDATA%\dev.hyot.calendar\`
+- 학사일정을 쓰는 경우에만, 학교를 찾거나 일정을 받을 때 학교 이름·번호와 날짜를 보냅니다. 학교 찾기는 HyoT 중계 서버를 거치고 일정은 나이스 교육정보 개방 포털에 직접 요청합니다. 직접 넣은 일정·할 일·메모는 보내지 않습니다.
 
 ### 설치와 실행
 
 1. 다운로드한 ZIP의 압축을 풀고 **Chaebi.exe**를 실행합니다. 따로 설치할 것은 없습니다. 압축은 계속 둘 폴더(예: 문서)에 풀어 두세요.
-2. 처음 실행하면 Windows를 시작할 때 자동으로 실행됩니다. 원하지 않으면 설정에서 **자동 실행**을 끕니다.
+2. 처음 실행하면 Windows를 시작할 때 자동으로 실행됩니다. 원하지 않으면 설정에서 **자동 실행**을 끕니다. 처음 한 번은 짧은 사용법 안내가 나옵니다.
 3. WebView2 런타임이 필요합니다. Windows 11과 대부분의 Windows 10에 들어 있습니다.
 4. 이미 설치해서 쓰고 있다면 새로 받을 필요 없이 프로그램 안에서 자동으로 업데이트됩니다. 이전 버전(1.x)의 일정과 메모는 처음 실행할 때 가져옵니다.
 
