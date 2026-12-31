@@ -26,6 +26,30 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.7
 releases:
+  - version: 1.2.1
+    date: 2026-12-31
+    channel: stable
+    tag: qr-maker-v1.2.1
+    notes:
+      - "Windows 프로그램에서 칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤습니다. 전에 쌓인 기록은 새 버전을 처음 켤 때 지웁니다."
+      - "저장한 모양과 최근 목록, 설정은 그대로입니다."
+    notes_en:
+      - "In the Windows program, text you typed was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version."
+      - "Saved designs, the recent list and settings stay as they are."
+    downloads:
+      - type: portable
+        filename: QrMaker_1.2.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/qr-maker-v1.2.1/QrMaker_1.2.1_x64.zip
+        size: 5120981
+        sha256: da57779000311791a82123b0760662c320474df5751374dfd5fd2d9f703b25b1
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: QrMaker_1.2.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/qr-maker-v1.2.1/QrMaker_1.2.1_x64_ko.zip
+        size: 5121003
+        sha256: 91196e4a39e30028ba9818e287b6e9fc6320eba7fc0e5c37728486471a8865a9
+        arch: x64
   - version: 1.2.0
     date: 2026-12-24
     channel: stable

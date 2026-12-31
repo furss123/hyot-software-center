@@ -22,6 +22,40 @@ requirements: [Windows 10 이상 64비트, Android 6.0 이상]
 requirements_en: [Windows 10 or later (64-bit), Android 6.0 or later]
 order: 2
 releases:
+  - version: 2.3.1
+    date: 2026-12-31
+    channel: stable
+    tag: today-school-v2.3.1
+    notes:
+      - "Windows 위젯: 칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤습니다. 전에 쌓인 기록은 새 버전을 처음 켤 때 지웁니다."
+      - "학교, 반, 설정은 그대로입니다. Android 앱은 바뀐 것이 없어 2.3.0 그대로입니다."
+    notes_en:
+      - "Windows widget: Text you typed was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version."
+      - "Your school, class and settings stay as they are. The Android app has no changes and stays at 2.3.0."
+    downloads:
+      - type: installer
+        label: Windows 위젯
+        label_en: Windows widget
+        filename: 오늘학교-위젯-2.3.1.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.3.1/today-school-widget-setup-2.3.1-x64.exe
+        size: 4708479
+        sha256: 08845a009870a964300521a48518b6beefca9caf4e3851e09907d404d79d3faa
+        arch: x64
+      - type: portable
+        label: Windows 위젯 (ZIP)
+        label_en: Windows widget (zip)
+        filename: SchoolToday_2.3.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.3.1/SchoolToday_2.3.1_x64.zip
+        size: 3025212
+        sha256: c5288c54a62ed0f342e290bfd96bdd62fe710fcca43e467af0a95ddd99e5e2dc
+        arch: x86-64
+      - type: apk
+        label: Android 앱
+        label_en: Android app
+        filename: 오늘학교-2.3.0.apk
+        url: https://github.com/furss123/hyot-software-center/releases/download/today-school-v2.3.0/today-school-2.3.0.apk
+        size: 4825149
+        sha256: 83a4c88d24531ca0515e73a9e778716fb1fcda45beb64a9995ca0f8ff9c8c3f7
   - version: 2.3.0
     date: 2026-12-23
     channel: stable

@@ -20,6 +20,30 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3
 releases:
+  - version: 1.4.1
+    date: 2026-12-31
+    channel: stable
+    tag: seats-v1.4.1
+    notes:
+      - "명단처럼 칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤습니다. 전에 쌓인 기록은 새 버전을 처음 켤 때 지웁니다."
+      - "명단과 자리, 설정은 그대로입니다."
+    notes_en:
+      - "Text you typed, such as class lists, was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version."
+      - "Your class list, seats and settings stay as they are."
+    downloads:
+      - type: portable
+        filename: SeatPicker_1.4.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.4.1/SeatPicker_1.4.1_x64.zip
+        size: 6727769
+        sha256: 5a962fd4cfaf8c0b79cc6ad10061d94b0261859a9afe4c76834c9f062c7fcf40
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: SeatPicker_1.4.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/seats-v1.4.1/SeatPicker_1.4.1_x64_ko.zip
+        size: 6727775
+        sha256: 5c0cd0338c63af6484f0ed4352e8bd467d03eb35e92d40866c68d66028d84728
+        arch: x64
   - version: 1.4.0
     date: 2026-12-24
     channel: stable
