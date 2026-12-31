@@ -19,6 +19,30 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 7
 releases:
+  - version: 2.12.3
+    date: 2026-12-31
+    channel: stable
+    tag: chaebi-v2.12.3
+    notes:
+      - "일정, 할 일, 메모 이름 칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤어요. 전에 쌓인 기록은 새 버전을 처음 켤 때 지워요"
+      - "일정, 할 일, 메모와 설정은 그대로예요"
+    notes_en:
+      - "Text typed into event, to-do and memo name fields was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version"
+      - "Your events, to-dos, memos and settings stay as they are"
+    downloads:
+      - type: portable
+        filename: Chaebi_2.12.3_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.3/Chaebi_2.12.3_x64.zip
+        size: 3726652
+        sha256: e00deb804516525d9a700046fbade66eb9ad018e6a83b7f0e3b044197ca8e967
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Chaebi_2.12.3_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/chaebi-v2.12.3/Chaebi_2.12.3_x64_ko.zip
+        size: 3726652
+        sha256: 8b5c66dd6e87f4bb3df12ee61945247de7525428d32f2c3ce3f137d6edc88a01
+        arch: x64
   - version: 2.12.2
     date: 2026-12-29
     channel: stable

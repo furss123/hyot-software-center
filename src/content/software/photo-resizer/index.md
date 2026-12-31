@@ -24,6 +24,28 @@ requirements: [Windows 10·11 64비트, 웹 버전은 Chrome·Edge·Firefox·Saf
 requirements_en: ["Windows 10 or 11, 64-bit", "Web version: a current version of Chrome, Edge, Firefox or Safari"]
 order: 2.5
 releases:
+  - version: 1.1.1
+    date: 2026-12-31
+    channel: stable
+    tag: photo-resizer-v1.1.1
+    notes:
+      - "칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤습니다. 전에 쌓인 기록은 새 버전을 처음 켤 때 지웁니다."
+    notes_en:
+      - "Text you typed was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version."
+    downloads:
+      - type: portable
+        filename: PhotoResizer_1.1.1_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.1.1/PhotoResizer_1.1.1_x64.zip
+        size: 4549500
+        sha256: 00c1ed9f4e70fbcb72e0035850b31728dbf12f1ec1b7e12e93469f9cd8d86b13
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: PhotoResizer_1.1.1_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/photo-resizer-v1.1.1/PhotoResizer_1.1.1_x64_ko.zip
+        size: 4549518
+        sha256: 0586bfb695270cb0ce8f82555723039e4444be6a5323ecbb3c9f08daf5c98d3c
+        arch: x64
   - version: 1.1.0
     date: 2026-12-23
     channel: stable

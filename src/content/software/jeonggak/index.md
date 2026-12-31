@@ -20,6 +20,38 @@ requirements: [Windows 10·11 64비트]
 requirements_en: [Windows 10 or 11, 64-bit]
 order: 3.5
 releases:
+  - version: 1.3.2
+    date: 2026-12-31
+    channel: stable
+    tag: jeonggak-v1.3.2
+    notes:
+      - "과목 이름처럼 칸에 적은 글이 이 PC의 자동 완성 기록에 따로 남던 것을 고쳤습니다. 전에 쌓인 기록은 새 버전을 처음 켤 때 지웁니다."
+      - "예전 '학교 시험용 시계'가 남긴 자동 완성 기록도 함께 지웁니다. 시간표와 설정은 그대로입니다."
+    notes_en:
+      - "Text you typed, such as subject names, was also being kept in an autofill record on this PC. It no longer is, and the old record is deleted the first time you open this version."
+      - "The autofill record left by the older School Exam Clock is deleted too. Your timetable and settings stay as they are."
+    downloads:
+      - type: installer
+        label: 설치 파일
+        label_en: Installer
+        filename: Jeonggak_1.3.2_x64-setup.exe
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.2/Jeonggak_1.3.2_x64-setup.exe
+        size: 5570253
+        sha256: 29be62fb4f84424feb130f7d0e70d9add6ceb7bedf4cdb4bea8820b324405259
+        arch: x64
+      - type: portable
+        filename: Jeonggak_1.3.2_x64.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.2/Jeonggak_1.3.2_x64.zip
+        size: 4066234
+        sha256: a8de0946310a0d137db6e45b937816066b19935152c387ea324829ad934ca48c
+        arch: x64
+      - type: portable
+        lang: ko
+        filename: Jeonggak_1.3.2_x64_ko.zip
+        url: https://github.com/furss123/hyot-software-center/releases/download/jeonggak-v1.3.2/Jeonggak_1.3.2_x64_ko.zip
+        size: 4066230
+        sha256: cda509a3ee28a52d842a41bd7558db0e9fca4bd591056699fa45a6812c262af0
+        arch: x64
   - version: 1.3.1
     date: 2026-12-24
     channel: stable
